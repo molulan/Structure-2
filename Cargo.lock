@@ -4050,6 +4050,9 @@ name = "structure-2"
 version = "0.1.0"
 dependencies = [
  "dioxus",
+ "dirs",
+ "jni 0.21.1",
+ "ndk-context",
  "serde",
  "uuid",
 ]
