@@ -1,0 +1,82 @@
+#!/usr/bin/env bash
+# Gives each piece of work its own branch and folder.
+set -euo pipefail
+
+usage() {
+  cat >&2 <<'USAGE'
+Usage:
+  scripts/worktree new <feature>/<change>   Create a branch and folder from the latest main
+  scripts/worktree list                     Show the worktrees
+  scripts/worktree done <feature>/<change>  Remove a merged worktree and its local branch
+
+<feature> is a folder in features/, or "shared" or "repo".
+Example: scripts/worktree new create-workouts/build
+USAGE
+  exit 2
+}
+
+fail() {
+  echo "error: $*" >&2
+  exit 1
+}
+
+check_name() {
+  local part='[a-z0-9]+(-[a-z0-9]+)*'
+  [[ $1 =~ ^$part/$part$ ]] ||
+    fail "'$1' is not <feature>/<change> in lowercase letters, numbers and hyphens"
+}
+
+create() {
+  local name=$1 feature=${1%%/*} on_github
+  check_name "$name"
+  git fetch --quiet origin main
+  case $feature in
+    shared | repo) ;;
+    *) git cat-file -e "origin/main:features/$feature/feature.md" 2>/dev/null ||
+      fail "features/$feature/feature.md does not exist on main" ;;
+  esac
+  ! git show-ref --verify --quiet "refs/heads/$name" || fail "branch $name already exists"
+  on_github=$(git ls-remote origin "refs/heads/$name")
+  [[ -z $on_github ]] || fail "branch $name already exists on GitHub"
+  [[ ! -e $worktrees/$name ]] || fail "$worktrees/$name already exists"
+
+  git config core.hooksPath scripts/hooks
+  git worktree add --quiet --no-track -b "$name" "$worktrees/$name" origin/main >&2
+  echo "$worktrees/$name"
+}
+
+# Squash and rebase merges leave the branch's own commits off main, so ask GitHub too.
+is_merged() {
+  local tip
+  tip=$(git rev-parse "refs/heads/$1")
+  git merge-base --is-ancestor "$tip" origin/main && return
+  [[ $(gh pr list --head "$1" --base main --state merged --json headRefOid \
+    --jq "any(.[]; .headRefOid == \"$tip\")") == true ]]
+}
+
+finish() {
+  local name=$1 path=$worktrees/$1 changes
+  check_name "$name"
+  [[ -d $path ]] || fail "no worktree at $path"
+  [[ $(git -C "$path" branch --show-current) == "$name" ]] || fail "$path is not on branch $name"
+  [[ $PWD/ != "$path"/* ]] || fail "run this from outside $path"
+  changes=$(git -C "$path" status --porcelain)
+  [[ -z $changes ]] || fail "$name has uncommitted changes"
+  git fetch --quiet origin main
+  is_merged "$name" || fail "$name is not merged into main"
+
+  git worktree remove "$path"
+  git branch --quiet -D "$name"
+  rmdir "$(dirname "$path")" 2>/dev/null || true
+  echo "Removed $name" >&2
+}
+
+root=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
+worktrees=$root-worktrees
+
+case ${1-} in
+  new) [[ $# -eq 2 ]] || usage; create "$2" ;;
+  list) [[ $# -eq 1 ]] || usage; git worktree list ;;
+  done) [[ $# -eq 2 ]] || usage; finish "$2" ;;
+  *) usage ;;
+esac

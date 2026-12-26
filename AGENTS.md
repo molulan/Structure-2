@@ -3,6 +3,10 @@
 ## Tech
 Rust + Dioxus mobile app.
 
+## Worktrees
+Work only in a worktree made with `scripts/worktree new <feature>/<change>`.
+If you are in the main folder, create one before changing files.
+
 ## Feature files
 Every feature lives in `features/<name>/` with a `feature.md`.
 

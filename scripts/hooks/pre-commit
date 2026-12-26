@@ -1,0 +1,5 @@
+#!/bin/sh
+if [ "$(git branch --show-current)" = main ]; then
+  echo "error: do not commit on main; use scripts/worktree new <feature>/<change>" >&2
+  exit 1
+fi
