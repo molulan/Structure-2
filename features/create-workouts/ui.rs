@@ -7,8 +7,13 @@ mod set_editor;
 use dioxus::prelude::*;
 
 use self::{back::use_back, exercise_picker::ExercisePickerPage, set_editor::SetEditorPage};
-use super::core::{Direction, Entry, Row, WorkoutForm, Workouts, describe, describe_aloud};
-use crate::{create_exercises::core::Exercises, shared::ui::TextField};
+use super::core::{
+    Direction, Entry, Row, SaveResult, WorkoutForm, Workouts, describe, describe_aloud,
+};
+use crate::{
+    create_exercises::core::Exercises,
+    shared::ui::{ErrorMessage, SuccessMessage, TextField, close_keyboard},
+};
 
 /// Call once in the root component, so the form stays filled in when leaving
 /// the screen. `load` runs when the app starts.
@@ -28,12 +33,20 @@ enum Page {
 /// `on_create_exercise` should open the screen to create exercises.
 #[component]
 pub fn CreateWorkoutScreen(on_create_exercise: EventHandler) -> Element {
+    let mut workouts = use_context::<Signal<Workouts>>();
     let mut form = use_context::<Signal<WorkoutForm>>();
     let exercises = use_context::<Signal<Exercises>>();
     let mut page = use_signal(|| None);
     let close = move |_| page.set(None);
     use_back(move || page.read().is_some(), move || page.set(None));
 
+    let save = move |_| {
+        form.write().save(&mut workouts.write());
+        close_keyboard();
+        if let Some(SaveResult::Saved(_)) = form.read().save_result() {
+            scroll_to_top();
+        }
+    };
     let discard = move |_| {
         form.write().discard();
         page.set(None);
@@ -99,6 +112,25 @@ pub fn CreateWorkoutScreen(on_create_exercise: EventHandler) -> Element {
                             onclick: move |_| page.set(Some(Page::AddExercises)),
                             "Add exercises"
                         }
+                    }
+                }
+
+                button {
+                    r#type: "button",
+                    class: "primary save",
+                    disabled: !form.read().can_save(),
+                    onclick: save,
+                    "Save"
+                }
+                div { class: "status", role: "status",
+                    match form.read().save_result() {
+                        Some(SaveResult::Saved(name)) => rsx! {
+                            SuccessMessage { text: "Saved {name}" }
+                        },
+                        Some(SaveResult::Failed) => rsx! {
+                            ErrorMessage { text: "Couldn’t save. Try again." }
+                        },
+                        None => rsx! {},
                     }
                 }
             }

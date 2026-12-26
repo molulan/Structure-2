@@ -177,6 +177,16 @@ body:has(.create-workout [aria-modal="true"]) {
     font-weight: 600;
 }
 
+.create-workout .save {
+    margin-top: 24px;
+}
+
+.create-workout .status {
+    min-height: 1.3em;
+    margin-top: 12px;
+    font-size: calc(15 * var(--pt));
+}
+
 .create-workout ul,
 .create-workout ol {
     margin: 0;
