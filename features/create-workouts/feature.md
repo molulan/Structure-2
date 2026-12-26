@@ -124,10 +124,13 @@ days in a mesocycle.
   reps as possible".
 
 ### Data
-- Workouts are stored on the phone and loaded when the app starts.
+- Workouts are stored on the phone in `workouts.json`, in the app's
+  private folder, and loaded when the app starts.
 - A workout only counts as saved once it is stored.
-- If the saved workouts can't be read, the file is kept and new workouts
-  are saved separately from it.
+- If the saved workouts can't be read, the file is set aside under a name
+  starting with `workouts.unreadable` and new workouts are saved
+  separately from it. Every unreadable file is kept; a later one never
+  replaces an earlier one.
 - Each workout has a permanent `id`. So does each exercise entry in it,
   because the same exercise can appear more than once. An entry refers to
   its exercise by `Exercise.id`.
