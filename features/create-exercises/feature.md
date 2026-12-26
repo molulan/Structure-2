@@ -51,8 +51,9 @@ and mesocycles.
 - Exercises are stored on the phone in `exercises.json`, in the app's
   private folder, and loaded when the app starts.
 - An exercise is added to the list only once it is stored.
-- If the file cannot be read, the list starts empty and the file is
-  kept as `exercises.unreadable`.
+- If the file cannot be read, the list starts empty and the file is set
+  aside under a name starting with `exercises.unreadable`. Every
+  unreadable file is kept; a later one never replaces an earlier one.
 - Each exercise has a permanent `id`. Other features store that id to
   refer to an exercise.
 - Other features read exercises from the `Signal<Exercises>` context.
