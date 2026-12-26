@@ -65,7 +65,8 @@ body:has(.create-workout [aria-modal="true"]) {
     font-size: calc(15 * var(--pt));
 }
 
-.create-workout label {
+.create-workout label,
+.create-workout .label {
     display: block;
     margin-bottom: 6px;
     font-size: calc(15 * var(--pt));
@@ -92,6 +93,11 @@ body:has(.create-workout [aria-modal="true"]) {
 .create-workout input::placeholder {
     color: var(--text-secondary);
     opacity: 1;
+}
+
+.create-workout input.invalid {
+    border-color: var(--error);
+    box-shadow: inset 0 0 0 1px var(--error);
 }
 
 .create-workout :focus-visible {
@@ -197,6 +203,7 @@ body:has(.create-workout [aria-modal="true"]) {
     padding: 11px 15px 14px;
 }
 
+.create-workout .card h2,
 .create-workout .card h3 {
     /* Room for the remove button. */
     margin-right: 28px;
@@ -204,8 +211,33 @@ body:has(.create-workout [aria-modal="true"]) {
     font-weight: 600;
 }
 
+.create-workout .sets {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 6px;
+    line-height: calc(24 / 17);
+}
+
 .create-workout .none {
     color: var(--text-secondary);
+}
+
+.create-workout .card .link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+}
+
+/* A filter would shrink the area to the button itself. */
+.create-workout .card .link:active {
+    filter: none;
+}
+
+.create-workout .card.tappable:has(.link:active) {
+    filter: brightness(0.95);
 }
 
 .create-workout .remove {
@@ -215,6 +247,10 @@ body:has(.create-workout [aria-modal="true"]) {
     display: grid;
     place-items: center;
     color: var(--text-secondary);
+}
+
+.create-workout .page .remove {
+    top: 1px;
 }
 
 .create-workout .removed {
@@ -252,6 +288,15 @@ body:has(.create-workout [aria-modal="true"]) {
 .create-workout footer {
     border-top: 1px solid var(--divider);
     padding: 15px 0 calc(env(safe-area-inset-bottom) + 16px);
+}
+
+.create-workout .hint {
+    margin: -3px 0 12px;
+    text-align: center;
+}
+
+.create-workout .subtitle {
+    margin: 4px 0 16px;
 }
 
 /* Choosing exercises */
@@ -354,4 +399,75 @@ body:has(.create-workout [aria-modal="true"]) {
 
 .create-workout .no-matches {
     margin-top: 24px;
+}
+
+/* Editing sets. Fields wrap when large text leaves too little room. Their
+   widths are in ch, because on Android --pt only scales text. */
+
+.create-workout .fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 10px;
+    margin-top: 14px;
+}
+
+.create-workout .count { flex: 72 1 calc(3ch + 26px); }
+.create-workout .rep-target { flex: 244 1 22ch; }
+.create-workout .reps { flex: 140 1 calc(7ch + 50px); }
+.create-workout .weight { flex: 92 1 9ch; }
+.create-workout .rir { flex: 74 1 calc(4.6ch + 24px); }
+
+.create-workout .fields input {
+    min-width: 0;
+    min-height: 50px;
+    padding: 11px;
+}
+
+.create-workout .reps .detail {
+    display: flex;
+    align-items: center;
+    min-height: 50px;
+}
+
+.create-workout .range {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--text-secondary);
+}
+
+.create-workout .segments {
+    display: flex;
+    box-sizing: border-box;
+    min-height: 50px;
+    padding: 2px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--background);
+}
+
+.create-workout .segments button {
+    flex: 1 1 auto;
+    padding: 0 4px;
+    border-radius: 7px;
+    font-size: calc(15 * var(--pt));
+    font-weight: 600;
+}
+
+.create-workout .segments [aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.create-workout .field-error {
+    margin-top: 8px;
+}
+
+.create-workout .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }

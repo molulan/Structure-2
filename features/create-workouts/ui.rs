@@ -2,11 +2,12 @@
 
 mod back;
 mod exercise_picker;
+mod set_editor;
 
 use dioxus::prelude::*;
 
-use self::{back::use_back, exercise_picker::ExercisePickerPage};
-use super::core::{Entry, Row, WorkoutForm, Workouts};
+use self::{back::use_back, exercise_picker::ExercisePickerPage, set_editor::SetEditorPage};
+use super::core::{Entry, Row, WorkoutForm, Workouts, describe, describe_aloud};
 use crate::{create_exercises::core::Exercises, shared::ui::TextField};
 
 /// Call once in the root component, so the form stays filled in when leaving
@@ -20,6 +21,7 @@ pub fn use_workouts_provider(load: impl FnOnce() -> Workouts) {
 #[derive(Clone, PartialEq)]
 enum Page {
     AddExercises,
+    EditSets(Entry),
 }
 
 /// `on_create_exercise` should open the screen to create exercises.
@@ -52,7 +54,7 @@ pub fn CreateWorkoutScreen(on_create_exercise: EventHandler) -> Element {
                 header { class: "exercises",
                     h2 { "Exercises" }
                 }
-                ExerciseCards {}
+                ExerciseCards { on_edit: move |entry| page.set(Some(Page::EditSets(entry))) }
                 if exercises.read().is_empty() {
                     p { class: "detail", "You need at least one exercise first." }
                     button {
@@ -75,6 +77,9 @@ pub fn CreateWorkoutScreen(on_create_exercise: EventHandler) -> Element {
                 Some(Page::AddExercises) => rsx! {
                     ExercisePickerPage { on_close: close }
                 },
+                Some(Page::EditSets(entry)) => rsx! {
+                    SetEditorPage { entry, on_close: close }
+                },
                 None => rsx! {},
             }
         }
@@ -82,7 +87,7 @@ pub fn CreateWorkoutScreen(on_create_exercise: EventHandler) -> Element {
 }
 
 #[component]
-fn ExerciseCards() -> Element {
+fn ExerciseCards(on_edit: EventHandler<Entry>) -> Element {
     let mut form = use_context::<Signal<WorkoutForm>>();
 
     rsx! {
@@ -95,7 +100,7 @@ fn ExerciseCards() -> Element {
                             on_undo: move |_| form.write().undo_remove(),
                         }
                     } else {
-                        ExerciseCard { entry: entry.clone() }
+                        ExerciseCard { entry: entry.clone(), on_edit }
                     }
                 }
             }
@@ -104,17 +109,40 @@ fn ExerciseCards() -> Element {
 }
 
 #[component]
-fn ExerciseCard(entry: Entry) -> Element {
+fn ExerciseCard(entry: Entry, on_edit: EventHandler<Entry>) -> Element {
     let mut form = use_context::<Signal<WorkoutForm>>();
-    let Entry { id, exercise, .. } = &entry;
+    let Entry { id, exercise, sets } = &entry;
     let id = *id;
     let name = &exercise.name;
 
     rsx! {
-        div { class: "card",
+        div { class: "card tappable",
             h3 { "{name}" }
             p { class: "detail", {exercise.details()} }
-            p { class: "none", "No sets yet" }
+            div { class: "sets",
+                div {
+                    if sets.is_empty() {
+                        p { class: "none", "No sets yet" }
+                    }
+                    for group in sets {
+                        p {
+                            span { "aria-hidden": "true", {describe(group)} }
+                            span { class: "visually-hidden", {describe_aloud(group)} }
+                        }
+                    }
+                }
+                // Covers the whole card.
+                button {
+                    r#type: "button",
+                    class: "link",
+                    "aria-label": if sets.is_empty() { "Add sets to {name}" } else { "Edit sets of {name}" },
+                    onclick: {
+                        let entry = entry.clone();
+                        move |_| on_edit.call(entry.clone())
+                    },
+                    if sets.is_empty() { "Add sets" } else { "Edit" }
+                }
+            }
             RemoveButton { label: "Remove {name}", onclick: move |_| form.write().remove(id) }
         }
     }
