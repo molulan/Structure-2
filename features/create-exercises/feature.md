@@ -46,6 +46,13 @@ and mesocycles.
 - Text contrast is at least 4.5:1 and field borders at least 3:1.
 - The content is at most 480 px wide and stays inside the safe areas.
 
+### Data
+- Each exercise has a permanent `id`. Other features store that id to
+  refer to an exercise.
+
+### Code
+- `Exercise` itself is in `shared/data_model.rs`.
+
 Not included yet: editing, deleting, duplicate-name checks.
 
 ## Decisions
@@ -53,3 +60,7 @@ Not included yet: editing, deleting, duplicate-name checks.
   so other features can group exercises reliably.
 - The pickers are the phone's own, not custom bottom sheets: they are
   familiar, work with screen readers and need no extra code.
+- `Exercise` stays in `shared/`, not in `core.rs`, because workouts,
+  logging and statistics use it too.
+- Ids are random, not counted up, so the id of a deleted exercise can
+  never be reused by another one.

@@ -4,6 +4,7 @@
 //! existing data unreadable; changing a label is safe.
 
 use serde::{Deserialize, Serialize};
+use uuid::Uuid;
 
 /// Declares an enum with a user-facing label per variant and a list of all variants.
 macro_rules! labelled_enum {
@@ -48,3 +49,12 @@ labelled_enum!(EquipmentType {
     Bodyweight => "Bodyweight",
     Other => "Other",
 });
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Exercise {
+    /// Never changes, so other features can refer to the exercise.
+    pub id: Uuid,
+    pub name: String,
+    pub primary_muscle_group: MuscleGroup,
+    pub equipment_type: EquipmentType,
+}
