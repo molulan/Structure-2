@@ -513,6 +513,41 @@ body:has(.create-workout [aria-modal="true"]) {
     margin-top: 8px;
 }
 
+/* Asking before discarding */
+
+.create-workout .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    padding: 16px;
+    background: rgb(0 0 0 / 50%);
+    overflow-y: auto;
+}
+
+.create-workout .dialog {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 320px;
+    margin: auto;
+    padding: 20px 20px 8px;
+    border-radius: 16px;
+    background: var(--field);
+}
+
+.create-workout .dialog .detail {
+    margin: 6px 0 20px;
+}
+
+.create-workout .discard {
+    display: block;
+    width: 100%;
+    min-height: 52px;
+    margin-top: 8px;
+    color: var(--error);
+    font-weight: 600;
+}
+
 .create-workout .visually-hidden {
     position: absolute;
     width: 1px;

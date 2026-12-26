@@ -24,8 +24,8 @@ days in a mesocycle.
 
 ### Cancel
 - Shows at the top once a name or an exercise has been added.
-- Asks "Discard this workout?" with "Keep editing" and "Discard". Back on
-  Android keeps editing.
+- Asks "Discard this workout? What you have filled in will be lost." with
+  "Keep editing" and "Discard". Back on Android keeps editing.
 - "Discard" empties the form and scrolls to the top. Saved workouts are
   not affected.
 

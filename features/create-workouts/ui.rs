@@ -22,6 +22,7 @@ pub fn use_workouts_provider(load: impl FnOnce() -> Workouts) {
 enum Page {
     AddExercises,
     EditSets(Entry),
+    Discard,
 }
 
 /// `on_create_exercise` should open the screen to create exercises.
@@ -33,12 +34,26 @@ pub fn CreateWorkoutScreen(on_create_exercise: EventHandler) -> Element {
     let close = move |_| page.set(None);
     use_back(move || page.read().is_some(), move || page.set(None));
 
+    let discard = move |_| {
+        form.write().discard();
+        page.set(None);
+        scroll_to_top();
+    };
+
     rsx! {
         style { {include_str!("style.css")} }
         div { class: "create-workout",
             main { class: "content", inert: if page.read().is_some() { "true" },
                 header {
                     h1 { "Create workout" }
+                    if form.read().can_discard() {
+                        button {
+                            r#type: "button",
+                            class: "link",
+                            onclick: move |_| page.set(Some(Page::Discard)),
+                            "Cancel"
+                        }
+                    }
                 }
 
                 // Not a <form>: the keyboard's Done key would submit it.
@@ -94,6 +109,9 @@ pub fn CreateWorkoutScreen(on_create_exercise: EventHandler) -> Element {
                 },
                 Some(Page::EditSets(entry)) => rsx! {
                     SetEditorPage { entry, on_close: close }
+                },
+                Some(Page::Discard) => rsx! {
+                    DiscardDialog { on_keep: close, on_discard: discard }
                 },
                 None => rsx! {},
             }
@@ -231,6 +249,37 @@ fn ReorderList() -> Element {
     }
 }
 
+#[component]
+fn DiscardDialog(on_keep: EventHandler, on_discard: EventHandler) -> Element {
+    rsx! {
+        div { class: "backdrop",
+            div {
+                class: "dialog",
+                role: "alertdialog",
+                tabindex: -1,
+                "aria-modal": "true",
+                "aria-labelledby": "discard-title",
+                "aria-describedby": "discard-detail",
+                onmounted: focus,
+                h2 { id: "discard-title", "Discard this workout?" }
+                p { id: "discard-detail", class: "detail", "What you have filled in will be lost." }
+                button {
+                    r#type: "button",
+                    class: "primary",
+                    onclick: move |_| on_keep.call(()),
+                    "Keep editing"
+                }
+                button {
+                    r#type: "button",
+                    class: "discard",
+                    onclick: move |_| on_discard.call(()),
+                    "Discard"
+                }
+            }
+        }
+    }
+}
+
 /// A screen that covers the form, with a title, Cancel and a fixed `footer`.
 #[component]
 fn FullScreenPage(
@@ -269,4 +318,8 @@ fn FullScreenPage(
 /// Moves screen readers to what just opened, and closes the keyboard.
 async fn focus(event: MountedEvent) {
     let _ = event.set_focus(true).await;
+}
+
+fn scroll_to_top() {
+    document::eval("scrollTo(0, 0)");
 }
