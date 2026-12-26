@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="1890" viewBox="0 0 1760 1890" font-family="system-ui, -apple-system, Roboto, sans-serif">
+<title>Create exercises screen: first open, ready to save, just saved, couldn’t save, couldn’t load, and dark theme</title>
+<rect width="1760" height="1890" fill="#E9E9E6"/>
+<g transform="translate(40 70)">
+<text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">1. First open</text>
+<rect x="0" y="0" width="390" height="844" rx="44" fill="#F5F5F3" stroke="#777777" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<rect x="132" y="12" width="126" height="35" rx="18" fill="#000000" stroke="none" stroke-width="1"/>
+<text x="16" y="102" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Create exercise</text>
+<text x="16" y="148" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Name</text>
+<rect x="16.5" y="159.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="32" y="191" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">For example, Bench press</text>
+<text x="16" y="242" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Primary muscle group</text>
+<rect x="16.5" y="253.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="32" y="285" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Select</text>
+<path d="M344 276l6 6 6-6" fill="none" stroke="#5C5C57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="16" y="336" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Equipment type</text>
+<rect x="16.5" y="347.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="32" y="379" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Select</text>
+<path d="M344 370l6 6 6-6" fill="none" stroke="#5C5C57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="16" y="423" width="358" height="52" rx="10" fill="#E2E2DE" stroke="none" stroke-width="1"/>
+<text x="195" y="455" font-size="17" fill="#5C5C57" font-weight="600" text-anchor="middle">Save</text>
+<text x="16" y="551" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Your exercises</text>
+<text x="16" y="582" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Exercises you save appear here.</text>
+<rect x="128" y="831" width="134" height="5" rx="3" fill="#1A1A18" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(470 70)">
+<text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">2. Ready to save</text>
+<rect x="0" y="0" width="390" height="844" rx="44" fill="#F5F5F3" stroke="#777777" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<rect x="132" y="12" width="126" height="35" rx="18" fill="#000000" stroke="none" stroke-width="1"/>
+<text x="16" y="102" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Create exercise</text>
+<text x="16" y="148" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Name</text>
+<rect x="16.5" y="159.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="32" y="191" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Bench press</text>
+<text x="16" y="242" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Primary muscle group</text>
+<rect x="16.5" y="253.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="32" y="285" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Chest</text>
+<path d="M344 276l6 6 6-6" fill="none" stroke="#5C5C57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="16" y="336" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Equipment type</text>
+<rect x="16.5" y="347.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="32" y="379" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Barbell</text>
+<path d="M344 370l6 6 6-6" fill="none" stroke="#5C5C57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="16" y="423" width="358" height="52" rx="10" fill="#C2410C" stroke="none" stroke-width="1"/>
+<text x="195" y="455" font-size="17" fill="#FFFFFF" font-weight="600" text-anchor="middle">Save</text>
+<text x="16" y="551" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Your exercises</text>
+<text x="374" y="551" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="end">2</text>
+<text x="16" y="595" font-size="17" fill="#1A1A18" font-weight="500" text-anchor="start">Romanian deadlift</text>
+<text x="16" y="616" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Hamstrings · Barbell</text>
+<rect x="16" y="630" width="373" height="1" rx="0" fill="#DEDEDA" stroke="none" stroke-width="1"/>
+<text x="16" y="659" font-size="17" fill="#1A1A18" font-weight="500" text-anchor="start">Lat pulldown</text>
+<text x="16" y="680" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Back · Cable</text>
+<rect x="128" y="831" width="134" height="5" rx="3" fill="#1A1A18" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(900 70)">
+<text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">3. Just saved</text>
+<rect x="0" y="0" width="390" height="844" rx="44" fill="#F5F5F3" stroke="#777777" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<rect x="132" y="12" width="126" height="35" rx="18" fill="#000000" stroke="none" stroke-width="1"/>
+<text x="16" y="102" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Create exercise</text>
+<text x="16" y="148" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Name</text>
+<rect x="16.5" y="159.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="32" y="191" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">For example, Bench press</text>
+<text x="16" y="242" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Primary muscle group</text>
+<rect x="16.5" y="253.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="32" y="285" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Select</text>
+<path d="M344 276l6 6 6-6" fill="none" stroke="#5C5C57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="16" y="336" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Equipment type</text>
+<rect x="16.5" y="347.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="32" y="379" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Select</text>
+<path d="M344 370l6 6 6-6" fill="none" stroke="#5C5C57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="16" y="423" width="358" height="52" rx="10" fill="#E2E2DE" stroke="none" stroke-width="1"/>
+<text x="195" y="455" font-size="17" fill="#5C5C57" font-weight="600" text-anchor="middle">Save</text>
+<path d="M18 499l5 5 9-10" fill="none" stroke="#166534" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="504" font-size="15" fill="#166534" font-weight="600" text-anchor="start">Saved Bench press</text>
+<text x="16" y="551" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Your exercises</text>
+<text x="374" y="551" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="end">3</text>
+<rect x="1" y="567" width="388" height="64" rx="0" fill="#FCE9DF" stroke="none" stroke-width="1"/>
+<text x="16" y="595" font-size="17" fill="#1A1A18" font-weight="500" text-anchor="start">Bench press</text>
+<text x="16" y="616" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Chest · Barbell</text>
+<rect x="16" y="630" width="373" height="1" rx="0" fill="#DEDEDA" stroke="none" stroke-width="1"/>
+<text x="16" y="659" font-size="17" fill="#1A1A18" font-weight="500" text-anchor="start">Romanian deadlift</text>
+<text x="16" y="680" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Hamstrings · Barbell</text>
+<rect x="16" y="694" width="373" height="1" rx="0" fill="#DEDEDA" stroke="none" stroke-width="1"/>
+<text x="16" y="723" font-size="17" fill="#1A1A18" font-weight="500" text-anchor="start">Lat pulldown</text>
+<text x="16" y="744" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Back · Cable</text>
+<rect x="128" y="831" width="134" height="5" rx="3" fill="#1A1A18" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(1330 70)">
+<text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">3. Just saved, dark</text>
+<rect x="0" y="0" width="390" height="844" rx="44" fill="#121211" stroke="#777777" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#F2F2EF" font-weight="600" text-anchor="start">9:41</text>
+<rect x="132" y="12" width="126" height="35" rx="18" fill="#000000" stroke="none" stroke-width="1"/>
+<text x="16" y="102" font-size="28" fill="#F2F2EF" font-weight="700" text-anchor="start">Create exercise</text>
+<text x="16" y="148" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Name</text>
+<rect x="16.5" y="159.5" width="357" height="51" rx="10" fill="#1E1E1C" stroke="#7A7A74" stroke-width="1"/>
+<text x="32" y="191" font-size="17" fill="#A8A8A2" font-weight="400" text-anchor="start">For example, Bench press</text>
+<text x="16" y="242" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Primary muscle group</text>
+<rect x="16.5" y="253.5" width="357" height="51" rx="10" fill="#1E1E1C" stroke="#7A7A74" stroke-width="1"/>
+<text x="32" y="285" font-size="17" fill="#A8A8A2" font-weight="400" text-anchor="start">Select</text>
+<path d="M344 276l6 6 6-6" fill="none" stroke="#A8A8A2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="16" y="336" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Equipment type</text>
+<rect x="16.5" y="347.5" width="357" height="51" rx="10" fill="#1E1E1C" stroke="#7A7A74" stroke-width="1"/>
+<text x="32" y="379" font-size="17" fill="#A8A8A2" font-weight="400" text-anchor="start">Select</text>
+<path d="M344 370l6 6 6-6" fill="none" stroke="#A8A8A2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="16" y="423" width="358" height="52" rx="10" fill="#30302D" stroke="none" stroke-width="1"/>
+<text x="195" y="455" font-size="17" fill="#A8A8A2" font-weight="600" text-anchor="middle">Save</text>
+<path d="M18 499l5 5 9-10" fill="none" stroke="#86EFAC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="504" font-size="15" fill="#86EFAC" font-weight="600" text-anchor="start">Saved Bench press</text>
+<text x="16" y="551" font-size="20" fill="#F2F2EF" font-weight="700" text-anchor="start">Your exercises</text>
+<text x="374" y="551" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="end">3</text>
+<rect x="1" y="567" width="388" height="64" rx="0" fill="#3A271A" stroke="none" stroke-width="1"/>
+<text x="16" y="595" font-size="17" fill="#F2F2EF" font-weight="500" text-anchor="start">Bench press</text>
+<text x="16" y="616" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Chest · Barbell</text>
+<rect x="16" y="630" width="373" height="1" rx="0" fill="#343431" stroke="none" stroke-width="1"/>
+<text x="16" y="659" font-size="17" fill="#F2F2EF" font-weight="500" text-anchor="start">Romanian deadlift</text>
+<text x="16" y="680" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Hamstrings · Barbell</text>
+<rect x="16" y="694" width="373" height="1" rx="0" fill="#343431" stroke="none" stroke-width="1"/>
+<text x="16" y="723" font-size="17" fill="#F2F2EF" font-weight="500" text-anchor="start">Lat pulldown</text>
+<text x="16" y="744" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Back · Cable</text>
+<rect x="128" y="831" width="134" height="5" rx="3" fill="#F2F2EF" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(40 1010)">
+<text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">4. Couldn’t save</text>
+<rect x="0" y="0" width="390" height="844" rx="44" fill="#F5F5F3" stroke="#777777" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<rect x="132" y="12" width="126" height="35" rx="18" fill="#000000" stroke="none" stroke-width="1"/>
+<text x="16" y="102" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Create exercise</text>
+<text x="16" y="148" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Name</text>
+<rect x="16.5" y="159.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="32" y="191" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Bench press</text>
+<text x="16" y="242" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Primary muscle group</text>
+<rect x="16.5" y="253.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="32" y="285" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Chest</text>
+<path d="M344 276l6 6 6-6" fill="none" stroke="#5C5C57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="16" y="336" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Equipment type</text>
+<rect x="16.5" y="347.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="32" y="379" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Barbell</text>
+<path d="M344 370l6 6 6-6" fill="none" stroke="#5C5C57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="16" y="423" width="358" height="52" rx="10" fill="#C2410C" stroke="none" stroke-width="1"/>
+<text x="195" y="455" font-size="17" fill="#FFFFFF" font-weight="600" text-anchor="middle">Save</text>
+<circle cx="24" cy="499" r="7" fill="none" stroke="#B91C1C" stroke-width="2"/>
+<path d="M24 495.5v4M24 502.4v0.1" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round"/>
+<text x="40" y="504" font-size="15" fill="#B91C1C" font-weight="600" text-anchor="start">Couldn’t save. Try again.</text>
+<text x="16" y="551" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Your exercises</text>
+<text x="374" y="551" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="end">2</text>
+<text x="16" y="595" font-size="17" fill="#1A1A18" font-weight="500" text-anchor="start">Romanian deadlift</text>
+<text x="16" y="616" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Hamstrings · Barbell</text>
+<rect x="16" y="630" width="373" height="1" rx="0" fill="#DEDEDA" stroke="none" stroke-width="1"/>
+<text x="16" y="659" font-size="17" fill="#1A1A18" font-weight="500" text-anchor="start">Lat pulldown</text>
+<text x="16" y="680" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Back · Cable</text>
+<rect x="128" y="831" width="134" height="5" rx="3" fill="#1A1A18" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(470 1010)">
+<text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">5. Couldn’t load</text>
+<rect x="0" y="0" width="390" height="844" rx="44" fill="#F5F5F3" stroke="#777777" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<rect x="132" y="12" width="126" height="35" rx="18" fill="#000000" stroke="none" stroke-width="1"/>
+<text x="16" y="102" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Create exercise</text>
+<text x="16" y="148" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Name</text>
+<rect x="16.5" y="159.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="32" y="191" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">For example, Bench press</text>
+<text x="16" y="242" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Primary muscle group</text>
+<rect x="16.5" y="253.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="32" y="285" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Select</text>
+<path d="M344 276l6 6 6-6" fill="none" stroke="#5C5C57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="16" y="336" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Equipment type</text>
+<rect x="16.5" y="347.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="32" y="379" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Select</text>
+<path d="M344 370l6 6 6-6" fill="none" stroke="#5C5C57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="16" y="423" width="358" height="52" rx="10" fill="#E2E2DE" stroke="none" stroke-width="1"/>
+<text x="195" y="455" font-size="17" fill="#5C5C57" font-weight="600" text-anchor="middle">Save</text>
+<text x="16" y="551" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Your exercises</text>
+<circle cx="24" cy="577" r="7" fill="none" stroke="#B91C1C" stroke-width="2"/>
+<path d="M24 573.5v4M24 580.4v0.1" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round"/>
+<text x="40" y="582" font-size="15" fill="#B91C1C" font-weight="600" text-anchor="start">Couldn’t load your saved exercises.</text>
+<text x="40" y="602" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">New exercises you save will be kept.</text>
+<rect x="128" y="831" width="134" height="5" rx="3" fill="#1A1A18" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(900 1010)">
+<text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">4. Couldn’t save, dark</text>
+<rect x="0" y="0" width="390" height="844" rx="44" fill="#121211" stroke="#777777" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#F2F2EF" font-weight="600" text-anchor="start">9:41</text>
+<rect x="132" y="12" width="126" height="35" rx="18" fill="#000000" stroke="none" stroke-width="1"/>
+<text x="16" y="102" font-size="28" fill="#F2F2EF" font-weight="700" text-anchor="start">Create exercise</text>
+<text x="16" y="148" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Name</text>
+<rect x="16.5" y="159.5" width="357" height="51" rx="10" fill="#1E1E1C" stroke="#7A7A74" stroke-width="1"/>
+<text x="32" y="191" font-size="17" fill="#F2F2EF" font-weight="400" text-anchor="start">Bench press</text>
+<text x="16" y="242" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Primary muscle group</text>
+<rect x="16.5" y="253.5" width="357" height="51" rx="10" fill="#1E1E1C" stroke="#7A7A74" stroke-width="1"/>
+<text x="32" y="285" font-size="17" fill="#F2F2EF" font-weight="400" text-anchor="start">Chest</text>
+<path d="M344 276l6 6 6-6" fill="none" stroke="#A8A8A2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="16" y="336" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Equipment type</text>
+<rect x="16.5" y="347.5" width="357" height="51" rx="10" fill="#1E1E1C" stroke="#7A7A74" stroke-width="1"/>
+<text x="32" y="379" font-size="17" fill="#F2F2EF" font-weight="400" text-anchor="start">Barbell</text>
+<path d="M344 370l6 6 6-6" fill="none" stroke="#A8A8A2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="16" y="423" width="358" height="52" rx="10" fill="#FB923C" stroke="none" stroke-width="1"/>
+<text x="195" y="455" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Save</text>
+<circle cx="24" cy="499" r="7" fill="none" stroke="#FCA5A5" stroke-width="2"/>
+<path d="M24 495.5v4M24 502.4v0.1" fill="none" stroke="#FCA5A5" stroke-width="2" stroke-linecap="round"/>
+<text x="40" y="504" font-size="15" fill="#FCA5A5" font-weight="600" text-anchor="start">Couldn’t save. Try again.</text>
+<text x="16" y="551" font-size="20" fill="#F2F2EF" font-weight="700" text-anchor="start">Your exercises</text>
+<text x="374" y="551" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="end">2</text>
+<text x="16" y="595" font-size="17" fill="#F2F2EF" font-weight="500" text-anchor="start">Romanian deadlift</text>
+<text x="16" y="616" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Hamstrings · Barbell</text>
+<rect x="16" y="630" width="373" height="1" rx="0" fill="#343431" stroke="none" stroke-width="1"/>
+<text x="16" y="659" font-size="17" fill="#F2F2EF" font-weight="500" text-anchor="start">Lat pulldown</text>
+<text x="16" y="680" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Back · Cable</text>
+<rect x="128" y="831" width="134" height="5" rx="3" fill="#F2F2EF" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(1330 1010)">
+<text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">5. Couldn’t load, dark</text>
+<rect x="0" y="0" width="390" height="844" rx="44" fill="#121211" stroke="#777777" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#F2F2EF" font-weight="600" text-anchor="start">9:41</text>
+<rect x="132" y="12" width="126" height="35" rx="18" fill="#000000" stroke="none" stroke-width="1"/>
+<text x="16" y="102" font-size="28" fill="#F2F2EF" font-weight="700" text-anchor="start">Create exercise</text>
+<text x="16" y="148" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Name</text>
+<rect x="16.5" y="159.5" width="357" height="51" rx="10" fill="#1E1E1C" stroke="#7A7A74" stroke-width="1"/>
+<text x="32" y="191" font-size="17" fill="#A8A8A2" font-weight="400" text-anchor="start">For example, Bench press</text>
+<text x="16" y="242" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Primary muscle group</text>
+<rect x="16.5" y="253.5" width="357" height="51" rx="10" fill="#1E1E1C" stroke="#7A7A74" stroke-width="1"/>
+<text x="32" y="285" font-size="17" fill="#A8A8A2" font-weight="400" text-anchor="start">Select</text>
+<path d="M344 276l6 6 6-6" fill="none" stroke="#A8A8A2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="16" y="336" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Equipment type</text>
+<rect x="16.5" y="347.5" width="357" height="51" rx="10" fill="#1E1E1C" stroke="#7A7A74" stroke-width="1"/>
+<text x="32" y="379" font-size="17" fill="#A8A8A2" font-weight="400" text-anchor="start">Select</text>
+<path d="M344 370l6 6 6-6" fill="none" stroke="#A8A8A2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="16" y="423" width="358" height="52" rx="10" fill="#30302D" stroke="none" stroke-width="1"/>
+<text x="195" y="455" font-size="17" fill="#A8A8A2" font-weight="600" text-anchor="middle">Save</text>
+<text x="16" y="551" font-size="20" fill="#F2F2EF" font-weight="700" text-anchor="start">Your exercises</text>
+<circle cx="24" cy="577" r="7" fill="none" stroke="#FCA5A5" stroke-width="2"/>
+<path d="M24 573.5v4M24 580.4v0.1" fill="none" stroke="#FCA5A5" stroke-width="2" stroke-linecap="round"/>
+<text x="40" y="582" font-size="15" fill="#FCA5A5" font-weight="600" text-anchor="start">Couldn’t load your saved exercises.</text>
+<text x="40" y="602" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">New exercises you save will be kept.</text>
+<rect x="128" y="831" width="134" height="5" rx="3" fill="#F2F2EF" stroke="none" stroke-width="1"/>
+</g>
+</svg>
