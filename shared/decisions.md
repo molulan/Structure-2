@@ -25,3 +25,6 @@ relationships between features grow complex).
 ## Navigation: tab bar
 A tab bar at the bottom switches between the main screens, starting with
 Exercises and Workouts. Enough while the app is simple.
+
+## Weights: kg only
+All weights are entered, stored and shown in kg for now.
