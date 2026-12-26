@@ -1,0 +1,62 @@
+.tabs {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.tab-screen {
+    flex: 1;
+}
+
+.tab-bar {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: 1px solid var(--divider);
+    background: var(--background);
+}
+
+/* Screens that cover everything hide it, also from screen readers. */
+body:has([aria-modal="true"]) .tab-bar {
+    visibility: hidden;
+}
+
+.tab-bar button {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    min-height: 56px;
+    margin: 0;
+    padding: 9px 0 6px;
+    border: 0;
+    background: none;
+    color: var(--text-secondary);
+    font-family: system-ui, sans-serif;
+    font-size: calc(12 * var(--pt));
+    font-weight: 600;
+    line-height: 1.3;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.tab-bar button[aria-current] {
+    color: var(--accent);
+}
+
+.tab-bar button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+
+.tab-bar svg {
+    width: 25px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}

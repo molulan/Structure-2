@@ -1,0 +1,25 @@
+/* Text sizes use --pt, see shared/style.css. */
+.create-workout {
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+    font-size: calc(17 * var(--pt));
+    line-height: 1.3;
+}
+
+.create-workout .content {
+    box-sizing: border-box;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+.create-workout main.content {
+    padding-top: calc(env(safe-area-inset-top) + 16px);
+    padding-bottom: calc(env(safe-area-inset-bottom) + 16px);
+}
+
+.create-workout h1 {
+    margin: 0;
+    font-size: calc(28 * var(--pt));
+    line-height: 1.2;
+}

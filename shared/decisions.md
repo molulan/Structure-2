@@ -36,6 +36,7 @@ relationships between features grow complex).
 A tab bar at the bottom switches between Exercises and Workouts, so that
 both can be reached. It is a shared component and only exists until the
 main flow of the app is decided. Mockup: `shared/design/tab-bar.svg`.
+It is built in `shared/tab_bar.rs` and used only by `src/main.rs`.
 
 It belongs to no feature. Feature specs and mockups leave it out, and
 screens must work without it, so it can be removed without changing them.
