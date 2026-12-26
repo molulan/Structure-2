@@ -1,7 +1,7 @@
 ---
 name: Create workouts
 area: Plan
-status: planned
+status: built
 depends_on: [create-exercises, shared/data-model]
 ---
 
@@ -135,6 +135,21 @@ days in a mesocycle.
   because the same exercise can appear more than once. An entry refers to
   its exercise by `Exercise.id`.
 
+### Code
+- `core.rs`: the saved `Workouts` and `WorkoutForm`, which holds what is
+  filled in and decides what shows. It stores through the `WorkoutStorage`
+  trait. No Dioxus, like everything in `core/`. Unit tests are here.
+  - `core/exercise_picker.rs`: the list to add exercises from.
+  - `core/set_editor.rs`: the groups of sets as typed, with their errors.
+  - `core/set_text.rs`: how sets read on a card and to screen readers.
+- `storage.rs`: stores workouts in a `JsonFile` from `shared/`.
+  `src/main.rs` picks it, so that is the place to swap it.
+- `ui.rs`, `ui/` and `style.css`: the Dioxus screens. `ui/back.rs` makes
+  Back on Android close what is open.
+- `Workout` itself is in `shared/data_model.rs`.
+- The screen gets `on_create_exercise` from `src/main.rs`, so it doesn't
+  know how the app moves between screens.
+
 Not included yet: seeing, editing or deleting workouts, supersets, pounds.
 
 ## Decisions
@@ -162,4 +177,4 @@ Not included yet: seeing, editing or deleting workouts, supersets, pounds.
   to another page. It asks first, because a workout takes long to fill in.
 
 ## Current design
-`design/mockup.svg`. Approved, not built yet.
+`design/mockup.svg`. Built in `ui.rs`, `ui/` and `style.css`.
