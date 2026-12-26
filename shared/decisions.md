@@ -15,3 +15,9 @@ Logic and state live in a framework-independent core layer.
 The UI layer is a thin wrapper that calls the core and renders.
 Reason: ability to swap the UI framework (e.g. Dioxus to something else)
 without rewriting business logic.
+
+## Storage: JSON files for now
+Persistence uses JSON files via the ExerciseStorage trait.
+Simple starting point. The trait makes it swappable to SQLite
+or another backend when needed (e.g. when queries or
+relationships between features grow complex).

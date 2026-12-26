@@ -47,7 +47,11 @@ and mesocycles.
 - The content is at most 480 px wide and stays inside the safe areas.
 
 ### Data
+- Exercises are stored on the phone in `exercises.json`, in the app's
+  private folder, and loaded when the app starts.
 - An exercise is added to the list only once it is stored.
+- If the file cannot be read, the list starts empty and the file is
+  kept as `exercises.unreadable`.
 - Each exercise has a permanent `id`. Other features store that id to
   refer to an exercise.
 
@@ -57,6 +61,8 @@ and mesocycles.
   which exercise is tinted.
   It stores through the `ExerciseStorage` trait.
   No Dioxus. Unit tests are here.
+- `storage.rs`: `JsonFile`, the storage the app uses. `src/main.rs`
+  picks it, so that is the place to swap it.
 - `Exercise` itself is in `shared/data_model.rs`.
 
 Not included yet: editing, deleting, duplicate-name checks.
@@ -68,5 +74,7 @@ Not included yet: editing, deleting, duplicate-name checks.
   familiar, work with screen readers and need no extra code.
 - `Exercise` stays in `shared/`, not in `core.rs`, because workouts,
   logging and statistics use it too.
+- Storage is one JSON file rewritten on each save, not a database: the
+  list is small and always read whole.
 - Ids are random, not counted up, so the id of a deleted exercise can
   never be reused by another one.
