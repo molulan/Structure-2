@@ -6,7 +6,7 @@ use uuid::Uuid;
 use super::core::{ExerciseForm, Exercises, SaveResult};
 use crate::shared::{
     data_model::{EquipmentType, MuscleGroup},
-    ui::{ErrorMessage, SuccessMessage, close_keyboard},
+    ui::{ErrorMessage, SuccessMessage, TextField, close_keyboard},
 };
 
 /// Call once in the root component. `load` runs when the app starts.
@@ -36,21 +36,12 @@ pub fn CreateExerciseScreen() -> Element {
             // Not a <form>: the keyboard's Done key would submit it.
             div { class: "fields",
                 label { r#for: "exercise-name", "Name" }
-                input {
+                TextField {
                     id: "exercise-name",
-                    r#type: "text",
                     placeholder: "For example, Bench press",
-                    autocomplete: "off",
                     autocapitalize: "sentences",
-                    "autocorrect": "off",
-                    "enterkeyhint": "done",
-                    value: "{form.read().name()}",
-                    oninput: move |event| form.write().set_name(event.value()),
-                    onkeydown: move |event| {
-                        if event.key() == Key::Enter {
-                            close_keyboard();
-                        }
-                    },
+                    text: form.read().name(),
+                    on_text: move |name| form.write().set_name(name),
                 }
 
                 label { r#for: "exercise-muscle-group", "Primary muscle group" }

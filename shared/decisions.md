@@ -21,6 +21,10 @@ without rewriting business logic.
 `--pt` and the look of messages, so all screens match. `shared/ui.rs`
 has the components. Everything else about a screen stays in its feature.
 
+Text fields use `TextField` from there, not `input` with a `value`: that
+writes the text back after every key, which moves the cursor and loses
+fast keys.
+
 ## Storage: JSON files for now
 Each feature stores through its own trait, such as ExerciseStorage, and
 uses `JsonFile` from `shared/json_file.rs` for it.
