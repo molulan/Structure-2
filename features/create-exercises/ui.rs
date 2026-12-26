@@ -119,9 +119,7 @@ fn ExerciseList(new_exercise: Option<Uuid>) -> Element {
                             key: "{exercise.id}",
                             class: if new_exercise == Some(exercise.id) { "new" },
                             span { class: "name", "{exercise.name}" }
-                            span { class: "detail",
-                                "{exercise.primary_muscle_group.label()} · {exercise.equipment_type.label()}"
-                            }
+                            span { class: "detail", {exercise.details()} }
                         }
                     }
                 }

@@ -58,3 +58,14 @@ pub struct Exercise {
     pub primary_muscle_group: MuscleGroup,
     pub equipment_type: EquipmentType,
 }
+
+impl Exercise {
+    /// The muscle group and equipment type, such as "Chest · Barbell".
+    pub fn details(&self) -> String {
+        format!(
+            "{} · {}",
+            self.primary_muscle_group.label(),
+            self.equipment_type.label()
+        )
+    }
+}
