@@ -38,3 +38,13 @@ labelled_enum!(MuscleGroup {
     Calves => "Calves",
     Core => "Core",
 });
+
+labelled_enum!(EquipmentType {
+    Barbell => "Barbell",
+    Dumbbell => "Dumbbell",
+    Kettlebell => "Kettlebell",
+    Machine => "Machine",
+    Cable => "Cable",
+    Bodyweight => "Bodyweight",
+    Other => "Other",
+});
