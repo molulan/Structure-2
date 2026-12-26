@@ -11,18 +11,15 @@ sets for each, with targets for reps, weight and reps in reserve
 (RIR). A workout is a reusable template assigned to training
 days in a mesocycle.
 
-### Getting here
-- A tab bar at the bottom switches between Exercises and Workouts.
-- What is filled in stays when switching tabs, until it is saved or
-  discarded, or the app closes.
-
 ### Form
+- What is filled in stays when leaving the screen, until it is saved or
+  discarded, or the app closes.
 - One scrolling screen: name, exercises, Save, then the list of workouts.
 - Save is disabled until there is a name, at least one exercise, and
   every exercise has sets. Spaces around the name are removed.
 - The keyboard does not open by itself. Its Done key only closes it.
 - If no exercises have been created, "You need at least one exercise
-  first." and "Create an exercise", which opens the Exercises tab,
+  first." and "Create an exercise", which opens Create exercises,
   replace "Add exercises".
 
 ### Cancel
@@ -157,9 +154,9 @@ Not included yet: editing or deleting workouts, supersets, pounds.
   workout without the user having chosen them.
 - Weight is optional, because of bodyweight exercises and because people
   may not know their weight for a new exercise.
-- Cancel empties the form instead of going back, because the form is on
-  the tab itself. Once other screens exist, it should also go to another
-  page. It asks first, because a workout takes long to fill in.
+- Cancel empties the form instead of going back, because there is
+  no page to go back to yet. Once other screens exist, it should also go
+  to another page. It asks first, because a workout takes long to fill in.
 
 ## Current design
 `design/mockup.svg`. Approved, not built yet.
