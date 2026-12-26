@@ -5,10 +5,8 @@ mod create_exercises;
 #[path = "../shared/mod.rs"]
 mod shared;
 
-use create_exercises::{
-    CreateExerciseScreen, core::Exercises, storage::JsonFile, use_exercises_provider,
-};
-use shared::app_data::app_data_dir;
+use create_exercises::{CreateExerciseScreen, core::Exercises, use_exercises_provider};
+use shared::{app_data::app_data_dir, json_file::JsonFile};
 
 fn main() {
     dioxus::launch(App);

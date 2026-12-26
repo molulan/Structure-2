@@ -64,8 +64,8 @@ and mesocycles.
   which exercise is tinted.
   It stores through the `ExerciseStorage` trait.
   No Dioxus. Unit tests are here.
-- `storage.rs`: `JsonFile`, the storage the app uses. `src/main.rs`
-  picks it, so that is the place to swap it.
+- `storage.rs`: stores exercises in a `JsonFile` from `shared/`.
+  `src/main.rs` picks it, so that is the place to swap it.
 - `ui.rs` and `style.css`: the Dioxus screen. It shows core state and
   passes input to core. Closing the keyboard and how long the tint lasts
   are handled here.
