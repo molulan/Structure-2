@@ -9,6 +9,21 @@ Every feature lives in `features/<name>/` with a `feature.md`.
 ### Before changing a feature
 - Read its `feature.md`. Follow the spec. Check decisions
   before undoing or reworking anything.
+- Check `design/` for the current design. If there is no design,
+  create one before writing code. The design must be approved
+  before implementation starts.
+
+### Design
+- Every feature must have a design before code is written.
+- Designs live in `features/<name>/design/` as visual files only
+  (mockups, screenshots, SVGs). Do not create design.md files.
+- Layout and interaction details belong in the spec section
+  of `feature.md`. The mockup shows what it looks like,
+  the spec says how it behaves.
+- Reference the design in `feature.md` under "Current design".
+- The design must be shown to the user for approval before
+  implementation begins. Do not skip this step.
+
 ### After changing a feature
 - Update the spec to match what the code does now.
 - Add a decision only if you chose between alternatives
@@ -20,3 +35,5 @@ Every feature lives in `features/<name>/` with a `feature.md`.
 - Each feature folder is self-contained. Use other features
   only through clear interfaces.
 - Cross-feature decisions go in `shared/decisions.md`.
+- Design files in `design/` show the current state only.
+  Replace, don't accumulate.
