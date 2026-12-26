@@ -1,8 +1,53 @@
 //! State and rules for creating exercises. Must not depend on a UI framework.
 
+use std::io;
+
 use uuid::Uuid;
 
 use crate::shared::data_model::{EquipmentType, Exercise, MuscleGroup};
+
+/// Where exercises are kept between app starts.
+pub trait ExerciseStorage {
+    /// Returns an empty list if nothing was saved yet. After an error, `save`
+    /// must not destroy the data that could not be read.
+    fn load(&self) -> io::Result<Vec<Exercise>>;
+
+    /// Replaces everything saved before. After an error, the previous data
+    /// must still be there.
+    fn save(&self, exercises: &[Exercise]) -> io::Result<()>;
+}
+
+/// All exercises, oldest first. Always matches what is in storage.
+pub struct Exercises {
+    list: Vec<Exercise>,
+    storage: Box<dyn ExerciseStorage>,
+}
+
+impl Exercises {
+    /// Starts empty if the saved exercises cannot be read.
+    pub fn load(storage: impl ExerciseStorage + 'static) -> Self {
+        let loaded = storage.load();
+        if let Err(error) = &loaded {
+            tracing::error!("Could not load exercises: {error}");
+        }
+        Self {
+            list: loaded.unwrap_or_default(),
+            storage: Box::new(storage),
+        }
+    }
+
+    pub fn len(&self) -> usize {
+        self.list.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.list.is_empty()
+    }
+
+    pub fn newest_first(&self) -> impl Iterator<Item = &Exercise> {
+        self.list.iter().rev()
+    }
+}
 
 /// The state of the create exercise form, for one visit to the screen.
 #[derive(Debug, Default)]
@@ -58,7 +103,40 @@ impl ExerciseForm {
 
 #[cfg(test)]
 mod tests {
+    use std::{
+        cell::{Cell, RefCell},
+        rc::Rc,
+    };
+
     use super::*;
+
+    #[derive(Clone, Default)]
+    struct FakeStorage {
+        saved: Rc<RefCell<Vec<Exercise>>>,
+        fails: Rc<Cell<bool>>,
+    }
+
+    impl FakeStorage {
+        fn check(&self) -> io::Result<()> {
+            if self.fails.get() {
+                return Err(io::Error::other("storage failed"));
+            }
+            Ok(())
+        }
+    }
+
+    impl ExerciseStorage for FakeStorage {
+        fn load(&self) -> io::Result<Vec<Exercise>> {
+            self.check()?;
+            Ok(self.saved.borrow().clone())
+        }
+
+        fn save(&self, exercises: &[Exercise]) -> io::Result<()> {
+            self.check()?;
+            *self.saved.borrow_mut() = exercises.to_vec();
+            Ok(())
+        }
+    }
 
     fn filled_form(name: &str) -> ExerciseForm {
         let mut form = ExerciseForm::default();
@@ -79,5 +157,13 @@ mod tests {
         for mut form in [blank_name, no_muscle, no_equipment] {
             assert!(!form.can_save());
         }
+    }
+
+    #[test]
+    fn starts_empty_when_loading_fails() {
+        let storage = FakeStorage::default();
+        storage.fails.set(true);
+        let exercises = Exercises::load(storage);
+        assert!(exercises.is_empty());
     }
 }
