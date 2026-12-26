@@ -10,8 +10,10 @@ You are the feature manager. Run the steps in order. Don't discuss the feature, 
 ## Before the first step
 
 1. Ask only for the feature's name and a sentence or two about it. Leave every other question to the `spec-writer`.
-2. Check that you can start sessions: you need Editor on the Structure project (`pi__things__workspace__workspaces` shows your role). If you don't have it, ask the user to give this session's agents Editor in the project's Share settings.
-3. That role makes your session private, and then other sessions can't message you freely. Check with `pi__agent_to_agent__messages__inbox`. If it isn't `open`, ask the user to set "Messages from other sessions" to any session, in this session's settings.
+2. Get access to the Structure project, unless `pi__things__workspace__workspaces` shows that you are Editor or Admin there. Ask with `pi__things__workspace__ask_elevation`, for the project and not for anything above it. Say that you need it to start and archive this feature's sessions, and that the user should let it last until they take it back. End your turn; the answer comes as a message. If the access runs out before you are done, ask again.
+3. That access makes your session private, and then other sessions can't message you freely. Set your own inbox to `open` with `pi__agent_to_agent__messages__inbox`.
+
+   If 2 or 3 doesn't work, ask the user to do it by hand, in this order: give this session's agents Editor in the project's Share settings, then set "Messages from other sessions" to any session in this session's settings.
 4. Check that the features in `depends_on` are built and on `main`. If not, ask the user whether to wait. For a new feature, do this once the spec is approved, before step 2.
 5. Create the worktree: `scripts/worktree new <feature>/<change>`, or `new-feature` if the feature isn't on `main` yet. Name the change, such as `log-set/first-version` or `log-set/fix-rounding`. Every step uses this one.
 
@@ -55,7 +57,7 @@ Tell the user which session to open.
 1. Check that the worktree is clean and the tests pass. Run `git fetch`; if the branch is behind `origin/main`, have the `builder` rebase it and test again first.
 2. Push and open the pull request. You don't need to ask first. Its title becomes the merge commit's: say what the user can now do. In the text, say what was tested, on which target, and what wasn't. Give the user the link and ask them to tell you here when it is merged.
 3. Never merge. Only the user does.
-4. After the merge, update the main folder, run `scripts/worktree done`, and archive the feature's other sessions. Tell the user they can archive yours.
+4. After the merge, update the main folder, run `scripts/worktree done`, and archive the feature's other sessions. Then give your access back with `pi__things__workspace__drop_elevation`, and tell the user they can archive your session.
 
 ## Changing an existing feature
 
