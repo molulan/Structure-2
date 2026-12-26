@@ -36,6 +36,14 @@ Every feature lives in `features/<name>/` with a `feature.md`.
   target (iOS simulator or Android emulator), not just desktop.
 - Note in the commit what was tested and on which target.
 
+### Architecture
+- Separate logic from UI. Each feature has a thin UI layer
+  on top of a framework-independent API/core layer.
+- The core layer holds state, validation and business rules.
+  It must not import any UI framework (no Dioxus in core).
+- The UI layer only calls the core API and renders.
+- This lets the UI framework be swapped without rewriting logic.
+
 ### Rules
 - Each feature folder is self-contained. Use other features
   only through clear interfaces.
