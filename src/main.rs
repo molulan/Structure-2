@@ -6,7 +6,7 @@ mod create_exercises;
 mod shared;
 
 use create_exercises::{CreateExerciseScreen, core::Exercises, use_exercises_provider};
-use shared::{app_data::app_data_dir, json_file::JsonFile};
+use shared::{app_data::app_data_dir, json_file::JsonFile, ui::SharedStyle};
 
 fn main() {
     dioxus::launch(App);
@@ -19,6 +19,7 @@ fn App() -> Element {
     });
 
     rsx! {
+        SharedStyle {}
         CreateExerciseScreen {}
     }
 }

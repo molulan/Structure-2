@@ -16,6 +16,11 @@ The UI layer is a thin wrapper that calls the core and renders.
 Reason: ability to swap the UI framework (e.g. Dioxus to something else)
 without rewriting business logic.
 
+## Look: shared colors, text sizes and messages
+`shared/style.css` holds the colors, light and dark, the text size unit
+`--pt` and the look of messages, so all screens match. `shared/ui.rs`
+has the components. Everything else about a screen stays in its feature.
+
 ## Storage: JSON files for now
 Each feature stores through its own trait, such as ExerciseStorage, and
 uses `JsonFile` from `shared/json_file.rs` for it.

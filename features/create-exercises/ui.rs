@@ -4,7 +4,10 @@ use dioxus::prelude::*;
 use uuid::Uuid;
 
 use super::core::{ExerciseForm, Exercises, SaveResult};
-use crate::shared::data_model::{EquipmentType, MuscleGroup};
+use crate::shared::{
+    data_model::{EquipmentType, MuscleGroup},
+    ui::{ErrorMessage, SuccessMessage, close_keyboard},
+};
 
 /// Call once in the root component. `load` runs when the app starts.
 /// Other features then read the exercises with
@@ -83,12 +86,7 @@ pub fn CreateExerciseScreen() -> Element {
             div { class: "status", role: "status",
                 match form.read().save_result() {
                     Some(SaveResult::Saved(name)) => rsx! {
-                        p { class: "message",
-                            svg { view_box: "0 0 16 16", "aria-hidden": "true",
-                                path { d: "M1 8l5 5 9-10" }
-                            }
-                            span { "Saved {name}" }
-                        }
+                        SuccessMessage { text: "Saved {name}" }
                     },
                     Some(SaveResult::Failed) => rsx! {
                         ErrorMessage { text: "Couldn’t save. Try again." }
@@ -139,21 +137,4 @@ fn ExerciseList(new_exercise: Option<Uuid>) -> Element {
             }
         }
     }
-}
-
-#[component]
-fn ErrorMessage(text: &'static str) -> Element {
-    rsx! {
-        p { class: "message error",
-            svg { view_box: "0 0 16 16", "aria-hidden": "true",
-                circle { cx: "8", cy: "8", r: "7" }
-                path { d: "M8 4.5v4M8 11.4v.1" }
-            }
-            span { {text} }
-        }
-    }
-}
-
-fn close_keyboard() {
-    document::eval("document.activeElement?.blur()");
 }

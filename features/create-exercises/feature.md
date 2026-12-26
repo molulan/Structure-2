@@ -69,7 +69,7 @@ and mesocycles.
   `src/main.rs` picks it, so that is the place to swap it.
 - `ui.rs` and `style.css`: the Dioxus screen. It shows core state and
   passes input to core. Closing the keyboard and how long the tint lasts
-  are handled here.
+  are handled here. Colors, text sizes and messages come from `shared/`.
 - `Exercise` itself is in `shared/data_model.rs`.
 
 Not included yet: editing, deleting, duplicate-name checks.
