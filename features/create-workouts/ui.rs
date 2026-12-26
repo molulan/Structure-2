@@ -7,7 +7,7 @@ mod set_editor;
 use dioxus::prelude::*;
 
 use self::{back::use_back, exercise_picker::ExercisePickerPage, set_editor::SetEditorPage};
-use super::core::{Entry, Row, WorkoutForm, Workouts, describe, describe_aloud};
+use super::core::{Direction, Entry, Row, WorkoutForm, Workouts, describe, describe_aloud};
 use crate::{create_exercises::core::Exercises, shared::ui::TextField};
 
 /// Call once in the root component, so the form stays filled in when leaving
@@ -53,22 +53,37 @@ pub fn CreateWorkoutScreen(on_create_exercise: EventHandler) -> Element {
 
                 header { class: "exercises",
                     h2 { "Exercises" }
-                }
-                ExerciseCards { on_edit: move |entry| page.set(Some(Page::EditSets(entry))) }
-                if exercises.read().is_empty() {
-                    p { class: "detail", "You need at least one exercise first." }
-                    button {
-                        r#type: "button",
-                        class: "secondary",
-                        onclick: move |_| on_create_exercise.call(()),
-                        "Create an exercise"
+                    if form.read().can_reorder() {
+                        button {
+                            r#type: "button",
+                            class: "link",
+                            onclick: move |_| {
+                                let reordering = form.read().reordering();
+                                form.write().set_reordering(!reordering);
+                            },
+                            if form.read().reordering() { "Done" } else { "Reorder" }
+                        }
                     }
+                }
+                if form.read().reordering() {
+                    ReorderList {}
                 } else {
-                    button {
-                        r#type: "button",
-                        class: "secondary add",
-                        onclick: move |_| page.set(Some(Page::AddExercises)),
-                        "Add exercises"
+                    ExerciseCards { on_edit: move |entry| page.set(Some(Page::EditSets(entry))) }
+                    if exercises.read().is_empty() {
+                        p { class: "detail", "You need at least one exercise first." }
+                        button {
+                            r#type: "button",
+                            class: "secondary",
+                            onclick: move |_| on_create_exercise.call(()),
+                            "Create an exercise"
+                        }
+                    } else {
+                        button {
+                            r#type: "button",
+                            class: "secondary add",
+                            onclick: move |_| page.set(Some(Page::AddExercises)),
+                            "Add exercises"
+                        }
                     }
                 }
             }
@@ -174,6 +189,43 @@ fn RemovedRow(name: String, on_undo: EventHandler) -> Element {
                 "aria-label": "Undo removing {name}",
                 onclick: move |_| on_undo.call(()),
                 "Undo"
+            }
+        }
+    }
+}
+
+#[component]
+fn ReorderList() -> Element {
+    let mut form = use_context::<Signal<WorkoutForm>>();
+    let state = form.read();
+
+    rsx! {
+        ol { class: "reorder", role: "list",
+            for (index, entry) in state.entries().iter().enumerate() {
+                li {
+                    key: "{entry.id}",
+                    class: if state.last_moved() == Some(entry.id) { "moved" },
+                    span { class: "number", "{index + 1}" }
+                    span { class: "name", "{entry.exercise.name}" }
+                    for (direction, label, icon) in [
+                        (Direction::Up, "up", "M2 11l6-6 6 6"),
+                        (Direction::Down, "down", "M2 5l6 6 6-6"),
+                    ] {
+                        button {
+                            key: "{label}",
+                            r#type: "button",
+                            "aria-label": "Move {entry.exercise.name} {label}",
+                            disabled: !state.can_move(entry.id, direction),
+                            onclick: {
+                                let id = entry.id;
+                                move |_| form.write().move_entry(id, direction)
+                            },
+                            svg { view_box: "0 0 16 16", "aria-hidden": "true",
+                                path { d: icon }
+                            }
+                        }
+                    }
+                }
             }
         }
     }
