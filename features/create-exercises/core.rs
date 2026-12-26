@@ -59,12 +59,22 @@ impl Exercises {
     }
 }
 
+/// The result of the last save, to show until a field is changed.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum SaveResult {
+    /// Holds the name of the exercise.
+    Saved(String),
+    Failed,
+}
+
 /// The state of the create exercise form, for one visit to the screen.
 #[derive(Debug, Default)]
 pub struct ExerciseForm {
     name: String,
     muscle_group: Option<MuscleGroup>,
     equipment: Option<EquipmentType>,
+    save_result: Option<SaveResult>,
+    new_exercise: Option<Uuid>,
 }
 
 impl ExerciseForm {
@@ -82,14 +92,17 @@ impl ExerciseForm {
 
     pub fn set_name(&mut self, name: String) {
         self.name = name;
+        self.save_result = None;
     }
 
     pub fn set_muscle_group(&mut self, muscle_group: Option<MuscleGroup>) {
         self.muscle_group = muscle_group;
+        self.save_result = None;
     }
 
     pub fn set_equipment(&mut self, equipment: Option<EquipmentType>) {
         self.equipment = equipment;
+        self.save_result = None;
     }
 
     pub fn can_save(&self) -> bool {
@@ -102,13 +115,26 @@ impl ExerciseForm {
         let Some(exercise) = self.to_exercise() else {
             return;
         };
+        let (id, name) = (exercise.id, exercise.name.clone());
         if let Err(error) = exercises.add(exercise) {
             tracing::error!("Could not save exercise: {error}");
+            self.save_result = Some(SaveResult::Failed);
             return;
         }
         *self = Self {
+            save_result: Some(SaveResult::Saved(name)),
+            new_exercise: Some(id),
             ..Self::default()
         };
+    }
+
+    pub fn save_result(&self) -> Option<&SaveResult> {
+        self.save_result.as_ref()
+    }
+
+    /// The id of the exercise saved last, to highlight as new.
+    pub fn new_exercise(&self) -> Option<Uuid> {
+        self.new_exercise
     }
 
     /// The exercise to save, or `None` while a field is missing.
@@ -171,6 +197,10 @@ mod tests {
         exercises.newest_first().map(|e| e.name.as_str()).collect()
     }
 
+    fn saved(name: &str) -> SaveResult {
+        SaveResult::Saved(name.into())
+    }
+
     fn filled_form(name: &str) -> ExerciseForm {
         let mut form = ExerciseForm::default();
         form.set_name(name.into());
@@ -202,6 +232,7 @@ mod tests {
             let mut exercises = no_exercises();
             assert!(!form.can_save());
             form.save(&mut exercises);
+            assert_eq!(form.save_result(), None);
             assert!(exercises.is_empty());
         }
     }
@@ -215,6 +246,33 @@ mod tests {
         assert_eq!(form.muscle_group(), None);
         assert_eq!(form.equipment(), None);
         assert!(!form.can_save());
+    }
+
+    #[test]
+    fn changing_any_field_hides_the_result_but_not_the_highlight() {
+        let changes: [fn(&mut ExerciseForm); 3] = [
+            |form| form.set_name("R".into()),
+            |form| form.set_muscle_group(Some(MuscleGroup::Back)),
+            |form| form.set_equipment(Some(EquipmentType::Cable)),
+        ];
+        for change in changes {
+            let storage = FakeStorage::default();
+            let mut exercises = Exercises::load(storage.clone());
+            let mut form = filled_form("Bench press");
+            assert_eq!(form.save_result(), None);
+            form.save(&mut exercises);
+            assert_eq!(form.save_result(), Some(&saved("Bench press")));
+            change(&mut form);
+            assert_eq!(form.save_result(), None);
+            assert_eq!(form.new_exercise(), Some(exercises.list[0].id));
+
+            storage.fails.set(true);
+            let mut form = filled_form("Row");
+            form.save(&mut exercises);
+            assert_eq!(form.save_result(), Some(&SaveResult::Failed));
+            change(&mut form);
+            assert_eq!(form.save_result(), None);
+        }
     }
 
     #[test]
@@ -241,9 +299,11 @@ mod tests {
         assert!(exercises.is_empty());
         assert_eq!(form.name(), "Bench press");
         assert!(form.can_save());
+        assert_eq!(form.save_result(), Some(&SaveResult::Failed));
 
         storage.fails.set(false);
         form.save(&mut exercises);
+        assert_eq!(form.save_result(), Some(&saved("Bench press")));
         assert_eq!(names(&exercises), ["Bench press"]);
     }
 

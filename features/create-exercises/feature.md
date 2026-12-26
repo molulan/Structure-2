@@ -52,6 +52,11 @@ and mesocycles.
   refer to an exercise.
 
 ### Code
+- `core.rs`: the `Exercises` list and `ExerciseForm`, which holds the
+  fields, validates, saves and decides which messages show and
+  which exercise is tinted.
+  It stores through the `ExerciseStorage` trait.
+  No Dioxus. Unit tests are here.
 - `Exercise` itself is in `shared/data_model.rs`.
 
 Not included yet: editing, deleting, duplicate-name checks.
