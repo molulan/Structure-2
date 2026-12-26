@@ -145,6 +145,15 @@ body:has(.create-exercise) {
     overflow: visible;
 }
 
+.create-exercise .load-error {
+    margin-bottom: 8px;
+}
+
+/* Lines up with the text after the icon. */
+.create-exercise .load-error .detail {
+    margin-left: calc(15 * var(--pt) + 8px);
+}
+
 .create-exercise header {
     display: flex;
     align-items: baseline;

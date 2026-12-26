@@ -20,6 +20,7 @@ pub trait ExerciseStorage {
 /// All exercises, oldest first. Always matches what is in storage.
 pub struct Exercises {
     list: Vec<Exercise>,
+    load_failed: bool,
     storage: Box<dyn ExerciseStorage>,
 }
 
@@ -31,9 +32,15 @@ impl Exercises {
             tracing::error!("Could not load exercises: {error}");
         }
         Self {
+            load_failed: loaded.is_err(),
             list: loaded.unwrap_or_default(),
             storage: Box::new(storage),
         }
+    }
+
+    /// Whether exercises saved earlier are missing because they could not be read.
+    pub fn load_failed(&self) -> bool {
+        self.load_failed
     }
 
     pub fn len(&self) -> usize {
@@ -310,8 +317,11 @@ mod tests {
     #[test]
     fn starts_empty_when_loading_fails() {
         let storage = FakeStorage::default();
+        assert!(!Exercises::load(storage.clone()).load_failed());
+
         storage.fails.set(true);
         let exercises = Exercises::load(storage);
         assert!(exercises.is_empty());
+        assert!(exercises.load_failed());
     }
 }

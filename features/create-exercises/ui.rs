@@ -115,6 +115,14 @@ fn ExerciseList(new_exercise: Option<Uuid>) -> Element {
                     span { "{exercises.len()}" }
                 }
             }
+            if exercises.load_failed() {
+                div { class: "load-error",
+                    ErrorMessage { text: "Couldn’t load your saved exercises." }
+                    p { class: "detail", "New exercises you save will be kept." }
+                }
+            } else if exercises.is_empty() {
+                p { class: "detail", "Exercises you save appear here." }
+            }
             if !exercises.is_empty() {
                 ul { role: "list",
                     for exercise in exercises.newest_first() {
