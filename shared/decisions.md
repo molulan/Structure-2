@@ -21,3 +21,7 @@ Persistence uses JSON files via the ExerciseStorage trait.
 Simple starting point. The trait makes it swappable to SQLite
 or another backend when needed (e.g. when queries or
 relationships between features grow complex).
+
+## Navigation: tab bar
+A tab bar at the bottom switches between the main screens, starting with
+Exercises and Workouts. Enough while the app is simple.
