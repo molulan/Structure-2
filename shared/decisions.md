@@ -2,6 +2,9 @@
 
 Decisions that apply across multiple features.
 
+- Feature code lives next to its `feature.md` in `features/<name>/`,
+  not under `src/`, so each feature folder is self-contained.
+  `src/main.rs` includes it with `#[path]`.
 - Android uses our own manifest, `android/AndroidManifest.xml`, set in
   `Dioxus.toml`. With Dioxus's default one the app crashes when the phone
   changes theme or text size, and never shows its dark colors.
