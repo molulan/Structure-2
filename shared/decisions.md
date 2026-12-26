@@ -2,6 +2,10 @@
 
 Decisions that apply across multiple features.
 
+- Android uses our own manifest, `android/AndroidManifest.xml`, set in
+  `Dioxus.toml`. With Dioxus's default one the app crashes when the phone
+  changes theme or text size, and never shows its dark colors.
+
 ## UI and logic separation
 Logic and state live in a framework-independent core layer.
 The UI layer is a thin wrapper that calls the core and renders.
