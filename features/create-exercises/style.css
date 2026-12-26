@@ -21,6 +21,25 @@ body:has(.create-exercise) {
 
     margin: 0;
     background: var(--background);
+    color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+    body:has(.create-exercise) {
+        --background: #121211;
+        --field: #1e1e1c;
+        --text: #f2f2ef;
+        --text-secondary: #a8a8a2;
+        --border: #7a7a74;
+        --divider: #343431;
+        --accent: #fb923c;
+        --on-accent: #1a1a18;
+        --disabled: #30302d;
+        --success: #86efac;
+        --error: #fca5a5;
+        --tint: #3a271a;
+        --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' fill='none' stroke='%23a8a8a2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 2l6 6 6-6'/%3E%3C/svg%3E");
+    }
 }
 
 .create-exercise {
