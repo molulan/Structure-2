@@ -7,6 +7,10 @@ Rust + Dioxus mobile app.
 Work only in a worktree made with `scripts/worktree new <feature>/<change>`.
 If you are in the main folder, create one before changing files.
 
+## Commits
+- Each commit is one logical change that builds and passes its tests.
+- Before opening a pull request, fold fixes into the commit they belong to.
+
 ## Feature files
 Every feature lives in `features/<name>/` with a `feature.md`.
 
