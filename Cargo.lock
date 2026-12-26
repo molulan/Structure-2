@@ -4050,6 +4050,7 @@ name = "structure-2"
 version = "0.1.0"
 dependencies = [
  "dioxus",
+ "serde",
 ]
 
 [[package]]

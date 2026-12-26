@@ -1,0 +1,40 @@
+//! Data types used by more than one feature.
+//!
+//! These are saved on the phone. Renaming a field or enum variant makes
+//! existing data unreadable; changing a label is safe.
+
+use serde::{Deserialize, Serialize};
+
+/// Declares an enum with a user-facing label per variant and a list of all variants.
+macro_rules! labelled_enum {
+    ($(#[$meta:meta])* $name:ident { $($variant:ident => $label:literal),+ $(,)? }) => {
+        $(#[$meta])*
+        #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+        pub enum $name { $($variant),+ }
+
+        impl $name {
+            pub const ALL: &'static [Self] = &[$(Self::$variant),+];
+
+            pub fn label(self) -> &'static str {
+                match self { $(Self::$variant => $label),+ }
+            }
+
+            pub fn from_label(label: &str) -> Option<Self> {
+                Self::ALL.iter().copied().find(|v| v.label() == label)
+            }
+        }
+    };
+}
+
+labelled_enum!(MuscleGroup {
+    Chest => "Chest",
+    Back => "Back",
+    Shoulders => "Shoulders",
+    Biceps => "Biceps",
+    Triceps => "Triceps",
+    Quads => "Quads",
+    Hamstrings => "Hamstrings",
+    Glutes => "Glutes",
+    Calves => "Calves",
+    Core => "Core",
+});
