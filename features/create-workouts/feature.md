@@ -57,14 +57,15 @@ days in a mesocycle.
 ### Editing sets
 - A full screen for one exercise. Sets with the same targets form a
   group. The heading of a group numbers its sets within the exercise:
-  "Sets 1–3", then "Sets 4–5". It is just "Sets" until the number of
-  sets in that group and the ones above is filled in.
+  "Sets 1–3", then "Sets 4–5", or "Set 4" for a single set. It is just
+  "Sets" until the number of sets in that group and the ones above is
+  filled in.
 - An exercise without sets opens with one empty group. "Add sets"
   adds another empty group below. In an empty group nothing is
   filled in and no rep target is chosen; "Choose a rep target" shows
   where the reps go.
-- The × removes a group, with Undo as for exercises. It is hidden when
-  there is only one group.
+- The × removes a group, with Undo as for exercises: "Removed sets 4–5".
+  It is hidden when there is only one group.
 - Rep target, one per group:
   - Exact: one number, such as 10.
   - Range: lowest and highest, such as 8–12.
@@ -75,7 +76,8 @@ days in a mesocycle.
 - Sets and reps are whole numbers from 1 to 99. The highest of a range
   must be above the lowest.
 - Weight is in kg, from 0 to 999.99 with up to two decimals. Both comma
-  and period work as the decimal sign.
+  and period work as the decimal sign, also first: ",5" is 0.5 kg. Only a
+  decimal sign is an error.
 - RIR is a whole number from 0 to 10.
 - Every group needs a number of sets and a rep target with its numbers.
   Weight and RIR are optional, for every rep target. Empty shows "None".
@@ -83,7 +85,10 @@ days in a mesocycle.
   typing replaces it. Characters that don't fit are not accepted.
 - After leaving a field with an error, it turns red with a message below
   until fixed: "Enter at least 1 set.", "Enter at least 1 rep.", "Enter
-  the highest number of reps." or "The highest must be above the lowest."
+  the highest number of reps.", "The highest must be above the lowest."
+  or "Enter a weight or leave it empty."
+- If changing back to Range brings back a highest that is not above the
+  lowest, it is marked straight away.
 - Done is disabled while any group has a required field missing or an
   error, also a group that is still completely empty. "Fill in sets and
   reps to continue." shows above it until then. So sets on a card
@@ -146,6 +151,8 @@ Not included yet: seeing, editing or deleting workouts, supersets, pounds.
   workout without the user having chosen them.
 - Weight is optional, because of bodyweight exercises and because people
   may not know their weight for a new exercise.
+- Weights are stored in whole grams, because decimals such as 22.35 can't
+  be stored exactly otherwise.
 - Saved workouts are not listed here: they don't help while creating one.
 - Cancel empties the form instead of going back, because there is
   no page to go back to yet. Once other screens exist, it should also go
