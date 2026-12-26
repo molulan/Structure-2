@@ -1,6 +1,7 @@
 //! Renders the create exercise screen. State and rules are in `core`.
 
 use dioxus::prelude::*;
+use uuid::Uuid;
 
 use super::core::{ExerciseForm, Exercises, SaveResult};
 use crate::shared::data_model::{EquipmentType, MuscleGroup};
@@ -93,6 +94,39 @@ pub fn CreateExerciseScreen() -> Element {
                         ErrorMessage { text: "Couldn’t save. Try again." }
                     },
                     None => rsx! {},
+                }
+            }
+            ExerciseList { new_exercise: form.read().new_exercise() }
+        }
+    }
+}
+
+/// All exercises, newest first. The one with id `new_exercise` is tinted briefly.
+#[component]
+fn ExerciseList(new_exercise: Option<Uuid>) -> Element {
+    let exercises = use_context::<Signal<Exercises>>();
+    let exercises = exercises.read();
+
+    rsx! {
+        section {
+            header {
+                h2 { "Your exercises" }
+                if !exercises.is_empty() {
+                    span { "{exercises.len()}" }
+                }
+            }
+            if !exercises.is_empty() {
+                ul { role: "list",
+                    for exercise in exercises.newest_first() {
+                        li {
+                            key: "{exercise.id}",
+                            class: if new_exercise == Some(exercise.id) { "new" },
+                            span { class: "name", "{exercise.name}" }
+                            span { class: "detail",
+                                "{exercise.primary_muscle_group.label()} · {exercise.equipment_type.label()}"
+                            }
+                        }
+                    }
                 }
             }
         }
