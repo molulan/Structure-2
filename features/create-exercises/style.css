@@ -4,6 +4,14 @@
     --pt: calc(1rem / 16);
 }
 
+/* Only iOS supports touch-callout. Its body text is 17px by default. */
+@supports (-webkit-touch-callout: none) {
+    :root {
+        font: -apple-system-body;
+        --pt: calc(1rem / 17);
+    }
+}
+
 body:has(.create-exercise) {
     --background: #f5f5f3;
     --field: #ffffff;
