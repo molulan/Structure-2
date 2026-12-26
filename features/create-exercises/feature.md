@@ -54,6 +54,8 @@ and mesocycles.
   kept as `exercises.unreadable`.
 - Each exercise has a permanent `id`. Other features store that id to
   refer to an exercise.
+- Other features read exercises from the `Signal<Exercises>` context.
+  Only saving the form adds to it.
 
 ### Code
 - `core.rs`: the `Exercises` list and `ExerciseForm`, which holds the
@@ -63,6 +65,9 @@ and mesocycles.
   No Dioxus. Unit tests are here.
 - `storage.rs`: `JsonFile`, the storage the app uses. `src/main.rs`
   picks it, so that is the place to swap it.
+- `ui.rs` and `style.css`: the Dioxus screen. It shows core state and
+  passes input to core. Closing the keyboard and how long the tint lasts
+  are handled here.
 - `Exercise` itself is in `shared/data_model.rs`.
 
 Not included yet: editing, deleting, duplicate-name checks.
@@ -78,3 +83,6 @@ Not included yet: editing, deleting, duplicate-name checks.
   list is small and always read whole.
 - Ids are random, not counted up, so the id of a deleted exercise can
   never be reused by another one.
+
+## Current design
+`design/mockup.svg`. Built in `ui.rs` and `style.css`.
