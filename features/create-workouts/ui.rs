@@ -6,7 +6,7 @@ mod exercise_picker;
 use dioxus::prelude::*;
 
 use self::{back::use_back, exercise_picker::ExercisePickerPage};
-use super::core::{Entry, WorkoutForm, Workouts};
+use super::core::{Entry, Row, WorkoutForm, Workouts};
 use crate::{create_exercises::core::Exercises, shared::ui::TextField};
 
 /// Call once in the root component, so the form stays filled in when leaving
@@ -83,13 +83,20 @@ pub fn CreateWorkoutScreen(on_create_exercise: EventHandler) -> Element {
 
 #[component]
 fn ExerciseCards() -> Element {
-    let form = use_context::<Signal<WorkoutForm>>();
+    let mut form = use_context::<Signal<WorkoutForm>>();
 
     rsx! {
         ul { role: "list",
-            for entry in form.read().entries() {
+            for Row { item: entry, removed } in form.read().rows() {
                 li { key: "{entry.id}",
-                    ExerciseCard { entry: entry.clone() }
+                    if removed {
+                        RemovedRow {
+                            name: "{entry.exercise.name}",
+                            on_undo: move |_| form.write().undo_remove(),
+                        }
+                    } else {
+                        ExerciseCard { entry: entry.clone() }
+                    }
                 }
             }
         }
@@ -98,7 +105,9 @@ fn ExerciseCards() -> Element {
 
 #[component]
 fn ExerciseCard(entry: Entry) -> Element {
-    let exercise = &entry.exercise;
+    let mut form = use_context::<Signal<WorkoutForm>>();
+    let Entry { id, exercise, .. } = &entry;
+    let id = *id;
     let name = &exercise.name;
 
     rsx! {
@@ -106,6 +115,38 @@ fn ExerciseCard(entry: Entry) -> Element {
             h3 { "{name}" }
             p { class: "detail", {exercise.details()} }
             p { class: "none", "No sets yet" }
+            RemoveButton { label: "Remove {name}", onclick: move |_| form.write().remove(id) }
+        }
+    }
+}
+
+#[component]
+fn RemoveButton(label: String, onclick: EventHandler) -> Element {
+    rsx! {
+        button {
+            r#type: "button",
+            class: "remove",
+            "aria-label": label,
+            onclick: move |_| onclick.call(()),
+            svg { view_box: "0 0 16 16", "aria-hidden": "true",
+                path { d: "M2 2l12 12M14 2l-12 12" }
+            }
+        }
+    }
+}
+
+#[component]
+fn RemovedRow(name: String, on_undo: EventHandler) -> Element {
+    rsx! {
+        div { class: "removed",
+            span { role: "status", "Removed {name}" }
+            button {
+                r#type: "button",
+                class: "link",
+                "aria-label": "Undo removing {name}",
+                onclick: move |_| on_undo.call(()),
+                "Undo"
+            }
         }
     }
 }

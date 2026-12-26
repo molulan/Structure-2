@@ -183,7 +183,8 @@ body:has(.create-workout [aria-modal="true"]) {
 
 /* Cards */
 
-.create-workout .card {
+.create-workout .card,
+.create-workout .removed {
     position: relative;
     box-sizing: border-box;
     margin-bottom: 12px;
@@ -205,6 +206,30 @@ body:has(.create-workout [aria-modal="true"]) {
 
 .create-workout .none {
     color: var(--text-secondary);
+}
+
+.create-workout .remove {
+    position: absolute;
+    top: 5px;
+    right: 2px;
+    display: grid;
+    place-items: center;
+    color: var(--text-secondary);
+}
+
+.create-workout .removed {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 52px;
+    padding: 4px 15px;
+    background: var(--background);
+    overflow-wrap: anywhere;
+}
+
+.create-workout .removed .link {
+    margin: 0;
 }
 
 /* Pages that cover the form */
