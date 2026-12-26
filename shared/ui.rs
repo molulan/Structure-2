@@ -14,8 +14,10 @@ pub fn SharedStyle() -> Element {
 pub fn SuccessMessage(text: String) -> Element {
     rsx! {
         p { class: "message",
-            svg { view_box: "0 0 16 16", "aria-hidden": "true",
-                path { d: "M1 8l5 5 9-10" }
+            span { class: "icon", "aria-hidden": "true",
+                svg { view_box: "0 0 16 16",
+                    path { d: "M1 8l5 5 9-10" }
+                }
             }
             span { {text} }
         }
@@ -26,9 +28,11 @@ pub fn SuccessMessage(text: String) -> Element {
 pub fn ErrorMessage(text: &'static str) -> Element {
     rsx! {
         p { class: "message error",
-            svg { view_box: "0 0 16 16", "aria-hidden": "true",
-                circle { cx: "8", cy: "8", r: "7" }
-                path { d: "M8 4.5v4M8 11.4v.1" }
+            span { class: "icon", "aria-hidden": "true",
+                svg { view_box: "0 0 16 16",
+                    circle { cx: "8", cy: "8", r: "7" }
+                    path { d: "M8 4.5v4M8 11.4v.1" }
+                }
             }
             span { {text} }
         }

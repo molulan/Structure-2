@@ -94,9 +94,9 @@
     margin-bottom: 8px;
 }
 
-/* Lines up with the text after the icon. */
+/* Lines up with the text after the icon in shared/style.css. */
 .create-exercise .load-error .detail {
-    margin-left: calc(15 * var(--pt) + 8px);
+    margin-left: calc(1.77ch + 8px);
 }
 
 .create-exercise header {

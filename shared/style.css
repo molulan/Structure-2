@@ -62,10 +62,22 @@ body {
     overflow-wrap: anywhere;
 }
 
-.message svg {
+/* As high as the first line, with the icon in the middle of it. */
+.message .icon {
+    display: flex;
     flex: none;
-    width: 1em;
-    height: 1.3em;
+    align-items: center;
+    align-self: flex-start;
+}
+
+.message .icon::before {
+    content: "\200b";
+}
+
+/* In ch, because on Android the text size setting does not scale em. */
+.message svg {
+    width: 1.77ch;
+    height: 1.77ch;
     fill: none;
     stroke: currentColor;
     stroke-width: 2.5;
