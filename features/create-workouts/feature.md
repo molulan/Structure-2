@@ -14,7 +14,7 @@ days in a mesocycle.
 ### Form
 - What is filled in stays when leaving the screen, until it is saved or
   discarded, or the app closes.
-- One scrolling screen: name, exercises, Save, then the list of workouts.
+- One scrolling screen: name, exercises, then Save.
 - Save is disabled until there is a name, at least one exercise, and
   every exercise has sets. Spaces around the name are removed.
 - The keyboard does not open by itself. Its Done key only closes it.
@@ -107,17 +107,6 @@ days in a mesocycle.
   "Saved <name>" appears below the button until the form is changed.
 - If storing fails, "Couldn’t save. Try again." appears there instead.
   The form stays filled in and Save stays enabled.
-- One line is always reserved for that message.
-- The new workout is tinted in the list for about 2 seconds.
-
-### List
-- "Your workouts" with their number, newest first. Each row shows the
-  name and the exercises in order. Long text wraps.
-- When empty: "Workouts you save appear here."
-- If saved workouts can't be loaded: "Couldn’t load your saved
-  workouts. New workouts you save will be kept."
-- An exercise that no longer exists shows as "Missing exercise".
-- Rows are not tappable.
 
 ### Appearance
 - Colors, text sizes, contrast, width and safe areas follow
@@ -130,12 +119,14 @@ days in a mesocycle.
 
 ### Data
 - Workouts are stored on the phone and loaded when the app starts.
-- A workout is added to the list only once it is stored.
+- A workout only counts as saved once it is stored.
+- If the saved workouts can't be read, the file is kept and new workouts
+  are saved separately from it.
 - Each workout has a permanent `id`. So does each exercise entry in it,
   because the same exercise can appear more than once. An entry refers to
   its exercise by `Exercise.id`.
 
-Not included yet: editing or deleting workouts, supersets, pounds.
+Not included yet: seeing, editing or deleting workouts, supersets, pounds.
 
 ## Decisions
 - Exercises are picked in a full-screen list, not the phone's own picker
@@ -154,6 +145,7 @@ Not included yet: editing or deleting workouts, supersets, pounds.
   workout without the user having chosen them.
 - Weight is optional, because of bodyweight exercises and because people
   may not know their weight for a new exercise.
+- Saved workouts are not listed here: they don't help while creating one.
 - Cancel empties the form instead of going back, because there is
   no page to go back to yet. Once other screens exist, it should also go
   to another page. It asks first, because a workout takes long to fill in.

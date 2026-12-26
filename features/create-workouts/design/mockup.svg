@@ -14,8 +14,6 @@
 <text x="195" y="303" font-size="17" fill="#C2410C" font-weight="600" text-anchor="middle">+  Add exercises</text>
 <rect x="16" y="347" width="358" height="52" rx="10" fill="#E2E2DE"/>
 <text x="195" y="379" font-size="17" fill="#5C5C57" font-weight="600" text-anchor="middle">Save</text>
-<text x="16" y="475" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Your workouts</text>
-<text x="16" y="506" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Workouts you save appear here.</text>
 </g>
 <rect x="0" y="0" width="390" height="54" rx="0" fill="#F5F5F3"/>
 </g>
@@ -112,13 +110,6 @@
 <text x="195" y="633" font-size="17" fill="#C2410C" font-weight="600" text-anchor="middle">+  Add exercises</text>
 <rect x="16" y="677" width="358" height="52" rx="10" fill="#E2E2DE"/>
 <text x="195" y="709" font-size="17" fill="#5C5C57" font-weight="600" text-anchor="middle">Save</text>
-<text x="16" y="805" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Your workouts</text>
-<text x="374" y="805" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="end">2</text>
-<text x="16" y="849" font-size="17" fill="#1A1A18" font-weight="500" text-anchor="start">Lower body</text>
-<text x="16" y="870" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Romanian deadlift, Leg press, Calf raise</text>
-<rect x="16" y="884" width="374" height="1" rx="0" fill="#DEDEDA"/>
-<text x="16" y="913" font-size="17" fill="#1A1A18" font-weight="500" text-anchor="start">Pull day</text>
-<text x="16" y="934" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lat pulldown, Seated row</text>
 </g>
 <rect x="0" y="0" width="390" height="54" rx="0" fill="#F5F5F3"/>
 </g>
@@ -329,13 +320,6 @@
 <text x="195" y="657" font-size="17" fill="#C2410C" font-weight="600" text-anchor="middle">+  Add exercises</text>
 <rect x="16" y="701" width="358" height="52" rx="10" fill="#C2410C"/>
 <text x="195" y="733" font-size="17" fill="#FFFFFF" font-weight="600" text-anchor="middle">Save</text>
-<text x="16" y="829" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Your workouts</text>
-<text x="374" y="829" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="end">2</text>
-<text x="16" y="873" font-size="17" fill="#1A1A18" font-weight="500" text-anchor="start">Lower body</text>
-<text x="16" y="894" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Romanian deadlift, Leg press, Calf raise</text>
-<rect x="16" y="908" width="374" height="1" rx="0" fill="#DEDEDA"/>
-<text x="16" y="937" font-size="17" fill="#1A1A18" font-weight="500" text-anchor="start">Pull day</text>
-<text x="16" y="958" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lat pulldown, Seated row</text>
 </g>
 <rect x="0" y="0" width="390" height="54" rx="0" fill="#F5F5F3"/>
 </g>
@@ -557,13 +541,6 @@
 <path d="M341 408l7 7 7-7" fill="none" stroke="#DEDEDA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="16" y="463" width="358" height="52" rx="10" fill="#C2410C"/>
 <text x="195" y="495" font-size="17" fill="#FFFFFF" font-weight="600" text-anchor="middle">Save</text>
-<text x="16" y="591" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Your workouts</text>
-<text x="374" y="591" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="end">2</text>
-<text x="16" y="635" font-size="17" fill="#1A1A18" font-weight="500" text-anchor="start">Lower body</text>
-<text x="16" y="656" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Romanian deadlift, Leg press, Calf raise</text>
-<rect x="16" y="670" width="374" height="1" rx="0" fill="#DEDEDA"/>
-<text x="16" y="699" font-size="17" fill="#1A1A18" font-weight="500" text-anchor="start">Pull day</text>
-<text x="16" y="720" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lat pulldown, Seated row</text>
 </g>
 <rect x="0" y="0" width="390" height="54" rx="0" fill="#F5F5F3"/>
 </g>
@@ -601,13 +578,6 @@
 <text x="195" y="611" font-size="17" fill="#C2410C" font-weight="600" text-anchor="middle">+  Add exercises</text>
 <rect x="16" y="655" width="358" height="52" rx="10" fill="#C2410C"/>
 <text x="195" y="687" font-size="17" fill="#FFFFFF" font-weight="600" text-anchor="middle">Save</text>
-<text x="16" y="783" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Your workouts</text>
-<text x="374" y="783" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="end">2</text>
-<text x="16" y="827" font-size="17" fill="#1A1A18" font-weight="500" text-anchor="start">Lower body</text>
-<text x="16" y="848" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Romanian deadlift, Leg press, Calf raise</text>
-<rect x="16" y="862" width="374" height="1" rx="0" fill="#DEDEDA"/>
-<text x="16" y="891" font-size="17" fill="#1A1A18" font-weight="500" text-anchor="start">Pull day</text>
-<text x="16" y="912" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lat pulldown, Seated row</text>
 </g>
 <rect x="0" y="0" width="390" height="54" rx="0" fill="#F5F5F3"/>
 </g>
@@ -617,7 +587,7 @@
 <rect width="390" height="844" rx="44" fill="none" stroke="#777777" stroke-width="2"/></g>
 <g transform="translate(40 2890)">
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">13. Couldn’t save</text>
-<rect width="390" height="844" rx="44" fill="#F5F5F3"/><g clip-path="url(#phone)"><g transform="translate(0 -260)">
+<rect width="390" height="844" rx="44" fill="#F5F5F3"/><g clip-path="url(#phone)"><g transform="translate(0 0)">
 <text x="374" y="101" font-size="17" fill="#C2410C" font-weight="600" text-anchor="end">Cancel</text>
 <text x="16" y="102" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Create workout</text>
 <text x="16" y="148" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Name</text>
@@ -651,13 +621,6 @@
 <circle cx="24" cy="777" r="7" fill="none" stroke="#B91C1C" stroke-width="2"/>
 <path d="M24 773.5v4M24 780.4v.1" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="40" y="782" font-size="15" fill="#B91C1C" font-weight="600" text-anchor="start">Couldn’t save. Try again.</text>
-<text x="16" y="829" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Your workouts</text>
-<text x="374" y="829" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="end">2</text>
-<text x="16" y="873" font-size="17" fill="#1A1A18" font-weight="500" text-anchor="start">Lower body</text>
-<text x="16" y="894" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Romanian deadlift, Leg press, Calf raise</text>
-<rect x="16" y="908" width="374" height="1" rx="0" fill="#DEDEDA"/>
-<text x="16" y="937" font-size="17" fill="#1A1A18" font-weight="500" text-anchor="start">Pull day</text>
-<text x="16" y="958" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lat pulldown, Seated row</text>
 </g>
 <rect x="0" y="0" width="390" height="54" rx="0" fill="#F5F5F3"/>
 </g>
@@ -679,17 +642,6 @@
 <text x="195" y="379" font-size="17" fill="#5C5C57" font-weight="600" text-anchor="middle">Save</text>
 <path d="M18 423l5 5 9-10" fill="none" stroke="#166534" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="40" y="428" font-size="15" fill="#166534" font-weight="600" text-anchor="start">Saved Push day</text>
-<text x="16" y="475" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Your workouts</text>
-<text x="374" y="475" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="end">3</text>
-<rect x="0" y="491" width="390" height="64" rx="0" fill="#FCE9DF"/>
-<text x="16" y="519" font-size="17" fill="#1A1A18" font-weight="500" text-anchor="start">Push day</text>
-<text x="16" y="540" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Bench press, Overhead press, Push-up</text>
-<rect x="16" y="554" width="374" height="1" rx="0" fill="#DEDEDA"/>
-<text x="16" y="583" font-size="17" fill="#1A1A18" font-weight="500" text-anchor="start">Lower body</text>
-<text x="16" y="604" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Romanian deadlift, Leg press, Calf raise</text>
-<rect x="16" y="618" width="374" height="1" rx="0" fill="#DEDEDA"/>
-<text x="16" y="647" font-size="17" fill="#1A1A18" font-weight="500" text-anchor="start">Pull day</text>
-<text x="16" y="668" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lat pulldown, Seated row</text>
 </g>
 <rect x="0" y="0" width="390" height="54" rx="0" fill="#F5F5F3"/>
 </g>
@@ -710,8 +662,6 @@
 <text x="195" y="334" font-size="17" fill="#C2410C" font-weight="600" text-anchor="middle">Create an exercise</text>
 <rect x="16" y="378" width="358" height="52" rx="10" fill="#E2E2DE"/>
 <text x="195" y="410" font-size="17" fill="#5C5C57" font-weight="600" text-anchor="middle">Save</text>
-<text x="16" y="506" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Your workouts</text>
-<text x="16" y="537" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Workouts you save appear here.</text>
 </g>
 <rect x="0" y="0" width="390" height="54" rx="0" fill="#F5F5F3"/>
 </g>
@@ -720,31 +670,7 @@
 <rect x="128" y="831" width="134" height="5" rx="3" fill="#1A1A18"/>
 <rect width="390" height="844" rx="44" fill="none" stroke="#777777" stroke-width="2"/></g>
 <g transform="translate(1330 2890)">
-<text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">16. Couldn’t load</text>
-<rect width="390" height="844" rx="44" fill="#F5F5F3"/><g clip-path="url(#phone)"><g transform="translate(0 0)">
-<text x="16" y="102" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Create workout</text>
-<text x="16" y="148" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Name</text>
-<rect x="16.5" y="159.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
-<text x="32" y="191" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">For example, Push day</text>
-<text x="16" y="255" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Exercises</text>
-<rect x="16.75" y="271.75" width="356.5" height="50.5" rx="10" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.5"/>
-<text x="195" y="303" font-size="17" fill="#C2410C" font-weight="600" text-anchor="middle">+  Add exercises</text>
-<rect x="16" y="347" width="358" height="52" rx="10" fill="#E2E2DE"/>
-<text x="195" y="379" font-size="17" fill="#5C5C57" font-weight="600" text-anchor="middle">Save</text>
-<text x="16" y="475" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Your workouts</text>
-<circle cx="24" cy="501" r="7" fill="none" stroke="#B91C1C" stroke-width="2"/>
-<path d="M24 497.5v4M24 504.4v.1" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="40" y="506" font-size="15" fill="#B91C1C" font-weight="600" text-anchor="start">Couldn’t load your saved workouts.</text>
-<text x="40" y="526" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">New workouts you save will be kept.</text>
-</g>
-<rect x="0" y="0" width="390" height="54" rx="0" fill="#F5F5F3"/>
-</g>
-<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
-<rect x="132" y="12" width="126" height="35" rx="18" fill="#000000"/>
-<rect x="128" y="831" width="134" height="5" rx="3" fill="#1A1A18"/>
-<rect width="390" height="844" rx="44" fill="none" stroke="#777777" stroke-width="2"/></g>
-<g transform="translate(40 3830)">
-<text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">17. Cancel</text>
+<text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">16. Cancel</text>
 <rect width="390" height="844" rx="44" fill="#F5F5F3"/><g clip-path="url(#phone)"><g transform="translate(0 0)">
 <text x="374" y="101" font-size="17" fill="#C2410C" font-weight="600" text-anchor="end">Cancel</text>
 <text x="16" y="102" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Create workout</text>
@@ -776,13 +702,6 @@
 <text x="195" y="657" font-size="17" fill="#C2410C" font-weight="600" text-anchor="middle">+  Add exercises</text>
 <rect x="16" y="701" width="358" height="52" rx="10" fill="#C2410C"/>
 <text x="195" y="733" font-size="17" fill="#FFFFFF" font-weight="600" text-anchor="middle">Save</text>
-<text x="16" y="829" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Your workouts</text>
-<text x="374" y="829" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="end">2</text>
-<text x="16" y="873" font-size="17" fill="#1A1A18" font-weight="500" text-anchor="start">Lower body</text>
-<text x="16" y="894" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Romanian deadlift, Leg press, Calf raise</text>
-<rect x="16" y="908" width="374" height="1" rx="0" fill="#DEDEDA"/>
-<text x="16" y="937" font-size="17" fill="#1A1A18" font-weight="500" text-anchor="start">Pull day</text>
-<text x="16" y="958" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lat pulldown, Seated row</text>
 </g>
 <rect x="0" y="0" width="390" height="54" rx="0" fill="#F5F5F3"/>
 <rect width="390" height="844" fill="#000000" fill-opacity="0.5"/>
@@ -797,7 +716,7 @@
 <rect x="132" y="12" width="126" height="35" rx="18" fill="#000000"/>
 <rect x="128" y="831" width="134" height="5" rx="3" fill="#1A1A18"/>
 <rect width="390" height="844" rx="44" fill="none" stroke="#777777" stroke-width="2"/></g>
-<g transform="translate(470 3830)">
+<g transform="translate(40 3830)">
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">7. Ready to save, dark</text>
 <rect width="390" height="844" rx="44" fill="#121211"/><g clip-path="url(#phone)"><g transform="translate(0 0)">
 <text x="374" y="101" font-size="17" fill="#FB923C" font-weight="600" text-anchor="end">Cancel</text>
@@ -830,13 +749,6 @@
 <text x="195" y="657" font-size="17" fill="#FB923C" font-weight="600" text-anchor="middle">+  Add exercises</text>
 <rect x="16" y="701" width="358" height="52" rx="10" fill="#FB923C"/>
 <text x="195" y="733" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Save</text>
-<text x="16" y="829" font-size="20" fill="#F2F2EF" font-weight="700" text-anchor="start">Your workouts</text>
-<text x="374" y="829" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="end">2</text>
-<text x="16" y="873" font-size="17" fill="#F2F2EF" font-weight="500" text-anchor="start">Lower body</text>
-<text x="16" y="894" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Romanian deadlift, Leg press, Calf raise</text>
-<rect x="16" y="908" width="374" height="1" rx="0" fill="#343431"/>
-<text x="16" y="937" font-size="17" fill="#F2F2EF" font-weight="500" text-anchor="start">Pull day</text>
-<text x="16" y="958" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Lat pulldown, Seated row</text>
 </g>
 <rect x="0" y="0" width="390" height="54" rx="0" fill="#121211"/>
 </g>
@@ -844,7 +756,7 @@
 <rect x="132" y="12" width="126" height="35" rx="18" fill="#000000"/>
 <rect x="128" y="831" width="134" height="5" rx="3" fill="#F2F2EF"/>
 <rect width="390" height="844" rx="44" fill="none" stroke="#777777" stroke-width="2"/></g>
-<g transform="translate(900 3830)">
+<g transform="translate(470 3830)">
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">6. Sets filled in, dark</text>
 <rect width="390" height="844" rx="44" fill="#121211"/><g clip-path="url(#phone)"><g transform="translate(0 0)">
 <text x="16" y="102" font-size="28" fill="#F2F2EF" font-weight="700" text-anchor="start">Bench press</text>
@@ -911,7 +823,7 @@
 <rect x="132" y="12" width="126" height="35" rx="18" fill="#000000"/>
 <rect x="128" y="831" width="134" height="5" rx="3" fill="#F2F2EF"/>
 <rect width="390" height="844" rx="44" fill="none" stroke="#777777" stroke-width="2"/></g>
-<g transform="translate(1330 3830)">
+<g transform="translate(900 3830)">
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">14. Just saved, dark</text>
 <rect width="390" height="844" rx="44" fill="#121211"/><g clip-path="url(#phone)"><g transform="translate(0 0)">
 <text x="16" y="102" font-size="28" fill="#F2F2EF" font-weight="700" text-anchor="start">Create workout</text>
@@ -925,17 +837,6 @@
 <text x="195" y="379" font-size="17" fill="#A8A8A2" font-weight="600" text-anchor="middle">Save</text>
 <path d="M18 423l5 5 9-10" fill="none" stroke="#86EFAC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="40" y="428" font-size="15" fill="#86EFAC" font-weight="600" text-anchor="start">Saved Push day</text>
-<text x="16" y="475" font-size="20" fill="#F2F2EF" font-weight="700" text-anchor="start">Your workouts</text>
-<text x="374" y="475" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="end">3</text>
-<rect x="0" y="491" width="390" height="64" rx="0" fill="#3A271A"/>
-<text x="16" y="519" font-size="17" fill="#F2F2EF" font-weight="500" text-anchor="start">Push day</text>
-<text x="16" y="540" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Bench press, Overhead press, Push-up</text>
-<rect x="16" y="554" width="374" height="1" rx="0" fill="#343431"/>
-<text x="16" y="583" font-size="17" fill="#F2F2EF" font-weight="500" text-anchor="start">Lower body</text>
-<text x="16" y="604" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Romanian deadlift, Leg press, Calf raise</text>
-<rect x="16" y="618" width="374" height="1" rx="0" fill="#343431"/>
-<text x="16" y="647" font-size="17" fill="#F2F2EF" font-weight="500" text-anchor="start">Pull day</text>
-<text x="16" y="668" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Lat pulldown, Seated row</text>
 </g>
 <rect x="0" y="0" width="390" height="54" rx="0" fill="#121211"/>
 </g>
