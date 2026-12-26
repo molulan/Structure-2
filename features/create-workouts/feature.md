@@ -36,9 +36,10 @@ days in a mesocycle.
 - Tapping a row selects it, tapping again deselects it. Selected rows
   show their number in the order they were tapped. Deselecting one
   renumbers the rest.
-- Search matches name, muscle group and equipment type. Selected
-  exercises stay selected while hidden by a search. Without matches:
-  "No exercises found."
+- Search matches name, muscle group and equipment type. With several
+  words, such as "chest barbell", every word must match one of these.
+  Selected exercises stay selected while hidden by a search. Without
+  matches: "No exercises found."
 - The button at the bottom adds the selected exercises to the end of the
   workout in that order, and shows how many. It is disabled at zero.
 - Exercises already in the workout show "In workout" and can be added

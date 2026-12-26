@@ -1,9 +1,12 @@
 //! State and rules for creating workouts. Must not depend on a UI framework.
 
+mod exercise_picker;
+
 use std::io;
 
 use uuid::Uuid;
 
+pub use self::exercise_picker::ExercisePicker;
 use crate::shared::data_model::{Exercise, SetGroup, Workout, WorkoutExercise};
 
 /// Where workouts are kept between app starts.
