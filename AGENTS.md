@@ -4,45 +4,59 @@
 Rust + Dioxus mobile app.
 
 ## Worktrees
-Work only in a worktree made with `scripts/worktree new <feature>/<change>`.
+Work only in a worktree made with `scripts/worktree new <feature>/<change>`,
+or `new-feature` for a feature that is not on `main` yet.
 If you are in the main folder, create one before changing files.
 
 ## Commits
 - Each commit is one logical change that builds and passes its tests.
 - Before opening a pull request, fold fixes into the commit they belong to.
 
+## Feature flow
+All work on features starts with the `feature-manager` skill. It starts
+an agent for each step, in its own session. An agent and its session are
+named after the skill it follows. If your earlier conversation was
+summarized, read your skill again.
+
+### Who owns what
+| Agent | Owns | Subject |
+|---|---|---|
+| `spec-writer` | `feature.md` | Behavior, rules, scope |
+| `designer` | `design/` | Looks, layout, interaction |
+| `builder` | the code | Code, tests, technical choices |
+| `feature-manager` | nothing in the repo | Order of the steps |
+
+### Discussing and asking
+- Discuss a subject only in the session that owns it. If the user brings
+  up another subject, pass their words to its owner and tell the user
+  where to continue.
+- Ask or tell another session with `pi__agent_to_agent__messages__send`.
+  Your final answer doesn't reach it.
+- Read the files first. If something is missing, message the owner
+  directly: one question, why it matters, and whether you are blocked.
+  Carry on with what doesn't depend on the answer. If the owner has no
+  session, ask the `feature-manager` to start it.
+- Answer from what the user decided and say so. If they never decided
+  it, ask them; don't guess.
+- Put an answer that changes what gets built into the file you own. Then
+  tell the sessions it affects.
+- If two agents still disagree after two rounds, the owner asks the
+  user.
+
+### Approval
+- Only the user approves, in the session that owns the subject. Another
+  agent's answer is never an approval. Changing something approved needs
+  a new one.
+- What the user chose in a review is approved; the reviewer passes on
+  their words. Ask again only about choices they didn't make.
+
+### Committing
+The sessions of a feature share one worktree. Only the one whose step is
+active commits. Others leave edits to their own file uncommitted and tell
+that session. During a review, that is the owner making its fixes.
+
 ## Feature files
 Every feature lives in `features/<name>/` with a `feature.md`.
-
-### Before changing a feature
-- Read its `feature.md`. Follow the spec. Check decisions
-  before undoing or reworking anything.
-- Check `design/` for the current design. If there is no design,
-  create one before writing code. The design must be approved
-  before implementation starts.
-
-### Design
-- Every feature must have a design before code is written.
-- Designs live in `features/<name>/design/` as visual files only
-  (mockups, screenshots, SVGs). Do not create design.md files.
-- Layout and interaction details belong in the spec section
-  of `feature.md`. The mockup shows what it looks like,
-  the spec says how it behaves.
-- Reference the design in `feature.md` under "Current design".
-- The design must be shown to the user for approval before
-  implementation begins. Do not skip this step.
-
-### After changing a feature
-- Update the spec to match what the code does now.
-- Add a decision only if you chose between alternatives
-  and the reason isn't obvious.
-- Remove any decision that no longer applies.
-- Commit `feature.md` with the code.
-
-### Verification
-- This is a mobile app. Features must be verified on a mobile
-  target (iOS simulator or Android emulator), not just desktop.
-- Note in the commit what was tested and on which target.
 
 ### Architecture
 - Separate logic from UI. Each feature has a thin UI layer
@@ -56,5 +70,3 @@ Every feature lives in `features/<name>/` with a `feature.md`.
 - Each feature folder is self-contained. Use other features
   only through clear interfaces.
 - Cross-feature decisions go in `shared/decisions.md`.
-- Design files in `design/` show the current state only.
-  Replace, don't accumulate.
