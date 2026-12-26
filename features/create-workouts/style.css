@@ -6,6 +6,11 @@
     line-height: 1.3;
 }
 
+/* Keeps the form in place under a page. */
+body:has(.create-workout [aria-modal="true"]) {
+    overflow: hidden;
+}
+
 .create-workout .content {
     box-sizing: border-box;
     max-width: 480px;
@@ -13,13 +18,315 @@
     padding: 0 16px;
 }
 
-.create-workout main.content {
+.create-workout main.content,
+.create-workout .scroll > .content {
     padding-top: calc(env(safe-area-inset-top) + 16px);
+    padding-bottom: 16px;
+}
+
+.create-workout main.content {
     padding-bottom: calc(env(safe-area-inset-bottom) + 16px);
 }
 
-.create-workout h1 {
+.create-workout h1,
+.create-workout h2,
+.create-workout h3,
+.create-workout p {
     margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.create-workout h1 {
     font-size: calc(28 * var(--pt));
     line-height: 1.2;
+}
+
+.create-workout h2 {
+    font-size: calc(20 * var(--pt));
+}
+
+.create-workout header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.create-workout main > header:first-child {
+    margin-bottom: 24px;
+}
+
+.create-workout header.exercises {
+    margin: 24px 0 8px;
+}
+
+.create-workout .detail {
+    color: var(--text-secondary);
+    font-size: calc(15 * var(--pt));
+}
+
+.create-workout label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: calc(15 * var(--pt));
+    font-weight: 600;
+}
+
+.create-workout input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 52px;
+    margin: 0;
+    padding: 12px 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--field);
+    color: var(--text);
+    font: inherit;
+    /* iOS zooms in on focused fields with text below 16px. */
+    font-size: max(16px, calc(17 * var(--pt)));
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.create-workout input::placeholder {
+    color: var(--text-secondary);
+    opacity: 1;
+}
+
+.create-workout :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+/* Only focused to tell screen readers what opened. */
+.create-workout [tabindex="-1"] {
+    outline: none;
+}
+
+.create-workout button {
+    box-sizing: border-box;
+    min-width: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.create-workout button svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.create-workout button:active {
+    filter: brightness(0.85);
+}
+
+.create-workout .primary,
+.create-workout .secondary {
+    display: block;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 15px;
+    font-weight: 600;
+}
+
+.create-workout .primary {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.create-workout .primary:disabled {
+    background: var(--disabled);
+    color: var(--text-secondary);
+    filter: none;
+}
+
+.create-workout .secondary {
+    border: 1.5px solid var(--accent);
+    background: var(--field);
+    color: var(--accent);
+}
+
+.create-workout .add::before {
+    content: "+\2002" / "";
+}
+
+/* The negative margin keeps the line as high as its text. */
+.create-workout .link {
+    flex: none;
+    margin: -11px 0;
+    text-align: right;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.create-workout ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.create-workout .detail + .secondary {
+    margin-top: 12px;
+}
+
+/* Cards */
+
+.create-workout .card {
+    position: relative;
+    box-sizing: border-box;
+    margin-bottom: 12px;
+    border: 1px solid var(--divider);
+    border-radius: 12px;
+    background: var(--field);
+}
+
+.create-workout .card {
+    padding: 11px 15px 14px;
+}
+
+.create-workout .card h3 {
+    /* Room for the remove button. */
+    margin-right: 28px;
+    font-size: inherit;
+    font-weight: 600;
+}
+
+.create-workout .none {
+    color: var(--text-secondary);
+}
+
+/* Pages that cover the form */
+
+.create-workout .page {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--background);
+}
+
+.create-workout .scroll {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.create-workout footer {
+    border-top: 1px solid var(--divider);
+    padding: 15px 0 calc(env(safe-area-inset-bottom) + 16px);
+}
+
+/* Choosing exercises */
+
+.create-workout .muscle-group li::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 15px;
+    height: 1px;
+    background: var(--divider);
+}
+
+.create-workout .search {
+    position: relative;
+    margin-top: 16px;
+}
+
+.create-workout .search svg {
+    position: absolute;
+    top: calc(50% - 9px);
+    left: 16px;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: var(--text-secondary);
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.create-workout .search input {
+    padding-left: 41px;
+}
+
+.create-workout .muscle-group h2 {
+    padding: 20px 0 8px;
+    color: var(--text-secondary);
+    font-size: calc(15 * var(--pt));
+    font-weight: 600;
+}
+
+.create-workout .muscle-group ul {
+    margin: 0 -16px;
+}
+
+.create-workout .muscle-group li {
+    position: relative;
+}
+
+.create-workout .exercise-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 64px;
+    padding: 9px 16px;
+    border-radius: 0;
+    text-align: left;
+}
+
+.create-workout .exercise-row:focus-visible {
+    outline-offset: -2px;
+}
+
+.create-workout .exercise-row[aria-pressed="true"] {
+    background: var(--tint);
+}
+
+.create-workout .exercise-row .text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.create-workout .exercise-row .name {
+    font-weight: 500;
+}
+
+.create-workout .exercise-row .number {
+    box-sizing: border-box;
+    display: grid;
+    flex: none;
+    place-items: center;
+    min-width: calc(28 * var(--pt));
+    height: calc(28 * var(--pt));
+    padding: 0 3px;
+    border: 2px solid var(--border);
+    border-radius: calc(14 * var(--pt));
+    background: var(--field);
+    font-size: calc(15 * var(--pt));
+    font-weight: 700;
+}
+
+.create-workout [aria-pressed="true"] .number {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.create-workout .no-matches {
+    margin-top: 24px;
 }

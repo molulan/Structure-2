@@ -34,7 +34,7 @@ fn workouts_file(dir: &Path) -> JsonFile {
 fn App() -> Element {
     use_exercises_provider(|| Exercises::load(exercises_file(&app_data_dir())));
     use_workouts_provider(|| Workouts::load(workouts_file(&app_data_dir())));
-    let tab = use_signal(|| Tab::Exercises);
+    let mut tab = use_signal(|| Tab::Exercises);
 
     rsx! {
         SharedStyle {}
@@ -44,7 +44,7 @@ fn App() -> Element {
                     CreateExerciseScreen {}
                 },
                 Tab::Workouts => rsx! {
-                    CreateWorkoutScreen {}
+                    CreateWorkoutScreen { on_create_exercise: move |_| tab.set(Tab::Exercises) }
                 },
             }
         }
