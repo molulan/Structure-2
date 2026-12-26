@@ -31,6 +31,11 @@ Every feature lives in `features/<name>/` with a `feature.md`.
 - Remove any decision that no longer applies.
 - Commit `feature.md` with the code.
 
+### Verification
+- This is a mobile app. Features must be verified on a mobile
+  target (iOS simulator or Android emulator), not just desktop.
+- Note in the commit what was tested and on which target.
+
 ### Rules
 - Each feature folder is self-contained. Use other features
   only through clear interfaces.
