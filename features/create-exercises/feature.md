@@ -47,6 +47,7 @@ and mesocycles.
 - The content is at most 480 px wide and stays inside the safe areas.
 
 ### Data
+- An exercise is added to the list only once it is stored.
 - Each exercise has a permanent `id`. Other features store that id to
   refer to an exercise.
 
