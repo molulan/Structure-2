@@ -2,6 +2,8 @@ use dioxus::prelude::*;
 
 #[path = "../features/create-exercises/mod.rs"]
 mod create_exercises;
+#[path = "../features/create-workouts/mod.rs"]
+mod create_workouts;
 #[path = "../shared/mod.rs"]
 mod shared;
 

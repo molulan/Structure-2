@@ -98,8 +98,8 @@ days in a mesocycle.
 - The row moved last is tinted. Up is disabled on the first row, down on
   the last.
 - The × on a card removes it at once. "Removed <name>" with Undo takes
-  its place until the form is changed, saved or reordered. Undo restores
-  the exercise with its sets.
+  its place until the form is changed, reordered or successfully saved. It
+  stays when saving fails. Undo restores the exercise with its sets.
 
 ### Saving
 - Only tapping Save saves.

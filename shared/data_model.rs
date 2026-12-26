@@ -69,3 +69,44 @@ impl Exercise {
         )
     }
 }
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Workout {
+    /// Never changes, so other features can refer to the workout.
+    pub id: Uuid,
+    pub name: String,
+    pub exercises: Vec<WorkoutExercise>,
+}
+
+/// One use of an exercise in a workout. The same exercise can appear more
+/// than once.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct WorkoutExercise {
+    /// Never changes, and differs from the `id` of the exercise.
+    pub id: Uuid,
+    /// The `Exercise.id`.
+    pub exercise_id: Uuid,
+    pub sets: Vec<SetGroup>,
+}
+
+/// One or more sets with the same targets.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SetGroup {
+    pub count: u8,
+    pub reps: RepTarget,
+    /// In grams, because whole numbers store "22.35 kg" exactly.
+    pub weight_grams: Option<u32>,
+    /// Reps in reserve.
+    pub rir: Option<u8>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum RepTarget {
+    Exact(u8),
+    Range {
+        lowest: u8,
+        highest: u8,
+    },
+    /// As many reps as possible.
+    Amrap,
+}
