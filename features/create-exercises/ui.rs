@@ -4,7 +4,10 @@ use dioxus::prelude::*;
 use uuid::Uuid;
 
 use super::core::{ExerciseForm, Exercises, SaveResult};
-use crate::shared::data_model::{EquipmentType, MuscleGroup};
+use crate::shared::{
+    data_model::{EquipmentType, MuscleGroup},
+    ui::{ErrorMessage, SuccessMessage, TextField, close_keyboard},
+};
 
 /// Call once in the root component. `load` runs when the app starts.
 /// Other features then read the exercises with
@@ -33,21 +36,12 @@ pub fn CreateExerciseScreen() -> Element {
             // Not a <form>: the keyboard's Done key would submit it.
             div { class: "fields",
                 label { r#for: "exercise-name", "Name" }
-                input {
+                TextField {
                     id: "exercise-name",
-                    r#type: "text",
                     placeholder: "For example, Bench press",
-                    autocomplete: "off",
                     autocapitalize: "sentences",
-                    "autocorrect": "off",
-                    "enterkeyhint": "done",
-                    value: "{form.read().name()}",
-                    oninput: move |event| form.write().set_name(event.value()),
-                    onkeydown: move |event| {
-                        if event.key() == Key::Enter {
-                            close_keyboard();
-                        }
-                    },
+                    text: form.read().name(),
+                    on_text: move |name| form.write().set_name(name),
                 }
 
                 label { r#for: "exercise-muscle-group", "Primary muscle group" }
@@ -83,12 +77,7 @@ pub fn CreateExerciseScreen() -> Element {
             div { class: "status", role: "status",
                 match form.read().save_result() {
                     Some(SaveResult::Saved(name)) => rsx! {
-                        p { class: "message",
-                            svg { view_box: "0 0 16 16", "aria-hidden": "true",
-                                path { d: "M1 8l5 5 9-10" }
-                            }
-                            span { "Saved {name}" }
-                        }
+                        SuccessMessage { text: "Saved {name}" }
                     },
                     Some(SaveResult::Failed) => rsx! {
                         ErrorMessage { text: "Couldn’t save. Try again." }
@@ -130,30 +119,11 @@ fn ExerciseList(new_exercise: Option<Uuid>) -> Element {
                             key: "{exercise.id}",
                             class: if new_exercise == Some(exercise.id) { "new" },
                             span { class: "name", "{exercise.name}" }
-                            span { class: "detail",
-                                "{exercise.primary_muscle_group.label()} · {exercise.equipment_type.label()}"
-                            }
+                            span { class: "detail", {exercise.details()} }
                         }
                     }
                 }
             }
         }
     }
-}
-
-#[component]
-fn ErrorMessage(text: &'static str) -> Element {
-    rsx! {
-        p { class: "message error",
-            svg { view_box: "0 0 16 16", "aria-hidden": "true",
-                circle { cx: "8", cy: "8", r: "7" }
-                path { d: "M8 4.5v4M8 11.4v.1" }
-            }
-            span { {text} }
-        }
-    }
-}
-
-fn close_keyboard() {
-    document::eval("document.activeElement?.blur()");
 }

@@ -51,6 +51,10 @@ impl Exercises {
         self.list.is_empty()
     }
 
+    pub fn all(&self) -> &[Exercise] {
+        &self.list
+    }
+
     pub fn newest_first(&self) -> impl Iterator<Item = &Exercise> {
         self.list.iter().rev()
     }

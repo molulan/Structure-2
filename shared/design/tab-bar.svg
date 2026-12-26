@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="240" viewBox="0 0 1760 240" font-family="system-ui, -apple-system, Roboto, sans-serif">
+<title>Temporary tab bar at the bottom of the main screens: Exercises and Workouts, light and dark</title>
+<defs><clipPath id="end"><path d="M0 700h390v100a44 44 0 0 1-44 44H44a44 44 0 0 1-44-44z"/></clipPath></defs>
+<rect width="1760" height="240" fill="#E9E9E6"/>
+<g transform="translate(40 -630)">
+<text x="195" y="676" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">Workouts selected</text>
+<g clip-path="url(#end)">
+<rect y="700" width="390" height="144" fill="#F5F5F3"/>
+<rect x="0" y="761" width="390" height="83" rx="0" fill="#F5F5F3"/>
+<rect x="0" y="761" width="390" height="1" rx="0" fill="#DEDEDA"/>
+<path d="M92.5 783h10M91.5 776v14M103.5 776v14M87.0 779v8M108.0 779v8" fill="none" stroke="#5C5C57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="97.5" y="808" font-size="12" fill="#5C5C57" font-weight="600" text-anchor="middle">Exercises</text>
+<path d="M289.5 777h12M289.5 783h12M289.5 789h12M283.5 777h.1M283.5 783h.1M283.5 789h.1" fill="none" stroke="#C2410C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="292.5" y="808" font-size="12" fill="#C2410C" font-weight="600" text-anchor="middle">Workouts</text>
+</g>
+<rect x="128" y="831" width="134" height="5" rx="3" fill="#1A1A18"/>
+<path d="M0 700v100a44 44 0 0 0 44 44h302a44 44 0 0 0 44-44v-100" fill="none" stroke="#777777" stroke-width="2"/>
+</g>
+<g transform="translate(470 -630)">
+<text x="195" y="676" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">Exercises selected</text>
+<g clip-path="url(#end)">
+<rect y="700" width="390" height="144" fill="#F5F5F3"/>
+<rect x="0" y="761" width="390" height="83" rx="0" fill="#F5F5F3"/>
+<rect x="0" y="761" width="390" height="1" rx="0" fill="#DEDEDA"/>
+<path d="M92.5 783h10M91.5 776v14M103.5 776v14M87.0 779v8M108.0 779v8" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="97.5" y="808" font-size="12" fill="#C2410C" font-weight="600" text-anchor="middle">Exercises</text>
+<path d="M289.5 777h12M289.5 783h12M289.5 789h12M283.5 777h.1M283.5 783h.1M283.5 789h.1" fill="none" stroke="#5C5C57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="292.5" y="808" font-size="12" fill="#5C5C57" font-weight="600" text-anchor="middle">Workouts</text>
+</g>
+<rect x="128" y="831" width="134" height="5" rx="3" fill="#1A1A18"/>
+<path d="M0 700v100a44 44 0 0 0 44 44h302a44 44 0 0 0 44-44v-100" fill="none" stroke="#777777" stroke-width="2"/>
+</g>
+<g transform="translate(900 -630)">
+<text x="195" y="676" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">Workouts selected, dark</text>
+<g clip-path="url(#end)">
+<rect y="700" width="390" height="144" fill="#121211"/>
+<rect x="0" y="761" width="390" height="83" rx="0" fill="#121211"/>
+<rect x="0" y="761" width="390" height="1" rx="0" fill="#343431"/>
+<path d="M92.5 783h10M91.5 776v14M103.5 776v14M87.0 779v8M108.0 779v8" fill="none" stroke="#A8A8A2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="97.5" y="808" font-size="12" fill="#A8A8A2" font-weight="600" text-anchor="middle">Exercises</text>
+<path d="M289.5 777h12M289.5 783h12M289.5 789h12M283.5 777h.1M283.5 783h.1M283.5 789h.1" fill="none" stroke="#FB923C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="292.5" y="808" font-size="12" fill="#FB923C" font-weight="600" text-anchor="middle">Workouts</text>
+</g>
+<rect x="128" y="831" width="134" height="5" rx="3" fill="#F2F2EF"/>
+<path d="M0 700v100a44 44 0 0 0 44 44h302a44 44 0 0 0 44-44v-100" fill="none" stroke="#777777" stroke-width="2"/>
+</g>
+<g transform="translate(1330 -630)">
+<text x="195" y="676" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">Exercises selected, dark</text>
+<g clip-path="url(#end)">
+<rect y="700" width="390" height="144" fill="#121211"/>
+<rect x="0" y="761" width="390" height="83" rx="0" fill="#121211"/>
+<rect x="0" y="761" width="390" height="1" rx="0" fill="#343431"/>
+<path d="M92.5 783h10M91.5 776v14M103.5 776v14M87.0 779v8M108.0 779v8" fill="none" stroke="#FB923C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="97.5" y="808" font-size="12" fill="#FB923C" font-weight="600" text-anchor="middle">Exercises</text>
+<path d="M289.5 777h12M289.5 783h12M289.5 789h12M283.5 777h.1M283.5 783h.1M283.5 789h.1" fill="none" stroke="#A8A8A2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="292.5" y="808" font-size="12" fill="#A8A8A2" font-weight="600" text-anchor="middle">Workouts</text>
+</g>
+<rect x="128" y="831" width="134" height="5" rx="3" fill="#F2F2EF"/>
+<path d="M0 700v100a44 44 0 0 0 44 44h302a44 44 0 0 0 44-44v-100" fill="none" stroke="#777777" stroke-width="2"/>
+</g>
+</svg>
