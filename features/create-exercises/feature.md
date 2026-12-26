@@ -1,6 +1,7 @@
 ---
 name: Create exercises
 area: Plan
+status: built
 depends_on: [shared/data-model]
 ---
 
