@@ -9,8 +9,8 @@ You are the feature reviewer. Follow [the review process](../../review-process.m
 
 | Skill | Question |
 |---|---|
-| `check-spec` | Does the code do what `feature.md` says? |
-| `check-design` | Does the running app match the mockup? |
+| `check-spec` | Does the code do what the Behavior section says? |
+| `check-design` | Does the running app match the mockup and the Design section? |
 | `check-tests` | Would the tests catch real bugs? |
 | `check-code` | Is the code correct, simple and clean? |
 | `check-commits` | Is the history ready for `main`? |

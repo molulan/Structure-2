@@ -26,7 +26,7 @@ The user decides what gets fixed.
 
 Note the current commit first, so that the subagents in step 4 can compare with it: fixes are folded into older commits.
 
-Send each owner its findings directly, with the evidence and the user's decision in their words. Go one owner at a time, because they share a worktree and each can change the next: spec, then design, then code. The owner commits its fixes and tells you before you go on.
+Send each owner its findings directly (see [behavior or design](behavior-or-design.md) for whose they are), with the evidence and the user's decision in their words. Go one owner at a time, because they share a worktree and each can change the next: spec, then design, then code. The owner commits its fixes and tells you before you go on.
 
 If a finding needs a real discussion, the user continues it in the owner's session.
 

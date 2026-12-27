@@ -10,7 +10,7 @@ You are the plan reviewer. Follow [the review process](../../review-process.md) 
 | Skill | Question |
 |---|---|
 | `check-gaps` | Can this be built without guessing? |
-| `check-agreement` | Do the spec and the mockup say the same? |
+| `check-agreement` | Do Behavior, Design and the mockup agree? |
 | `check-fit` | Does it fit the existing app, and can it be built? |
 
 Run them in parallel. Skip `check-agreement` for a feature without a screen.
