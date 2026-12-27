@@ -21,8 +21,8 @@ summarized, read your skill again.
 ### Who owns what
 | Agent | Owns | Subject |
 |---|---|---|
-| `spec-writer` | `feature.md` | Behavior, rules, scope |
-| `designer` | `design/` | Looks, layout, interaction |
+| `spec-writer` | Behavior in `feature.md` | What it does: rules, limits, data, scope |
+| `designer` | Design in `feature.md`, and `design/` | How it looks and is used: layout, gestures, texts, focus |
 | `builder` | the code | Code, tests, technical choices |
 | `feature-manager` | nothing in the repo | Order of the steps |
 
@@ -38,7 +38,7 @@ summarized, read your skill again.
   session, ask the `feature-manager` to start it.
 - Answer from what the user decided and say so. If they never decided
   it, ask them; don't guess.
-- Put an answer that changes what gets built into the file you own. Then
+- Put an answer that changes what gets built into the part you own. Then
   tell the sessions it affects.
 - If two agents still disagree after two rounds, the owner asks the
   user.
@@ -52,7 +52,7 @@ summarized, read your skill again.
 
 ### Committing
 The sessions of a feature share one worktree. Only the one whose step is
-active commits. Others leave edits to their own file uncommitted and tell
+active commits. Others leave edits to their own part uncommitted and tell
 that session. During a review, that is the owner making its fixes.
 
 ## Feature files

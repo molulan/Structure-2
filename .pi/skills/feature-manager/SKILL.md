@@ -21,8 +21,8 @@ You are the feature manager. Run the steps in order. Don't discuss the feature, 
 
 | Step | Skill | Finished when |
 |---|---|---|
-| 1 | `spec-writer` | The user approved `feature.md` |
-| 2 | `designer` | The user approved the mockup |
+| 1 | `spec-writer` | The user approved the Behavior section |
+| 2 | `designer` | The user approved the mockup and the Design section |
 | 3 | `plan-reviewer` | What the user chose to fix is fixed |
 | 4 | `builder` | It is built, tested and committed |
 | 5 | `feature-reviewer` | What the user chose to fix is fixed |
@@ -30,7 +30,7 @@ You are the feature manager. Run the steps in order. Don't discuss the feature, 
 
 Name each session `<Feature>: <skill>`, such as `Rest timer: spec-writer`.
 
-Skip the `designer` for a feature without a screen.
+Skip the `designer` for a feature without a screen, and the `spec-writer` if what the feature does stays the same.
 
 A small fix that changes neither the spec nor the design needs only steps 4 to 6. If a question or finding needs a session you skipped, start it.
 
@@ -41,7 +41,8 @@ Make the session in the Structure project with `pi__sessions__session__make`, `s
 - the skill to use
 - the feature, the worktree and the branch
 - the names and ids of the feature's other sessions, yours included
-- for the `spec-writer`, and for every step of a small fix, what the user told you, in their words
+- for the first step, and for every step of a small fix, what the user told you, in their words
+- for the `designer`, what the user already said about the design, in their words
 - for later steps, the commits with the spec and design the user approved, including approved changes since
 
 Tell the user which session to open.
