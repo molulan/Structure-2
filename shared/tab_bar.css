@@ -17,7 +17,6 @@ html {
 .tab-bar {
     position: sticky;
     bottom: 0;
-    --selected: #ffddae;
     display: flex;
     padding-bottom: env(safe-area-inset-bottom);
     border-top: 1px solid var(--divider);
@@ -59,7 +58,7 @@ body:has([aria-modal="true"]) .tab-bar {
 }
 
 .tab-bar [aria-current] .icon {
-    background: var(--selected);
+    background: var(--current-tab);
 }
 
 .tab-bar button:focus-visible {
@@ -74,10 +73,4 @@ body:has([aria-modal="true"]) .tab-bar {
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
-}
-
-@media (prefers-color-scheme: dark) {
-    .tab-bar {
-        --selected: #553b17;
-    }
 }

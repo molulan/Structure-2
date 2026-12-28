@@ -1,16 +1,18 @@
 //! Renders the log a workout screen. State and rules are in `core`.
 
 mod exercise;
-mod question;
 mod set;
 mod start;
 
 use dioxus::prelude::*;
 use uuid::Uuid;
 
-use self::{exercise::ExerciseCard, question::QuestionDialog, start::StartPage};
-use super::core::{ExerciseRow, Failure, Field, WorkoutLog, WorkoutView, exercise_name};
-use crate::shared::{back::use_back, ui::ErrorMessage};
+use self::{exercise::ExerciseCard, start::StartPage};
+use super::core::{ExerciseRow, Failure, Field, Question, WorkoutLog, WorkoutView, exercise_name};
+use crate::shared::{
+    back::use_back,
+    ui::{ErrorMessage, QuestionDialog, RemovedRow},
+};
 
 const NOT_SAVED: &str = "Couldn’t save. Try again.";
 
@@ -83,8 +85,8 @@ pub fn LogWorkoutScreen(on_create_workout: EventHandler) -> Element {
     let state = log.read();
     rsx! {
         style { {include_str!("style.css")} }
-        div { class: if screen.has_popup() { "log-workout popup" } else { "log-workout" },
-            main { inert: if state.question().is_some() { "true" },
+        div { class: if screen.has_popup() { "screen log-workout popup" } else { "screen log-workout" },
+            main { class: "content", inert: if state.question().is_some() { "true" },
                 match state.workout() {
                     Some(workout) => rsx! {
                         OpenWorkout { workout }
@@ -95,7 +97,7 @@ pub fn LogWorkoutScreen(on_create_workout: EventHandler) -> Element {
                 }
             }
             if let Some(question) = state.question() {
-                QuestionDialog { question: question.clone() }
+                AskQuestion { question: question.clone() }
             }
         }
     }
@@ -144,8 +146,8 @@ fn OpenWorkout(workout: WorkoutView) -> Element {
                         }
                     },
                     ExerciseRow::Removed(name) => rsx! {
-                        li { key: "{REMOVED}", class: "card removed-exercise",
-                            RemovedRow { name: exercise_name(name.as_deref()) }
+                        li { key: "{REMOVED}", class: "card",
+                            DeletedRow { name: exercise_name(name.as_deref()) }
                         }
                     },
                 }
@@ -153,7 +155,7 @@ fn OpenWorkout(workout: WorkoutView) -> Element {
         }
         button {
             r#type: "button",
-            class: if workout.all_logged { "finish go" } else { "finish secondary" },
+            class: if workout.all_logged { "button go finish" } else { "button outlined finish" },
             disabled: !workout.can_finish,
             onclick: move |_| {
                 log.write().finish();
@@ -164,7 +166,7 @@ fn OpenWorkout(workout: WorkoutView) -> Element {
         FailureMessage { shows: failure == Some(Failure::Finish), text: NOT_SAVED }
         button {
             r#type: "button",
-            class: "discard",
+            class: "button destructive discard",
             onclick: move |_| {
                 log.write().discard();
                 scroll_to_top_when_closed(log);
@@ -180,21 +182,35 @@ fn OpenWorkout(workout: WorkoutView) -> Element {
 
 /// `name` is what was deleted.
 #[component]
-fn RemovedRow(name: String) -> Element {
+fn DeletedRow(name: String) -> Element {
     let Screen { mut log, .. } = use_context();
     let failure = log.read().failure();
 
     rsx! {
-        div { class: "removed",
-            span { role: "status", "Removed {name}" }
-            button {
-                r#type: "button",
-                "aria-label": "Undo removing {name}",
-                onclick: move |_| log.write().undo_delete(),
-                "Undo"
-            }
-        }
+        RemovedRow { name, on_undo: move |_| log.write().undo_delete() }
         FailureMessage { shows: failure == Some(Failure::Undo), text: NOT_SAVED }
+    }
+}
+
+/// Asks before finishing early, discarding or deleting logged sets.
+#[component]
+fn AskQuestion(question: Question) -> Element {
+    let Screen { mut log, .. } = use_context();
+    let text = question.text();
+
+    rsx! {
+        QuestionDialog {
+            title: text.title,
+            detail: text.detail,
+            cancel: text.cancel,
+            confirm: text.confirm,
+            is_destructive: !matches!(question, Question::Finish { .. }),
+            on_cancel: move |_| log.write().cancel(),
+            on_confirm: move |_| {
+                log.write().confirm();
+                scroll_to_top_when_closed(log);
+            },
+        }
     }
 }
 

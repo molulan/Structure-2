@@ -37,7 +37,7 @@ pub fn StartPage(on_create_workout: EventHandler) -> Element {
         if is_empty {
             button {
                 r#type: "button",
-                class: "secondary create",
+                class: "button outlined create",
                 onclick: move |_| on_create_workout.call(()),
                 "Create a workout"
             }
