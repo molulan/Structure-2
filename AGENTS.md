@@ -62,7 +62,9 @@ active commits. Others leave edits to their own part uncommitted and tell
 that session. During a review, that is the owner making its fixes.
 
 ## Feature files
-Every feature lives in `features/<name>/` with a `feature.md`.
+Every feature lives in `features/<name>/` with a `feature.md`. The colors
+and parts that screens share are described the same way in
+`shared/design-system/`.
 
 ### Architecture
 - Separate logic from UI. Each feature has a thin UI layer
