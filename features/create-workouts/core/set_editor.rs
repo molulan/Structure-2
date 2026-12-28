@@ -2,8 +2,11 @@
 
 use uuid::Uuid;
 
-use super::{Removed, Row, rows, set_text::kg};
-use crate::shared::data_model::{RepTarget, SetGroup};
+use super::{Removed, Row, rows};
+use crate::shared::{
+    data_model::{RepTarget, SetGroup},
+    weight::{WEIGHT_ERROR, accepts_weight, has_weight_error, is_digits, kg, parse_grams},
+};
 
 const MAX_RIR: u8 = 10;
 
@@ -32,16 +35,10 @@ impl Field {
     /// Whether `text` could be typed in this field, also when it is not a
     /// valid value yet.
     fn accepts(self, text: &str) -> bool {
-        let digits = |text: &str, max: usize| {
-            text.len() <= max && text.bytes().all(|byte| byte.is_ascii_digit())
-        };
         match self {
-            Field::Count | Field::Reps | Field::HighestReps => digits(text, 2),
-            Field::Rir => digits(text, 2) && text.parse().unwrap_or(0) <= MAX_RIR,
-            Field::Weight => match text.split_once([',', '.']) {
-                Some((whole, decimals)) => digits(whole, 3) && digits(decimals, 2),
-                None => digits(text, 3),
-            },
+            Field::Count | Field::Reps | Field::HighestReps => is_digits(text, 2),
+            Field::Rir => is_digits(text, 2) && text.parse().unwrap_or(0) <= MAX_RIR,
+            Field::Weight => accepts_weight(text),
         }
     }
 }
@@ -144,10 +141,7 @@ impl GroupDraft {
                 let lowest = self.reps.parse().unwrap_or(0);
                 (highest <= lowest).then_some("The highest must be above the lowest.")
             }
-            Field::Weight => {
-                let missing = !self.weight.is_empty() && parse_grams(&self.weight).is_none();
-                missing.then_some("Enter a weight or leave it empty.")
-            }
+            Field::Weight => has_weight_error(&self.weight).then_some(WEIGHT_ERROR),
             Field::Rir => None,
         }
     }
@@ -207,17 +201,6 @@ impl GroupDraft {
 
 fn at_least_one(text: &str) -> Option<u8> {
     text.parse().ok().filter(|&number| number > 0)
-}
-
-/// `None` without digits. Only for text that the weight field accepts.
-fn parse_grams(text: &str) -> Option<u32> {
-    let (whole, decimals) = text.split_once([',', '.']).unwrap_or((text, ""));
-    if whole.is_empty() && decimals.is_empty() {
-        return None;
-    }
-    let whole: u32 = format!("0{whole}").parse().ok()?;
-    let hundredths: u32 = format!("{decimals:0<2}").parse().ok()?;
-    Some(whole * 1000 + hundredths * 10)
 }
 
 fn heading(above: &[GroupDraft], group: &GroupDraft) -> String {
