@@ -3,8 +3,8 @@
 
 Usage: scripts/check-issues [<number>...]    The issues this branch works on
 
-Looks for "#12" in features/*/feature.md and shared/decisions.md. Exits with 1
-if a decision has to be reconsidered.
+Looks for "#12" in features/*/feature.md, shared/design-system/feature.md and
+shared/decisions.md. Exits with 1 if a decision has to be reconsidered.
 """
 import json
 import re
@@ -30,7 +30,11 @@ def main():
         sys.exit(__doc__)
 
     root = Path(__file__).resolve().parent.parent
-    files = [*sorted(root.glob("features/*/feature.md")), root / "shared/decisions.md"]
+    files = [
+        *sorted(root.glob("features/*/feature.md")),
+        root / "shared/design-system/feature.md",
+        root / "shared/decisions.md",
+    ]
     states, found = {}, False
     for file in files:
         for line_number, line in enumerate(file.read_text().splitlines(), 1):
