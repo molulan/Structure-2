@@ -26,28 +26,28 @@ has the components. Everything else about a screen stays in its feature.
 The accent there looks too much like the red for errors. Log a workout and
 the tab bar have a new color scheme, meant for the whole app: see
 "Appearance" in `features/log-workout/feature.md`. The other screens keep the
-old one until a later task, together with a design system.
+old one until #8.
 
 Text fields use `TextField` from there, not `input` with a `value`: that
 writes the text back after every key, which moves the cursor and loses
 fast keys.
 
-## Storage: JSON files for now
+## Storage: JSON files
 Each feature stores through its own trait, such as ExerciseStorage, and
 uses `JsonFile` from `shared/json_file.rs` for it.
-Simple starting point. The traits make it swappable to SQLite
-or another backend when needed (e.g. when queries or
-relationships between features grow complex).
+They are simple, and enough until we need queries across features. The
+traits make it possible to swap in SQLite or another backend then.
 
 ## Navigation: temporary tab bar
 A tab bar at the bottom switches between Log, Workouts and Exercises, in
 that order, so that all can be reached. The app always starts on Log. It
 is a shared component and only exists until the main flow of the app is
-decided. Mockup: `shared/design/tab-bar.svg`.
+decided. Reconsider with #16. Mockup: `shared/design/tab-bar.svg`.
 It is built in `shared/tab_bar.rs` and used only by `src/main.rs`.
 
 It belongs to no feature. Feature specs and mockups leave it out, and
 screens must work without it, so it can be removed without changing them.
 
 ## Weights: kg only
-All weights are entered, stored and shown in kg for now.
+All weights are entered and shown in kg, because the only user so far
+uses kg. Reconsider with #19, when other people use the app.

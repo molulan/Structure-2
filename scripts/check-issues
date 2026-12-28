@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""Show decisions that wait for an issue that is closed, or about to be.
+
+Usage: scripts/check-issues [<number>...]    The issues this branch works on
+
+Looks for "#12" in features/*/feature.md and shared/decisions.md. Exits with 1
+if a decision has to be reconsidered.
+"""
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+
+def state(number):
+    command = ["gh", "issue", "view", number, "--json", "state,stateReason"]
+    result = subprocess.run(command, capture_output=True, text=True)
+    if result.returncode:
+        sys.exit(f"error: could not look up #{number}: {result.stderr.strip()}")
+    issue = json.loads(result.stdout)
+    if issue["stateReason"] == "NOT_PLANNED":
+        return "closed as not planned"
+    return issue["state"].lower()
+
+
+def main():
+    current = {argument.lstrip("#") for argument in sys.argv[1:]}
+    if not all(number.isdigit() for number in current):
+        sys.exit(__doc__)
+
+    root = Path(__file__).resolve().parent.parent
+    files = [*sorted(root.glob("features/*/feature.md")), root / "shared/decisions.md"]
+    states, found = {}, False
+    for file in files:
+        for line_number, line in enumerate(file.read_text().splitlines(), 1):
+            for number in re.findall(r"#(\d+)\b", line):
+                if number not in states:
+                    states[number] = "in this branch" if number in current else state(number)
+                if states[number] != "open":
+                    found = True
+                    place = f"{file.relative_to(root)}:{line_number}"
+                    print(f"#{number} {states[number]}: {place}: {line.strip()}")
+    sys.exit(found)
+
+
+main()

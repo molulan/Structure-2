@@ -31,7 +31,7 @@ Every state in `feature.md` needs a frame, or an obvious likeness to one. Tap ta
 
 ## Write
 
-In the Design section, write what the mockup can't show, in short statements that can be tested, and refer to the mockup. Don't describe what is plain to see there, and don't repeat the Behavior section. Add decisions about the design to Decisions: only choices someone might reasonably undo without knowing the reason, each with that reason. Rewrite what changes instead of adding to it.
+In the Design section, write what the mockup can't show, in short statements that can be tested, and refer to the mockup. Don't describe what is plain to see there, and don't repeat the Behavior section. Add decisions about the design to Decisions: only choices someone might reasonably undo without knowing the reason, each with that reason. Read [decisions and issues](../../decisions-and-issues.md) for what belongs there and what is an issue. Rewrite what changes instead of adding to it.
 
 Decide everything about looks and use with the user yourself. Ask the `spec-writer` only when what the feature does is missing or has to change.
 

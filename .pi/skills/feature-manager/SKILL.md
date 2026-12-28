@@ -15,7 +15,8 @@ You are the feature manager. Run the steps in order. Don't discuss the feature, 
 
    If 2 or 3 doesn't work, ask the user to do it by hand, in this order: give this session's agents Editor in the project's Share settings, then set "Messages from other sessions" to any session in this session's settings.
 4. Check that the features in `depends_on` are built and on `main`. If not, ask the user whether to wait. For a new feature, do this once the spec is approved, before step 2.
-5. Create the worktree: `scripts/worktree new <feature>/<change>`, or `new-feature` if the feature isn't on `main` yet. Name the change, such as `log-set/first-version` or `log-set/fix-rounding`. Every step uses this one.
+5. Look through all open issues with `gh issue list --author @me --limit 200`, not only those labeled with this feature: an issue has the label of the feature it came from. Show the user the ones this work could finish or touch, and ask which to include.
+6. Create the worktree: `scripts/worktree new <feature>/<change>`, or `new-feature` if the feature isn't on `main` yet. Name the change, such as `log-set/first-version` or `log-set/fix-rounding`. Every step uses this one.
 
 ## Steps
 
@@ -42,6 +43,7 @@ Make the session in the Structure project with `pi__sessions__session__make`, `s
 - the feature, the worktree and the branch
 - the names and ids of the feature's other sessions, yours included
 - for the first step, and for every step of a small fix, what the user told you, in their words
+- the issues to include
 - for the `designer`, what the user already said about the design, in their words
 - for later steps, the commits with the spec and design the user approved, including approved changes since
 
@@ -55,11 +57,12 @@ Tell the user which session to open.
 
 ## Pull request
 
-1. Check that the worktree is clean and the tests pass. Run `git fetch`; if the branch is behind `origin/main`, have the `builder` rebase it and test again first.
+1. Check that the worktree is clean and the tests pass. Run `git fetch`; if the branch is behind `origin/main`, have the `builder` rebase it and test again first. Then run `scripts/check-issues` with every issue the branch works on. If it shows a decision that has to change, have its owner rewrite it and the `builder` commit it before you go on.
 2. Have a fresh subagent run `check-commits` on the final commits, also if the `feature-reviewer` did: a rebase or a late change can break the history. Give it the rules for subagents in [the review process](../../review-process.md). If it finds something, the `builder` corrects it without changing the final code; confirm that and run it again.
-3. Push and open the pull request. You don't need to ask first. Its title becomes the merge commit's: say what the user can now do. In the text, say what was tested, on which target, and what wasn't. Give the user the link and ask them to tell you here when it is merged.
-4. Never merge. Only the user does.
-5. After the merge, update the main folder, run `scripts/worktree done`, and archive the feature's other sessions. Then give your access back with `pi__things__workspace__drop_elevation`, and tell the user they can archive your session.
+3. Push and open the pull request. You don't need to ask first. Its title becomes the merge commit's: say what the user can now do. In the text, say what was tested, on which target, and what wasn't, and add "Closes #12" for each issue it finishes completely. Give the user the link and ask them to tell you here when it is merged.
+4. With the link, show the user one short list of what the sessions found for later and isn't an issue yet. Add the ones they pick, as described in [decisions and issues](../../decisions-and-issues.md), and drop the rest.
+5. Never merge. Only the user does.
+6. After the merge, update the main folder, run `scripts/worktree done`, and archive the feature's other sessions. Then give your access back with `pi__things__workspace__drop_elevation`, and tell the user they can archive your session.
 
 ## Changing an existing feature
 
