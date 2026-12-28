@@ -46,8 +46,10 @@ pub fn TabBar(tab: Signal<Tab>, children: Element) -> Element {
                         r#type: "button",
                         "aria-current": if tab() == item { "page" },
                         onclick: move |_| select(item),
-                        svg { view_box: "0 0 25 24", "aria-hidden": "true",
-                            path { d: item.icon() }
+                        span { class: "icon",
+                            svg { view_box: "0 0 25 24", "aria-hidden": "true",
+                                path { d: item.icon() }
+                            }
                         }
                         {item.label()}
                     }
