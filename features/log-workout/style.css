@@ -4,6 +4,7 @@
     --amber: #c86f00;
     --button: #1a1a18;
     --delete: #b91c1c;
+    --current: #f5f5f3;
 
     color: var(--text);
     font-family: system-ui, sans-serif;
@@ -16,6 +17,7 @@
         --amber: #fba94c;
         --button: #f2f2ef;
         --delete: #dc2626;
+        --current: #30302d;
     }
 }
 
@@ -80,6 +82,11 @@
 .log-workout :focus-visible {
     outline: 2px solid var(--amber);
     outline-offset: -2px;
+}
+
+/* The box around an input shows its focus. */
+.log-workout .input input {
+    outline: none;
 }
 
 .log-workout svg {
@@ -241,6 +248,10 @@
     scrollbar-width: none;
 }
 
+.log-workout li .swipe {
+    border-radius: 0;
+}
+
 .log-workout .swipe::-webkit-scrollbar {
     display: none;
 }
@@ -289,4 +300,118 @@
     flex: none;
     font-weight: 600;
     text-align: right;
+}
+
+/* A set */
+
+.log-workout .set {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding-left: 13px;
+    color: var(--text-secondary);
+}
+
+.log-workout .set.current {
+    background: var(--current);
+    color: var(--text);
+}
+
+/* In ch, because on Android --pt only scales text. */
+.log-workout .number {
+    flex: none;
+    box-sizing: border-box;
+    align-self: flex-start;
+    min-width: calc(1ch + 15px);
+    padding-right: 4px;
+    line-height: 52px;
+    font-size: calc(15 * var(--pt));
+}
+
+.log-workout .current .number {
+    font-weight: 700;
+}
+
+/* The values wrap when large text leaves too little room. */
+.log-workout .values {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    min-width: 0;
+    padding: 4px 0;
+}
+
+.log-workout .value {
+    display: flex;
+    box-sizing: border-box;
+    align-items: baseline;
+    justify-content: center;
+    gap: 3px;
+    min-height: 44px;
+    padding: 10px 3px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    white-space: nowrap;
+}
+
+.log-workout .value.reps { flex: 91 1 7.8ch; }
+.log-workout .value.weight { flex: 76 1 6.5ch; }
+
+.log-workout .current .value {
+    border-color: var(--border);
+    background: var(--field);
+}
+
+.log-workout .current .value:focus-within {
+    border-color: var(--amber);
+    box-shadow: inset 0 0 0 1px var(--amber);
+    outline: none;
+}
+
+.log-workout .current .value.invalid {
+    border-color: var(--error);
+    box-shadow: inset 0 0 0 1px var(--error);
+}
+
+.log-workout .unit {
+    color: var(--text-secondary);
+    font-size: calc(13 * var(--pt));
+}
+
+.log-workout .muted input {
+    color: var(--text-secondary);
+}
+
+.log-workout .input {
+    display: grid;
+}
+
+.log-workout .input::after {
+    content: attr(data-text);
+    grid-area: 1 / 1;
+    /* Room for the cursor. */
+    padding: 0 1px;
+    visibility: hidden;
+    white-space: pre;
+}
+
+.log-workout input {
+    grid-area: 1 / 1;
+    width: 0;
+    min-width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+    caret-color: var(--amber);
+    font: inherit;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.log-workout input::placeholder {
+    color: var(--text-secondary);
+    opacity: 1;
 }

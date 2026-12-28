@@ -87,6 +87,11 @@ impl Test {
         Self { log, storage }
     }
 
+    /// As after the app was closed.
+    pub fn reopen(&mut self) {
+        self.log = WorkoutLog::load(self.storage.clone());
+    }
+
     pub fn exercise(&self, exercise: usize) -> ExerciseView {
         let views = self.log.workout().unwrap().exercises.into_iter();
         let mut views = views.filter_map(|row| match row {
@@ -94,6 +99,47 @@ impl Test {
             ExerciseRow::Removed(_) => None,
         });
         views.nth(exercise).unwrap()
+    }
+
+    pub fn sets(&self, exercise: usize) -> Vec<SetView> {
+        let rows = self.exercise(exercise).sets.into_iter();
+        let sets = rows.filter_map(|row| match row {
+            SetRow::Set(view) => Some(view),
+            SetRow::Removed(_) => None,
+        });
+        sets.collect()
+    }
+
+    pub fn set(&self, exercise: usize, set: usize) -> SetView {
+        self.sets(exercise).swap_remove(set)
+    }
+
+    pub fn id(&self, exercise: usize, set: usize) -> Uuid {
+        self.set(exercise, set).id
+    }
+
+    /// The indexes of the current set.
+    pub fn current(&self) -> Option<(usize, usize)> {
+        let all = (0..self.count()).flat_map(|exercise| {
+            let sets = self.sets(exercise).into_iter().enumerate();
+            sets.map(move |(index, set)| (exercise, index, set.is_current))
+        });
+        let current: Vec<_> = all.filter(|(.., is_current)| *is_current).collect();
+        assert!(current.len() <= 1);
+        current.first().map(|&(exercise, set, _)| (exercise, set))
+    }
+
+    pub fn count(&self) -> usize {
+        self.log.saved.open.as_ref().unwrap().exercises.len()
+    }
+
+    pub fn open(&self) -> Vec<bool> {
+        let open = (0..self.count()).map(|exercise| self.exercise(exercise).is_open);
+        open.collect()
+    }
+
+    pub fn type_text(&mut self, exercise: usize, set: usize, field: Field, text: &str) {
+        self.log.set_text(self.id(exercise, set), field, text);
     }
 
     pub fn delete_exercise(&mut self, exercise: usize) {
@@ -104,7 +150,7 @@ impl Test {
         self.storage.saved.borrow().open.clone().unwrap()
     }
 
-    /// Whether everything was stored.
+    /// Whether everything that is not typed was stored.
     pub fn is_stored(&self) -> bool {
         *self.storage.saved.borrow() == self.log.saved
     }

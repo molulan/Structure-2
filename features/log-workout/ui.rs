@@ -1,13 +1,14 @@
 //! Renders the log a workout screen. State and rules are in `core`.
 
 mod exercise;
+mod set;
 mod start;
 
 use dioxus::prelude::*;
 use uuid::Uuid;
 
 use self::{exercise::ExerciseCard, start::StartPage};
-use super::core::{ExerciseRow, Failure, WorkoutLog, WorkoutView, exercise_name};
+use super::core::{ExerciseRow, Failure, Field, WorkoutLog, WorkoutView, exercise_name};
 use crate::shared::{back::use_back, ui::ErrorMessage};
 
 const NOT_SAVED: &str = "Couldn’t save. Try again.";
@@ -15,7 +16,8 @@ const NOT_SAVED: &str = "Couldn’t save. Try again.";
 /// The key of the row with "Undo". There is one at most.
 const REMOVED: &str = "removed";
 
-/// Call once in the root component. `load` runs when the app starts.
+/// Call once in the root component, so what is typed stays when leaving the
+/// screen. `load` runs when the app starts.
 pub fn use_workout_log_provider(load: impl FnOnce() -> WorkoutLog) {
     use_context_provider(|| Signal::new(load()));
 }
@@ -24,8 +26,10 @@ pub fn use_workout_log_provider(load: impl FnOnce() -> WorkoutLog) {
 #[derive(Clone, Copy)]
 struct Screen {
     log: Signal<WorkoutLog>,
-    /// The exercise that was swiped to show "Delete".
+    /// The set or exercise that was swiped to show "Delete".
     swiped: Signal<Option<Uuid>>,
+    /// The field to type in next.
+    focus: Signal<Option<(Uuid, Field)>>,
 }
 
 impl Screen {
@@ -47,7 +51,8 @@ impl Screen {
 pub fn LogWorkoutScreen(on_create_workout: EventHandler) -> Element {
     let log = use_context::<Signal<WorkoutLog>>();
     let swiped = use_signal(|| None);
-    let screen = use_context_provider(|| Screen { log, swiped });
+    let focus = use_signal(|| None);
+    let screen = use_context_provider(|| Screen { log, swiped, focus });
 
     use_back(move || screen.has_popup(), move || screen.close_popups());
     use_closing_taps(screen);
@@ -57,6 +62,12 @@ pub fn LogWorkoutScreen(on_create_workout: EventHandler) -> Element {
             "for (const row of document.querySelectorAll('.log-workout .swipe'))
                 if (row.id !== {swiped:?}) row.scrollTo({{ left: 0, behavior: 'smooth' }});"
         ));
+    });
+    use_effect(move || {
+        if let Some((set, field)) = focus() {
+            let id = field_id(set, field);
+            document::eval(&format!("document.getElementById({id:?})?.focus();"));
+        }
     });
 
     let state = log.read();
@@ -92,6 +103,8 @@ fn use_closing_taps(screen: Screen) {
                 event.stopPropagation();
                 if (event.type === 'click') dioxus.send(true);
             };
+            // Without mousedown, a field would still open the keyboard.
+            document.addEventListener('mousedown', intercept, options);
             document.addEventListener('click', intercept, options);
             await new Promise(() => {});",
         );
@@ -104,6 +117,7 @@ fn use_closing_taps(screen: Screen) {
 #[component]
 fn OpenWorkout(workout: WorkoutView) -> Element {
     let Screen { mut log, .. } = use_context();
+    use_scroll_to_current();
     let failure = log.read().failure();
 
     rsx! {
@@ -211,6 +225,36 @@ fn FailureMessage(shows: bool, text: &'static str) -> Element {
     }
 }
 
+/// Scrolls to the current set each time there is another one, and when the
+/// keyboard leaves less room while the user types in it.
+fn use_scroll_to_current() {
+    let Screen { log, .. } = use_context();
+    let current = use_memo(move || log.read().current());
+    let mut previous = use_signal(|| *current.peek());
+    use_effect(move || {
+        let current = current();
+        if current != *previous.peek() {
+            previous.set(current);
+            if let Some(set) = current {
+                scroll_into_view(&row_id(set));
+            }
+        }
+    });
+    use_effect(|| {
+        document::eval(
+            "let height = innerHeight;
+            window.onresize = () => {
+                // Hiding the keyboard keeps the field focused, and leaves more room.
+                if (innerHeight < height) {
+                    document.querySelector('.log-workout .current:focus-within')
+                        ?.scrollIntoView({ block: 'nearest' });
+                }
+                height = innerHeight;
+            };",
+        );
+    });
+}
+
 /// Scrolls no further than needed.
 fn scroll_into_view(id: &str) {
     document::eval(&format!(
@@ -231,4 +275,8 @@ fn scroll_to_top() {
 
 fn row_id(id: Uuid) -> String {
     format!("row-{id}")
+}
+
+fn field_id(set: Uuid, field: Field) -> String {
+    format!("{field:?}-{set}")
 }

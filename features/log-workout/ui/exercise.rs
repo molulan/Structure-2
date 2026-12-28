@@ -2,14 +2,15 @@
 
 use dioxus::prelude::*;
 
-use super::{FailureMessage, NOT_SAVED, Screen, Swipe};
-use crate::log_workout::core::{ExerciseView, Failure, exercise_name};
+use super::{FailureMessage, NOT_SAVED, REMOVED, RemovedRow, Screen, Swipe, set::SetItem};
+use crate::log_workout::core::{ExerciseView, Failure, SetRow, exercise_name};
 
 #[component]
 pub fn ExerciseCard(exercise: ExerciseView) -> Element {
     let Screen {
         mut log,
         mut swiped,
+        ..
     } = use_context();
     let id = exercise.id;
     let name = exercise_name(exercise.name.as_deref());
@@ -55,6 +56,24 @@ pub fn ExerciseCard(exercise: ExerciseView) -> Element {
         FailureMessage {
             shows: failure == Some(Failure::DeleteExercise(id)),
             text: NOT_SAVED,
+        }
+        if exercise.is_open {
+            ul { role: "list",
+                for row in exercise.sets {
+                    match row {
+                        SetRow::Set(set) => rsx! {
+                            li { key: "{set.id}",
+                                SetItem { set }
+                            }
+                        },
+                        SetRow::Removed(number) => rsx! {
+                            li { key: "{REMOVED}",
+                                RemovedRow { name: "set {number}" }
+                            }
+                        },
+                    }
+                }
+            }
         }
     }
 }

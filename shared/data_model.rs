@@ -127,7 +127,8 @@ pub struct StartedWorkout {
     pub workout_id: Uuid,
     pub name: String,
     pub started_at: u64,
-    /// What the workout was when it started. Never changes.
+    /// What the workout was when it started. Never changes, also not when
+    /// sets are deleted.
     pub plan: Vec<PlannedExercise>,
     pub exercises: Vec<StartedExercise>,
 }
@@ -147,6 +148,17 @@ pub struct PlannedExercise {
     /// `None` if the exercise could not be found.
     pub name: Option<String>,
     pub sets: Vec<SetGroup>,
+}
+
+impl PlannedExercise {
+    /// The targets of a `StartedSet.planned_set`.
+    pub fn target(&self, planned_set: u16) -> Option<&SetGroup> {
+        let mut targets = self
+            .sets
+            .iter()
+            .flat_map(|group| std::iter::repeat_n(group, group.count.into()));
+        targets.nth(planned_set.into())
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
