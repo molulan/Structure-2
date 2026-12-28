@@ -2,7 +2,7 @@
 name: Log a workout
 area: Execute
 status: built
-depends_on: [create-exercises, create-workouts, shared/data-model]
+depends_on: [create-exercises, create-workouts, shared/data-model, shared/design-system]
 ---
 
 ## Behavior
@@ -294,19 +294,19 @@ A set that goes to plan takes one tap.
 - The message goes when something is typed or stored.
 
 ### Appearance
-- Text sizes, contrast, width, safe areas, tap sizes and screen reader
-  texts follow Create workouts.
+- Colors, shared parts and what goes for every screen are in
+  `shared/design-system/feature.md`. Texts for screen readers follow
+  Create workouts.
 - With large text the fields of a set wrap, so nothing is cut off. That
   layout only has to work until #17.
-- Colors follow the mockup, not Create workouts. Amber is for going
-  forward: the selected field, the circle of the current set, and "Finish
-  workout" once all sets are logged. That circle is grey while Done
-  wouldn't log the set, because reps or a valid weight are needed. Black
-  is for other buttons, except "Add set", which is grey because it is
-  rarely needed. Red is for deleting, discarding and errors, green for
-  done.
+- "Finish workout" is grey while disabled, then black, and amber once all
+  sets are logged. The circle of the current set is amber, or grey while Done
+  wouldn't log the set, because reps or a valid weight are needed. "Add
+  set" is grey because it is rarely needed.
 - RIR choices get stronger in color the harder the set was: 0 is the
   strongest, in the light and the dark theme.
+- "None" has no mark when RIR is empty, unlike a chosen number: it empties
+  the value, and the "–" above already shows that.
 
 ## Decisions
 - Sets are only logged within a workout, so there is no separate feature

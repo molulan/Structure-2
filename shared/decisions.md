@@ -18,19 +18,9 @@ The UI layer is a thin wrapper that calls the core and renders.
 Reason: ability to swap the UI framework (e.g. Dioxus to something else)
 without rewriting business logic.
 
-## Look: shared colors, text sizes and messages
-`shared/style.css` holds the colors, light and dark, the text size unit
-`--pt` and the look of messages, so all screens match. `shared/ui.rs`
-has the components. Everything else about a screen stays in its feature.
-
-The accent there looks too much like the red for errors. Log a workout and
-the tab bar have a new color scheme, meant for the whole app: see
-"Appearance" in `features/log-workout/feature.md`. The other screens keep the
-old one until #8.
-
-Text fields use `TextField` from there, not `input` with a `value`: that
-writes the text back after every key, which moves the cursor and loses
-fast keys.
+## Look: shared design system
+All screens use the colors, parts and rules in
+`shared/design-system/feature.md`.
 
 ## Storage: JSON files
 Each feature stores through its own trait, such as ExerciseStorage, and
