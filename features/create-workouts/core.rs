@@ -29,20 +29,31 @@ pub trait WorkoutStorage {
 /// All workouts, oldest first. Always matches what is in storage.
 pub struct Workouts {
     list: Vec<Workout>,
+    load_failed: bool,
     storage: Box<dyn WorkoutStorage>,
 }
 
 impl Workouts {
     /// Starts empty if the saved workouts cannot be read.
     pub fn load(storage: impl WorkoutStorage + 'static) -> Self {
-        let list = storage.load().unwrap_or_else(|error| {
+        let loaded = storage.load();
+        if let Err(error) = &loaded {
             tracing::error!("Could not load workouts: {error}");
-            Vec::new()
-        });
+        }
         Self {
-            list,
+            load_failed: loaded.is_err(),
+            list: loaded.unwrap_or_default(),
             storage: Box::new(storage),
         }
+    }
+
+    /// Whether workouts saved earlier are missing because they could not be read.
+    pub fn load_failed(&self) -> bool {
+        self.load_failed
+    }
+
+    pub fn newest_first(&self) -> impl Iterator<Item = &Workout> {
+        self.list.iter().rev()
     }
 
     /// Adds the workout only if it could be stored.
@@ -469,8 +480,27 @@ mod tests {
     #[test]
     fn starts_empty_when_loading_fails() {
         let storage = FakeStorage::default();
+        assert!(!Workouts::load(storage.clone()).load_failed());
         storage.fails.set(true);
-        assert!(Workouts::load(storage).list.is_empty());
+        let mut workouts = Workouts::load(storage.clone());
+        assert!(workouts.load_failed());
+        assert_eq!(workouts.newest_first().count(), 0);
+
+        // The ones saved earlier are still missing.
+        storage.fails.set(false);
+        filled_form("Push day", &["Bench press"]).save(&mut workouts);
+        assert!(workouts.load_failed());
+        assert_eq!(workouts.newest_first().count(), 1);
+    }
+
+    #[test]
+    fn lists_the_newest_workout_first() {
+        let mut workouts = Workouts::load(FakeStorage::default());
+        for name in ["Push day", "Pull day"] {
+            filled_form(name, &["Bench press"]).save(&mut workouts);
+        }
+        let names: Vec<_> = workouts.newest_first().map(|w| w.name.as_str()).collect();
+        assert_eq!(names, ["Pull day", "Push day"]);
     }
 
     #[test]

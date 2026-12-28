@@ -1,3 +1,8 @@
+/* Keeps what is scrolled to above the bar. */
+html {
+    scroll-padding-bottom: calc(58px + env(safe-area-inset-bottom));
+}
+
 .tabs {
     display: flex;
     flex-direction: column;
@@ -12,6 +17,7 @@
 .tab-bar {
     position: sticky;
     bottom: 0;
+    --selected: #ffddae;
     display: flex;
     padding-bottom: env(safe-area-inset-bottom);
     border-top: 1px solid var(--divider);
@@ -28,10 +34,9 @@ body:has([aria-modal="true"]) .tab-bar {
     flex: 1;
     flex-direction: column;
     align-items: center;
-    gap: 3px;
     min-height: 56px;
     margin: 0;
-    padding: 9px 0 6px;
+    padding: 6px 0 4px;
     border: 0;
     background: none;
     color: var(--text-secondary);
@@ -43,11 +48,23 @@ body:has([aria-modal="true"]) .tab-bar {
 }
 
 .tab-bar button[aria-current] {
-    color: var(--accent);
+    color: var(--text);
+}
+
+.tab-bar .icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 30px;
+    border-radius: 15px;
+}
+
+.tab-bar [aria-current] .icon {
+    background: var(--selected);
 }
 
 .tab-bar button:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--text);
     outline-offset: -2px;
 }
 
@@ -59,4 +76,10 @@ body:has([aria-modal="true"]) .tab-bar {
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
+}
+
+@media (prefers-color-scheme: dark) {
+    .tab-bar {
+        --selected: #553b17;
+    }
 }

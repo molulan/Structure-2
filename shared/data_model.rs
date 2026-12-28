@@ -110,3 +110,91 @@ pub enum RepTarget {
     /// As many reps as possible.
     Amrap,
 }
+
+/// Everything the user logged.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LoggedWorkouts {
+    pub open: Option<StartedWorkout>,
+    /// Oldest first.
+    pub finished: Vec<FinishedWorkout>,
+}
+
+/// A workout that the user does or did. Times are whole seconds since 1970 in
+/// UTC.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StartedWorkout {
+    /// Never changes, and differs each time the same workout is started.
+    pub id: Uuid,
+    /// The `Workout.id`.
+    pub workout_id: Uuid,
+    pub name: String,
+    pub started_at: u64,
+    /// What the workout was when it started. Never changes, also not when
+    /// sets are deleted.
+    pub plan: Vec<PlannedExercise>,
+    pub exercises: Vec<StartedExercise>,
+    /// The `StartedSet.id`, also when that set is deleted or not logged
+    /// anymore.
+    pub last_logged: Option<Uuid>,
+}
+
+impl StartedWorkout {
+    pub fn planned(&self, exercise: &StartedExercise) -> Option<&PlannedExercise> {
+        self.plan.iter().find(|p| p.id == exercise.planned_id)
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct FinishedWorkout {
+    /// Only has sets that are logged, and exercises with such sets.
+    #[serde(flatten)]
+    pub workout: StartedWorkout,
+    pub finished_at: u64,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct PlannedExercise {
+    /// The `WorkoutExercise.id`.
+    pub id: Uuid,
+    /// The `Exercise.id`.
+    pub exercise_id: Uuid,
+    /// `None` if the exercise could not be found.
+    pub name: Option<String>,
+    pub sets: Vec<SetGroup>,
+}
+
+impl PlannedExercise {
+    /// The targets of a `StartedSet.planned_set`.
+    pub fn target(&self, planned_set: u16) -> Option<&SetGroup> {
+        let mut targets = self
+            .sets
+            .iter()
+            .flat_map(|group| std::iter::repeat_n(group, group.count.into()));
+        targets.nth(planned_set.into())
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StartedExercise {
+    /// The `PlannedExercise.id`.
+    pub planned_id: Uuid,
+    pub sets: Vec<StartedSet>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StartedSet {
+    pub id: Uuid,
+    /// Its place among all planned sets of the exercise, counted from 0.
+    /// `None` if the user added the set.
+    pub planned_set: Option<u16>,
+    /// `None` while it is not logged.
+    pub logged: Option<LoggedSet>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LoggedSet {
+    pub reps: u8,
+    pub weight_grams: Option<u32>,
+    /// Reps in reserve.
+    pub rir: Option<u8>,
+}

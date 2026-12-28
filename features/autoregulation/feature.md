@@ -2,7 +2,7 @@
 name: Autoregulation
 area: Execute
 status: planned
-depends_on: [log-set, mesocycle, shared/data-model]
+depends_on: [log-workout, mesocycle, shared/data-model]
 ---
 
 ## Spec

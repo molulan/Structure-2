@@ -5,24 +5,27 @@ use dioxus::prelude::*;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Tab {
-    Exercises,
+    Log,
     Workouts,
+    Exercises,
 }
 
 impl Tab {
-    const ALL: [Self; 2] = [Self::Exercises, Self::Workouts];
+    const ALL: [Self; 3] = [Self::Log, Self::Workouts, Self::Exercises];
 
     fn label(self) -> &'static str {
         match self {
-            Tab::Exercises => "Exercises",
+            Tab::Log => "Log",
             Tab::Workouts => "Workouts",
+            Tab::Exercises => "Exercises",
         }
     }
 
     fn icon(self) -> &'static str {
         match self {
-            Tab::Exercises => "M7.5 12h10M6.5 5v14M18.5 5v14M2 8v8M23 8v8",
+            Tab::Log => "M2.5 12l6 6 13-13",
             Tab::Workouts => "M9.5 6h12M9.5 12h12M9.5 18h12M3.5 6h.1M3.5 12h.1M3.5 18h.1",
+            Tab::Exercises => "M7.5 12h10M6.5 5v14M18.5 5v14M2 8v8M23 8v8",
         }
     }
 }
@@ -46,8 +49,10 @@ pub fn TabBar(tab: Signal<Tab>, children: Element) -> Element {
                         r#type: "button",
                         "aria-current": if tab() == item { "page" },
                         onclick: move |_| select(item),
-                        svg { view_box: "0 0 25 24", "aria-hidden": "true",
-                            path { d: item.icon() }
+                        span { class: "icon",
+                            svg { view_box: "0 0 25 24", "aria-hidden": "true",
+                                path { d: item.icon() }
+                            }
                         }
                         {item.label()}
                     }

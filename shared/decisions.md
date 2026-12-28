@@ -8,6 +8,8 @@ Decisions that apply across multiple features.
 - Android uses our own manifest, `android/AndroidManifest.xml`, set in
   `Dioxus.toml`. With Dioxus's default one the app crashes when the phone
   changes theme or text size, and never shows its dark colors.
+- It also uses our own `android/MainActivity.kt`, so that Back can close
+  what is open on a screen. Screens use it through `shared/back.rs`.
 - Files the app saves go in `app_data_dir()` from `shared/app_data.rs`.
 
 ## UI and logic separation
@@ -21,6 +23,11 @@ without rewriting business logic.
 `--pt` and the look of messages, so all screens match. `shared/ui.rs`
 has the components. Everything else about a screen stays in its feature.
 
+The accent there looks too much like the red for errors. Log a workout and
+the tab bar have a new color scheme, meant for the whole app: see
+"Appearance" in `features/log-workout/feature.md`. The other screens keep the
+old one until a later task, together with a design system.
+
 Text fields use `TextField` from there, not `input` with a `value`: that
 writes the text back after every key, which moves the cursor and loses
 fast keys.
@@ -33,9 +40,10 @@ or another backend when needed (e.g. when queries or
 relationships between features grow complex).
 
 ## Navigation: temporary tab bar
-A tab bar at the bottom switches between Exercises and Workouts, so that
-both can be reached. It is a shared component and only exists until the
-main flow of the app is decided. Mockup: `shared/design/tab-bar.svg`.
+A tab bar at the bottom switches between Log, Workouts and Exercises, in
+that order, so that all can be reached. The app always starts on Log. It
+is a shared component and only exists until the main flow of the app is
+decided. Mockup: `shared/design/tab-bar.svg`.
 It is built in `shared/tab_bar.rs` and used only by `src/main.rs`.
 
 It belongs to no feature. Feature specs and mockups leave it out, and

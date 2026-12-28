@@ -1,6 +1,9 @@
 //! How a group of sets is written on a card.
 
-use crate::shared::data_model::{RepTarget, SetGroup};
+use crate::shared::{
+    data_model::{RepTarget, SetGroup},
+    weight::kg,
+};
 
 /// Keeps what belongs together on one line.
 const NBSP: char = '\u{a0}';
@@ -39,16 +42,6 @@ pub fn describe_aloud(group: &SetGroup) -> String {
         text += &format!(", Reps in reserve {rir}");
     }
     text
-}
-
-/// Without trailing zeros: 22500 grams is "22.5".
-pub(super) fn kg(grams: u32) -> String {
-    let (whole, rest) = (grams / 1000, grams % 1000);
-    if rest == 0 {
-        return whole.to_string();
-    }
-    let text = format!("{whole}.{rest:03}");
-    text.trim_end_matches('0').to_string()
 }
 
 #[cfg(test)]
@@ -101,20 +94,6 @@ mod tests {
         for (group, text, aloud) in cases {
             assert_eq!(describe(&group).replace(NBSP, " "), text);
             assert_eq!(describe_aloud(&group), aloud);
-        }
-    }
-
-    #[test]
-    fn writes_weights_without_trailing_zeros() {
-        let cases = [
-            (0, "0"),
-            (100_000, "100"),
-            (22_500, "22.5"),
-            (1_050, "1.05"),
-            (999_990, "999.99"),
-        ];
-        for (grams, text) in cases {
-            assert_eq!(kg(grams), text);
         }
     }
 }

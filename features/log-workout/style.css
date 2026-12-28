@@ -1,0 +1,648 @@
+/* Text sizes use --pt, see shared/style.css. */
+.log-workout {
+    /* Amber is for going forward. --go is for areas, --amber for lines. */
+    --go: #fba94c;
+    --amber: #c86f00;
+    --on-go: #1a1a18;
+    --button: #1a1a18;
+    --on-button: #ffffff;
+    --on-success: #ffffff;
+    --delete: #b91c1c;
+    --current: #f5f5f3;
+    --rir-high: #ecece9;
+    --rir-5: #ffebd0;
+    --rir-4: #ffd59e;
+    --rir-3: #ffb866;
+    --rir-2: #fb9438;
+    --on-low-rir: #1a1a18;
+
+    /* Keeps the tab bar above what pops up. */
+    isolation: isolate;
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+    font-size: calc(17 * var(--pt));
+    line-height: 1.3;
+}
+
+@media (prefers-color-scheme: dark) {
+    .log-workout {
+        --amber: #fba94c;
+        --button: #f2f2ef;
+        --on-button: #1a1a18;
+        --on-success: #1a1a18;
+        --delete: #dc2626;
+        --current: #30302d;
+        --rir-high: #30302d;
+        --rir-5: #33271a;
+        --rir-4: #573a1a;
+        --rir-3: #8a5518;
+        --rir-2: #c9731c;
+        --on-low-rir: #ffffff;
+    }
+}
+
+/* iOS only reports taps on what looks tappable. Taps anywhere close what popped
+   up. */
+@supports (-webkit-touch-callout: none) {
+    body:has(.log-workout.popup) {
+        cursor: pointer;
+    }
+}
+
+/* It would swallow the tap that closes what popped up. */
+.log-workout.popup button:disabled {
+    pointer-events: none;
+}
+
+/* Keeps the workout in place under a question. */
+body:has(.log-workout [aria-modal="true"]) {
+    overflow: hidden;
+}
+
+.log-workout main {
+    box-sizing: border-box;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: calc(env(safe-area-inset-top) + 16px) 16px
+        calc(env(safe-area-inset-bottom) + 16px);
+}
+
+.log-workout h1,
+.log-workout h2,
+.log-workout p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.log-workout h2 {
+    font: inherit;
+}
+
+.log-workout h1 {
+    margin-bottom: 12px;
+    font-size: calc(28 * var(--pt));
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.log-workout ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.log-workout button {
+    box-sizing: border-box;
+    min-width: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.log-workout button:active {
+    filter: brightness(0.85);
+}
+
+.log-workout :focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: -2px;
+}
+
+/* Only focused to tell screen readers what opened. Around an input, its box
+   shows the focus. */
+.log-workout [tabindex="-1"],
+.log-workout .input input {
+    outline: none;
+}
+
+.log-workout svg {
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.log-workout .detail {
+    color: var(--text-secondary);
+    font-size: calc(15 * var(--pt));
+}
+
+.log-workout .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.log-workout .card {
+    position: relative;
+    box-sizing: border-box;
+    border: 1px solid var(--divider);
+    border-radius: 14px;
+    background: var(--field);
+}
+
+/* Choosing a workout */
+
+.log-workout .notes {
+    margin: -2px 0 12px;
+    color: var(--text-secondary);
+}
+
+.log-workout .notes:empty {
+    display: none;
+}
+
+.log-workout .notes:has(+ .create) {
+    margin: 4px 0 18px;
+}
+
+.log-workout .workouts {
+    margin-top: 14px;
+}
+
+.log-workout .workouts li {
+    margin-bottom: 12px;
+}
+
+.log-workout button.start {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 11px 14px 14px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.log-workout .name {
+    font-weight: 600;
+}
+
+/* Buttons that do not belong to an exercise */
+
+.log-workout .secondary,
+.log-workout .go,
+.log-workout .discard,
+.log-workout .dialog button {
+    display: block;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 15px;
+    font-weight: 600;
+}
+
+.log-workout .secondary {
+    border: 1.5px solid var(--button);
+    background: var(--field);
+}
+
+.log-workout .secondary:disabled {
+    border-color: var(--disabled);
+    background: var(--disabled);
+    color: var(--text-secondary);
+    filter: none;
+}
+
+.log-workout .go {
+    background: var(--go);
+    color: var(--on-go);
+}
+
+.log-workout .finish {
+    margin-top: 16px;
+}
+
+.log-workout .discard {
+    min-height: 44px;
+    margin-top: 10px;
+    color: var(--error);
+}
+
+.log-workout main > * > .error-message,
+.log-workout .workouts .error-message {
+    padding: 6px 0 2px;
+}
+
+/* An exercise */
+
+.log-workout .exercises > li {
+    margin-bottom: 11px;
+}
+
+.log-workout .header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 47px;
+    padding: 8px 18px 8px 11px;
+    border-radius: 13px;
+    text-align: left;
+}
+
+.log-workout .header[aria-expanded="false"] {
+    padding-block: 9px 10px;
+}
+
+.log-workout .chevron {
+    width: 16px;
+    height: 16px;
+    margin-right: -5px;
+    stroke: var(--text-secondary);
+    stroke-width: 2.5;
+}
+
+.log-workout .header .text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* The number of sets wraps below a long name. */
+.log-workout .header[aria-expanded="true"] .text {
+    flex-flow: row wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: 12px;
+    margin-right: -4px;
+}
+
+.log-workout .count {
+    color: var(--text-secondary);
+    font-size: calc(15 * var(--pt));
+}
+
+.log-workout .check {
+    width: 28px;
+    height: 28px;
+    stroke: var(--on-success);
+    stroke-width: 2.6;
+}
+
+.log-workout .check circle {
+    fill: var(--success);
+    stroke: none;
+}
+
+.log-workout .add {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    margin-top: 4px;
+    padding: 6px 13px 5px 10px;
+    border-radius: 0 0 13px 13px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    text-align: left;
+}
+
+.log-workout .add::before {
+    content: "";
+    position: absolute;
+    inset: 0 13px auto;
+    height: 1px;
+    background: var(--divider);
+}
+
+.log-workout .add svg {
+    width: 16px;
+    height: 16px;
+    margin-right: -3px;
+    stroke-width: 2;
+}
+
+.log-workout .card .error-message {
+    padding: 4px 13px 10px;
+}
+
+/* Swiping to delete */
+
+.log-workout .swipe {
+    display: flex;
+    overflow-x: auto;
+    border-radius: 13px;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.log-workout li .swipe {
+    border-radius: 0;
+}
+
+.log-workout .swipe::-webkit-scrollbar {
+    display: none;
+}
+
+.log-workout .swiped {
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+}
+
+/* The border is only space around it, so the whole height of the row can be
+   tapped. */
+.log-workout .delete {
+    flex: none;
+    min-height: 0;
+    padding: 0 18px;
+    border: solid transparent;
+    border-width: 6px 5px 6px 6px;
+    border-radius: 14px;
+    background: var(--delete) padding-box;
+    color: #ffffff;
+    font-weight: 700;
+    scroll-snap-align: end;
+}
+
+.log-workout .removed {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 52px;
+    padding: 4px 13px;
+    overflow-wrap: anywhere;
+}
+
+.log-workout .removed-exercise {
+    background: var(--background);
+}
+
+.log-workout .removed-exercise .removed {
+    min-height: 50px;
+}
+
+.log-workout .removed button {
+    flex: none;
+    font-weight: 600;
+    text-align: right;
+}
+
+/* A set */
+
+.log-workout .set {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding-left: 13px;
+    color: var(--text-secondary);
+}
+
+.log-workout .set.current {
+    background: var(--current);
+    color: var(--text);
+}
+
+/* In ch, because on Android --pt only scales text. */
+.log-workout .number {
+    flex: none;
+    box-sizing: border-box;
+    align-self: flex-start;
+    min-width: calc(1ch + 15px);
+    padding-right: 4px;
+    line-height: 52px;
+    font-size: calc(15 * var(--pt));
+}
+
+.log-workout .current .number {
+    font-weight: 700;
+}
+
+/* The values wrap when large text leaves too little room. */
+.log-workout .values {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    min-width: 0;
+    padding: 4px 0;
+}
+
+.log-workout .value {
+    display: flex;
+    box-sizing: border-box;
+    align-items: baseline;
+    justify-content: center;
+    gap: 3px;
+    min-height: 44px;
+    padding: 10px 3px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    white-space: nowrap;
+}
+
+.log-workout .value.reps { flex: 91 1 7.8ch; }
+.log-workout .value.weight { flex: 76 1 6.5ch; }
+.log-workout .value.rir { flex: 69 1 5.8ch; }
+
+.log-workout .current .value {
+    border-color: var(--border);
+    background: var(--field);
+}
+
+.log-workout .current .value:focus-within,
+.log-workout .current .value.open {
+    border-color: var(--amber);
+    box-shadow: inset 0 0 0 1px var(--amber);
+    outline: none;
+}
+
+.log-workout .current .value.invalid {
+    border-color: var(--error);
+    box-shadow: inset 0 0 0 1px var(--error);
+}
+
+.log-workout .unit {
+    color: var(--text-secondary);
+    font-size: calc(13 * var(--pt));
+}
+
+.log-workout .muted,
+.log-workout .muted input {
+    color: var(--text-secondary);
+}
+
+.log-workout .input {
+    display: grid;
+}
+
+.log-workout .input::after {
+    content: attr(data-text);
+    grid-area: 1 / 1;
+    /* Room for the cursor. */
+    padding: 0 1px;
+    visibility: hidden;
+    white-space: pre;
+}
+
+.log-workout input {
+    grid-area: 1 / 1;
+    width: 0;
+    min-width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+    caret-color: var(--amber);
+    font: inherit;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.log-workout input::placeholder {
+    color: var(--text-secondary);
+    opacity: 1;
+}
+
+.log-workout .done {
+    display: grid;
+    flex: none;
+    align-self: flex-start;
+    place-items: center;
+    width: 64px;
+    height: 52px;
+}
+
+.log-workout .circle {
+    box-sizing: border-box;
+    width: 28px;
+    height: 28px;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+}
+
+.log-workout .set:not(.current) .circle {
+    background: var(--field);
+}
+
+.log-workout .current .ready .circle {
+    border: 3px solid var(--amber);
+}
+
+/* Choosing reps in reserve */
+
+.log-workout .rir-anchor {
+    position: relative;
+}
+
+.log-workout .rir-choices {
+    position: absolute;
+    inset: 4px -1px auto;
+    z-index: 1;
+    padding: 5px 9px 18px;
+    border: 1px solid var(--divider);
+    border-radius: 14px;
+    background: var(--field);
+    box-shadow: 0 4px 20px rgb(0 0 0 / 20%);
+    scroll-margin: 8px;
+}
+
+.log-workout .question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 5px;
+    font-size: calc(15 * var(--pt));
+    font-weight: 600;
+}
+
+.log-workout .question button {
+    flex: none;
+    padding: 0 5px;
+}
+
+.log-workout .choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+    justify-items: center;
+    gap: 8px 0;
+    margin-top: 8px;
+}
+
+.log-workout .choice {
+    height: 44px;
+    border-radius: 22px;
+    background: var(--rir-high);
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.log-workout .choice[aria-pressed="true"] {
+    outline: 3px solid var(--button);
+    outline-offset: 1px;
+}
+
+.log-workout .low {
+    grid-column: span 2;
+    width: 100%;
+}
+
+.log-workout .rir-5,
+.log-workout .low { background: var(--rir-5); color: var(--on-low-rir); }
+.log-workout .rir-4 { background: var(--rir-4); color: var(--on-low-rir); }
+.log-workout .rir-3 { background: var(--rir-3); color: var(--on-low-rir); }
+.log-workout .rir-2 { background: var(--rir-2); color: #1a1a18; }
+.log-workout .rir-1 { background: #ee6a16; color: #1a1a18; }
+.log-workout .rir-0 { background: #cf3f08; color: #ffffff; }
+
+/* Asking before something that cannot be undone */
+
+.log-workout .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    padding: 16px;
+    background: rgb(0 0 0 / 50%);
+    overflow-y: auto;
+}
+
+.log-workout .dialog {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 320px;
+    margin: auto;
+    padding: 20px 20px 8px;
+    border-radius: 16px;
+    background: var(--field);
+}
+
+.log-workout .dialog h2 {
+    font-size: calc(20 * var(--pt));
+    font-weight: 700;
+}
+
+.log-workout .dialog p {
+    margin: 6px 0 20px;
+    color: var(--text-secondary);
+    font-size: calc(15 * var(--pt));
+}
+
+.log-workout .dialog .keep {
+    background: var(--button);
+    color: var(--on-button);
+}
+
+.log-workout .dialog .go-on {
+    margin-top: 8px;
+}
+
+.log-workout .dialog .destructive {
+    color: var(--error);
+}
