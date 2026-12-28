@@ -23,6 +23,7 @@ body {
     --divider: #dededa;
     --accent: #c2410c;
     --on-accent: #ffffff;
+    --amber-line: #c86f00;
     --disabled: #e2e2de;
     --success: #166534;
     --error: #b91c1c;
@@ -44,12 +45,46 @@ body {
         --divider: #343431;
         --accent: #fb923c;
         --on-accent: #1a1a18;
+        --amber-line: #fba94c;
         --disabled: #30302d;
         --success: #86efac;
         --error: #fca5a5;
         --tint: #3a271a;
         --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' fill='none' stroke='%23a8a8a2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 2l6 6 6-6'/%3E%3C/svg%3E");
     }
+}
+
+button,
+select {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Holding a button would select its text, which ends the press. */
+button {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Text fields don't fade: their line already shows that they are in use. */
+button:active:not(:disabled),
+select:active {
+    opacity: 0.6;
+}
+
+/* Parts with no room around them need the line inside, with a negative offset. */
+:focus-visible {
+    outline: 2px solid var(--amber-line);
+    outline-offset: 2px;
+}
+
+/* Room for that line when the focus scrolls. */
+:focus-visible:not(input) {
+    scroll-margin: 4px;
+}
+
+/* Only focused to tell screen readers what opened. */
+[tabindex="-1"] {
+    outline: none;
 }
 
 .message {

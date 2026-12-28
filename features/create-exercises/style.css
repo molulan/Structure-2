@@ -61,11 +61,6 @@
     opacity: 1;
 }
 
-.create-exercise :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 1px;
-}
-
 .create-exercise button {
     margin-top: 8px;
     border: 0;
@@ -74,14 +69,9 @@
     font-weight: 600;
 }
 
-.create-exercise button:active {
-    filter: brightness(0.85);
-}
-
 .create-exercise button:disabled {
     background: var(--disabled);
     color: var(--text-secondary);
-    filter: none;
 }
 
 .create-exercise .status {
