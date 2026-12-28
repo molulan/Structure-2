@@ -21,6 +21,8 @@ pub struct Typed {
     pub reps: String,
     /// `None` if not typed. Stays empty if the user emptied it.
     weight: Option<String>,
+    /// `None` if not chosen. `Some(None)` is the choice for no value.
+    pub rir: Option<Option<u8>>,
     /// Whether the weight was left with an error that is not fixed yet.
     shows_weight_error: bool,
 }
@@ -43,8 +45,10 @@ pub struct Values {
     pub target: Option<RepTarget>,
     pub reps: String,
     pub weight: String,
+    pub rir: Option<u8>,
     /// Whether the app filled in the weight, and the user did not type it.
     pub weight_is_filled_in: bool,
+    pub rir_is_filled_in: bool,
     pub shows_weight_error: bool,
 }
 
@@ -69,7 +73,9 @@ pub fn values(
             target: reps_target,
             reps: typed.reps.clone(),
             weight: weight.unwrap_or_else(|| weight_text(planned_weight)),
+            rir: typed.rir.unwrap_or(target.and_then(|target| target.rir)),
             weight_is_filled_in: typed.weight.is_none(),
+            rir_is_filled_in: typed.rir.is_none(),
             shows_weight_error: typed.shows_weight_error,
         });
     }
@@ -89,24 +95,36 @@ mod tests {
     };
 
     #[test]
-    fn only_weight_is_filled_in() {
+    fn only_weight_and_rir_are_filled_in() {
         let sets = vec![
             group(1, RepTarget::Exact(10), Some(22_500), Some(2)),
             group(1, RepTarget::Amrap, None, None),
         ];
         let test = Test::start(vec![sets]);
         let (first, second) = (test.set(0, 0), test.set(0, 1));
-        assert_eq!((first.reps, first.weight), ("".into(), "22.5".into()));
-        assert_eq!((second.reps, second.weight), ("".into(), "".into()));
+        assert_eq!(
+            (first.reps, first.weight, first.rir),
+            ("".into(), "22.5".into(), Some(2))
+        );
+        assert_eq!(
+            (second.reps, second.weight, second.rir),
+            ("".into(), "".into(), None)
+        );
     }
 
     #[test]
     fn values_are_filled_in_until_they_are_typed() {
         let mut test = Test::start(vec![exact(3)]);
-        assert!(test.set(0, 0).weight_is_filled_in);
-        // Also with the same value.
+        let filled_in = |test: &Test, set| {
+            let set = test.set(0, set);
+            (set.weight_is_filled_in, set.rir_is_filled_in)
+        };
+        assert_eq!(filled_in(&test, 0), (true, true));
+        // Also with the same values.
         test.type_text(0, 0, Field::Weight, "100");
-        assert!(!test.set(0, 0).weight_is_filled_in);
+        assert_eq!(filled_in(&test, 0), (false, true));
+        test.log.set_rir(test.id(0, 0), Some(2));
+        assert_eq!(filled_in(&test, 0), (false, false));
     }
 
     #[test]
@@ -119,6 +137,6 @@ mod tests {
         test.log.delete_set(test.id(0, 0));
         let set = test.set(0, 0);
         assert_eq!((set.number, set.target), (1, Some(RANGE)));
-        assert_eq!(set.weight, "80");
+        assert_eq!((set.weight.as_str(), set.rir), ("80", Some(3)));
     }
 }

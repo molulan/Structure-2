@@ -14,9 +14,9 @@ use std::{
 
 use uuid::Uuid;
 
-use self::typed::Typed;
+use self::typed::{Typed, Values, values};
 pub use self::{
-    text::{NumberText, exercise_name},
+    text::{EMPTY, NumberText, exercise_name},
     view::{ExerciseRow, ExerciseView, SetRow, SetView, WorkoutView},
 };
 use crate::shared::{
@@ -42,6 +42,38 @@ pub trait LoggedWorkoutStorage {
 pub enum Field {
     Reps,
     Weight,
+}
+
+/// Which choices for reps in reserve show.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum RirChoices {
+    From0To5,
+    From6To10,
+}
+
+impl RirChoices {
+    /// The choices, in the order to show them. "None" can always be chosen.
+    pub fn values(self) -> &'static [u8] {
+        match self {
+            Self::From0To5 => &[5, 4, 3, 2, 1, 0],
+            Self::From6To10 => &[10, 9, 8, 7, 6],
+        }
+    }
+
+    /// The choices to switch to.
+    pub fn other(self) -> Self {
+        match self {
+            Self::From0To5 => Self::From6To10,
+            Self::From6To10 => Self::From0To5,
+        }
+    }
+
+    fn with(rir: Option<u8>) -> Self {
+        match rir {
+            Some(rir) if Self::From6To10.values().contains(&rir) => Self::From6To10,
+            _ => Self::From0To5,
+        }
+    }
 }
 
 /// What could not be stored, to show it there.
@@ -78,6 +110,7 @@ struct Session {
     /// Open exercises.
     unfolded: HashSet<Uuid>,
     current: Option<Uuid>,
+    rir_choices: Option<RirChoices>,
     removed: Option<Removed>,
 }
 
@@ -122,6 +155,11 @@ impl WorkoutLog {
         self.session.current
     }
 
+    /// The choices that are open for the current set.
+    pub fn rir_choices(&self) -> Option<RirChoices> {
+        self.session.rir_choices
+    }
+
     /// Does nothing while a workout is open. `exercise_name` finds a name by
     /// `Exercise.id`.
     pub fn start(&mut self, workout: &Workout, exercise_name: impl Fn(Uuid) -> Option<String>) {
@@ -161,6 +199,33 @@ impl WorkoutLog {
     /// Makes the set current, to change it.
     pub fn select(&mut self, set: Uuid) {
         self.make_current(Some(set));
+    }
+
+    /// Opens the choices where the current value is.
+    pub fn choose_rir(&mut self, set: Uuid) {
+        self.make_current(Some(set));
+        let rir = self
+            .values_of(set)
+            .map(|values| RirChoices::with(values.rir));
+        self.session.rir_choices = rir;
+    }
+
+    pub fn show_rir_choices(&mut self, choices: RirChoices) {
+        self.session.rir_choices = Some(choices);
+    }
+
+    pub fn close_rir_choices(&mut self) {
+        self.session.rir_choices = None;
+    }
+
+    /// Does nothing if `rir` is not one of the choices.
+    pub fn set_rir(&mut self, set: Uuid, rir: Option<u8>) {
+        let choices = [RirChoices::From0To5, RirChoices::From6To10];
+        if rir.is_some_and(|rir| !choices.iter().any(|c| c.values().contains(&rir))) {
+            return;
+        }
+        self.close_rir_choices();
+        self.change(set, |typed| typed.rir = Some(rir));
     }
 
     /// Keeps the old text if `text` does not fit in the field.
@@ -301,6 +366,7 @@ impl WorkoutLog {
             Some(workout.exercises[exercise].planned_id)
         });
         self.session.unfolded.extend(exercise);
+        self.close_rir_choices();
         if let Some(previous) = std::mem::replace(&mut self.session.current, set)
             && set != Some(previous)
         {
@@ -330,6 +396,16 @@ impl WorkoutLog {
     fn current_after_opening(&self) -> Option<Uuid> {
         let workout = self.saved.open.as_ref()?;
         next_not_logged(workout, 0)
+    }
+
+    fn values_of(&self, set: Uuid) -> Option<Values> {
+        let workout = self.saved.open.as_ref()?;
+        let (exercise, index) = find_set(workout, set)?;
+        let exercise = &workout.exercises[exercise];
+        let plan = workout.planned(exercise);
+        values(exercise, plan, &self.session.typed)
+            .into_iter()
+            .nth(index)
     }
 }
 
@@ -495,6 +571,54 @@ mod tests {
         assert_eq!(test.open(), [true, false]);
     }
 
+    #[test]
+    fn rir_choices_open_where_the_value_is_and_close_by_choosing() {
+        let mut test = Test::start(vec![exact(2)]);
+        let id = test.id(0, 1);
+        for (rir, choices) in [
+            (Some(6), RirChoices::From6To10),
+            (Some(5), RirChoices::From0To5),
+            (None, RirChoices::From0To5),
+        ] {
+            test.log.set_rir(id, rir);
+            assert_eq!(test.set(0, 1).rir, rir);
+            test.log.choose_rir(id);
+            assert_eq!(test.current(), Some((0, 1)));
+            assert_eq!(test.log.rir_choices(), Some(choices));
+        }
+        test.log.show_rir_choices(RirChoices::From6To10);
+        assert_eq!(test.log.rir_choices(), Some(RirChoices::From6To10));
+        // Also when nothing changes.
+        test.log.set_rir(id, None);
+        assert_eq!(test.log.rir_choices(), None);
+    }
+
+    #[test]
+    fn only_the_choices_for_rir_can_be_set() {
+        let mut test = Test::start(vec![exact(1)]);
+        let id = test.id(0, 0);
+        for rir in 0..=10 {
+            test.log.set_rir(id, Some(rir));
+            assert_eq!(test.set(0, 0).rir, Some(rir));
+        }
+        test.log.set_rir(id, Some(11));
+        assert_eq!(test.set(0, 0).rir, Some(10));
+    }
+
+    #[test]
+    fn rir_choices_close_when_another_set_becomes_current() {
+        let mut test = Test::start(vec![exact(2)]);
+        for next in [1, 0] {
+            test.log.choose_rir(test.id(0, 1 - next));
+            test.log.select(test.id(0, next));
+            assert_eq!(test.log.rir_choices(), None);
+        }
+        test.log.choose_rir(test.id(0, 0));
+        test.log.close_rir_choices();
+        assert_eq!(test.log.rir_choices(), None);
+        assert_eq!(test.current(), Some((0, 0)));
+    }
+
     // Deleting
 
     #[test]
@@ -613,6 +737,7 @@ mod tests {
             test.log.delete_set(deleted);
             // Typing, folding and choosing do not end it.
             test.type_text(0, 1, Field::Reps, "9");
+            test.log.set_rir(test.id(0, 1), Some(3));
             test.log.select(test.id(0, 2));
             test.log.toggle_fold(test.exercise(0).id);
             test.log.toggle_fold(test.exercise(0).id);

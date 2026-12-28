@@ -53,8 +53,10 @@ pub struct SetView {
     pub reps: String,
     /// As typed, in kg.
     pub weight: String,
+    pub rir: Option<u8>,
     /// Whether the app filled in the weight, and the user did not type it.
     pub weight_is_filled_in: bool,
+    pub rir_is_filled_in: bool,
     pub shows_weight_error: bool,
 }
 
@@ -124,7 +126,9 @@ fn set_view(id: Uuid, number: usize, is_current: bool, values: Values) -> SetVie
         target: values.target,
         reps: values.reps,
         weight: values.weight,
+        rir: values.rir,
         weight_is_filled_in: values.weight_is_filled_in,
+        rir_is_filled_in: values.rir_is_filled_in,
         shows_weight_error: values.shows_weight_error,
     }
 }

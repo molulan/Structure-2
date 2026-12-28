@@ -33,13 +33,16 @@ struct Screen {
 }
 
 impl Screen {
-    /// Whether "Delete" shows.
+    /// Whether "Delete" or the choices for reps in reserve show.
     fn has_popup(self) -> bool {
-        self.swiped.read().is_some()
+        self.swiped.read().is_some() || self.log.read().rir_choices().is_some()
     }
 
-    /// Hides "Delete".
+    /// Hides "Delete" and closes the choices for reps in reserve.
     fn close_popups(mut self) {
+        if self.log.peek().rir_choices().is_some() {
+            self.log.write().close_rir_choices();
+        }
         if self.swiped.peek().is_some() {
             self.swiped.set(None);
         }
@@ -98,7 +101,7 @@ fn use_closing_taps(screen: Screen) {
             const options = { capture: true, signal: window.closingTaps.signal };
             const intercept = event => {
                 if (!document.querySelector('.log-workout.popup')
-                    || event.target.closest('.delete')) return;
+                    || event.target.closest('.delete, .rir-choices')) return;
                 event.preventDefault();
                 event.stopPropagation();
                 if (event.type === 'click') dioxus.send(true);

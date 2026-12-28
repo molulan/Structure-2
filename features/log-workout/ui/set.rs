@@ -2,11 +2,11 @@
 
 use dioxus::prelude::*;
 
-use super::{FailureMessage, NOT_SAVED, Screen, Swipe, field_id};
+use super::{FailureMessage, NOT_SAVED, Screen, Swipe, field_id, scroll_into_view};
 use crate::{
-    log_workout::core::{Failure, Field, NumberText, SetView},
+    log_workout::core::{EMPTY, Failure, Field, NumberText, RirChoices, SetView},
     shared::{
-        ui::{ErrorMessage, TextField},
+        ui::{ErrorMessage, TextField, close_keyboard},
         weight::WEIGHT_ERROR,
     },
 };
@@ -20,6 +20,7 @@ pub fn SetItem(set: SetView) -> Element {
     } = use_context();
     let SetView { id, number, .. } = set;
     let failure = log.read().failure();
+    let choices = log.read().rir_choices().filter(|_| set.is_current);
 
     rsx! {
         Swipe {
@@ -48,8 +49,12 @@ pub fn SetItem(set: SetView) -> Element {
                         typed: set.weight.clone(),
                         text: set.weight_text(),
                     }
+                    Rir { set: set.clone(), is_open: choices.is_some() }
                 }
             }
+        }
+        if let Some(choices) = choices {
+            RirPicker { set: set.clone(), choices }
         }
         div { id: "error-{id}", role: "status",
             if set.shows_weight_error {
@@ -134,6 +139,89 @@ fn Unit(text: &'static str) -> Element {
     rsx! {
         if !text.is_empty() {
             span { class: "unit", "aria-hidden": "true", {text} }
+        }
+    }
+}
+
+#[component]
+fn Rir(set: SetView, is_open: bool) -> Element {
+    let Screen { mut log, .. } = use_context();
+    let id = set.id;
+
+    rsx! {
+        button {
+            r#type: "button",
+            class: if is_open { "value rir open" } else { "value rir" },
+            "aria-label": set.rir_aloud(),
+            "aria-expanded": if is_open { "true" } else { "false" },
+            onclick: move |_| {
+                close_keyboard();
+                log.write().choose_rir(id);
+            },
+            match set.rir {
+                Some(rir) => rsx! {
+                    Unit { text: "RIR" }
+                    span { class: if set.rir_is_filled_in { "muted" }, "{rir}" }
+                },
+                None => rsx! {
+                    span { class: "muted", {EMPTY} }
+                },
+            }
+        }
+    }
+}
+
+#[component]
+fn RirPicker(set: SetView, choices: RirChoices) -> Element {
+    let Screen { mut log, .. } = use_context();
+    let id = set.id;
+    let other = choices.other();
+    let switch = rsx! {
+        button {
+            r#type: "button",
+            class: if other == RirChoices::From6To10 { "choice" } else { "choice low" },
+            "aria-label": other.aloud(),
+            onclick: move |_| log.write().show_rir_choices(other),
+            {other.label()}
+        }
+    };
+
+    rsx! {
+        div { class: "rir-anchor",
+            div {
+                id: "rir-choices",
+                class: "rir-choices",
+                role: "group",
+                "aria-labelledby": "rir-question",
+                onmounted: |_| scroll_into_view("rir-choices"),
+                div { class: "question",
+                    span { id: "rir-question", "How many reps did you have left?" }
+                    button {
+                        r#type: "button",
+                        "aria-pressed": if set.rir.is_none() { "true" } else { "false" },
+                        onclick: move |_| log.write().set_rir(id, None),
+                        "None"
+                    }
+                }
+                div { class: "choices",
+                    if choices == RirChoices::From0To5 {
+                        {switch.clone()}
+                    }
+                    for &rir in choices.values() {
+                        button {
+                            key: "{rir}",
+                            r#type: "button",
+                            class: "choice rir-{rir}",
+                            "aria-pressed": if set.rir == Some(rir) { "true" } else { "false" },
+                            onclick: move |_| log.write().set_rir(id, Some(rir)),
+                            "{rir}"
+                        }
+                    }
+                    if choices == RirChoices::From6To10 {
+                        {switch}
+                    }
+                }
+            }
         }
     }
 }

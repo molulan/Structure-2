@@ -1,7 +1,7 @@
 //! What the values and exercises of a workout are called, on screen and by
 //! screen readers.
 
-use super::{ExerciseView, SetView};
+use super::{ExerciseView, RirChoices, SetView};
 use crate::{
     create_workouts::core::{describe, describe_aloud},
     shared::data_model::RepTarget,
@@ -68,6 +68,30 @@ impl SetView {
             field_aloud: "Weight in kg".into(),
         }
     }
+
+    pub fn rir_aloud(&self) -> String {
+        match self.rir {
+            Some(rir) => format!("Reps in reserve, {rir}"),
+            None => "Reps in reserve, none".into(),
+        }
+    }
+}
+
+impl RirChoices {
+    /// On the button that shows these choices.
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::From0To5 => "5–0",
+            Self::From6To10 => "6+",
+        }
+    }
+
+    pub fn aloud(self) -> &'static str {
+        match self {
+            Self::From0To5 => "5 to 0",
+            Self::From6To10 => "6 to 10",
+        }
+    }
 }
 
 /// A line below the name of a folded exercise.
@@ -116,7 +140,7 @@ mod tests {
         highest: 12,
     };
 
-    fn set(target: Option<RepTarget>, reps: &str, weight: &str) -> SetView {
+    fn set(target: Option<RepTarget>, reps: &str, weight: &str, rir: Option<u8>) -> SetView {
         SetView {
             id: Uuid::new_v4(),
             number: 1,
@@ -124,7 +148,9 @@ mod tests {
             target,
             reps: reps.into(),
             weight: weight.into(),
+            rir,
             weight_is_filled_in: false,
+            rir_is_filled_in: false,
             shows_weight_error: false,
         }
     }
@@ -168,22 +194,25 @@ mod tests {
                 aloud: aloud.into(),
                 field_aloud: field_aloud.into(),
             };
-            assert_eq!(set(target, typed, "").reps_text(), expected);
+            assert_eq!(set(target, typed, "", None).reps_text(), expected);
         }
     }
 
     #[test]
-    fn an_empty_weight_has_no_unit_and_is_none() {
+    fn an_empty_weight_or_rir_has_no_unit_and_is_none() {
         for (weight, unit, aloud) in [
             ("", "", "Weight in kg, none"),
             ("22.5", "kg", "Weight in kg, 22.5"),
             (",", "kg", "Weight in kg, ,"),
         ] {
-            let text = set(None, "", weight).weight_text();
+            let text = set(None, "", weight, None).weight_text();
             assert_eq!((text.unit, text.aloud.as_str()), (unit, aloud));
             assert_eq!(text.placeholder, "–");
             assert_eq!(text.field_aloud, "Weight in kg");
         }
+        let rir_aloud = |rir| set(None, "", "", rir).rir_aloud();
+        assert_eq!(rir_aloud(None), "Reps in reserve, none");
+        assert_eq!(rir_aloud(Some(0)), "Reps in reserve, 0");
     }
 
     #[test]
@@ -222,5 +251,15 @@ mod tests {
             assert_eq!(shown, ["3 × 8–12", "1 × AMRAP"]);
             assert_eq!(lines[0].aloud.as_deref(), Some("3 sets of 8 to 12 reps"));
         }
+    }
+
+    #[test]
+    fn rir_choices_are_shown_from_high_to_low_and_switch_to_the_others() {
+        let (low, high) = (RirChoices::From0To5, RirChoices::From6To10);
+        assert_eq!(low.values(), [5, 4, 3, 2, 1, 0]);
+        assert_eq!(high.values(), [10, 9, 8, 7, 6]);
+        assert_eq!((low.other(), high.other()), (high, low));
+        assert_eq!((low.label(), low.aloud()), ("5–0", "5 to 0"));
+        assert_eq!((high.label(), high.aloud()), ("6+", "6 to 10"));
     }
 }
