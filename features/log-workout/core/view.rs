@@ -35,6 +35,12 @@ pub struct ExerciseView {
     pub sets: Vec<SetRow>,
 }
 
+impl ExerciseView {
+    pub fn is_done(&self) -> bool {
+        self.total > 0 && self.logged == self.total
+    }
+}
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum SetRow {
     Set(SetView),
@@ -48,8 +54,11 @@ pub struct SetView {
     /// Counted from 1.
     pub number: usize,
     pub is_current: bool,
+    pub is_logged: bool,
+    /// Whether confirming would log the set with these values.
+    pub can_log: bool,
     pub target: Option<RepTarget>,
-    /// Empty if not typed.
+    /// Empty if not typed, also when the target would be logged.
     pub reps: String,
     /// As typed, in kg.
     pub weight: String,
@@ -123,6 +132,8 @@ fn set_view(id: Uuid, number: usize, is_current: bool, values: Values) -> SetVie
         id,
         number,
         is_current,
+        is_logged: values.is_logged,
+        can_log: values.to_logged().is_some(),
         target: values.target,
         reps: values.reps,
         weight: values.weight,
@@ -141,8 +152,11 @@ mod tests {
     };
 
     #[test]
-    fn the_plan_shows_until_a_set_is_deleted() {
-        let changes: [fn(&mut Test); 1] = [|test| test.log.delete_set(test.id(0, 1))];
+    fn the_plan_shows_until_a_set_is_logged_or_deleted() {
+        let changes: [fn(&mut Test); 2] = [
+            |test| assert_eq!(test.done(0, 0), None),
+            |test| test.log.delete_set(test.id(0, 1)),
+        ];
         for change in changes {
             let mut test = Test::start(vec![exact(2)]);
             test.type_text(0, 0, Field::Reps, "9");
@@ -150,5 +164,19 @@ mod tests {
             change(&mut test);
             assert_eq!(test.exercise(0).untouched_plan, None);
         }
+    }
+
+    #[test]
+    fn an_exercise_is_done_when_all_its_sets_are_logged() {
+        let mut test = Test::start(vec![exact(2)]);
+        test.done(0, 0);
+        let exercise = test.exercise(0);
+        assert_eq!((exercise.logged, exercise.total), (1, 2));
+        assert!(!exercise.is_done());
+        test.done(0, 1);
+        assert!(test.exercise(0).is_done());
+        test.log.delete_set(test.id(0, 0));
+        test.log.delete_set(test.id(0, 0));
+        assert!(!test.exercise(0).is_done());
     }
 }

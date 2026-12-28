@@ -2,7 +2,9 @@
 
 use dioxus::prelude::*;
 
-use super::{FailureMessage, NOT_SAVED, Screen, Swipe, field_id, scroll_into_view};
+use super::{
+    FailureMessage, NOT_SAVED, Screen, Swipe, exercise::Check, field_id, scroll_into_view,
+};
 use crate::{
     log_workout::core::{EMPTY, Failure, Field, NumberText, RirChoices, SetView},
     shared::{
@@ -16,11 +18,22 @@ pub fn SetItem(set: SetView) -> Element {
     let Screen {
         mut log,
         mut swiped,
+        mut focus,
         ..
     } = use_context();
     let SetView { id, number, .. } = set;
     let failure = log.read().failure();
     let choices = log.read().rir_choices().filter(|_| set.is_current);
+
+    let done = move |_| {
+        let next = log.write().done(id);
+        let Some(field) = next else {
+            close_keyboard();
+            return;
+        };
+        let current = log.peek().current();
+        focus.set(current.map(|current| (current, field)));
+    };
 
     rsx! {
         Swipe {
@@ -50,6 +63,20 @@ pub fn SetItem(set: SetView) -> Element {
                         text: set.weight_text(),
                     }
                     Rir { set: set.clone(), is_open: choices.is_some() }
+                }
+                button {
+                    r#type: "button",
+                    class: if set.can_log { "done ready" } else { "done" },
+                    "aria-label": "Set {number} done",
+                    "aria-pressed": if set.is_logged { "true" } else { "false" },
+                    // Keeps the keyboard open when reps are typed next.
+                    onmousedown: |event| event.prevent_default(),
+                    onclick: done,
+                    if set.is_logged {
+                        Check {}
+                    } else {
+                        span { class: "circle" }
+                    }
                 }
             }
         }

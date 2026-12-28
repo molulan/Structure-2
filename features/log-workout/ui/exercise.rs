@@ -50,6 +50,9 @@ pub fn ExerciseCard(exercise: ExerciseView) -> Element {
                             }
                         }
                     }
+                    if exercise.is_done() && !exercise.is_open {
+                        Check {}
+                    }
                 }
             }
         }
@@ -74,6 +77,17 @@ pub fn ExerciseCard(exercise: ExerciseView) -> Element {
                     }
                 }
             }
+        }
+    }
+}
+
+/// The green mark for what is done.
+#[component]
+pub fn Check() -> Element {
+    rsx! {
+        svg { class: "check", view_box: "0 0 28 28", "aria-hidden": "true",
+            circle { cx: "14", cy: "14", r: "14" }
+            path { d: "M9 14.5l3.5 3.5 7-8" }
         }
     }
 }

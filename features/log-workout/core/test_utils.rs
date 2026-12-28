@@ -6,7 +6,7 @@ use std::{
 };
 
 use super::*;
-use crate::shared::data_model::{RepTarget, SetGroup, WorkoutExercise};
+use crate::shared::data_model::{LoggedSet, RepTarget, SetGroup, WorkoutExercise};
 
 pub const RANGE: RepTarget = RepTarget::Range {
     lowest: 8,
@@ -118,6 +118,10 @@ impl Test {
         self.set(exercise, set).id
     }
 
+    pub fn weights(&self, exercise: usize) -> Vec<String> {
+        self.sets(exercise).into_iter().map(|s| s.weight).collect()
+    }
+
     /// The indexes of the current set.
     pub fn current(&self) -> Option<(usize, usize)> {
         let all = (0..self.count()).flat_map(|exercise| {
@@ -138,8 +142,18 @@ impl Test {
         open.collect()
     }
 
+    pub fn done(&mut self, exercise: usize, set: usize) -> Option<Field> {
+        self.log.done(self.id(exercise, set))
+    }
+
     pub fn type_text(&mut self, exercise: usize, set: usize, field: Field, text: &str) {
         self.log.set_text(self.id(exercise, set), field, text);
+    }
+
+    pub fn type_and_log(&mut self, exercise: usize, set: usize, reps: &str) {
+        self.type_text(exercise, set, Field::Reps, reps);
+        self.done(exercise, set);
+        assert!(self.set(exercise, set).is_logged);
     }
 
     pub fn delete_exercise(&mut self, exercise: usize) {
@@ -150,8 +164,20 @@ impl Test {
         self.storage.saved.borrow().open.clone().unwrap()
     }
 
+    pub fn saved_set(&self, exercise: usize, set: usize) -> Option<LoggedSet> {
+        self.saved_open().exercises[exercise].sets[set].logged
+    }
+
     /// Whether everything that is not typed was stored.
     pub fn is_stored(&self) -> bool {
         *self.storage.saved.borrow() == self.log.saved
     }
+}
+
+pub fn logged(reps: u8, weight_grams: Option<u32>, rir: Option<u8>) -> Option<LoggedSet> {
+    Some(LoggedSet {
+        reps,
+        weight_grams,
+        rir,
+    })
 }

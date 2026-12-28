@@ -1,13 +1,14 @@
 //! Renders the log a workout screen. State and rules are in `core`.
 
 mod exercise;
+mod question;
 mod set;
 mod start;
 
 use dioxus::prelude::*;
 use uuid::Uuid;
 
-use self::{exercise::ExerciseCard, start::StartPage};
+use self::{exercise::ExerciseCard, question::QuestionDialog, start::StartPage};
 use super::core::{ExerciseRow, Failure, Field, WorkoutLog, WorkoutView, exercise_name};
 use crate::shared::{back::use_back, ui::ErrorMessage};
 
@@ -52,12 +53,18 @@ impl Screen {
 /// `on_create_workout` should open the screen to create workouts.
 #[component]
 pub fn LogWorkoutScreen(on_create_workout: EventHandler) -> Element {
-    let log = use_context::<Signal<WorkoutLog>>();
+    let mut log = use_context::<Signal<WorkoutLog>>();
     let swiped = use_signal(|| None);
     let focus = use_signal(|| None);
     let screen = use_context_provider(|| Screen { log, swiped, focus });
 
-    use_back(move || screen.has_popup(), move || screen.close_popups());
+    use_back(
+        move || log.read().question().is_some() || screen.has_popup(),
+        move || {
+            log.write().cancel();
+            screen.close_popups();
+        },
+    );
     use_closing_taps(screen);
     use_effect(move || {
         let swiped = swiped().map(row_id).unwrap_or_default();
@@ -77,7 +84,7 @@ pub fn LogWorkoutScreen(on_create_workout: EventHandler) -> Element {
     rsx! {
         style { {include_str!("style.css")} }
         div { class: if screen.has_popup() { "log-workout popup" } else { "log-workout" },
-            main {
+            main { inert: if state.question().is_some() { "true" },
                 match state.workout() {
                     Some(workout) => rsx! {
                         OpenWorkout { workout }
@@ -86,6 +93,9 @@ pub fn LogWorkoutScreen(on_create_workout: EventHandler) -> Element {
                         StartPage { on_create_workout }
                     },
                 }
+            }
+            if let Some(question) = state.question() {
+                QuestionDialog { question: question.clone() }
             }
         }
     }
@@ -265,7 +275,7 @@ fn scroll_into_view(id: &str) {
     ));
 }
 
-/// Discarding closes the workout, unless it fails.
+/// Discarding closes the workout, unless it asks or fails.
 fn scroll_to_top_when_closed(log: Signal<WorkoutLog>) {
     if log.peek().workout().is_none() {
         scroll_to_top();

@@ -5,8 +5,8 @@ use std::collections::HashMap;
 use uuid::Uuid;
 
 use crate::shared::{
-    data_model::{PlannedExercise, RepTarget, SetGroup, StartedExercise},
-    weight::{has_weight_error, is_digits, kg},
+    data_model::{LoggedSet, PlannedExercise, RepTarget, SetGroup, StartedExercise},
+    weight::{has_weight_error, is_digits, kg, parse_grams},
 };
 
 /// Whether `text` could be typed as reps.
@@ -28,6 +28,15 @@ pub struct Typed {
 }
 
 impl Typed {
+    pub fn from_logged(values: Values) -> Self {
+        Self {
+            reps: values.reps,
+            weight: Some(values.weight),
+            rir: Some(values.rir),
+            shows_weight_error: false,
+        }
+    }
+
     pub fn set_weight(&mut self, text: &str) {
         self.shows_weight_error &= has_weight_error(text);
         self.weight = Some(text.into());
@@ -39,9 +48,10 @@ impl Typed {
     }
 }
 
-/// What a set shows.
+/// What a set shows, and would be logged with.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Values {
+    pub is_logged: bool,
     pub target: Option<RepTarget>,
     pub reps: String,
     pub weight: String,
@@ -52,6 +62,28 @@ pub struct Values {
     pub shows_weight_error: bool,
 }
 
+impl Values {
+    /// `None` while reps must still be typed.
+    pub fn reps_to_log(&self) -> Option<u8> {
+        match self.target {
+            Some(RepTarget::Exact(target)) if self.reps.is_empty() => Some(target),
+            _ => self.reps.parse().ok(),
+        }
+    }
+
+    /// `None` while the set cannot be logged.
+    pub fn to_logged(&self) -> Option<LoggedSet> {
+        if has_weight_error(&self.weight) {
+            return None;
+        }
+        Some(LoggedSet {
+            reps: self.reps_to_log()?,
+            weight_grams: parse_grams(&self.weight),
+            rir: self.rir,
+        })
+    }
+}
+
 /// The values of all sets of an exercise.
 pub fn values(
     exercise: &StartedExercise,
@@ -60,6 +92,8 @@ pub fn values(
 ) -> Vec<Values> {
     let not_typed = Typed::default();
     let mut all: Vec<Values> = Vec::new();
+    // The planned and logged weight of the logged sets so far.
+    let mut logged_weights: Vec<(Option<u32>, Option<u32>)> = Vec::new();
 
     for set in &exercise.sets {
         let target: Option<&SetGroup> = set
@@ -67,12 +101,35 @@ pub fn values(
             .and_then(|planned_set| plan?.target(planned_set));
         let reps_target = target.map(|target| target.reps);
         let planned_weight = target.and_then(|target| target.weight_grams);
+        if let Some(logged) = set.logged {
+            logged_weights.push((planned_weight, logged.weight_grams));
+            all.push(Values {
+                is_logged: true,
+                target: reps_target,
+                reps: logged.reps.to_string(),
+                weight: weight_text(logged.weight_grams),
+                rir: logged.rir,
+                weight_is_filled_in: false,
+                rir_is_filled_in: false,
+                shows_weight_error: false,
+            });
+            continue;
+        }
+
         let typed = typed.get(&set.id).unwrap_or(&not_typed);
+        let filled_in_weight = || {
+            logged_weights
+                .iter()
+                .rev()
+                .find(|(planned, _)| *planned == planned_weight)
+                .map_or(planned_weight, |&(_, logged)| logged)
+        };
         let weight = typed.weight.clone();
         all.push(Values {
+            is_logged: false,
             target: reps_target,
             reps: typed.reps.clone(),
-            weight: weight.unwrap_or_else(|| weight_text(planned_weight)),
+            weight: weight.unwrap_or_else(|| weight_text(filled_in_weight())),
             rir: typed.rir.unwrap_or(target.and_then(|target| target.rir)),
             weight_is_filled_in: typed.weight.is_none(),
             rir_is_filled_in: typed.rir.is_none(),
@@ -91,7 +148,7 @@ mod tests {
     use super::*;
     use crate::log_workout::core::{
         Field,
-        test_utils::{RANGE, Test, exact, group},
+        test_utils::{RANGE, Test, exact, group, logged},
     };
 
     #[test]
@@ -113,7 +170,66 @@ mod tests {
     }
 
     #[test]
-    fn values_are_filled_in_until_they_are_typed() {
+    fn weight_follows_the_nearest_logged_set_above_with_the_same_planned_weight() {
+        let sets = vec![
+            group(3, RepTarget::Exact(5), Some(100_000), None),
+            group(1, RepTarget::Exact(8), Some(80_000), None),
+            group(1, RepTarget::Exact(5), Some(100_000), None),
+        ];
+        let mut test = Test::start(vec![sets, exact(1)]);
+        test.type_text(0, 0, Field::Weight, "95");
+        assert_eq!(test.weights(0), ["95", "100", "100", "80", "100"]);
+        test.done(0, 0);
+        assert_eq!(test.weights(0), ["95", "95", "95", "80", "95"]);
+
+        test.type_text(0, 2, Field::Weight, "90");
+        test.done(0, 2);
+        // Set 2 is above it, and keeps the weight of set 1.
+        assert_eq!(test.weights(0), ["95", "95", "90", "80", "90"]);
+        // Another exercise has its own weights.
+        assert_eq!(test.weights(1), ["100"]);
+    }
+
+    #[test]
+    fn no_planned_weight_counts_as_the_same_planned_weight() {
+        let sets = vec![
+            group(2, RepTarget::Exact(5), None, None),
+            group(1, RepTarget::Exact(5), Some(80_000), None),
+        ];
+        let mut test = Test::start(vec![sets]);
+        test.type_text(0, 0, Field::Weight, "7,5");
+        test.done(0, 0);
+        assert_eq!(test.weights(0), ["7.5", "7.5", "80"]);
+    }
+
+    #[test]
+    fn logging_without_a_weight_empties_the_next_ones() {
+        let mut test = Test::start(vec![exact(3)]);
+        test.type_text(0, 0, Field::Weight, "");
+        test.done(0, 0);
+        assert_eq!(test.saved_set(0, 0), logged(10, None, Some(2)));
+        assert_eq!(test.weights(0), ["", "", ""]);
+    }
+
+    #[test]
+    fn a_typed_or_emptied_weight_is_not_replaced() {
+        let mut test = Test::start(vec![exact(3)]);
+        test.type_text(0, 1, Field::Weight, "");
+        test.type_text(0, 2, Field::Weight, "70");
+        test.type_text(0, 0, Field::Weight, "95");
+        test.done(0, 0);
+        assert_eq!(test.weights(0), ["95", "", "70"]);
+
+        // Also when it was typed again with the same value.
+        let mut test = Test::start(vec![exact(3)]);
+        test.type_text(0, 1, Field::Weight, "100");
+        test.type_text(0, 0, Field::Weight, "95");
+        test.done(0, 0);
+        assert_eq!(test.weights(0), ["95", "100", "95"]);
+    }
+
+    #[test]
+    fn values_are_filled_in_until_they_are_typed_or_logged() {
         let mut test = Test::start(vec![exact(3)]);
         let filled_in = |test: &Test, set| {
             let set = test.set(0, set);
@@ -125,6 +241,20 @@ mod tests {
         assert_eq!(filled_in(&test, 0), (false, true));
         test.log.set_rir(test.id(0, 0), Some(2));
         assert_eq!(filled_in(&test, 0), (false, false));
+
+        // Logged as filled in, and then changed.
+        test.done(0, 1);
+        assert_eq!(filled_in(&test, 1), (false, false));
+        test.done(0, 1);
+        assert_eq!(filled_in(&test, 1), (false, false));
+
+        // Taken over from the set above.
+        test.type_text(0, 0, Field::Weight, "95");
+        test.done(0, 0);
+        assert_eq!(test.set(0, 2).weight, "95");
+        assert_eq!(filled_in(&test, 2), (true, true));
+        test.reopen();
+        assert_eq!(filled_in(&test, 1), (true, true));
     }
 
     #[test]

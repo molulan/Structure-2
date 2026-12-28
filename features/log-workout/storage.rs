@@ -51,7 +51,8 @@ mod tests {
                                 "logged": {"reps": 12, "weight_grams": 22500, "rir": 1}
                             }
                         ]
-                    }]
+                    }],
+                    "last_logged": "6fa459ea-ee8a-4ca4-894e-db77e160355e"
                 }
             }"#,
         );
@@ -70,6 +71,7 @@ mod tests {
             rir: Some(1),
         };
         assert_eq!(sets[1].logged, Some(logged));
+        assert_eq!(open.last_logged, Some(sets[1].id));
 
         storage.save(&workouts).unwrap();
         assert_eq!(storage.load().unwrap(), workouts);

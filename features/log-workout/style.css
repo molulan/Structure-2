@@ -3,6 +3,8 @@
     /* Amber is for going forward. */
     --amber: #c86f00;
     --button: #1a1a18;
+    --on-button: #ffffff;
+    --on-success: #ffffff;
     --delete: #b91c1c;
     --current: #f5f5f3;
     --rir-high: #ecece9;
@@ -24,6 +26,8 @@
     .log-workout {
         --amber: #fba94c;
         --button: #f2f2ef;
+        --on-button: #1a1a18;
+        --on-success: #1a1a18;
         --delete: #dc2626;
         --current: #30302d;
         --rir-high: #30302d;
@@ -41,6 +45,11 @@
     body:has(.log-workout.popup) {
         cursor: pointer;
     }
+}
+
+/* Keeps the workout in place under a question. */
+body:has(.log-workout [aria-modal="true"]) {
+    overflow: hidden;
 }
 
 .log-workout main {
@@ -98,7 +107,9 @@
     outline-offset: -2px;
 }
 
-/* The box around an input shows its focus. */
+/* Only focused to tell screen readers what opened. Around an input, its box
+   shows the focus. */
+.log-workout [tabindex="-1"],
 .log-workout .input input {
     outline: none;
 }
@@ -172,7 +183,8 @@
 /* Buttons that do not belong to an exercise */
 
 .log-workout .secondary,
-.log-workout .discard {
+.log-workout .discard,
+.log-workout .dialog button {
     display: block;
     width: 100%;
     min-height: 52px;
@@ -245,6 +257,18 @@
 .log-workout .count {
     color: var(--text-secondary);
     font-size: calc(15 * var(--pt));
+}
+
+.log-workout .check {
+    width: 28px;
+    height: 28px;
+    stroke: var(--on-success);
+    stroke-width: 2.6;
+}
+
+.log-workout .check circle {
+    fill: var(--success);
+    stroke: none;
 }
 
 .log-workout .card .error-message {
@@ -433,6 +457,31 @@
     opacity: 1;
 }
 
+.log-workout .done {
+    display: grid;
+    flex: none;
+    align-self: flex-start;
+    place-items: center;
+    width: 64px;
+    height: 52px;
+}
+
+.log-workout .circle {
+    box-sizing: border-box;
+    width: 28px;
+    height: 28px;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+}
+
+.log-workout .set:not(.current) .circle {
+    background: var(--field);
+}
+
+.log-workout .current .ready .circle {
+    border: 3px solid var(--amber);
+}
+
 /* Choosing reps in reserve */
 
 .log-workout .rir-anchor {
@@ -498,3 +547,49 @@
 .log-workout .rir-2 { background: var(--rir-2); color: #1a1a18; }
 .log-workout .rir-1 { background: #ee6a16; color: #1a1a18; }
 .log-workout .rir-0 { background: #cf3f08; color: #ffffff; }
+
+/* Asking before something that cannot be undone */
+
+.log-workout .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    padding: 16px;
+    background: rgb(0 0 0 / 50%);
+    overflow-y: auto;
+}
+
+.log-workout .dialog {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 320px;
+    margin: auto;
+    padding: 20px 20px 8px;
+    border-radius: 16px;
+    background: var(--field);
+}
+
+.log-workout .dialog h2 {
+    font-size: calc(20 * var(--pt));
+    font-weight: 700;
+}
+
+.log-workout .dialog p {
+    margin: 6px 0 20px;
+    color: var(--text-secondary);
+    font-size: calc(15 * var(--pt));
+}
+
+.log-workout .dialog .keep {
+    background: var(--button);
+    color: var(--on-button);
+}
+
+.log-workout .dialog .go-on {
+    margin-top: 8px;
+}
+
+.log-workout .dialog .destructive {
+    color: var(--error);
+}

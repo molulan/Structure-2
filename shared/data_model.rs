@@ -131,6 +131,9 @@ pub struct StartedWorkout {
     /// sets are deleted.
     pub plan: Vec<PlannedExercise>,
     pub exercises: Vec<StartedExercise>,
+    /// The `StartedSet.id`, also when that set is deleted or not logged
+    /// anymore.
+    pub last_logged: Option<Uuid>,
 }
 
 impl StartedWorkout {

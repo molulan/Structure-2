@@ -1,7 +1,7 @@
-//! What the values and exercises of a workout are called, on screen and by
-//! screen readers.
+//! What the values, exercises and questions of a workout are called, on screen
+//! and by screen readers.
 
-use super::{ExerciseView, RirChoices, SetView};
+use super::{ExerciseView, Question, RirChoices, SetView};
 use crate::{
     create_workouts::core::{describe, describe_aloud},
     shared::data_model::RepTarget,
@@ -122,9 +122,46 @@ impl ExerciseView {
         }
         let shown = match (self.logged, self.total) {
             (_, 0) => "No sets".into(),
+            (1, 1) => "1 set done".into(),
+            (logged, total) if logged == total => format!("{total} sets done"),
             (logged, total) => format!("{logged} of {total} sets done"),
         };
         vec![SummaryLine { shown, aloud: None }]
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct QuestionText {
+    pub title: String,
+    pub detail: String,
+    /// The button that changes nothing.
+    pub cancel: &'static str,
+    pub confirm: &'static str,
+}
+
+impl Question {
+    pub fn text(&self) -> QuestionText {
+        match self {
+            Self::Discard { logged } => QuestionText {
+                title: "Discard this workout?".into(),
+                detail: format!("{} will be lost.", logged_sets(*logged)),
+                cancel: "Keep workout",
+                confirm: "Discard workout",
+            },
+            Self::DeleteExercise { name, logged, .. } => QuestionText {
+                title: format!("Delete {}?", exercise_name(name.as_deref())),
+                detail: format!("{} will be deleted too.", logged_sets(*logged)),
+                cancel: "Keep exercise",
+                confirm: "Delete exercise",
+            },
+        }
+    }
+}
+
+fn logged_sets(count: usize) -> String {
+    match count {
+        1 => "The set you logged".into(),
+        _ => format!("The {count} sets you logged"),
     }
 }
 
@@ -145,6 +182,8 @@ mod tests {
             id: Uuid::new_v4(),
             number: 1,
             is_current: false,
+            is_logged: false,
+            can_log: false,
             target,
             reps: reps.into(),
             weight: weight.into(),
@@ -220,7 +259,9 @@ mod tests {
         let cases = [
             (0, 0, "No sets", "No sets"),
             (0, 1, "0 of 1", "0 of 1 sets done"),
+            (1, 1, "1 of 1", "1 set done"),
             (1, 3, "1 of 3", "1 of 3 sets done"),
+            (3, 3, "3 of 3", "3 sets done"),
         ];
         for (logged, total, count, summary) in cases {
             let mut exercise = ExerciseView {
@@ -250,6 +291,46 @@ mod tests {
             let shown: Vec<_> = lines.iter().map(|line| line.shown.as_str()).collect();
             assert_eq!(shown, ["3 × 8–12", "1 × AMRAP"]);
             assert_eq!(lines[0].aloud.as_deref(), Some("3 sets of 8 to 12 reps"));
+        }
+    }
+
+    #[test]
+    fn questions_tell_how_many_sets_they_are_about() {
+        let delete = |name: Option<&str>, logged| Question::DeleteExercise {
+            id: Uuid::new_v4(),
+            name: name.map(Into::into),
+            logged,
+        };
+        let cases = [
+            (
+                Question::Discard { logged: 1 },
+                "Discard this workout?",
+                "The set you logged will be lost.",
+                ["Keep workout", "Discard workout"],
+            ),
+            (
+                Question::Discard { logged: 2 },
+                "Discard this workout?",
+                "The 2 sets you logged will be lost.",
+                ["Keep workout", "Discard workout"],
+            ),
+            (
+                delete(Some("Dip"), 1),
+                "Delete Dip?",
+                "The set you logged will be deleted too.",
+                ["Keep exercise", "Delete exercise"],
+            ),
+            (
+                delete(None, 2),
+                "Delete Unknown exercise?",
+                "The 2 sets you logged will be deleted too.",
+                ["Keep exercise", "Delete exercise"],
+            ),
+        ];
+        for (question, title, detail, buttons) in cases {
+            let text = question.text();
+            assert_eq!((text.title.as_str(), text.detail.as_str()), (title, detail));
+            assert_eq!([text.cancel, text.confirm], buttons);
         }
     }
 

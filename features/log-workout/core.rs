@@ -76,12 +76,25 @@ impl RirChoices {
     }
 }
 
+/// Asked before doing something that cannot be undone.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Question {
+    Discard {
+        logged: usize,
+    },
+    DeleteExercise {
+        id: Uuid,
+        name: Option<String>,
+        logged: usize,
+    },
+}
+
 /// What could not be stored, to show it there.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Failure {
     /// Holds the `Workout.id`.
     Start(Uuid),
-    /// Deleting this set.
+    /// Logging, changing or deleting this set.
     Set(Uuid),
     DeleteExercise(Uuid),
     Undo,
@@ -111,6 +124,7 @@ struct Session {
     unfolded: HashSet<Uuid>,
     current: Option<Uuid>,
     rir_choices: Option<RirChoices>,
+    question: Option<Question>,
     removed: Option<Removed>,
 }
 
@@ -150,6 +164,10 @@ impl WorkoutLog {
         self.failure
     }
 
+    pub fn question(&self) -> Option<&Question> {
+        self.session.question.as_ref()
+    }
+
     /// The set that shows fields.
     pub fn current(&self) -> Option<Uuid> {
         self.session.current
@@ -183,6 +201,7 @@ impl WorkoutLog {
             started_at: now(),
             exercises: plan.iter().map(start_exercise).collect(),
             plan,
+            last_logged: None,
         };
         if self.store_open(Some(started), Failure::Start(workout.id)) {
             self.session = Session::default();
@@ -225,16 +244,23 @@ impl WorkoutLog {
             return;
         }
         self.close_rir_choices();
-        self.change(set, |typed| typed.rir = Some(rir));
+        // Choosing the same value counts, but does not change a logged set.
+        if (self.values_of(set)).is_some_and(|values| !values.is_logged || values.rir != rir) {
+            self.change(set, |typed| typed.rir = Some(rir));
+        }
     }
 
     /// Keeps the old text if `text` does not fit in the field.
     pub fn set_text(&mut self, set: Uuid, field: Field, text: &str) {
-        let fits = match field {
-            Field::Reps => typed::accepts_reps(text),
-            Field::Weight => accepts_weight(text),
+        let Some(values) = self.values_of(set) else {
+            return;
         };
-        if !fits {
+        let (old, fits) = match field {
+            Field::Reps => (&values.reps, typed::accepts_reps(text)),
+            Field::Weight => (&values.weight, accepts_weight(text)),
+        };
+        // The same text can be typed over the selected text.
+        if !fits || (values.is_logged && old == text) {
             return;
         }
         self.change(set, |typed| match field {
@@ -249,6 +275,55 @@ impl WorkoutLog {
         if let Some(typed) = self.session.typed.get_mut(&set) {
             typed.show_weight_error();
         }
+    }
+
+    /// Logs the set, or makes a logged set not logged. Returns the field of
+    /// the current set to type in next, if any.
+    pub fn done(&mut self, set: Uuid) -> Option<Field> {
+        let values = self.values_of(set)?;
+        if values.is_logged {
+            if self.undo_logging(set) {
+                self.make_current(Some(set));
+            }
+            return None;
+        }
+        let Some(logged) = values.to_logged() else {
+            self.make_current(Some(set));
+            self.leave_weight(set);
+            let field = match values.reps_to_log() {
+                None => Field::Reps,
+                Some(_) => Field::Weight,
+            };
+            return Some(field);
+        };
+
+        let stored = self.store_change(Failure::Set(set), |workout| {
+            if let Some((exercise, index)) = find_set(workout, set) {
+                workout.exercises[exercise].sets[index].logged = Some(logged);
+                workout.last_logged = Some(set);
+            }
+        });
+        if !stored {
+            return None;
+        }
+        self.session.typed.remove(&set);
+        self.move_on_after_logging(set)
+    }
+
+    fn move_on_after_logging(&mut self, set: Uuid) -> Option<Field> {
+        let workout = self.saved.open.as_ref()?;
+        let (exercise, _) = find_set(workout, set)?;
+        let id = workout.exercises[exercise].planned_id;
+        if is_done(&workout.exercises[exercise]) {
+            self.session.unfolded.remove(&id);
+        }
+        let next = next_not_logged(workout, exercise);
+        let same_exercise = next.is_some_and(|next| {
+            find_set(workout, next).is_some_and(|(next_exercise, _)| next_exercise == exercise)
+        });
+        self.make_current(next);
+        let needs_reps = self.values_of(next?)?.reps_to_log().is_none();
+        (same_exercise && needs_reps).then_some(Field::Reps)
     }
 
     pub fn delete_set(&mut self, set: Uuid) {
@@ -271,7 +346,24 @@ impl WorkoutLog {
         }
     }
 
+    /// Asks first if the exercise has logged sets.
     pub fn delete_exercise(&mut self, id: Uuid) {
+        let Some(workout) = &self.saved.open else {
+            return;
+        };
+        let Some(exercise) = position(workout, id).map(|index| &workout.exercises[index]) else {
+            return;
+        };
+        let logged = count_logged(exercise);
+        if logged == 0 {
+            self.delete_exercise_now(id);
+            return;
+        }
+        let name = workout.planned(exercise).and_then(|p| p.name.clone());
+        self.session.question = Some(Question::DeleteExercise { id, name, logged });
+    }
+
+    fn delete_exercise_now(&mut self, id: Uuid) {
         let Some(index) = self.saved.open.as_ref().and_then(|w| position(w, id)) else {
             return;
         };
@@ -312,16 +404,58 @@ impl WorkoutLog {
         }
     }
 
+    /// Asks first if sets are logged.
     pub fn discard(&mut self) {
+        match self.count_sets() {
+            (0, _) => self.discard_now(),
+            (logged, _) => self.session.question = Some(Question::Discard { logged }),
+        }
+    }
+
+    fn discard_now(&mut self) {
         if self.store_open(None, Failure::Discard) {
             self.session = Session::default();
         }
     }
 
-    /// Changes what is typed.
+    /// Does what the question was about.
+    pub fn confirm(&mut self) {
+        match self.session.question.take() {
+            Some(Question::Discard { .. }) => self.discard_now(),
+            Some(Question::DeleteExercise { id, .. }) => self.delete_exercise_now(id),
+            None => {}
+        }
+    }
+
+    /// Closes the question without doing anything.
+    pub fn cancel(&mut self) {
+        self.session.question = None;
+    }
+
+    /// Changes what is typed. A logged set is no longer logged after that,
+    /// and stays as it was if that cannot be stored.
     fn change(&mut self, set: Uuid, change: impl FnOnce(&mut Typed)) {
         self.failure = None;
-        change(self.session.typed.entry(set).or_default());
+        let is_logged = self.values_of(set).is_some_and(|values| values.is_logged);
+        if !is_logged || self.undo_logging(set) {
+            change(self.session.typed.entry(set).or_default());
+        }
+    }
+
+    /// The values stay as if typed.
+    fn undo_logging(&mut self, set: Uuid) -> bool {
+        let Some(values) = self.values_of(set) else {
+            return false;
+        };
+        let stored = self.store_change(Failure::Set(set), |workout| {
+            if let Some((exercise, index)) = find_set(workout, set) {
+                workout.exercises[exercise].sets[index].logged = None;
+            }
+        });
+        if stored {
+            self.session.typed.insert(set, Typed::from_logged(values));
+        }
+        stored
     }
 
     /// Applies the change only if it could be stored.
@@ -374,9 +508,10 @@ impl WorkoutLog {
         }
     }
 
-    /// Only if there is no current set.
+    /// Only if there is no current set, or if it is logged.
     fn make_current_if_idle(&mut self, set: Uuid) {
-        if self.session.current.is_none() {
+        let current = self.session.current.and_then(|set| self.values_of(set));
+        if current.is_none_or(|values| values.is_logged) {
             self.make_current(Some(set));
         }
     }
@@ -395,7 +530,19 @@ impl WorkoutLog {
 
     fn current_after_opening(&self) -> Option<Uuid> {
         let workout = self.saved.open.as_ref()?;
-        next_not_logged(workout, 0)
+        let last = workout.last_logged.and_then(|set| find_set(workout, set));
+        let exercise = last
+            .filter(|&(exercise, set)| workout.exercises[exercise].sets[set].logged.is_some())
+            .map_or(0, |(exercise, _)| exercise);
+        next_not_logged(workout, exercise)
+    }
+
+    /// How many are logged, and how many there are.
+    fn count_sets(&self) -> (usize, usize) {
+        let exercises = self.saved.open.iter().flat_map(|w| &w.exercises);
+        exercises.fold((0, 0), |(logged, total), exercise| {
+            (logged + count_logged(exercise), total + exercise.sets.len())
+        })
     }
 
     fn values_of(&self, set: Uuid) -> Option<Values> {
@@ -453,6 +600,10 @@ fn count_logged(exercise: &StartedExercise) -> usize {
     logged.count()
 }
 
+fn is_done(exercise: &StartedExercise) -> bool {
+    exercise.sets.iter().all(|set| set.logged.is_some())
+}
+
 /// The first set that is not logged, in this exercise or else in the ones
 /// after it, continuing from the top after the last exercise.
 fn next_not_logged(workout: &StartedWorkout, exercise: usize) -> Option<Uuid> {
@@ -464,7 +615,7 @@ fn next_not_logged(workout: &StartedWorkout, exercise: usize) -> Option<Uuid> {
 #[cfg(test)]
 mod tests {
     use super::{
-        test_utils::{FakeStorage, RANGE, Test, exact, group, plan, range},
+        test_utils::{FakeStorage, RANGE, Test, exact, group, logged, plan, range},
         *,
     };
     use crate::shared::data_model::RepTarget;
@@ -531,6 +682,17 @@ mod tests {
     }
 
     #[test]
+    fn an_unknown_exercise_can_be_logged() {
+        let storage = FakeStorage::default();
+        let mut log = WorkoutLog::load(storage.clone());
+        log.start(&plan(vec![exact(1)]), |_| None);
+        let mut test = Test { log, storage };
+        assert_eq!(test.exercise(0).name, None);
+        test.done(0, 0);
+        assert!(test.set(0, 0).is_logged);
+    }
+
+    #[test]
     fn starts_empty_when_loading_fails() {
         let storage = FakeStorage::default();
         storage.fails.set(true);
@@ -538,6 +700,44 @@ mod tests {
     }
 
     // Logging
+
+    #[test]
+    fn done_logs_an_exact_target_unless_reps_are_typed() {
+        let mut test = Test::start(vec![exact(3)]);
+        assert!(test.set(0, 0).can_log);
+        test.done(0, 0);
+        assert_eq!(test.saved_set(0, 0), logged(10, Some(100_000), Some(2)));
+
+        test.type_text(0, 1, Field::Reps, "9");
+        test.type_text(0, 1, Field::Weight, "97,5");
+        test.log.set_rir(test.id(0, 1), None);
+        assert_eq!(test.saved_set(0, 1), None);
+        test.done(0, 1);
+        assert_eq!(test.saved_set(0, 1), logged(9, Some(97_500), None));
+
+        test.type_text(0, 2, Field::Reps, "7");
+        test.type_text(0, 2, Field::Reps, "");
+        test.done(0, 2);
+        assert_eq!(test.saved_set(0, 2).unwrap().reps, 10);
+    }
+
+    #[test]
+    fn reps_must_be_typed_for_a_range_and_amrap() {
+        let amrap = vec![group(1, RepTarget::Amrap, None, None)];
+        let mut test = Test::start(vec![range(1), amrap]);
+        for exercise in 0..2 {
+            assert!(!test.set(exercise, 0).can_log);
+            assert_eq!(test.done(exercise, 0), Some(Field::Reps));
+            assert_eq!(test.current(), Some((exercise, 0)));
+            assert_eq!(test.saved_set(exercise, 0), None);
+
+            // A failed attempt.
+            test.type_text(exercise, 0, Field::Reps, "0");
+            assert!(test.set(exercise, 0).can_log);
+            test.done(exercise, 0);
+            assert_eq!(test.saved_set(exercise, 0).unwrap().reps, 0);
+        }
+    }
 
     #[test]
     fn characters_that_do_not_fit_are_not_accepted() {
@@ -555,11 +755,203 @@ mod tests {
     }
 
     #[test]
+    fn a_set_with_a_weight_error_is_not_logged() {
+        let mut test = Test::start(vec![exact(2), range(1)]);
+        test.type_text(0, 0, Field::Weight, ",");
+        let set = test.set(0, 0);
+        assert!(!set.can_log && !set.shows_weight_error);
+        assert_eq!(test.done(0, 0), Some(Field::Weight));
+        assert_eq!(test.saved_set(0, 0), None);
+        assert!(test.set(0, 0).shows_weight_error);
+        // It stays when another set becomes current, until it is fixed.
+        test.log.select(test.id(0, 1));
+        assert!(test.set(0, 0).shows_weight_error);
+        test.type_text(0, 0, Field::Weight, ",5");
+        assert!(!test.set(0, 0).shows_weight_error);
+        test.type_text(0, 0, Field::Weight, ",");
+        assert!(!test.set(0, 0).shows_weight_error);
+        test.log.leave_weight(test.id(0, 0));
+        assert!(test.set(0, 0).shows_weight_error);
+
+        // Missing reps come first.
+        test.type_text(1, 0, Field::Weight, ".");
+        assert_eq!(test.done(1, 0), Some(Field::Reps));
+        assert!(test.set(1, 0).shows_weight_error);
+    }
+
+    #[test]
     fn a_weight_error_shows_when_another_set_becomes_current() {
         let mut test = Test::start(vec![exact(2)]);
         test.type_text(0, 0, Field::Weight, ".");
         test.log.select(test.id(0, 1));
         assert!(test.set(0, 0).shows_weight_error);
+    }
+
+    #[test]
+    fn a_failed_save_does_not_change_the_current_set() {
+        let mut test = Test::start(vec![range(3)]);
+        test.log.select(test.id(0, 1));
+        test.type_text(0, 2, Field::Reps, "9");
+        test.storage.fails.set(true);
+        assert_eq!(test.done(0, 2), None);
+        assert_eq!(test.current(), Some((0, 1)));
+
+        // Also when there is none.
+        let mut test = Test::start(vec![exact(2)]);
+        test.done(0, 0);
+        test.log.delete_set(test.id(0, 1));
+        assert_eq!(test.log.current(), None);
+        test.storage.fails.set(true);
+        test.log.undo_delete();
+        assert_eq!(test.log.current(), None);
+    }
+
+    #[test]
+    fn a_failed_save_keeps_what_was_typed() {
+        let mut test = Test::start(vec![exact(2)]);
+        test.type_text(0, 0, Field::Reps, "9");
+        test.storage.fails.set(true);
+        assert_eq!(test.done(0, 0), None);
+        let set = test.set(0, 0);
+        assert!(!set.is_logged && set.is_current);
+        assert_eq!(set.reps, "9");
+        assert_eq!(test.log.failure(), Some(Failure::Set(set.id)));
+
+        // The message goes when something is typed.
+        test.type_text(0, 1, Field::Reps, "8");
+        assert_eq!(test.log.failure(), None);
+
+        test.done(0, 0);
+        test.storage.fails.set(false);
+        test.done(0, 0);
+        assert_eq!(test.log.failure(), None);
+        assert_eq!(test.saved_set(0, 0).unwrap().reps, 9);
+    }
+
+    // Changing a logged set
+
+    #[test]
+    fn changing_a_value_makes_a_set_not_logged() {
+        let changes: [fn(&mut Test); 3] = [
+            |test| test.type_text(0, 0, Field::Reps, "8"),
+            |test| test.type_text(0, 0, Field::Weight, "90"),
+            |test| test.log.set_rir(test.id(0, 0), Some(4)),
+        ];
+        for change in changes {
+            let mut test = Test::start(vec![exact(2)]);
+            test.type_and_log(0, 0, "9");
+            let before = test.set(0, 0);
+
+            test.log.select(before.id);
+            test.log.choose_rir(before.id);
+            test.log.set_rir(before.id, before.rir);
+            test.type_text(0, 0, Field::Weight, &before.weight);
+            assert!(test.saved_set(0, 0).is_some());
+
+            change(&mut test);
+            assert_eq!(test.saved_set(0, 0), None);
+            let after = test.set(0, 0);
+            assert!(!after.is_logged && after.is_current && after.can_log);
+            // The values that were not changed stay.
+            let changed = [
+                before.reps != after.reps,
+                before.weight != after.weight,
+                before.rir != after.rir,
+            ];
+            assert_eq!(changed.iter().filter(|changed| **changed).count(), 1);
+        }
+    }
+
+    #[test]
+    fn putting_the_old_value_back_does_not_log_the_set() {
+        let mut test = Test::start(vec![exact(2)]);
+        test.type_and_log(0, 0, "9");
+        test.type_text(0, 0, Field::Reps, "8");
+        test.type_text(0, 0, Field::Reps, "9");
+        assert_eq!(test.saved_set(0, 0), None);
+        test.done(0, 0);
+        assert_eq!(test.saved_set(0, 0).unwrap().reps, 9);
+    }
+
+    #[test]
+    fn a_change_that_cannot_be_stored_keeps_the_logged_values() {
+        let mut test = Test::start(vec![exact(1)]);
+        test.type_and_log(0, 0, "9");
+        let id = test.id(0, 0);
+        test.storage.fails.set(true);
+        test.type_text(0, 0, Field::Reps, "8");
+        assert_eq!(test.set(0, 0).reps, "9");
+        test.log.set_rir(id, Some(0));
+        test.done(0, 0);
+        let set = test.set(0, 0);
+        assert!(set.is_logged);
+        assert_eq!((set.reps.as_str(), set.rir), ("9", Some(2)));
+        assert_eq!(test.log.failure(), Some(Failure::Set(id)));
+    }
+
+    #[test]
+    fn done_on_a_logged_set_makes_it_not_logged_and_current() {
+        let mut test = Test::start(vec![exact(3)]);
+        test.type_text(0, 0, Field::Weight, "95");
+        test.done(0, 0);
+        test.type_and_log(0, 1, "9");
+        assert_eq!(test.current(), Some((0, 2)));
+
+        assert_eq!(test.done(0, 0), None);
+        assert_eq!(test.current(), Some((0, 0)));
+        assert_eq!(test.saved_set(0, 0), None);
+        let set = test.set(0, 0);
+        // All values stay as if typed, also reps logged from the target.
+        assert_eq!(
+            (set.reps, set.weight, set.rir),
+            ("10".into(), "95".into(), Some(2))
+        );
+
+        test.done(0, 1);
+        assert_eq!(test.set(0, 1).reps, "9");
+        // Now nothing is logged with 95 kg.
+        assert_eq!(test.weights(0), ["95", "95", "100"]);
+    }
+
+    #[test]
+    fn reps_in_a_range_stay_typed_when_a_set_is_no_longer_logged() {
+        let mut test = Test::start(vec![range(1)]);
+        test.type_and_log(0, 0, "8");
+        test.done(0, 0);
+        assert_eq!(test.set(0, 0).reps, "8");
+    }
+
+    #[test]
+    fn emptying_reps_logged_from_the_target_brings_the_target_back() {
+        let mut test = Test::start(vec![exact(1)]);
+        test.done(0, 0);
+        test.type_text(0, 0, Field::Weight, "90");
+        assert_eq!(test.set(0, 0).reps, "10");
+        test.type_text(0, 0, Field::Reps, "");
+        assert!(test.set(0, 0).can_log);
+        test.done(0, 0);
+        assert_eq!(test.saved_set(0, 0).unwrap().reps, 10);
+    }
+
+    #[test]
+    fn values_logged_empty_do_not_go_back_to_the_plan() {
+        let mut test = Test::start(vec![exact(1)]);
+        test.type_text(0, 0, Field::Weight, "");
+        test.log.set_rir(test.id(0, 0), None);
+        test.done(0, 0);
+        test.done(0, 0);
+        let set = test.set(0, 0);
+        assert!(!set.is_logged);
+        assert_eq!((set.weight.as_str(), set.rir), ("", None));
+    }
+
+    #[test]
+    fn a_logged_set_that_cannot_be_changed_does_not_become_current() {
+        let mut test = Test::start(vec![exact(2)]);
+        test.done(0, 0);
+        test.storage.fails.set(true);
+        test.done(0, 0);
+        assert_eq!(test.current(), Some((0, 1)));
     }
 
     // Current set and folding
@@ -569,6 +961,59 @@ mod tests {
         let test = Test::start(vec![exact(2), exact(2)]);
         assert_eq!(test.current(), Some((0, 0)));
         assert_eq!(test.open(), [true, false]);
+    }
+
+    #[test]
+    fn logging_goes_to_the_first_set_not_logged_from_that_exercise_on() {
+        let mut test = Test::start(vec![exact(2), exact(2), exact(2)]);
+        test.done(1, 1);
+        assert_eq!(test.current(), Some((1, 0)));
+        assert_eq!(test.open(), [true, true, false]);
+        test.done(1, 0);
+        assert_eq!(test.current(), Some((2, 0)));
+        assert_eq!(test.open(), [true, false, true]);
+        test.done(2, 0);
+        test.done(2, 1);
+        assert_eq!(test.current(), Some((0, 0)));
+        assert_eq!(test.open(), [true, false, false]);
+        test.done(0, 0);
+        test.done(0, 1);
+        assert_eq!(test.current(), None);
+        assert_eq!(test.open(), [false; 3]);
+    }
+
+    #[test]
+    fn logging_the_last_exercise_continues_from_the_top() {
+        let mut test = Test::start(vec![exact(1), exact(1), exact(1)]);
+        test.done(2, 0);
+        assert_eq!(test.current(), Some((0, 0)));
+    }
+
+    #[test]
+    fn moving_to_a_folded_exercise_opens_it() {
+        let mut test = Test::start(vec![exact(1), exact(1)]);
+        let (first, second) = (test.exercise(0).id, test.exercise(1).id);
+        test.log.toggle_fold(second);
+        test.log.toggle_fold(first);
+        assert_eq!(test.open(), [false, true]);
+        test.done(1, 0);
+        assert_eq!(test.open(), [true, false]);
+    }
+
+    #[test]
+    fn reps_are_typed_next_only_in_the_same_exercise() {
+        let mut test = Test::start(vec![range(3), range(1), exact(2)]);
+        test.type_text(0, 0, Field::Reps, "9");
+        assert_eq!(test.done(0, 0), Some(Field::Reps));
+        test.type_text(0, 1, Field::Reps, "9");
+        // Nothing is missing if it was typed before.
+        test.type_text(0, 2, Field::Reps, "9");
+        assert_eq!(test.done(0, 1), None);
+        assert_eq!(test.done(0, 2), None);
+        assert_eq!(test.current(), Some((1, 0)));
+        test.type_text(1, 0, Field::Reps, "9");
+        assert_eq!(test.done(1, 0), None);
+        assert_eq!(test.done(2, 0), None);
     }
 
     #[test]
@@ -591,6 +1036,7 @@ mod tests {
         // Also when nothing changes.
         test.log.set_rir(id, None);
         assert_eq!(test.log.rir_choices(), None);
+        assert_eq!(test.saved_set(0, 1), None);
     }
 
     #[test]
@@ -645,6 +1091,9 @@ mod tests {
     fn undo_restores_a_set_in_its_place_with_its_values() {
         for index in 0..3 {
             let mut test = Test::start(vec![exact(3)]);
+            test.type_text(0, 0, Field::Weight, "95");
+            test.log.set_rir(test.id(0, 0), Some(0));
+            test.type_and_log(0, 0, "9");
             test.type_text(0, 1, Field::Reps, "7");
             test.log.select(test.id(0, 2));
             let before = test.sets(0);
@@ -685,16 +1134,39 @@ mod tests {
         assert_eq!(test.current(), None);
         test.log.undo_delete();
         assert_eq!(test.current(), Some((0, 0)));
+
+        // A logged set never does.
+        test.done(0, 0);
+        test.log.delete_set(test.id(0, 0));
+        test.log.undo_delete();
+        assert_eq!(test.current(), None);
     }
 
     #[test]
-    fn a_restored_exercise_is_open_as_before() {
+    fn a_restored_exercise_is_open_as_before_or_if_it_gets_the_current_set() {
         let mut test = Test::start(vec![exact(1), exact(2)]);
         let first = test.exercise(0).id;
         test.log.toggle_fold(first);
         test.delete_exercise(0);
         test.log.undo_delete();
         assert_eq!(test.open(), [false, true]);
+
+        // Folded when deleted, and nothing else to do.
+        test.log.toggle_fold(first);
+        test.done(1, 0);
+        test.done(1, 1);
+        test.log.select(test.id(1, 0));
+        test.log.toggle_fold(first);
+        test.delete_exercise(0);
+        let Some(ExerciseRow::Removed(name)) =
+            test.log.workout().unwrap().exercises.into_iter().next()
+        else {
+            panic!("the deleted exercise does not show");
+        };
+        assert_eq!(name.as_deref(), Some("Bench press"));
+        test.log.undo_delete();
+        assert_eq!(test.current(), Some((0, 0)));
+        assert!(test.exercise(0).is_open);
     }
 
     #[test]
@@ -702,17 +1174,23 @@ mod tests {
         let mut test = Test::start(vec![exact(1), exact(3), exact(1)]);
         let id = test.exercise(1).id;
         test.log.toggle_fold(id);
+        test.type_and_log(1, 0, "9");
         test.type_text(1, 1, Field::Reps, "7");
+        test.done(0, 0);
+        test.done(2, 0);
+        assert_eq!(test.current(), Some((1, 1)));
         let before = test.exercise(1);
 
         test.log.delete_exercise(id);
+        test.log.confirm();
+        assert_eq!(test.current(), None);
         let rows = test.log.workout().unwrap().exercises;
         let removed = rows
             .iter()
             .position(|row| matches!(row, ExerciseRow::Removed(_)));
         assert_eq!((removed, rows.len()), (Some(1), 3));
 
-        // Open as it was.
+        // Open as it was, with the first set that is not logged as current.
         test.log.undo_delete();
         assert!(test.is_stored());
         assert_eq!(test.exercise(1), before);
@@ -730,9 +1208,15 @@ mod tests {
 
     #[test]
     fn undo_ends_when_something_else_is_stored() {
-        let actions: [fn(&mut Test); 1] = [|test| test.log.delete_set(test.id(0, 1))];
+        let actions: [fn(&mut Test); 4] = [
+            |test| test.type_and_log(0, 1, "9"),
+            |test| assert_eq!(test.done(0, 0), None),
+            |test| test.type_text(0, 0, Field::Reps, "8"),
+            |test| test.log.delete_set(test.id(0, 1)),
+        ];
         for action in actions {
             let mut test = Test::start(vec![exact(4)]);
+            test.done(0, 0);
             let deleted = test.id(0, 3);
             test.log.delete_set(deleted);
             // Typing, folding and choosing do not end it.
@@ -748,6 +1232,36 @@ mod tests {
             test.log.undo_delete();
             assert!(test.sets(0).iter().all(|set| set.id != deleted));
         }
+    }
+
+    #[test]
+    fn an_exercise_with_logged_sets_is_deleted_after_asking() {
+        let mut test = Test::start(vec![exact(3), exact(1)]);
+        test.done(0, 0);
+        test.done(0, 1);
+        let id = test.exercise(0).id;
+        let question = Question::DeleteExercise {
+            id,
+            name: Some("Bench press".into()),
+            logged: 2,
+        };
+        test.log.delete_exercise(id);
+        assert_eq!(test.log.question(), Some(&question));
+        test.log.cancel();
+        assert_eq!(test.log.question(), None);
+        assert_eq!(test.count(), 2);
+
+        test.log.delete_exercise(id);
+        test.log.confirm();
+        assert_eq!(test.log.question(), None);
+        assert_eq!(test.count(), 1);
+        assert!(test.is_stored());
+        test.log.undo_delete();
+        assert_eq!(test.saved_set(0, 1), logged(10, Some(100_000), Some(2)));
+        // Without logged sets it does not ask.
+        test.delete_exercise(1);
+        assert_eq!(test.log.question(), None);
+        assert_eq!(test.count(), 1);
     }
 
     #[test]
@@ -804,10 +1318,26 @@ mod tests {
     }
 
     #[test]
-    fn discarding_keeps_nothing() {
+    fn discarding_asks_only_with_logged_sets_and_keeps_nothing() {
         let mut test = Test::start(vec![exact(2)]);
         test.log.discard();
         assert_eq!(test.log.workout(), None);
+        assert_eq!(*test.storage.saved.borrow(), LoggedWorkouts::default());
+
+        let mut test = Test::start(vec![exact(2)]);
+        test.done(0, 0);
+        test.log.discard();
+        assert_eq!(test.log.question(), Some(&Question::Discard { logged: 1 }));
+        test.log.cancel();
+        assert!(test.log.workout().is_some());
+        test.log.discard();
+        test.storage.fails.set(true);
+        test.log.confirm();
+        assert_eq!(test.log.failure(), Some(Failure::Discard));
+        assert!(test.log.workout().is_some());
+        test.storage.fails.set(false);
+        test.log.discard();
+        test.log.confirm();
         assert_eq!(*test.storage.saved.borrow(), LoggedWorkouts::default());
     }
 
@@ -816,13 +1346,51 @@ mod tests {
     #[test]
     fn after_closing_the_app_only_typed_values_are_gone() {
         let mut test = Test::start(vec![exact(3), exact(2)]);
+        test.type_and_log(0, 0, "9");
         test.log.delete_set(test.id(0, 1));
         test.type_text(0, 1, Field::Reps, "7");
         let ids = [test.id(0, 0), test.id(0, 1)];
 
         test.reopen();
         assert_eq!([test.id(0, 0), test.id(0, 1)], ids);
+        assert_eq!(test.set(0, 0).reps, "9");
         assert_eq!(test.set(0, 1).reps, "");
         assert!(!test.exercise(0).sets.contains(&SetRow::Removed(2)));
+
+        // A set that was logged before it was changed has its targets again.
+        test.type_text(0, 0, Field::Weight, "90");
+        test.reopen();
+        let set = test.set(0, 0);
+        assert!(!set.is_logged);
+        assert_eq!((set.reps, set.weight), ("".into(), "100".into()));
+    }
+
+    #[test]
+    fn after_closing_the_app_the_current_set_follows_the_one_logged_last() {
+        let mut test = Test::start(vec![exact(2), exact(2), exact(2)]);
+        test.done(2, 0);
+        test.done(1, 0);
+        test.reopen();
+        assert_eq!(test.current(), Some((1, 1)));
+        assert_eq!(test.open(), [false, true, false]);
+
+        // The set logged last is no longer logged.
+        test.done(1, 0);
+        test.reopen();
+        assert_eq!(test.current(), Some((0, 0)));
+        assert_eq!(test.open(), [true, false, false]);
+
+        // Or it is deleted.
+        test.done(2, 1);
+        test.log.delete_set(test.id(2, 1));
+        test.reopen();
+        assert_eq!(test.current(), Some((0, 0)));
+
+        // Or it is the last of all.
+        let mut test = Test::start(vec![exact(1)]);
+        test.done(0, 0);
+        test.reopen();
+        assert_eq!(test.current(), None);
+        assert_eq!(test.open(), [false]);
     }
 }
