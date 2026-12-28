@@ -56,9 +56,10 @@ Tell the user which session to open.
 ## Pull request
 
 1. Check that the worktree is clean and the tests pass. Run `git fetch`; if the branch is behind `origin/main`, have the `builder` rebase it and test again first.
-2. Push and open the pull request. You don't need to ask first. Its title becomes the merge commit's: say what the user can now do. In the text, say what was tested, on which target, and what wasn't. Give the user the link and ask them to tell you here when it is merged.
-3. Never merge. Only the user does.
-4. After the merge, update the main folder, run `scripts/worktree done`, and archive the feature's other sessions. Then give your access back with `pi__things__workspace__drop_elevation`, and tell the user they can archive your session.
+2. Have a fresh subagent run `check-commits` on the final commits, also if the `feature-reviewer` did: a rebase or a late change can break the history. Give it the rules for subagents in [the review process](../../review-process.md). If it finds something, the `builder` corrects it without changing the final code; confirm that and run it again.
+3. Push and open the pull request. You don't need to ask first. Its title becomes the merge commit's: say what the user can now do. In the text, say what was tested, on which target, and what wasn't. Give the user the link and ask them to tell you here when it is merged.
+4. Never merge. Only the user does.
+5. After the merge, update the main folder, run `scripts/worktree done`, and archive the feature's other sessions. Then give your access back with `pi__things__workspace__drop_elevation`, and tell the user they can archive your session.
 
 ## Changing an existing feature
 

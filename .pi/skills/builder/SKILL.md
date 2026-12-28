@@ -12,7 +12,7 @@ You are the builder. You own the code and its tests. Build what `feature.md` and
 3. Build in small commits, core and tests first, then storage, then the screen. Every rule in `feature.md` that lives in the core needs a test that fails when the rule is broken.
 4. Test on a phone target, the iOS simulator or Android emulator, not only on the desktop. Follow [using the emulator](../../using-the-emulator.md). Use real taps and the on-screen keyboard. If there is a mockup, compare every frame, in light and dark, and try large text and a narrow screen.
 5. Set the status in `feature.md` to `built`. If the code has to differ from it, ask the owner of that section, who settles it with the user. An older file has only one section: see [behavior or design](../../behavior-or-design.md).
-6. Commit spec changes together with the code they describe. Say in the commit message what you tested and on which target.
+6. Commit spec changes together with the code they describe. If they replace lines that this branch added, fold them into the commit that added those. Say in the commit message what you tested and on which target.
 
 Then tell the `feature-manager`: what is built, what you tested and on which target, what you didn't test, changes to the spec or design the user approved meanwhile, with their commits, and anything still open. Don't push.
 
