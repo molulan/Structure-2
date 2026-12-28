@@ -140,6 +140,156 @@ pounds.
 Adjusting targets belongs to Autoregulation, choosing the workout for the
 day to Build mesocycle.
 
+## Design
+`design/mockup.svg`. The tab bar is in `shared/design/tab-bar.svg`.
+A set that goes to plan takes one tap.
+
+### Choosing a workout
+- The app always starts on this screen: the open workout, or else the list
+  of workouts. While a workout is open, it shows instead of the list.
+- "Start a workout" with a list of all saved workouts, newest first. Each
+  shows its name and its exercises. Tapping one starts it.
+- Without saved workouts: "You need a workout first." and "Create a
+  workout", which opens Create workouts.
+- If the saved workouts couldn't be loaded, "Couldn’t load your saved
+  workouts." shows until the app closes. Workouts saved since then are
+  listed below it. Without any, "Create a workout" shows there.
+
+### The open workout
+- Shows the workout's name and its exercises.
+- Values are always in the order reps, weight, RIR. One rep is "1 rep".
+- Each set shows its values and has its own Done, which shows whether the
+  set is logged. An empty weight or RIR shows as "–", and so do the reps
+  of an added set. Other empty reps show the target muted: "10", "8–12" or
+  "AMRAP".
+- In the current set, every value the app filled in is muted too: weight
+  and RIR as planned, and a weight taken over from a set above. A value is
+  no longer muted once it is typed or picked, also if it stays the same.
+  In a set that is or was logged, no value is muted.
+- The muted target comes back when the reps are emptied. After the app was
+  closed, the values of a set that isn't logged are muted again.
+- Sets that aren't current show all their values in grey.
+- An exercise that couldn't be found shows as "Unknown exercise".
+
+### Folding exercises
+- An exercise folds to its name and a summary. Tapping it opens or folds
+  it. Several can be open at once.
+- The summary of a folded exercise is:
+  - the planned sets, as on the cards in Create workouts, such as
+    "3 × 10 × 22.5 kg @ RIR 2", with one line per group of sets. This is
+    while no set is logged and none was added or deleted;
+  - otherwise "1 of 3 sets done", counting the sets that are there now;
+  - "3 sets done" or "1 set done" once all are logged;
+  - "No sets" when all are deleted.
+- An open exercise shows "1 of 3", or "No sets".
+- After starting a workout, or after the app was closed, only the
+  exercise with the current set is open.
+- When the last unlogged set of an exercise is logged, that exercise folds.
+- When the current set moves to another exercise, that exercise opens.
+- Deleting never folds an exercise, so Undo stays visible. Undo brings a
+  deleted exercise back open or folded, as it was, but open if it gets the
+  current set.
+
+### The current set
+- At most one set in the workout is current. Only that set shows fields.
+- It starts as the first set. After logging any set, it is the first set
+  that isn't logged in the same exercise, or else in the next exercise
+  that has one, continuing from the top after the last exercise.
+- Tapping a value in another set makes that set current, with that value
+  selected or, for RIR, its choices open.
+- When the current set changes, it scrolls into view if needed.
+- Making a logged set not logged makes it the current set.
+- When the current set is deleted, the next is chosen as after logging.
+- After the last set of the workout is logged, no set is current.
+- An added set only becomes current if there is no current set or the
+  current one is logged. The same goes for a restored set that isn't
+  logged; of a restored exercise it is the first such set.
+- After the app was closed, it is chosen as after logging, from the set
+  logged last. If that set is gone or no longer logged, it is the first
+  set of the workout that isn't logged.
+
+### Logging a set
+- "Done" on a set logs it, also on one that isn't current. Tapping Done on
+  a logged set makes it not logged, without asking.
+- If reps must still be typed, Done logs nothing, makes the set current
+  and goes to the reps field.
+- While the weight has an error, Done logs nothing, makes the set current
+  and goes to the weight field, or first to the reps if they are missing
+  too. The error stays visible when another set becomes current.
+- Tapping a field with a value selects it, so typing replaces it.
+  Changing a value takes no more steps than filling in an empty one.
+- Typing, the number keyboard, the decimal sign and how the weight error
+  shows are as in Create workouts.
+- RIR is picked, not typed, below "How many reps did you have left?": 5,
+  4, 3, 2, 1, 0 or "None". "6+" shows 10 to 6 instead, and "5–0" goes
+  back. The choices open where the current value is. They stay on one line
+  on a phone that is 360 px wide.
+- Picking a RIR or tapping elsewhere closes the choices. Such a tap does
+  nothing else, also on a button: tapping Done then doesn't log the set.
+- After logging a set, if the next current set is in the same exercise and
+  its reps must still be typed, its reps field is selected and the keyboard
+  opens. The keyboard never opens by itself otherwise.
+- The keyboard's Done key only closes it and doesn't log the set.
+
+### Adding and deleting sets
+- "Add set" is always available in an open exercise.
+- Swiping a set to the left shows "Delete", and tapping that deletes the
+  set. Swiping the name of an exercise, open or folded, does the same for
+  the exercise. Swiping alone never deletes.
+- Swiping back or tapping elsewhere hides "Delete". Such a tap does
+  nothing else, also on a button. "Delete" shows in one place at a time.
+- Screen readers get the actions "Delete set 2" and "Delete Bench press"
+  instead of swiping.
+- Tapping "Delete" deletes a set at once, without asking. The same goes for
+  an exercise without logged sets.
+- For an exercise with logged sets it asks "Delete <exercise>?" and "The 2
+  sets you logged will be deleted too." (or "The set you logged") with
+  "Keep exercise" and "Delete exercise".
+- After deleting, "Removed set 2" or "Removed <exercise>" with Undo takes
+  its place for as long as Undo is possible. Folding doesn't affect it.
+
+### Finishing
+- "Finish workout" is disabled until the workout can be finished.
+- When all sets are logged, it finishes at once.
+- Otherwise it asks "Finish workout?" and "3 sets aren’t logged and will
+  be left out." (or "1 set isn’t logged and will be left out.") with "Back
+  to workout" and "Finish workout".
+- Then the list of workouts shows, with "Finished <name>" until a workout
+  is started or the app closes.
+
+### Discarding
+- With logged sets it asks "Discard this workout? The 2 sets you logged
+  will be lost." (or "The set you logged") with "Keep workout" and
+  "Discard workout". Without logged sets it doesn't ask.
+
+### Back on Android
+- Back closes a question without finishing, discarding or deleting. It
+  also closes the RIR choices or hides "Delete". Only when none of these
+  is open does it leave the screen.
+
+### When storing fails
+- "Couldn’t save. Try again." appears directly below what was tapped or
+  changed. For starting and discarding it says "Couldn’t start this
+  workout. Try again." and "Couldn’t discard this workout. Try again."
+  If it was after a question, the question closes first and the
+  message is below what opened it.
+- The message goes when something is typed or stored.
+
+### Appearance
+- Text sizes, contrast, width, safe areas, tap sizes and screen reader
+  texts follow Create workouts.
+- With large text the fields of a set wrap, so nothing is cut off. That
+  layout only has to work for now; making it nicer is for later.
+- Colors follow the mockup, not Create workouts. Amber is for going
+  forward: the selected field, the circle of the current set, and "Finish
+  workout" once all sets are logged. That circle is grey while Done
+  wouldn't log the set, because reps or a valid weight are needed. Black
+  is for other buttons, except "Add set", which is grey because it is
+  rarely needed. Red is for deleting, discarding and errors, green for
+  done.
+- RIR choices get stronger in color the harder the set was: 0 is the
+  strongest, in the light and the dark theme.
+
 ## Decisions
 - Sets are only logged within a workout, so there is no separate feature
   for logging a set. Many rules for a set need the workout around it, such
@@ -147,6 +297,10 @@ day to Build mesocycle.
 - Done logs the muted target only when it is one number. A range is met by
   several numbers, so choosing one would store reps nobody confirmed and
   mislead autoregulation, which later sets exact targets itself.
+- RIR is filled in but reps are not: RIR is the goal to aim for and easy to
+  hit, while reps vary from day to day.
+- What the app filled in is muted, also weight and RIR, so it is clear
+  which values the user entered.
 - Sets are deleted, not marked skipped: nothing uses that a set was
   skipped. The copy of the plan still allows comparing planned with done.
 - The plan is copied when a workout starts, so later changes to the
@@ -156,9 +310,16 @@ day to Build mesocycle.
   or closed app loses no logged sets.
 - A logged set can go back to not logged, because Done is easily tapped on
   the wrong set, and deleting and adding it again would lose its targets.
+- Several exercises can be open at once, so supersets can be logged
+  without a special type of set.
+- The keyboard opens by itself only within the same exercise, where the
+  user is about to type reps anyway. Going to another exercise often means
+  walking and setting up first.
 - Changing a logged set makes it not logged at once, instead of keeping the
   old values until Done: those are known to be wrong by then, and must not
   end up in the finished workout.
+- Deleting is behind a swipe, not a visible button, because it is rarely
+  needed and would take space from logging.
 - The user isn't told when the logged workouts can't be read, because
   nothing here shows which ones are missing. That message belongs on the
   page with finished workouts, once it exists.
