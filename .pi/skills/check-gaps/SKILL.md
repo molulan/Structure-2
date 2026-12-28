@@ -12,3 +12,4 @@ Read `feature.md` and the mockup as if you had to build them without asking anyo
 - what happens on an error, on undo or cancel, and when the app closes halfway
 - what is stored, and what other features need from it
 - statements that can be read in two ways, or that no test could check
+- anything that is "for later" without an issue, see [decisions and issues](../../decisions-and-issues.md)

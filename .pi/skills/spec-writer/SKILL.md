@@ -33,9 +33,9 @@ depends_on: [create-workouts, shared/data-model]
 ## Decisions
 ```
 
-- **Behavior:** what it does now, in short statements that can be tested. End with what is not included yet.
+- **Behavior:** what it does now, in short statements that can be tested. End with what is not included.
 - **Design:** the `designer` writes this section. Leave it empty.
-- **Decisions:** only choices someone might reasonably undo without knowing the reason, each with that reason. No history, dates or summaries of the conversation.
+- **Decisions:** only choices someone might reasonably undo without knowing the reason, each with that reason. Read [decisions and issues](../../decisions-and-issues.md) for what belongs here and what is an issue. No history, dates or summaries of the conversation.
 - Rewrite what changes instead of adding to it, and remove decisions that no longer apply. What applies to several features goes in `shared/decisions.md`.
 
 Show the user the result and point out anything you filled in yourself. When they approve it, commit it and tell the `feature-manager`: what was approved, the commit, and anything still open.

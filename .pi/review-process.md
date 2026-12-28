@@ -20,7 +20,7 @@ Tell each subagent these rules:
 
 Remove duplicates, and check findings that are doubtful or contradict each other. Then give the user one numbered list, most serious first, in plain language: what is wrong, what it means for them, and what you recommend. Separate what to fix now from what to leave. Say what could not be checked.
 
-The user decides what gets fixed.
+The user decides what gets fixed, what becomes an issue for later (see [decisions and issues](decisions-and-issues.md)), and what is dropped.
 
 ## 3. Get it fixed
 
