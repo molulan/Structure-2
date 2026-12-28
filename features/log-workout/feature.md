@@ -150,7 +150,7 @@ User does a saved workout and logs weight, reps and reps in reserve
 - The screen gets `on_create_workout` from `src/main.rs`, so it doesn't
   know how the app moves between screens.
 
-Not included yet: swapping, adding or reordering exercises during a
+Not included: swapping, adding or reordering exercises during a
 workout, supersets as a special type of set, seeing or changing finished
 workouts, telling that logged workouts couldn't be read, showing previous
 results, rest timer, notes, warm-up sets, logging for an earlier date,
@@ -297,7 +297,7 @@ A set that goes to plan takes one tap.
 - Text sizes, contrast, width, safe areas, tap sizes and screen reader
   texts follow Create workouts.
 - With large text the fields of a set wrap, so nothing is cut off. That
-  layout only has to work for now; making it nicer is for later.
+  layout only has to work until #17.
 - Colors follow the mockup, not Create workouts. Amber is for going
   forward: the selected field, the circle of the current set, and "Finish
   workout" once all sets are logged. That circle is grey while Done
@@ -340,6 +340,6 @@ A set that goes to plan takes one tap.
   needed and would take space from logging.
 - The user isn't told when the logged workouts can't be read, because
   nothing here shows which ones are missing. That message belongs on the
-  page with finished workouts, once it exists.
+  page with finished workouts. Reconsider with #13.
 - Previous results aren't shown: they take space from today's goal, and
   autoregulation will build them into the targets.

@@ -150,7 +150,7 @@ days in a mesocycle.
 - The screen gets `on_create_exercise` from `src/main.rs`, so it doesn't
   know how the app moves between screens.
 
-Not included yet: seeing, editing or deleting workouts, supersets, pounds.
+Not included: seeing, editing or deleting workouts, supersets, pounds.
 
 ## Decisions
 - Exercises are picked in a full-screen list, not the phone's own picker
@@ -173,8 +173,8 @@ Not included yet: seeing, editing or deleting workouts, supersets, pounds.
   be stored exactly otherwise.
 - Saved workouts are not listed here: they don't help while creating one.
 - Cancel empties the form instead of going back, because there is
-  no page to go back to yet. Once other screens exist, it should also go
-  to another page. It asks first, because a workout takes long to fill in.
+  no page to go back to yet. Reconsider with #12.
+- Cancel asks first, because a workout takes long to fill in.
 
 ## Current design
 `design/mockup.svg`. Built in `ui.rs`, `ui/` and `style.css`.

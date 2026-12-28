@@ -72,7 +72,7 @@ and mesocycles.
   are handled here. Colors, text sizes and messages come from `shared/`.
 - `Exercise` itself is in `shared/data_model.rs`.
 
-Not included yet: editing, deleting, duplicate-name checks.
+Not included: editing, deleting, duplicate-name checks.
 
 ## Decisions
 - Muscle group and equipment type are fixed lists, not free text,
