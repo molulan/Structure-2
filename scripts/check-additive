@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Show where a commit of the branch changes lines that an earlier one added.
+
+Usage: scripts/check-additive [<base> [<head>]]    Default: origin/main HEAD
+
+EXTENDED  everything the old lines said is still there, with more around it.
+          Fine if it adds functionality.
+REPLACED  something of the old lines is gone. Usually not allowed.
+
+Exits with 1 if anything is REPLACED. It compares text and doesn't understand
+the code, so read both. It follows renamed files, but doesn't see lines that are
+moved to another file as they are.
+"""
+import re
+import subprocess
+import sys
+
+
+def git(*args):
+    command = ["git", "-c", "core.quotePath=false", *args]
+    result = subprocess.run(command, capture_output=True)
+    if result.returncode:
+        sys.stderr.write(result.stderr.decode("utf-8", "replace"))
+        sys.exit(2)
+    return result.stdout.decode("utf-8", "replace")
+
+
+def changes(commit):
+    """The commit's changes of existing lines: file, first old line, old lines, new lines."""
+    found, file, header = [], None, False
+    diff = git("diff", "--unified=0", "--find-renames", "--no-color", "--no-ext-diff",
+               "--src-prefix=a/", "--dst-prefix=b/", f"{commit}^", commit)
+    for line in diff.split("\n"):
+        if line.startswith("diff --git "):
+            file, header = None, True
+        elif header and line.startswith("--- a/"):
+            file = line[len("--- a/"):].rstrip("\t")
+        elif hunk := re.match(r"@@ -(\d+)", line):
+            header = False
+            found.append((file, int(hunk[1]), [], []))
+        elif not header and line.startswith("-"):
+            found[-1][2].append(line[1:])
+        elif not header and line.startswith("+"):
+            found[-1][3].append(line[1:])
+    return [change for change in found if change[2]]
+
+
+def origins(commit, file, start, count):
+    """The commit that added each of these lines of the parent."""
+    blame = git("blame", "--porcelain", f"-L{start},+{count}", f"{commit}^", "--", file)
+    return re.findall(r"^([0-9a-f]{40,64}) \d+ \d+", blame, re.MULTILINE)
+
+
+def is_extended(old, new):
+    """Whether the new lines still have every word and sign of the old ones, in order."""
+    rest = iter(re.findall(r"\w+|[^\w\s]", "\n".join(new)))
+    return all(word in rest for word in re.findall(r"\w+|[^\w\s]", "\n".join(old)))
+
+
+def main():
+    if len(sys.argv) > 3 or any(arg.startswith("-") for arg in sys.argv[1:]):
+        sys.exit(__doc__.strip())
+    base = sys.argv[1] if len(sys.argv) > 1 else "origin/main"
+    head = sys.argv[2] if len(sys.argv) > 2 else "HEAD"
+    commits = git("rev-list", "--reverse", f"{base}..{head}").split()
+    title = {commit: git("log", "-1", "--format=%h %s", commit).strip() for commit in commits}
+
+    count = {"EXTENDED": 0, "REPLACED": 0}
+    for commit in commits:
+        for file, start, old, new in changes(commit):
+            lines = [(origin, text)
+                     for origin, text in zip(origins(commit, file, start, len(old)), old)
+                     if origin in title and text.strip()]
+            if not lines:
+                continue
+            kind = "EXTENDED" if is_extended([text for _, text in lines], new) else "REPLACED"
+            count[kind] += len(lines)
+            print(f"{kind} in {title[commit]}\n  {file}:{start}")
+            for origin in dict.fromkeys(origin for origin, _ in lines):
+                print(f"  added in {title[origin]}")
+            print("".join(f"    - {text}\n" for _, text in lines)
+                  + "".join(f"    + {text}\n" for text in new))
+
+    print(f"{len(commits)} commits: {count['EXTENDED']} lines extended, {count['REPLACED']} replaced")
+    sys.exit(1 if count["REPLACED"] else 0)
+
+
+main()

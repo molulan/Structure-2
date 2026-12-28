@@ -9,8 +9,14 @@ or `new-feature` for a feature that is not on `main` yet.
 If you are in the main folder, create one before changing files.
 
 ## Commits
-- Each commit is one logical change that builds and passes its tests.
-- Before opening a pull request, fold fixes into the commit they belong to.
+- Each commit is one logical change that builds without warnings and
+  passes its tests.
+- Within a pull request, commits only add to each other. A commit may
+  extend a line that an earlier one added if that adds functionality, such
+  as another condition or import. It may not remove functionality from
+  such a line or only refactor, rename or fix it: fold that into the
+  commit that added it. Lines that are already on `main` may change.
+  `scripts/check-additive` shows what to look at.
 
 ## Feature flow
 All work on features starts with the `feature-manager` skill. It starts

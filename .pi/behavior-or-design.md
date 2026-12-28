@@ -10,6 +10,6 @@ To tell them apart, ask: **would it still be true if the screen looked completel
 
 ## Older files
 
-An older `feature.md` has one Spec section. The first `spec-writer` or `designer` to work on it sorts it into the two sections, in a commit of its own and without changing its meaning. That needs no new approval. Notes about the code belong to the `builder`.
+An older `feature.md` has one Spec section. The first `spec-writer` or `designer` to work on it sorts it into the two sections without changing its meaning. That needs no new approval. Notes about the code belong to the `builder`.
 
 In a small fix, leave the file as it is, and use the same question to find the owner.
