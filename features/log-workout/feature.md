@@ -1,5 +1,5 @@
 ---
-name: Log a set
+name: Log a workout
 area: Execute
 status: planned
 depends_on: [create-exercises, create-workouts, shared/data-model]
@@ -12,7 +12,9 @@ A saved set can be edited but never deleted, only marked skipped.
 Changing a set triggers autoregulation for the next session.
 
 ## Decisions
-(none yet)
+- Sets are only logged within a workout, so there is no separate feature
+  for logging a set. Many rules for a set need the workout around it, such
+  as weights filled in from other sets.
 
 ## Current design
 (none yet)

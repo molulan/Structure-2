@@ -2,7 +2,7 @@
 name: Statistics
 area: Statistics
 status: planned
-depends_on: [log-set, shared/data-model]
+depends_on: [log-workout, shared/data-model]
 ---
 
 ## Spec
