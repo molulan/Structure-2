@@ -1,4 +1,4 @@
-//! Asks before discarding or deleting logged sets.
+//! Asks before finishing early, discarding or deleting logged sets.
 
 use dioxus::prelude::*;
 
@@ -9,6 +9,7 @@ use crate::log_workout::core::Question;
 pub fn QuestionDialog(question: Question) -> Element {
     let Screen { mut log, .. } = use_context();
     let text = question.text();
+    let is_destructive = !matches!(question, Question::Finish { .. });
 
     rsx! {
         div { class: "backdrop",
@@ -33,7 +34,7 @@ pub fn QuestionDialog(question: Question) -> Element {
                 }
                 button {
                     r#type: "button",
-                    class: "go-on destructive",
+                    class: if is_destructive { "go-on destructive" } else { "go-on" },
                     onclick: move |_| {
                         log.write().confirm();
                         scroll_to_top_when_closed(log);

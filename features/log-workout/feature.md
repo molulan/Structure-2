@@ -1,7 +1,7 @@
 ---
 name: Log a workout
 area: Execute
-status: planned
+status: built
 depends_on: [create-exercises, create-workouts, shared/data-model]
 ---
 
@@ -131,6 +131,24 @@ User does a saved workout and logs weight, reps and reps in reserve
   `logged-workouts.unreadable`, as in Create workouts, and never replaced.
   New workouts are kept. The user isn't told, also not when a workout was
   open.
+
+### Code
+- `core.rs`: `WorkoutLog`, with the open and finished workouts, what is
+  typed and what is open on the screen. It stores through the
+  `LoggedWorkoutStorage` trait. No Dioxus, like everything in `core/`.
+  - `core/typed.rs`: the values of sets, with what is typed or filled in.
+  - `core/view.rs`: what the screen of the open workout shows.
+  - `core/text.rs`: how values, exercises and questions read on screen and
+    to screen readers.
+  - `core/test_utils.rs`: what the tests of these files share.
+- `storage.rs`: stores everything in a `JsonFile` from `shared/`.
+  `src/main.rs` picks it, so that is the place to swap it.
+- `ui.rs`, `ui/` and `style.css`: the Dioxus screens. `shared/back.rs`
+  makes Back on Android close what is open.
+- `LoggedWorkouts` itself is in `shared/data_model.rs`, for autoregulation
+  and statistics.
+- The screen gets `on_create_workout` from `src/main.rs`, so it doesn't
+  know how the app moves between screens.
 
 Not included yet: swapping, adding or reordering exercises during a
 workout, supersets as a special type of set, seeing or changing finished

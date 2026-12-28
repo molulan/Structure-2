@@ -115,9 +115,11 @@ pub enum RepTarget {
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct LoggedWorkouts {
     pub open: Option<StartedWorkout>,
+    /// Oldest first.
+    pub finished: Vec<FinishedWorkout>,
 }
 
-/// A workout that the user does. Times are whole seconds since 1970 in
+/// A workout that the user does or did. Times are whole seconds since 1970 in
 /// UTC.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct StartedWorkout {
@@ -140,6 +142,14 @@ impl StartedWorkout {
     pub fn planned(&self, exercise: &StartedExercise) -> Option<&PlannedExercise> {
         self.plan.iter().find(|p| p.id == exercise.planned_id)
     }
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct FinishedWorkout {
+    /// Only has sets that are logged, and exercises with such sets.
+    #[serde(flatten)]
+    pub workout: StartedWorkout,
+    pub finished_at: u64,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]

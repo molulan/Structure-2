@@ -153,6 +153,17 @@ fn OpenWorkout(workout: WorkoutView) -> Element {
         }
         button {
             r#type: "button",
+            class: if workout.all_logged { "finish go" } else { "finish secondary" },
+            disabled: !workout.can_finish,
+            onclick: move |_| {
+                log.write().finish();
+                scroll_to_top_when_closed(log);
+            },
+            "Finish workout"
+        }
+        FailureMessage { shows: failure == Some(Failure::Finish), text: NOT_SAVED }
+        button {
+            r#type: "button",
             class: "discard",
             onclick: move |_| {
                 log.write().discard();
@@ -275,7 +286,7 @@ fn scroll_into_view(id: &str) {
     ));
 }
 
-/// Discarding closes the workout, unless it asks or fails.
+/// Finishing and discarding close the workout, unless they ask or fail.
 fn scroll_to_top_when_closed(log: Signal<WorkoutLog>) {
     if log.peek().workout().is_none() {
         scroll_to_top();

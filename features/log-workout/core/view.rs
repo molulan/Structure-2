@@ -12,6 +12,9 @@ use crate::shared::data_model::{RepTarget, SetGroup, StartedExercise, StartedWor
 pub struct WorkoutView {
     pub name: String,
     pub exercises: Vec<ExerciseRow>,
+    /// Whether at least one set is logged.
+    pub can_finish: bool,
+    pub all_logged: bool,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -72,6 +75,8 @@ pub struct SetView {
 
 pub fn view(workout: &StartedWorkout, session: &Session) -> WorkoutView {
     let exercises = &workout.exercises;
+    let logged: usize = exercises.iter().map(count_logged).sum();
+    let total: usize = exercises.iter().map(|e| e.sets.len()).sum();
     let mut rows: Vec<_> = exercises
         .iter()
         .map(|e| ExerciseRow::Exercise(exercise_view(workout, e, session)))
@@ -83,6 +88,8 @@ pub fn view(workout: &StartedWorkout, session: &Session) -> WorkoutView {
     WorkoutView {
         name: workout.name.clone(),
         exercises: rows,
+        can_finish: logged > 0,
+        all_logged: logged > 0 && logged == total,
     }
 }
 

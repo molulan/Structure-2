@@ -8,7 +8,10 @@ use crate::{
     create_exercises::core::Exercises,
     create_workouts::core::Workouts,
     log_workout::core::{Failure, exercise_name},
-    shared::{data_model::Workout, ui::ErrorMessage},
+    shared::{
+        data_model::Workout,
+        ui::{ErrorMessage, SuccessMessage},
+    },
 };
 
 #[component]
@@ -22,6 +25,9 @@ pub fn StartPage(on_create_workout: EventHandler) -> Element {
     rsx! {
         h1 { "Start a workout" }
         div { class: "notes", role: "status",
+            if let Some(name) = log.finished() {
+                SuccessMessage { text: "Finished {name}" }
+            }
             if workouts.load_failed() {
                 ErrorMessage { text: "Couldn’t load your saved workouts." }
             } else if is_empty {

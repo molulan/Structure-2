@@ -1,7 +1,9 @@
 /* Text sizes use --pt, see shared/style.css. */
 .log-workout {
-    /* Amber is for going forward. */
+    /* Amber is for going forward. --go is for areas, --amber for lines. */
+    --go: #fba94c;
     --amber: #c86f00;
+    --on-go: #1a1a18;
     --button: #1a1a18;
     --on-button: #ffffff;
     --on-success: #ffffff;
@@ -45,6 +47,11 @@
     body:has(.log-workout.popup) {
         cursor: pointer;
     }
+}
+
+/* It would swallow the tap that closes what popped up. */
+.log-workout.popup button:disabled {
+    pointer-events: none;
 }
 
 /* Keeps the workout in place under a question. */
@@ -183,6 +190,7 @@ body:has(.log-workout [aria-modal="true"]) {
 /* Buttons that do not belong to an exercise */
 
 .log-workout .secondary,
+.log-workout .go,
 .log-workout .discard,
 .log-workout .dialog button {
     display: block;
@@ -195,6 +203,22 @@ body:has(.log-workout [aria-modal="true"]) {
 .log-workout .secondary {
     border: 1.5px solid var(--button);
     background: var(--field);
+}
+
+.log-workout .secondary:disabled {
+    border-color: var(--disabled);
+    background: var(--disabled);
+    color: var(--text-secondary);
+    filter: none;
+}
+
+.log-workout .go {
+    background: var(--go);
+    color: var(--on-go);
+}
+
+.log-workout .finish {
+    margin-top: 16px;
 }
 
 .log-workout .discard {

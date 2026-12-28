@@ -142,6 +142,15 @@ pub struct QuestionText {
 impl Question {
     pub fn text(&self) -> QuestionText {
         match self {
+            Self::Finish { not_logged } => QuestionText {
+                title: "Finish workout?".into(),
+                detail: match not_logged {
+                    1 => "1 set isn’t logged and will be left out.".into(),
+                    _ => format!("{not_logged} sets aren’t logged and will be left out."),
+                },
+                cancel: "Back to workout",
+                confirm: "Finish workout",
+            },
             Self::Discard { logged } => QuestionText {
                 title: "Discard this workout?".into(),
                 detail: format!("{} will be lost.", logged_sets(*logged)),
@@ -302,6 +311,18 @@ mod tests {
             logged,
         };
         let cases = [
+            (
+                Question::Finish { not_logged: 1 },
+                "Finish workout?",
+                "1 set isn’t logged and will be left out.",
+                ["Back to workout", "Finish workout"],
+            ),
+            (
+                Question::Finish { not_logged: 3 },
+                "Finish workout?",
+                "3 sets aren’t logged and will be left out.",
+                ["Back to workout", "Finish workout"],
+            ),
             (
                 Question::Discard { logged: 1 },
                 "Discard this workout?",

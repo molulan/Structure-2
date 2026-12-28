@@ -21,7 +21,8 @@ pub use self::{
 };
 use crate::shared::{
     data_model::{
-        LoggedWorkouts, PlannedExercise, StartedExercise, StartedSet, StartedWorkout, Workout,
+        FinishedWorkout, LoggedWorkouts, PlannedExercise, StartedExercise, StartedSet,
+        StartedWorkout, Workout,
     },
     weight::accepts_weight,
 };
@@ -79,6 +80,10 @@ impl RirChoices {
 /// Asked before doing something that cannot be undone.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Question {
+    Finish {
+        /// How many sets will be left out.
+        not_logged: usize,
+    },
     Discard {
         logged: usize,
     },
@@ -100,6 +105,7 @@ pub enum Failure {
     AddSet(Uuid),
     DeleteExercise(Uuid),
     Undo,
+    Finish,
     Discard,
 }
 
@@ -130,12 +136,14 @@ struct Session {
     removed: Option<Removed>,
 }
 
-/// The open workout. Always matches what is in storage,
+/// The open workout and all finished ones. Always matches what is in storage,
 /// apart from what is typed but not logged.
 pub struct WorkoutLog {
     saved: LoggedWorkouts,
     storage: Box<dyn LoggedWorkoutStorage>,
     session: Session,
+    /// The name of the workout finished last, until another is started.
+    finished: Option<String>,
     failure: Option<Failure>,
 }
 
@@ -150,6 +158,7 @@ impl WorkoutLog {
             saved,
             storage: Box::new(storage),
             session: Session::default(),
+            finished: None,
             failure: None,
         };
         log.make_current(log.current_after_opening());
@@ -160,6 +169,10 @@ impl WorkoutLog {
     pub fn workout(&self) -> Option<WorkoutView> {
         let workout = self.saved.open.as_ref()?;
         Some(view::view(workout, &self.session))
+    }
+
+    pub fn finished(&self) -> Option<&str> {
+        self.finished.as_deref()
     }
 
     pub fn failure(&self) -> Option<Failure> {
@@ -207,6 +220,7 @@ impl WorkoutLog {
         };
         if self.store_open(Some(started), Failure::Start(workout.id)) {
             self.session = Session::default();
+            self.finished = None;
             self.make_current(self.current_after_opening());
         }
     }
@@ -424,6 +438,45 @@ impl WorkoutLog {
         }
     }
 
+    /// Asks first if some sets are not logged. Does nothing before the first
+    /// set is logged.
+    pub fn finish(&mut self) {
+        let (logged, total) = self.count_sets();
+        if logged == 0 {
+            return;
+        }
+        if logged == total {
+            self.finish_now();
+        } else {
+            let not_logged = total - logged;
+            self.session.question = Some(Question::Finish { not_logged });
+        }
+    }
+
+    fn finish_now(&mut self) {
+        let Some(open) = self.saved.open.take() else {
+            return;
+        };
+        let mut workout = open.clone();
+        for exercise in &mut workout.exercises {
+            exercise.sets.retain(|set| set.logged.is_some());
+        }
+        workout.exercises.retain(|e| !e.sets.is_empty());
+        let finished_at = now();
+        let name = workout.name.clone();
+        self.saved.finished.push(FinishedWorkout {
+            workout,
+            finished_at,
+        });
+        if self.save(Failure::Finish) {
+            self.session = Session::default();
+            self.finished = Some(name);
+        } else {
+            self.saved.finished.pop();
+            self.saved.open = Some(open);
+        }
+    }
+
     /// Asks first if sets are logged.
     pub fn discard(&mut self) {
         match self.count_sets() {
@@ -441,6 +494,7 @@ impl WorkoutLog {
     /// Does what the question was about.
     pub fn confirm(&mut self) {
         match self.session.question.take() {
+            Some(Question::Finish { .. }) => self.finish_now(),
             Some(Question::Discard { .. }) => self.discard_now(),
             Some(Question::DeleteExercise { id, .. }) => self.delete_exercise_now(id),
             None => {}
@@ -1344,12 +1398,131 @@ mod tests {
         assert_eq!(test.saved_open().exercises[0].sets[0].planned_set, Some(1));
     }
 
-    // Discarding
+    // Finishing and discarding
 
     #[test]
     fn times_are_whole_seconds_since_1970() {
         // Between 2020 and 2100.
         assert!((1_577_836_800..4_102_444_800).contains(&now()));
+
+        let mut test = Test::start(vec![exact(1)]);
+        test.log.saved.open.as_mut().unwrap().started_at = 1_700_000_000;
+        test.done(0, 0);
+        let before = now();
+        test.log.finish();
+        let finished = &test.storage.saved.borrow().finished[0];
+        assert_eq!(finished.workout.started_at, 1_700_000_000);
+        assert!((before..=now()).contains(&finished.finished_at));
+    }
+
+    #[test]
+    fn earlier_finished_workouts_are_kept_oldest_first() {
+        let mut test = Test::start(vec![exact(1)]);
+        let mut finished = Vec::new();
+        for _ in 0..2 {
+            finished.push(test.saved_open().id);
+            test.done(0, 0);
+            test.log.finish();
+            test.log.start(&plan(vec![exact(1)]), |_| None);
+        }
+        let saved = |test: &Test| -> Vec<Uuid> {
+            assert!(test.is_stored());
+            let saved = test.storage.saved.borrow();
+            saved.finished.iter().map(|f| f.workout.id).collect()
+        };
+        assert_eq!(saved(&test), finished);
+
+        test.done(0, 0);
+        test.storage.fails.set(true);
+        test.log.finish();
+        assert_eq!(test.log.failure(), Some(Failure::Finish));
+        assert_eq!(saved(&test), finished);
+
+        test.storage.fails.set(false);
+        test.log.discard();
+        test.log.confirm();
+        assert_eq!(saved(&test), finished);
+    }
+
+    #[test]
+    fn finishing_asks_only_about_sets_that_are_not_logged() {
+        let mut test = Test::start(vec![exact(2), range(2), exact(1)]);
+        let started = test.saved_open();
+        assert!(!test.log.workout().unwrap().can_finish);
+        test.log.finish();
+        assert_eq!(test.log.question(), None);
+        assert!(test.log.workout().is_some());
+
+        test.type_and_log(1, 1, "11");
+        test.type_text(1, 0, Field::Reps, "12");
+        test.add_set(1);
+        let view = test.log.workout().unwrap();
+        assert!(view.can_finish && !view.all_logged);
+        test.log.finish();
+        let question = Question::Finish { not_logged: 5 };
+        assert_eq!(test.log.question(), Some(&question));
+        test.log.cancel();
+        assert!(test.log.workout().is_some());
+
+        test.log.finish();
+        let before = now();
+        test.log.confirm();
+        assert_eq!(test.log.workout(), None);
+        assert_eq!(test.log.finished(), Some("Push day"));
+        assert!(test.is_stored());
+
+        let saved = test.storage.saved.borrow();
+        let [finished] = saved.finished.as_slice() else {
+            panic!("one workout should be finished");
+        };
+        assert!((before..=now()).contains(&finished.finished_at));
+        let workout = &finished.workout;
+        assert_eq!((workout.id, &workout.plan), (started.id, &started.plan));
+        // Only the logged set is left.
+        assert_eq!(workout.exercises.len(), 1);
+        assert_eq!(workout.exercises[0].planned_id, started.plan[1].id);
+        let [set] = workout.exercises[0].sets.as_slice() else {
+            panic!("one set should be logged");
+        };
+        assert_eq!(set.planned_set, Some(1));
+        assert_eq!(set.logged, logged(11, Some(20_000), None));
+    }
+
+    #[test]
+    fn finishing_with_all_sets_logged_does_not_ask() {
+        let mut test = Test::start(vec![exact(1)]);
+        test.done(0, 0);
+        assert!(test.log.workout().unwrap().all_logged);
+        test.log.finish();
+        assert_eq!(test.log.question(), None);
+        assert_eq!(test.log.workout(), None);
+
+        // Finished workouts are kept, and the message goes with the next start.
+        test.log.start(&plan(vec![exact(1)]), |_| None);
+        assert_eq!(test.log.finished(), None);
+        test.done(0, 0);
+        test.log.finish();
+        assert_eq!(test.storage.saved.borrow().finished.len(), 2);
+    }
+
+    #[test]
+    fn finishing_that_cannot_be_stored_keeps_the_workout_open() {
+        let mut test = Test::start(vec![exact(2)]);
+        test.done(0, 0);
+        test.type_text(0, 1, Field::Reps, "9");
+        let before = test.log.workout();
+        test.log.finish();
+        test.storage.fails.set(true);
+        test.log.confirm();
+        assert_eq!(test.log.question(), None);
+        assert_eq!(test.log.failure(), Some(Failure::Finish));
+        assert_eq!(test.log.workout(), before);
+        assert_eq!(test.log.finished(), None);
+
+        test.storage.fails.set(false);
+        test.log.finish();
+        test.log.confirm();
+        assert_eq!(test.storage.saved.borrow().finished.len(), 1);
     }
 
     #[test]
@@ -1387,6 +1560,7 @@ mod tests {
         test.log.discard();
         test.log.confirm();
         assert_eq!(*test.storage.saved.borrow(), LoggedWorkouts::default());
+        assert_eq!(test.log.finished(), None);
     }
 
     // Coming back after the app was closed

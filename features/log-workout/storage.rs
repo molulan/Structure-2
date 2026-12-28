@@ -53,7 +53,17 @@ mod tests {
                         ]
                     }],
                     "last_logged": "6fa459ea-ee8a-4ca4-894e-db77e160355e"
-                }
+                },
+                "finished": [{
+                    "id": "7d444840-9dc0-41d1-b245-5ffdce74fad2",
+                    "workout_id": "0d1c5c39-2f0a-4b7e-9f64-3a4b6b1f6c11",
+                    "name": "Pull day",
+                    "started_at": 1767000000,
+                    "plan": [],
+                    "exercises": [],
+                    "last_logged": null,
+                    "finished_at": 1767003600
+                }]
             }"#,
         );
         let workouts = storage.load().unwrap();
@@ -72,6 +82,8 @@ mod tests {
         };
         assert_eq!(sets[1].logged, Some(logged));
         assert_eq!(open.last_logged, Some(sets[1].id));
+        assert_eq!(workouts.finished[0].workout.name, "Pull day");
+        assert_eq!(workouts.finished[0].finished_at, 1_767_003_600);
 
         storage.save(&workouts).unwrap();
         assert_eq!(storage.load().unwrap(), workouts);
