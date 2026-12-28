@@ -1,77 +1,15 @@
-.create-exercise {
-    box-sizing: border-box;
-    max-width: 480px;
-    margin: 0 auto;
-    padding: calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px);
-    color: var(--text);
-    font-family: system-ui, sans-serif;
-    font-size: calc(17 * var(--pt));
-    line-height: 1.3;
-}
-
+/* Text sizes use --pt, and parts such as buttons and fields come from
+   shared/style.css. */
 .create-exercise h1 {
-    margin: 0 0 24px;
-    font-size: calc(28 * var(--pt));
-    line-height: 1.2;
+    margin-bottom: 24px;
 }
 
-.create-exercise .fields {
-    display: flex;
-    flex-direction: column;
-}
-
-.create-exercise label {
-    margin-bottom: 6px;
-    font-size: calc(15 * var(--pt));
-    font-weight: 600;
-}
-
-.create-exercise input,
-.create-exercise select,
-.create-exercise button {
-    box-sizing: border-box;
-    width: 100%;
-    min-height: 52px;
-    margin: 0;
-    padding: 12px 15px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--field);
-    color: var(--text);
-    font: inherit;
-    /* iOS zooms in on focused fields with text below 16px. */
-    font-size: max(16px, calc(17 * var(--pt)));
-    -webkit-appearance: none;
-    appearance: none;
-}
-
-.create-exercise input,
-.create-exercise select {
+.create-exercise .field {
     margin-bottom: 16px;
 }
 
-.create-exercise select {
-    padding-right: 44px;
-    background: var(--field) var(--chevron) no-repeat right 15px center;
-}
-
-.create-exercise select.empty,
-.create-exercise input::placeholder {
-    color: var(--text-secondary);
-    opacity: 1;
-}
-
-.create-exercise button {
-    margin-top: 8px;
-    border: 0;
-    background: var(--accent);
-    color: var(--on-accent);
-    font-weight: 600;
-}
-
-.create-exercise button:disabled {
-    background: var(--disabled);
-    color: var(--text-secondary);
+.create-exercise .save {
+    margin-top: 24px;
 }
 
 .create-exercise .status {
@@ -96,45 +34,8 @@
     margin-bottom: 8px;
 }
 
-.create-exercise h2 {
-    margin: 0;
-    font-size: calc(20 * var(--pt));
-}
-
-.create-exercise header span,
-.create-exercise .detail {
-    margin: 0;
-    color: var(--text-secondary);
-    font-size: calc(15 * var(--pt));
-}
-
-.create-exercise ul {
-    margin: 0 -16px;
-    padding: 0;
-    list-style: none;
-}
-
-.create-exercise li {
-    box-sizing: border-box;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 64px;
-    padding: 10px 16px;
-    overflow-wrap: anywhere;
-}
-
-.create-exercise li:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0 16px;
-    height: 1px;
-    background: var(--divider);
-}
-
-.create-exercise .name {
-    font-weight: 500;
+.create-exercise .rows li:last-child::after {
+    content: none;
 }
 
 .create-exercise .new {

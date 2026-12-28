@@ -162,6 +162,38 @@ pub fn TextField(
     }
 }
 
+/// A field that opens the phone's own picker to choose one of `labels`.
+/// `picked` and what `on_pick` gets are empty if nothing is picked.
+#[component]
+pub fn PickerField(
+    id: &'static str,
+    labels: Vec<&'static str>,
+    picked: &'static str,
+    on_pick: EventHandler<String>,
+) -> Element {
+    // Android also gives a select `:focus-visible` after a tap on it or its
+    // label. After Tab, the field that gets the focus gets the key up.
+    let mut by_keyboard = use_signal(|| false);
+
+    rsx! {
+        select {
+            id,
+            class: "field",
+            class: if picked.is_empty() { "empty" },
+            class: if by_keyboard() { "by-keyboard" },
+            value: picked,
+            onchange: move |event| on_pick.call(event.value()),
+            onkeyup: move |_| by_keyboard.set(true),
+            onmousedown: move |_| by_keyboard.set(false),
+            onblur: move |_| by_keyboard.set(false),
+            option { value: "", "Select" }
+            for label in labels {
+                option { value: label, {label} }
+            }
+        }
+    }
+}
+
 /// Keeps the cursor before the same characters.
 fn replace_text(id: &str, text: &str) {
     let script = format!(
