@@ -96,6 +96,8 @@ pub enum Failure {
     Start(Uuid),
     /// Logging, changing or deleting this set.
     Set(Uuid),
+    /// Adding a set to this exercise.
+    AddSet(Uuid),
     DeleteExercise(Uuid),
     Undo,
     Discard,
@@ -324,6 +326,24 @@ impl WorkoutLog {
         self.make_current(next);
         let needs_reps = self.values_of(next?)?.reps_to_log().is_none();
         (same_exercise && needs_reps).then_some(Field::Reps)
+    }
+
+    /// Adds a set at the end, without targets.
+    pub fn add_set(&mut self, exercise: Uuid) {
+        let set = StartedSet {
+            id: Uuid::new_v4(),
+            planned_set: None,
+            logged: None,
+        };
+        let id = set.id;
+        let added = self.store_change(Failure::AddSet(exercise), |workout| {
+            if let Some(exercise) = position(workout, exercise) {
+                workout.exercises[exercise].sets.push(set);
+            }
+        });
+        if added {
+            self.make_current_if_idle(id);
+        }
     }
 
     pub fn delete_set(&mut self, set: Uuid) {
@@ -722,10 +742,11 @@ mod tests {
     }
 
     #[test]
-    fn reps_must_be_typed_for_a_range_and_amrap() {
+    fn reps_must_be_typed_for_a_range_amrap_and_added_sets() {
         let amrap = vec![group(1, RepTarget::Amrap, None, None)];
-        let mut test = Test::start(vec![range(1), amrap]);
-        for exercise in 0..2 {
+        let mut test = Test::start(vec![range(1), amrap, exact(0)]);
+        test.add_set(2);
+        for exercise in 0..3 {
             assert!(!test.set(exercise, 0).can_log);
             assert_eq!(test.done(exercise, 0), Some(Field::Reps));
             assert_eq!(test.current(), Some((exercise, 0)));
@@ -802,6 +823,8 @@ mod tests {
         test.log.delete_set(test.id(0, 1));
         assert_eq!(test.log.current(), None);
         test.storage.fails.set(true);
+        test.add_set(0);
+        assert_eq!(test.log.current(), None);
         test.log.undo_delete();
         assert_eq!(test.log.current(), None);
     }
@@ -1065,7 +1088,27 @@ mod tests {
         assert_eq!(test.current(), Some((0, 0)));
     }
 
-    // Deleting
+    // Adding and deleting
+
+    #[test]
+    fn an_added_set_becomes_current_only_when_nothing_is_waiting() {
+        let mut test = Test::start(vec![exact(1), exact(1)]);
+        test.add_set(1);
+        assert!(test.is_stored());
+        assert_eq!(test.current(), Some((0, 0)));
+        test.done(0, 0);
+        // The current set is logged.
+        test.log.select(test.id(0, 0));
+        test.add_set(0);
+        assert_eq!(test.current(), Some((0, 1)));
+
+        let mut test = Test::start(vec![exact(1)]);
+        test.done(0, 0);
+        assert_eq!(test.current(), None);
+        test.add_set(0);
+        assert_eq!(test.current(), Some((0, 1)));
+        assert_eq!(test.open(), [true]);
+    }
 
     #[test]
     fn deleting_the_current_set_goes_to_the_next() {
@@ -1077,6 +1120,8 @@ mod tests {
         // Deleting never folds.
         assert_eq!(test.open(), [true, true]);
         assert_eq!(test.exercise(0).total, 0);
+        test.add_set(0);
+        assert_eq!(test.set(0, 0).number, 1);
 
         let mut test = Test::start(vec![exact(1), exact(1), exact(1)]);
         test.log.select(test.id(1, 0));
@@ -1208,10 +1253,11 @@ mod tests {
 
     #[test]
     fn undo_ends_when_something_else_is_stored() {
-        let actions: [fn(&mut Test); 4] = [
+        let actions: [fn(&mut Test); 5] = [
             |test| test.type_and_log(0, 1, "9"),
             |test| assert_eq!(test.done(0, 0), None),
             |test| test.type_text(0, 0, Field::Reps, "8"),
+            |test| test.add_set(0),
             |test| test.log.delete_set(test.id(0, 1)),
         ];
         for action in actions {
@@ -1265,7 +1311,7 @@ mod tests {
     }
 
     #[test]
-    fn deleting_and_undoing_that_cannot_be_stored_change_nothing() {
+    fn adding_deleting_and_undoing_that_cannot_be_stored_change_nothing() {
         let mut test = Test::start(vec![exact(2), exact(1)]);
         test.log.delete_set(test.id(0, 1));
         let before = test.log.workout();
@@ -1274,6 +1320,8 @@ mod tests {
 
         test.log.undo_delete();
         assert_eq!(test.log.failure(), Some(Failure::Undo));
+        test.log.add_set(exercise);
+        assert_eq!(test.log.failure(), Some(Failure::AddSet(exercise)));
         test.log.delete_set(set);
         assert_eq!(test.log.failure(), Some(Failure::Set(set)));
         test.log.delete_exercise(exercise);
@@ -1348,11 +1396,12 @@ mod tests {
         let mut test = Test::start(vec![exact(3), exact(2)]);
         test.type_and_log(0, 0, "9");
         test.log.delete_set(test.id(0, 1));
+        test.add_set(1);
         test.type_text(0, 1, Field::Reps, "7");
-        let ids = [test.id(0, 0), test.id(0, 1)];
+        let ids = [test.id(0, 0), test.id(0, 1), test.id(1, 2)];
 
         test.reopen();
-        assert_eq!([test.id(0, 0), test.id(0, 1)], ids);
+        assert_eq!([test.id(0, 0), test.id(0, 1), test.id(1, 2)], ids);
         assert_eq!(test.set(0, 0).reps, "9");
         assert_eq!(test.set(0, 1).reps, "");
         assert!(!test.exercise(0).sets.contains(&SetRow::Removed(2)));

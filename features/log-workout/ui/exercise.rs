@@ -3,7 +3,10 @@
 use dioxus::prelude::*;
 
 use super::{FailureMessage, NOT_SAVED, REMOVED, RemovedRow, Screen, Swipe, set::SetItem};
-use crate::log_workout::core::{ExerciseView, Failure, SetRow, exercise_name};
+use crate::{
+    log_workout::core::{ExerciseView, Failure, SetRow, exercise_name},
+    shared::ui::close_keyboard,
+};
 
 #[component]
 pub fn ExerciseCard(exercise: ExerciseView) -> Element {
@@ -77,6 +80,19 @@ pub fn ExerciseCard(exercise: ExerciseView) -> Element {
                     }
                 }
             }
+            button {
+                r#type: "button",
+                class: "add",
+                onclick: move |_| {
+                    log.write().add_set(id);
+                    close_keyboard();
+                },
+                svg { view_box: "0 0 16 16", "aria-hidden": "true",
+                    path { d: "M2.5 8h11M8 2.5v11" }
+                }
+                "Add set"
+            }
+            FailureMessage { shows: failure == Some(Failure::AddSet(id)), text: NOT_SAVED }
         }
     }
 }

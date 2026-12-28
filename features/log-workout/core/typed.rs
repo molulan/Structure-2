@@ -52,6 +52,7 @@ impl Typed {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Values {
     pub is_logged: bool,
+    /// `None` for an added set.
     pub target: Option<RepTarget>,
     pub reps: String,
     pub weight: String,
@@ -117,12 +118,13 @@ pub fn values(
         }
 
         let typed = typed.get(&set.id).unwrap_or(&not_typed);
-        let filled_in_weight = || {
-            logged_weights
+        let filled_in_weight = || match target {
+            Some(_) => logged_weights
                 .iter()
                 .rev()
                 .find(|(planned, _)| *planned == planned_weight)
-                .map_or(planned_weight, |&(_, logged)| logged)
+                .map_or(planned_weight, |&(_, logged)| logged),
+            None => all.last().and_then(|above| parse_grams(&above.weight)),
         };
         let weight = typed.weight.clone();
         all.push(Values {
@@ -255,6 +257,34 @@ mod tests {
         assert_eq!(filled_in(&test, 2), (true, true));
         test.reopen();
         assert_eq!(filled_in(&test, 1), (true, true));
+    }
+
+    #[test]
+    fn an_added_set_has_the_weight_directly_above_it() {
+        let mut test = Test::start(vec![exact(1)]);
+        test.add_set(0);
+        test.add_set(0);
+        let added = test.set(0, 1);
+        assert_eq!(
+            (added.target, added.reps, added.rir),
+            (None, "".into(), None)
+        );
+        assert_eq!(test.weights(0), ["100", "100", "100"]);
+
+        // Also when that is typed but not logged.
+        test.type_text(0, 0, Field::Weight, "95,5");
+        assert_eq!(test.weights(0), ["95,5", "95.5", "95.5"]);
+        test.type_text(0, 1, Field::Weight, "90");
+        test.type_and_log(0, 1, "8");
+        assert_eq!(test.weights(0), ["95,5", "90", "90"]);
+        test.type_text(0, 1, Field::Weight, ",");
+        assert_eq!(test.weights(0)[2], "");
+
+        test.log.delete_set(test.id(0, 0));
+        test.log.delete_set(test.id(0, 0));
+        test.log.delete_set(test.id(0, 0));
+        test.add_set(0);
+        assert_eq!(test.weights(0), [""]);
     }
 
     #[test]

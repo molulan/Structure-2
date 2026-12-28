@@ -175,6 +175,7 @@ pub struct StartedExercise {
 pub struct StartedSet {
     pub id: Uuid,
     /// Its place among all planned sets of the exercise, counted from 0.
+    /// `None` if the user added the set.
     pub planned_set: Option<u16>,
     /// `None` while it is not logged.
     pub logged: Option<LoggedSet>,

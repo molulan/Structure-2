@@ -156,6 +156,10 @@ impl Test {
         assert!(self.set(exercise, set).is_logged);
     }
 
+    pub fn add_set(&mut self, exercise: usize) {
+        self.log.add_set(self.exercise(exercise).id);
+    }
+
     pub fn delete_exercise(&mut self, exercise: usize) {
         self.log.delete_exercise(self.exercise(exercise).id);
     }

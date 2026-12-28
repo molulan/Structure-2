@@ -30,7 +30,7 @@ pub struct ExerciseView {
     /// How many of its sets are logged.
     pub logged: usize,
     pub total: usize,
-    /// The planned sets, while nothing is logged or deleted.
+    /// The planned sets, while nothing is logged, added or deleted.
     pub untouched_plan: Option<Vec<SetGroup>>,
     pub sets: Vec<SetRow>,
 }
@@ -57,6 +57,7 @@ pub struct SetView {
     pub is_logged: bool,
     /// Whether confirming would log the set with these values.
     pub can_log: bool,
+    /// `None` for an added set.
     pub target: Option<RepTarget>,
     /// Empty if not typed, also when the target would be logged.
     pub reps: String,
@@ -114,7 +115,10 @@ fn exercise_view(
     let planned_sets = plan.map(|plan| &plan.sets);
     let is_untouched = |groups: &&Vec<SetGroup>| {
         let count: usize = groups.iter().map(|group| usize::from(group.count)).sum();
-        logged == 0 && exercise.sets.len() == count
+        // An added set after a deleted one keeps the number of sets the same.
+        logged == 0
+            && exercise.sets.len() == count
+            && exercise.sets.iter().all(|set| set.planned_set.is_some())
     };
     ExerciseView {
         id,
@@ -152,10 +156,15 @@ mod tests {
     };
 
     #[test]
-    fn the_plan_shows_until_a_set_is_logged_or_deleted() {
-        let changes: [fn(&mut Test); 2] = [
+    fn the_plan_shows_until_a_set_is_logged_added_or_deleted() {
+        let changes: [fn(&mut Test); 4] = [
             |test| assert_eq!(test.done(0, 0), None),
+            |test| test.add_set(0),
             |test| test.log.delete_set(test.id(0, 1)),
+            |test| {
+                test.log.delete_set(test.id(0, 1));
+                test.add_set(0);
+            },
         ];
         for change in changes {
             let mut test = Test::start(vec![exact(2)]);
