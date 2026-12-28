@@ -110,3 +110,49 @@ pub enum RepTarget {
     /// As many reps as possible.
     Amrap,
 }
+
+/// Everything the user logged.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LoggedWorkouts {
+    pub open: Option<StartedWorkout>,
+}
+
+/// A workout that the user does. Times are whole seconds since 1970 in
+/// UTC.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StartedWorkout {
+    /// Never changes, and differs each time the same workout is started.
+    pub id: Uuid,
+    /// The `Workout.id`.
+    pub workout_id: Uuid,
+    pub name: String,
+    pub started_at: u64,
+    /// What the workout was when it started. Never changes.
+    pub plan: Vec<PlannedExercise>,
+    pub exercises: Vec<StartedExercise>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct PlannedExercise {
+    /// The `WorkoutExercise.id`.
+    pub id: Uuid,
+    /// The `Exercise.id`.
+    pub exercise_id: Uuid,
+    /// `None` if the exercise could not be found.
+    pub name: Option<String>,
+    pub sets: Vec<SetGroup>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StartedExercise {
+    /// The `PlannedExercise.id`.
+    pub planned_id: Uuid,
+    pub sets: Vec<StartedSet>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StartedSet {
+    pub id: Uuid,
+    /// Its place among all planned sets of the exercise, counted from 0.
+    pub planned_set: Option<u16>,
+}

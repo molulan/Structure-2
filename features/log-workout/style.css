@@ -1,0 +1,144 @@
+/* Text sizes use --pt, see shared/style.css. */
+.log-workout {
+    /* Amber is for going forward. */
+    --amber: #c86f00;
+    --button: #1a1a18;
+
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+    font-size: calc(17 * var(--pt));
+    line-height: 1.3;
+}
+
+@media (prefers-color-scheme: dark) {
+    .log-workout {
+        --amber: #fba94c;
+        --button: #f2f2ef;
+    }
+}
+
+.log-workout main {
+    box-sizing: border-box;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: calc(env(safe-area-inset-top) + 16px) 16px
+        calc(env(safe-area-inset-bottom) + 16px);
+}
+
+.log-workout h1,
+.log-workout p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.log-workout h1 {
+    margin-bottom: 12px;
+    font-size: calc(28 * var(--pt));
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.log-workout ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.log-workout button {
+    box-sizing: border-box;
+    min-width: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.log-workout button:active {
+    filter: brightness(0.85);
+}
+
+.log-workout :focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: -2px;
+}
+
+.log-workout .detail {
+    color: var(--text-secondary);
+    font-size: calc(15 * var(--pt));
+}
+
+.log-workout .card {
+    position: relative;
+    box-sizing: border-box;
+    border: 1px solid var(--divider);
+    border-radius: 14px;
+    background: var(--field);
+}
+
+/* Choosing a workout */
+
+.log-workout .notes {
+    margin: -2px 0 12px;
+    color: var(--text-secondary);
+}
+
+.log-workout .notes:empty {
+    display: none;
+}
+
+.log-workout .notes:has(+ .create) {
+    margin: 4px 0 18px;
+}
+
+.log-workout .workouts {
+    margin-top: 14px;
+}
+
+.log-workout .workouts li {
+    margin-bottom: 12px;
+}
+
+.log-workout button.start {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 11px 14px 14px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.log-workout .name {
+    font-weight: 600;
+}
+
+/* Buttons */
+
+.log-workout .secondary,
+.log-workout .discard {
+    display: block;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 15px;
+    font-weight: 600;
+}
+
+.log-workout .secondary {
+    border: 1.5px solid var(--button);
+    background: var(--field);
+}
+
+.log-workout .discard {
+    min-height: 44px;
+    margin-top: 10px;
+    color: var(--error);
+}
+
+.log-workout main > * > .error-message,
+.log-workout .workouts .error-message {
+    padding: 6px 0 2px;
+}

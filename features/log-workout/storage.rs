@@ -1,0 +1,67 @@
+//! Keeps logged workouts in a JSON file.
+
+use std::io;
+
+use super::core::LoggedWorkoutStorage;
+use crate::shared::{data_model::LoggedWorkouts, json_file::JsonFile};
+
+impl LoggedWorkoutStorage for JsonFile {
+    fn load(&self) -> io::Result<LoggedWorkouts> {
+        self.read()
+    }
+
+    fn save(&self, workouts: &LoggedWorkouts) -> io::Result<()> {
+        self.write(workouts)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::shared::{data_model::RepTarget, json_file::test_dir::TestDir};
+
+    /// Fails if a change to the data model would lose what people logged.
+    #[test]
+    fn reads_files_from_the_first_version() {
+        let dir = TestDir::new();
+        let storage = dir.file(
+            "logged-workouts.json",
+            r#"{
+                "open": {
+                    "id": "67e55044-10b1-426f-9247-bb680e5fe0c8",
+                    "workout_id": "0d1c5c39-2f0a-4b7e-9f64-3a4b6b1f6c11",
+                    "name": "Push day",
+                    "started_at": 1767225600,
+                    "plan": [{
+                        "id": "8abf140f-538e-4d56-8439-f9abc79739eb",
+                        "exercise_id": "a3bb189e-8bf9-4888-9912-ace4e6543002",
+                        "name": null,
+                        "sets": [{"count": 1, "reps": "Amrap", "weight_grams": null, "rir": 2}]
+                    }],
+                    "exercises": [{
+                        "planned_id": "8abf140f-538e-4d56-8439-f9abc79739eb",
+                        "sets": [
+                            {"id": "16fd2706-8baf-433b-82eb-8c7fada847da", "planned_set": 0},
+                            {
+                                "id": "6fa459ea-ee8a-4ca4-894e-db77e160355e",
+                                "planned_set": null
+                            }
+                        ]
+                    }]
+                }
+            }"#,
+        );
+        let workouts = storage.load().unwrap();
+        let open = workouts.open.as_ref().unwrap();
+        assert_eq!(open.name, "Push day");
+        assert_eq!(open.started_at, 1_767_225_600);
+        assert_eq!(open.plan[0].name, None);
+        assert_eq!(open.plan[0].sets[0].reps, RepTarget::Amrap);
+        let sets = &open.exercises[0].sets;
+        assert_eq!(sets[0].planned_set, Some(0));
+        assert_eq!(sets[1].planned_set, None);
+
+        storage.save(&workouts).unwrap();
+        assert_eq!(storage.load().unwrap(), workouts);
+    }
+}

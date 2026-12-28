@@ -6,11 +6,14 @@ use dioxus::prelude::*;
 mod create_exercises;
 #[path = "../features/create-workouts/mod.rs"]
 mod create_workouts;
+#[path = "../features/log-workout/mod.rs"]
+mod log_workout;
 #[path = "../shared/mod.rs"]
 mod shared;
 
 use create_exercises::{CreateExerciseScreen, core::Exercises, use_exercises_provider};
 use create_workouts::{CreateWorkoutScreen, core::Workouts, use_workouts_provider};
+use log_workout::{LogWorkoutScreen, core::WorkoutLog, use_workout_log_provider};
 use shared::{
     app_data::app_data_dir,
     json_file::JsonFile,
@@ -30,21 +33,29 @@ fn workouts_file(dir: &Path) -> JsonFile {
     JsonFile::new(dir.join("workouts.json"))
 }
 
+fn logged_workouts_file(dir: &Path) -> JsonFile {
+    JsonFile::new(dir.join("logged-workouts.json"))
+}
+
 #[component]
 fn App() -> Element {
     use_exercises_provider(|| Exercises::load(exercises_file(&app_data_dir())));
     use_workouts_provider(|| Workouts::load(workouts_file(&app_data_dir())));
-    let mut tab = use_signal(|| Tab::Exercises);
+    use_workout_log_provider(|| WorkoutLog::load(logged_workouts_file(&app_data_dir())));
+    let mut tab = use_signal(|| Tab::Log);
 
     rsx! {
         SharedStyle {}
         TabBar { tab,
             match tab() {
-                Tab::Exercises => rsx! {
-                    CreateExerciseScreen {}
+                Tab::Log => rsx! {
+                    LogWorkoutScreen { on_create_workout: move |_| tab.set(Tab::Workouts) }
                 },
                 Tab::Workouts => rsx! {
                     CreateWorkoutScreen { on_create_exercise: move |_| tab.set(Tab::Exercises) }
+                },
+                Tab::Exercises => rsx! {
+                    CreateExerciseScreen {}
                 },
             }
         }
@@ -58,11 +69,13 @@ mod tests {
 
     /// The names must also stay the same, or saved data is no longer found.
     #[test]
-    fn exercises_and_workouts_have_their_own_file() {
+    fn everything_has_its_own_file() {
         let dir = TestDir::new();
         exercises_file(&dir.path("")).write("exercises").unwrap();
         workouts_file(&dir.path("")).write("workouts").unwrap();
-        for name in ["exercises", "workouts"] {
+        let logged_workouts = logged_workouts_file(&dir.path(""));
+        logged_workouts.write("logged-workouts").unwrap();
+        for name in ["exercises", "workouts", "logged-workouts"] {
             let file = JsonFile::new(dir.path(&format!("{name}.json")));
             assert_eq!(file.read::<String>().unwrap(), name);
         }

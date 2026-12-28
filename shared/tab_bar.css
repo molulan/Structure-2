@@ -1,3 +1,8 @@
+/* Keeps what is scrolled to above the bar. */
+html {
+    scroll-padding-bottom: calc(58px + env(safe-area-inset-bottom));
+}
+
 .tabs {
     display: flex;
     flex-direction: column;
