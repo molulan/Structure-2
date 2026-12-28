@@ -99,7 +99,7 @@ pub fn QuestionDialog(
 }
 
 /// Moves screen readers to what just opened, and closes the keyboard.
-async fn focus(event: MountedEvent) {
+pub async fn focus(event: MountedEvent) {
     let _ = event.set_focus(true).await;
 }
 

@@ -13,7 +13,10 @@ use crate::{
     create_exercises::core::Exercises,
     shared::{
         back::use_back,
-        ui::{ErrorMessage, SuccessMessage, TextField, close_keyboard},
+        ui::{
+            ErrorMessage, QuestionDialog, RemovedRow, SuccessMessage, TextField, close_keyboard,
+            focus,
+        },
     },
 };
 
@@ -57,7 +60,7 @@ pub fn CreateWorkoutScreen(on_create_exercise: EventHandler) -> Element {
 
     rsx! {
         style { {include_str!("style.css")} }
-        div { class: "create-workout",
+        div { class: "screen create-workout",
             main { class: "content", inert: if page.read().is_some() { "true" },
                 header {
                     h1 { "Create workout" }
@@ -72,9 +75,10 @@ pub fn CreateWorkoutScreen(on_create_exercise: EventHandler) -> Element {
                 }
 
                 // Not a <form>: the keyboard's Done key would submit it.
-                label { r#for: "workout-name", "Name" }
+                label { class: "label", r#for: "workout-name", "Name" }
                 TextField {
                     id: "workout-name",
+                    class: "field",
                     placeholder: "For example, Push day",
                     autocapitalize: "sentences",
                     text: form.read().name(),
@@ -103,14 +107,14 @@ pub fn CreateWorkoutScreen(on_create_exercise: EventHandler) -> Element {
                         p { class: "detail", "You need at least one exercise first." }
                         button {
                             r#type: "button",
-                            class: "secondary",
+                            class: "button outlined",
                             onclick: move |_| on_create_exercise.call(()),
                             "Create an exercise"
                         }
                     } else {
                         button {
                             r#type: "button",
-                            class: "secondary add",
+                            class: "button outlined add",
                             onclick: move |_| page.set(Some(Page::AddExercises)),
                             "Add exercises"
                         }
@@ -119,7 +123,7 @@ pub fn CreateWorkoutScreen(on_create_exercise: EventHandler) -> Element {
 
                 button {
                     r#type: "button",
-                    class: "primary save",
+                    class: "button go save",
                     disabled: !form.read().can_save(),
                     onclick: save,
                     "Save"
@@ -145,7 +149,15 @@ pub fn CreateWorkoutScreen(on_create_exercise: EventHandler) -> Element {
                     SetEditorPage { entry, on_close: close }
                 },
                 Some(Page::Discard) => rsx! {
-                    DiscardDialog { on_keep: close, on_discard: discard }
+                    QuestionDialog {
+                        title: "Discard this workout?",
+                        detail: "What you have filled in will be lost.",
+                        cancel: "Keep editing",
+                        confirm: "Discard",
+                        is_destructive: true,
+                        on_cancel: close,
+                        on_confirm: discard,
+                    }
                 },
                 None => rsx! {},
             }
@@ -162,9 +174,11 @@ fn ExerciseCards(on_edit: EventHandler<Entry>) -> Element {
             for Row { item: entry, removed } in form.read().rows() {
                 li { key: "{entry.id}",
                     if removed {
-                        RemovedRow {
-                            name: "{entry.exercise.name}",
-                            on_undo: move |_| form.write().undo_remove(),
+                        div { class: "card",
+                            RemovedRow {
+                                name: "{entry.exercise.name}",
+                                on_undo: move |_| form.write().undo_remove(),
+                            }
                         }
                     } else {
                         ExerciseCard { entry: entry.clone(), on_edit }
@@ -183,7 +197,7 @@ fn ExerciseCard(entry: Entry, on_edit: EventHandler<Entry>) -> Element {
     let name = &exercise.name;
 
     rsx! {
-        div { class: "card tappable",
+        div { class: "card editable tappable",
             h3 { "{name}" }
             p { class: "detail", {exercise.details()} }
             div { class: "sets",
@@ -231,28 +245,12 @@ fn RemoveButton(label: String, onclick: EventHandler) -> Element {
 }
 
 #[component]
-fn RemovedRow(name: String, on_undo: EventHandler) -> Element {
-    rsx! {
-        div { class: "removed",
-            span { role: "status", "Removed {name}" }
-            button {
-                r#type: "button",
-                class: "link",
-                "aria-label": "Undo removing {name}",
-                onclick: move |_| on_undo.call(()),
-                "Undo"
-            }
-        }
-    }
-}
-
-#[component]
 fn ReorderList() -> Element {
     let mut form = use_context::<Signal<WorkoutForm>>();
     let state = form.read();
 
     rsx! {
-        ol { class: "reorder", role: "list",
+        ol { class: "card reorder", role: "list",
             for (index, entry) in state.entries().iter().enumerate() {
                 li {
                     key: "{entry.id}",
@@ -277,37 +275,6 @@ fn ReorderList() -> Element {
                             }
                         }
                     }
-                }
-            }
-        }
-    }
-}
-
-#[component]
-fn DiscardDialog(on_keep: EventHandler, on_discard: EventHandler) -> Element {
-    rsx! {
-        div { class: "backdrop",
-            div {
-                class: "dialog",
-                role: "alertdialog",
-                tabindex: -1,
-                "aria-modal": "true",
-                "aria-labelledby": "discard-title",
-                "aria-describedby": "discard-detail",
-                onmounted: focus,
-                h2 { id: "discard-title", "Discard this workout?" }
-                p { id: "discard-detail", class: "detail", "What you have filled in will be lost." }
-                button {
-                    r#type: "button",
-                    class: "primary",
-                    onclick: move |_| on_keep.call(()),
-                    "Keep editing"
-                }
-                button {
-                    r#type: "button",
-                    class: "discard",
-                    onclick: move |_| on_discard.call(()),
-                    "Discard"
                 }
             }
         }
@@ -347,11 +314,6 @@ fn FullScreenPage(
             }
         }
     }
-}
-
-/// Moves screen readers to what just opened, and closes the keyboard.
-async fn focus(event: MountedEvent) {
-    let _ = event.set_focus(true).await;
 }
 
 fn scroll_to_top() {
