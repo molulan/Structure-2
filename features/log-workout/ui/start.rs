@@ -13,7 +13,7 @@ use crate::{
 
 #[component]
 pub fn StartPage(on_create_workout: EventHandler) -> Element {
-    let Screen { log } = use_context();
+    let Screen { log, .. } = use_context();
     let workouts = use_context::<Signal<Workouts>>();
     let workouts = workouts.read();
     let is_empty = workouts.newest_first().next().is_none();
@@ -52,7 +52,7 @@ pub fn StartPage(on_create_workout: EventHandler) -> Element {
 
 #[component]
 fn WorkoutCard(workout: Workout) -> Element {
-    let Screen { mut log } = use_context();
+    let Screen { mut log, .. } = use_context();
     let exercises = use_context::<Signal<Exercises>>();
     let find_name = move |id: Uuid| {
         let exercises = exercises.read();

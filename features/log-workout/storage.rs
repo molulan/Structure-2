@@ -18,7 +18,10 @@ impl LoggedWorkoutStorage for JsonFile {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::shared::{data_model::RepTarget, json_file::test_dir::TestDir};
+    use crate::shared::{
+        data_model::{LoggedSet, RepTarget},
+        json_file::test_dir::TestDir,
+    };
 
     /// Fails if a change to the data model would lose what people logged.
     #[test]
@@ -41,10 +44,11 @@ mod tests {
                     "exercises": [{
                         "planned_id": "8abf140f-538e-4d56-8439-f9abc79739eb",
                         "sets": [
-                            {"id": "16fd2706-8baf-433b-82eb-8c7fada847da", "planned_set": 0},
+                            {"id": "16fd2706-8baf-433b-82eb-8c7fada847da", "planned_set": 0, "logged": null},
                             {
                                 "id": "6fa459ea-ee8a-4ca4-894e-db77e160355e",
-                                "planned_set": null
+                                "planned_set": null,
+                                "logged": {"reps": 12, "weight_grams": 22500, "rir": 1}
                             }
                         ]
                     }]
@@ -58,8 +62,14 @@ mod tests {
         assert_eq!(open.plan[0].name, None);
         assert_eq!(open.plan[0].sets[0].reps, RepTarget::Amrap);
         let sets = &open.exercises[0].sets;
-        assert_eq!(sets[0].planned_set, Some(0));
+        assert_eq!((sets[0].planned_set, sets[0].logged), (Some(0), None));
         assert_eq!(sets[1].planned_set, None);
+        let logged = LoggedSet {
+            reps: 12,
+            weight_grams: Some(22_500),
+            rir: Some(1),
+        };
+        assert_eq!(sets[1].logged, Some(logged));
 
         storage.save(&workouts).unwrap();
         assert_eq!(storage.load().unwrap(), workouts);

@@ -72,7 +72,8 @@ pub fn plan(exercises: Vec<Vec<SetGroup>>) -> Workout {
     }
 }
 
-/// A started workout, with short ways to do and see things.
+/// A started workout, with short ways to do and see things. Exercises and sets
+/// are given by their index.
 pub struct Test {
     pub log: WorkoutLog,
     pub storage: FakeStorage,
@@ -86,7 +87,25 @@ impl Test {
         Self { log, storage }
     }
 
+    pub fn exercise(&self, exercise: usize) -> ExerciseView {
+        let views = self.log.workout().unwrap().exercises.into_iter();
+        let mut views = views.filter_map(|row| match row {
+            ExerciseRow::Exercise(view) => Some(view),
+            ExerciseRow::Removed(_) => None,
+        });
+        views.nth(exercise).unwrap()
+    }
+
+    pub fn delete_exercise(&mut self, exercise: usize) {
+        self.log.delete_exercise(self.exercise(exercise).id);
+    }
+
     pub fn saved_open(&self) -> StartedWorkout {
         self.storage.saved.borrow().open.clone().unwrap()
+    }
+
+    /// Whether everything was stored.
+    pub fn is_stored(&self) -> bool {
+        *self.storage.saved.borrow() == self.log.saved
     }
 }

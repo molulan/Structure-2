@@ -6,13 +6,17 @@ mod text;
 mod view;
 
 use std::{
+    collections::HashSet,
     io,
     time::{SystemTime, UNIX_EPOCH},
 };
 
 use uuid::Uuid;
 
-pub use self::{text::exercise_name, view::WorkoutView};
+pub use self::{
+    text::exercise_name,
+    view::{ExerciseRow, ExerciseView, WorkoutView},
+};
 use crate::shared::data_model::{
     LoggedWorkouts, PlannedExercise, StartedExercise, StartedSet, StartedWorkout, Workout,
 };
@@ -33,13 +37,34 @@ pub trait LoggedWorkoutStorage {
 pub enum Failure {
     /// Holds the `Workout.id`.
     Start(Uuid),
+    DeleteExercise(Uuid),
+    Undo,
     Discard,
+}
+
+/// What was deleted last, and the place to put it back.
+#[derive(Clone, Debug, PartialEq, Eq)]
+enum Removed {
+    Exercise {
+        index: usize,
+        exercise: StartedExercise,
+    },
+}
+
+/// What is only remembered until the app closes. An exercise is known by its
+/// `planned_id`.
+#[derive(Debug, Default)]
+struct Session {
+    /// Open exercises.
+    unfolded: HashSet<Uuid>,
+    removed: Option<Removed>,
 }
 
 /// The open workout. Always matches what is in storage.
 pub struct WorkoutLog {
     saved: LoggedWorkouts,
     storage: Box<dyn LoggedWorkoutStorage>,
+    session: Session,
     failure: Option<Failure>,
 }
 
@@ -53,6 +78,7 @@ impl WorkoutLog {
         Self {
             saved,
             storage: Box::new(storage),
+            session: Session::default(),
             failure: None,
         }
     }
@@ -60,7 +86,7 @@ impl WorkoutLog {
     /// The open workout.
     pub fn workout(&self) -> Option<WorkoutView> {
         let workout = self.saved.open.as_ref()?;
-        Some(view::view(workout))
+        Some(view::view(workout, &self.session))
     }
 
     pub fn failure(&self) -> Option<Failure> {
@@ -91,11 +117,54 @@ impl WorkoutLog {
             exercises: plan.iter().map(start_exercise).collect(),
             plan,
         };
-        self.store_open(Some(started), Failure::Start(workout.id));
+        if self.store_open(Some(started), Failure::Start(workout.id)) {
+            self.session = Session::default();
+        }
+    }
+
+    pub fn toggle_fold(&mut self, exercise: Uuid) {
+        if !self.session.unfolded.remove(&exercise) {
+            self.session.unfolded.insert(exercise);
+        }
+    }
+
+    pub fn delete_exercise(&mut self, id: Uuid) {
+        let Some(index) = self.saved.open.as_ref().and_then(|w| position(w, id)) else {
+            return;
+        };
+        let mut removed = None;
+        let deleted = self.store_change(Failure::DeleteExercise(id), |workout| {
+            let exercise = workout.exercises.remove(index);
+            removed = Some(Removed::Exercise { index, exercise });
+        });
+        if deleted {
+            self.session.removed = removed;
+        }
+    }
+
+    /// Puts back what was deleted last.
+    pub fn undo_delete(&mut self) {
+        let Some(removed) = self.session.removed.clone() else {
+            return;
+        };
+        self.store_change(Failure::Undo, |workout| match removed {
+            Removed::Exercise { index, exercise } => workout.exercises.insert(index, exercise),
+        });
     }
 
     pub fn discard(&mut self) {
-        self.store_open(None, Failure::Discard);
+        if self.store_open(None, Failure::Discard) {
+            self.session = Session::default();
+        }
+    }
+
+    /// Applies the change only if it could be stored.
+    fn store_change(&mut self, failure: Failure, change: impl FnOnce(&mut StartedWorkout)) -> bool {
+        let Some(mut workout) = self.saved.open.clone() else {
+            return false;
+        };
+        change(&mut workout);
+        self.store_open(Some(workout), failure)
     }
 
     fn store_open(&mut self, open: Option<StartedWorkout>, failure: Failure) -> bool {
@@ -107,10 +176,12 @@ impl WorkoutLog {
         stored
     }
 
+    /// Ends undo when it succeeds, because something else was changed.
     fn save(&mut self, failure: Failure) -> bool {
         match self.storage.save(&self.saved) {
             Ok(()) => {
                 self.failure = None;
+                self.session.removed = None;
                 true
             }
             Err(error) => {
@@ -141,9 +212,20 @@ fn start_exercise(planned: &PlannedExercise) -> StartedExercise {
             .map(|index| StartedSet {
                 id: Uuid::new_v4(),
                 planned_set: Some(index),
+                logged: None,
             })
             .collect(),
     }
+}
+
+fn position(workout: &StartedWorkout, exercise: Uuid) -> Option<usize> {
+    let mut exercises = workout.exercises.iter();
+    exercises.position(|e| e.planned_id == exercise)
+}
+
+fn count_logged(exercise: &StartedExercise) -> usize {
+    let logged = exercise.sets.iter().filter(|set| set.logged.is_some());
+    logged.count()
 }
 
 #[cfg(test)]
@@ -214,6 +296,36 @@ mod tests {
         assert_eq!(WorkoutLog::load(storage).workout(), None);
     }
 
+    // Deleting
+
+    #[test]
+    fn undo_restores_an_exercise_in_its_place() {
+        let mut test = Test::start(vec![exact(1), exact(3), exact(1)]);
+        let id = test.exercise(1).id;
+        test.log.toggle_fold(id);
+        let before = test.exercise(1);
+
+        test.log.delete_exercise(id);
+        let rows = test.log.workout().unwrap().exercises;
+        let removed = rows
+            .iter()
+            .position(|row| matches!(row, ExerciseRow::Removed(_)));
+        assert_eq!((removed, rows.len()), (Some(1), 3));
+
+        // Open as it was.
+        test.log.undo_delete();
+        assert!(test.is_stored());
+        assert_eq!(test.exercise(1), before);
+    }
+
+    #[test]
+    fn deleting_does_not_change_the_plan() {
+        let mut test = Test::start(vec![exact(2), exact(1)]);
+        let plan = test.saved_open().plan;
+        test.delete_exercise(1);
+        assert_eq!(test.saved_open().plan, plan);
+    }
+
     // Discarding
 
     #[test]
@@ -225,6 +337,7 @@ mod tests {
     #[test]
     fn discarding_that_cannot_be_stored_changes_nothing() {
         let mut test = Test::start(vec![exact(2), exact(1)]);
+        test.log.toggle_fold(test.exercise(1).id);
         let before = test.log.workout();
         test.storage.fails.set(true);
         test.log.discard();

@@ -132,6 +132,12 @@ pub struct StartedWorkout {
     pub exercises: Vec<StartedExercise>,
 }
 
+impl StartedWorkout {
+    pub fn planned(&self, exercise: &StartedExercise) -> Option<&PlannedExercise> {
+        self.plan.iter().find(|p| p.id == exercise.planned_id)
+    }
+}
+
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct PlannedExercise {
     /// The `WorkoutExercise.id`.
@@ -155,4 +161,14 @@ pub struct StartedSet {
     pub id: Uuid,
     /// Its place among all planned sets of the exercise, counted from 0.
     pub planned_set: Option<u16>,
+    /// `None` while it is not logged.
+    pub logged: Option<LoggedSet>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LoggedSet {
+    pub reps: u8,
+    pub weight_grams: Option<u32>,
+    /// Reps in reserve.
+    pub rir: Option<u8>,
 }

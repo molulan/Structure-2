@@ -3,6 +3,7 @@
     /* Amber is for going forward. */
     --amber: #c86f00;
     --button: #1a1a18;
+    --delete: #b91c1c;
 
     color: var(--text);
     font-family: system-ui, sans-serif;
@@ -14,6 +15,15 @@
     .log-workout {
         --amber: #fba94c;
         --button: #f2f2ef;
+        --delete: #dc2626;
+    }
+}
+
+/* iOS only reports taps on what looks tappable. Taps anywhere close what popped
+   up. */
+@supports (-webkit-touch-callout: none) {
+    body:has(.log-workout.popup) {
+        cursor: pointer;
     }
 }
 
@@ -26,9 +36,14 @@
 }
 
 .log-workout h1,
+.log-workout h2,
 .log-workout p {
     margin: 0;
     overflow-wrap: anywhere;
+}
+
+.log-workout h2 {
+    font: inherit;
 }
 
 .log-workout h1 {
@@ -67,9 +82,26 @@
     outline-offset: -2px;
 }
 
+.log-workout svg {
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
 .log-workout .detail {
     color: var(--text-secondary);
     font-size: calc(15 * var(--pt));
+}
+
+.log-workout .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 .log-workout .card {
@@ -116,7 +148,7 @@
     font-weight: 600;
 }
 
-/* Buttons */
+/* Buttons that do not belong to an exercise */
 
 .log-workout .secondary,
 .log-workout .discard {
@@ -141,4 +173,120 @@
 .log-workout main > * > .error-message,
 .log-workout .workouts .error-message {
     padding: 6px 0 2px;
+}
+
+/* An exercise */
+
+.log-workout .exercises > li {
+    margin-bottom: 11px;
+}
+
+.log-workout .header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 47px;
+    padding: 8px 18px 8px 11px;
+    border-radius: 13px;
+    text-align: left;
+}
+
+.log-workout .header[aria-expanded="false"] {
+    padding-block: 9px 10px;
+}
+
+.log-workout .chevron {
+    width: 16px;
+    height: 16px;
+    margin-right: -5px;
+    stroke: var(--text-secondary);
+    stroke-width: 2.5;
+}
+
+.log-workout .header .text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* The number of sets wraps below a long name. */
+.log-workout .header[aria-expanded="true"] .text {
+    flex-flow: row wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: 12px;
+    margin-right: -4px;
+}
+
+.log-workout .count {
+    color: var(--text-secondary);
+    font-size: calc(15 * var(--pt));
+}
+
+.log-workout .card .error-message {
+    padding: 4px 13px 10px;
+}
+
+/* Swiping to delete */
+
+.log-workout .swipe {
+    display: flex;
+    overflow-x: auto;
+    border-radius: 13px;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.log-workout .swipe::-webkit-scrollbar {
+    display: none;
+}
+
+.log-workout .swiped {
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+}
+
+/* The border is only space around it, so the whole height of the row can be
+   tapped. */
+.log-workout .delete {
+    flex: none;
+    min-height: 0;
+    padding: 0 18px;
+    border: solid transparent;
+    border-width: 6px 5px 6px 6px;
+    border-radius: 14px;
+    background: var(--delete) padding-box;
+    color: #ffffff;
+    font-weight: 700;
+    scroll-snap-align: end;
+}
+
+.log-workout .removed {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 52px;
+    padding: 4px 13px;
+    overflow-wrap: anywhere;
+}
+
+.log-workout .removed-exercise {
+    background: var(--background);
+}
+
+.log-workout .removed-exercise .removed {
+    min-height: 50px;
+}
+
+.log-workout .removed button {
+    flex: none;
+    font-weight: 600;
+    text-align: right;
 }
