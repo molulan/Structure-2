@@ -1,18 +1,20 @@
 //! Renders the create workout screen. State and rules are in `core`.
 
-mod back;
 mod exercise_picker;
 mod set_editor;
 
 use dioxus::prelude::*;
 
-use self::{back::use_back, exercise_picker::ExercisePickerPage, set_editor::SetEditorPage};
+use self::{exercise_picker::ExercisePickerPage, set_editor::SetEditorPage};
 use super::core::{
     Direction, Entry, Row, SaveResult, WorkoutForm, Workouts, describe, describe_aloud,
 };
 use crate::{
     create_exercises::core::Exercises,
-    shared::ui::{ErrorMessage, SuccessMessage, TextField, close_keyboard},
+    shared::{
+        back::use_back,
+        ui::{ErrorMessage, SuccessMessage, TextField, close_keyboard},
+    },
 };
 
 /// Call once in the root component, so the form stays filled in when leaving

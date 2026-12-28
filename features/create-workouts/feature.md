@@ -144,8 +144,8 @@ days in a mesocycle.
   - `core/set_text.rs`: how sets read on a card and to screen readers.
 - `storage.rs`: stores workouts in a `JsonFile` from `shared/`.
   `src/main.rs` picks it, so that is the place to swap it.
-- `ui.rs`, `ui/` and `style.css`: the Dioxus screens. `ui/back.rs` makes
-  Back on Android close what is open.
+- `ui.rs`, `ui/` and `style.css`: the Dioxus screens. `shared/back.rs`
+  makes Back on Android close what is open.
 - `Workout` itself is in `shared/data_model.rs`.
 - The screen gets `on_create_exercise` from `src/main.rs`, so it doesn't
   know how the app moves between screens.

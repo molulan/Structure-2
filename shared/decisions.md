@@ -8,6 +8,8 @@ Decisions that apply across multiple features.
 - Android uses our own manifest, `android/AndroidManifest.xml`, set in
   `Dioxus.toml`. With Dioxus's default one the app crashes when the phone
   changes theme or text size, and never shows its dark colors.
+- It also uses our own `android/MainActivity.kt`, so that Back can close
+  what is open on a screen. Screens use it through `shared/back.rs`.
 - Files the app saves go in `app_data_dir()` from `shared/app_data.rs`.
 
 ## UI and logic separation
