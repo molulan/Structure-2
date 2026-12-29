@@ -117,7 +117,7 @@ User does a saved workout and logs weight, reps and reps in reserve
 ### Data
 - The open workout and all finished ones are stored on the phone in
   `logged-workouts.json`, in the app's private folder. Finished ones are
-  kept for autoregulation and statistics.
+  kept for Progression and Statistics.
 - A started workout has a permanent `id`, the `Workout.id`, the times it
   was started and finished, and a copy of the plan when it started: the
   workout's name, its exercises with their names, and their targets.
@@ -145,8 +145,8 @@ User does a saved workout and logs weight, reps and reps in reserve
   `src/main.rs` picks it, so that is the place to swap it.
 - `ui.rs`, `ui/` and `style.css`: the Dioxus screens. `shared/back.rs`
   makes Back on Android close what is open.
-- `LoggedWorkouts` itself is in `shared/data_model.rs`, for autoregulation
-  and statistics.
+- `LoggedWorkouts` itself is in `shared/data_model.rs`, for Progression
+  and Statistics.
 - The screen gets `on_create_workout` from `src/main.rs`, so it doesn't
   know how the app moves between screens.
 
@@ -155,8 +155,8 @@ workout, supersets as a special type of set, seeing or changing finished
 workouts, telling that logged workouts couldn't be read, showing previous
 results, rest timer, notes, warm-up sets, logging for an earlier date,
 pounds.
-Adjusting targets belongs to Autoregulation, choosing the workout for the
-day to Build mesocycle.
+Adjusting targets belongs to Progression, choosing the workout for the day
+to Log a mesocycle.
 
 ## Design
 `design/mockup.svg`. The tab bar is in `shared/design/tab-bar.svg`.
@@ -314,7 +314,7 @@ A set that goes to plan takes one tap.
   as weights filled in from other sets.
 - Done logs the muted target only when it is one number. A range is met by
   several numbers, so choosing one would store reps nobody confirmed and
-  mislead autoregulation, which later sets exact targets itself.
+  mislead Progression, which later sets exact targets itself.
 - RIR is filled in but reps are not: RIR is the goal to aim for and easy to
   hit, while reps vary from day to day.
 - What the app filled in is muted, also weight and RIR, so it is clear
@@ -342,4 +342,4 @@ A set that goes to plan takes one tap.
   nothing here shows which ones are missing. That message belongs on the
   page with finished workouts. Reconsider with #13.
 - Previous results aren't shown: they take space from today's goal, and
-  autoregulation will build them into the targets.
+  Progression will build them into the targets.
