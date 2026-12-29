@@ -2,6 +2,8 @@
 
 use dioxus::prelude::*;
 
+use super::back::use_back;
+
 /// Render once, before the screens.
 #[component]
 pub fn SharedStyle() -> Element {
@@ -56,8 +58,44 @@ pub fn RemovedRow(name: String, on_undo: EventHandler) -> Element {
     }
 }
 
+/// Covers the screen until `on_close`, also with Back, with "Cancel" at the
+/// top. `footer` stays below what scrolls. `class` is for the styles of the
+/// feature.
+#[component]
+pub fn FullScreenPage(
+    class: &'static str,
+    title: String,
+    on_close: EventHandler,
+    footer: Element,
+    children: Element,
+) -> Element {
+    use_back(|| true, move || on_close.call(()));
+
+    rsx! {
+        div { class: "page {class}", role: "dialog", "aria-modal": "true", "aria-label": title.clone(),
+            div { class: "scroll",
+                div { class: "content",
+                    header {
+                        h1 { tabindex: -1, onmounted: focus, {title.clone()} }
+                        button {
+                            r#type: "button",
+                            class: "link",
+                            onclick: move |_| on_close.call(()),
+                            "Cancel"
+                        }
+                    }
+                    {children}
+                }
+            }
+            footer {
+                div { class: "content", {footer} }
+            }
+        }
+    }
+}
+
 /// Covers the screen to ask before something that can't be undone. The first
-/// button is the safe answer.
+/// button is the safe answer, and the same as Back.
 #[component]
 pub fn QuestionDialog(
     title: String,
@@ -69,6 +107,8 @@ pub fn QuestionDialog(
     on_cancel: EventHandler,
     on_confirm: EventHandler,
 ) -> Element {
+    use_back(|| true, move || on_cancel.call(()));
+
     rsx! {
         div { class: "backdrop",
             div {
@@ -211,4 +251,8 @@ fn replace_text(id: &str, text: &str) {
 
 pub fn close_keyboard() {
     document::eval("document.activeElement?.blur()");
+}
+
+pub fn scroll_to_top() {
+    document::eval("scrollTo(0, 0)");
 }

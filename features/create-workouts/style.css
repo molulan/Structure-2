@@ -1,16 +1,9 @@
 /* Text sizes use --pt, and parts such as buttons, fields and cards come from
    shared/style.css. */
-.create-workout .scroll > .content {
-    padding-bottom: 16px;
-}
 
 /* Keeps focused links in it below the tab bar. */
 .create-workout main {
     isolation: isolate;
-}
-
-.create-workout footer .content {
-    padding-block: 0;
 }
 
 .create-workout header {
@@ -32,10 +25,6 @@
     width: 16px;
     height: 16px;
     stroke-width: 2;
-}
-
-.create-workout .add::before {
-    content: "+\2002" / "";
 }
 
 /* The negative margin keeps the line as high as its text. */
@@ -134,10 +123,6 @@
     color: var(--text-secondary);
 }
 
-.create-workout .page .remove {
-    top: 1px;
-}
-
 .create-workout .removed {
     padding-inline: 15px;
 }
@@ -197,106 +182,4 @@
 
 .create-workout .reorder button:focus-visible {
     outline-offset: -2px;
-}
-
-/* Pages that cover the form */
-
-.create-workout .page {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    background: var(--background);
-}
-
-.create-workout .scroll {
-    flex: 1;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-}
-
-.create-workout footer {
-    border-top: 1px solid var(--divider);
-    padding: 15px 0 calc(env(safe-area-inset-bottom) + 16px);
-}
-
-.create-workout .hint {
-    margin: -3px 0 12px;
-    text-align: center;
-}
-
-.create-workout .subtitle {
-    margin: 4px 0 16px;
-}
-
-/* Choosing exercises */
-
-.create-workout .search {
-    position: relative;
-    margin-top: 16px;
-}
-
-.create-workout .search svg {
-    position: absolute;
-    top: calc(50% - 9px);
-    left: 16px;
-    width: 18px;
-    height: 18px;
-    stroke: var(--text-secondary);
-    stroke-width: 2;
-}
-
-.create-workout .search .field {
-    padding-left: 41px;
-}
-
-.create-workout .muscle-group h2 {
-    padding: 20px 0 8px;
-    color: var(--text-secondary);
-    font-size: calc(15 * var(--pt));
-    font-weight: 600;
-}
-
-.create-workout .no-matches {
-    margin-top: 24px;
-}
-
-/* Editing sets. Fields wrap when large text leaves too little room. Their
-   widths are in ch, because on Android --pt only scales text. */
-
-.create-workout .fields {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px 10px;
-    margin-top: 14px;
-}
-
-.create-workout .count { flex: 72 1 calc(3ch + 26px); }
-.create-workout .rep-target { flex: 244 1 22ch; }
-.create-workout .reps { flex: 140 1 calc(7ch + 50px); }
-.create-workout .weight { flex: 92 1 9ch; }
-.create-workout .rir { flex: 74 1 calc(4.6ch + 24px); }
-
-.create-workout .fields .field {
-    min-width: 0;
-    min-height: 50px;
-    padding: 11px;
-}
-
-.create-workout .reps .detail {
-    display: flex;
-    align-items: center;
-    min-height: 50px;
-}
-
-.create-workout .range {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    color: var(--text-secondary);
-}
-
-.create-workout .field-error {
-    margin-top: 8px;
 }

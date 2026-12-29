@@ -4,6 +4,7 @@ mod exercise_picker;
 mod set_editor;
 
 use dioxus::prelude::*;
+use uuid::Uuid;
 
 use self::{exercise_picker::ExercisePickerPage, set_editor::SetEditorPage};
 use super::core::{
@@ -11,12 +12,9 @@ use super::core::{
 };
 use crate::{
     create_exercises::core::Exercises,
-    shared::{
-        back::use_back,
-        ui::{
-            ErrorMessage, QuestionDialog, RemovedRow, SuccessMessage, TextField, close_keyboard,
-            focus,
-        },
+    shared::ui::{
+        ErrorMessage, QuestionDialog, RemovedRow, SuccessMessage, TextField, close_keyboard,
+        scroll_to_top,
     },
 };
 
@@ -43,7 +41,6 @@ pub fn CreateWorkoutScreen(on_create_exercise: EventHandler) -> Element {
     let exercises = use_context::<Signal<Exercises>>();
     let mut page = use_signal(|| None);
     let close = move |_| page.set(None);
-    use_back(move || page.read().is_some(), move || page.set(None));
 
     let save = move |_| {
         form.write().save(&mut workouts.write());
@@ -143,10 +140,20 @@ pub fn CreateWorkoutScreen(on_create_exercise: EventHandler) -> Element {
 
             match page() {
                 Some(Page::AddExercises) => rsx! {
-                    ExercisePickerPage { on_close: close }
+                    ExercisePickerPage {
+                        in_workout: exercise_ids(form.read().entries()),
+                        on_add: move |exercises| form.write().add_exercises(exercises),
+                        on_close: close,
+                    }
                 },
-                Some(Page::EditSets(entry)) => rsx! {
-                    SetEditorPage { entry, on_close: close }
+                Some(Page::EditSets(Entry { id, exercise, sets })) => rsx! {
+                    SetEditorPage {
+                        name: exercise.name.clone(),
+                        details: exercise.details(),
+                        sets,
+                        on_done: move |sets| form.write().set_sets(id, sets),
+                        on_close: close,
+                    }
                 },
                 Some(Page::Discard) => rsx! {
                     QuestionDialog {
@@ -163,6 +170,10 @@ pub fn CreateWorkoutScreen(on_create_exercise: EventHandler) -> Element {
             }
         }
     }
+}
+
+fn exercise_ids(entries: &[Entry]) -> Vec<Uuid> {
+    entries.iter().map(|entry| entry.exercise.id).collect()
 }
 
 #[component]
@@ -279,43 +290,4 @@ fn ReorderList() -> Element {
             }
         }
     }
-}
-
-/// A screen that covers the form, with a title, Cancel and a fixed `footer`.
-#[component]
-fn FullScreenPage(
-    title: String,
-    on_cancel: EventHandler,
-    footer: Element,
-    children: Element,
-) -> Element {
-    rsx! {
-        div {
-            class: "page",
-            role: "dialog",
-            "aria-modal": "true",
-            "aria-labelledby": "page-title",
-            div { class: "scroll",
-                div { class: "content",
-                    header {
-                        h1 { id: "page-title", tabindex: -1, onmounted: focus, {title} }
-                        button {
-                            r#type: "button",
-                            class: "link",
-                            onclick: move |_| on_cancel.call(()),
-                            "Cancel"
-                        }
-                    }
-                    {children}
-                }
-            }
-            footer {
-                div { class: "content", {footer} }
-            }
-        }
-    }
-}
-
-fn scroll_to_top() {
-    document::eval("scrollTo(0, 0)");
 }

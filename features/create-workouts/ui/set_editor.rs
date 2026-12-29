@@ -3,27 +3,35 @@
 use dioxus::prelude::*;
 use uuid::Uuid;
 
-use super::{FullScreenPage, RemoveButton};
+use super::RemoveButton;
 use crate::{
-    create_workouts::core::{Entry, Field, GroupDraft, RepTargetKind, Row, SetEditor, WorkoutForm},
-    shared::ui::{ErrorMessage, RemovedRow, TextField},
+    create_workouts::core::{Field, GroupDraft, RepTargetKind, Row, SetEditor},
+    shared::{
+        data_model::SetGroup,
+        ui::{ErrorMessage, FullScreenPage, RemovedRow, TextField},
+    },
 };
 
+/// `name` and `details` are of the exercise. `on_done` gets the changed sets.
 #[component]
-pub fn SetEditorPage(entry: Entry, on_close: EventHandler) -> Element {
-    let mut form = use_context::<Signal<WorkoutForm>>();
-    let mut editor = use_signal(|| SetEditor::new(&entry.sets));
+pub fn SetEditorPage(
+    name: String,
+    details: String,
+    sets: Vec<SetGroup>,
+    on_done: EventHandler<Vec<SetGroup>>,
+    on_close: EventHandler,
+) -> Element {
+    let mut editor = use_signal(|| SetEditor::new(&sets));
 
     let done = move |_| {
         if let Some(sets) = editor.read().to_sets() {
-            form.write().set_sets(entry.id, sets);
+            on_done.call(sets);
             on_close.call(());
         }
     };
 
     let state = editor.read();
     let can_finish = state.can_finish();
-    let exercise = &entry.exercise;
     let footer = rsx! {
         if !can_finish {
             p { class: "detail hint", "Fill in sets and reps to continue." }
@@ -32,8 +40,9 @@ pub fn SetEditorPage(entry: Entry, on_close: EventHandler) -> Element {
     };
 
     rsx! {
-        FullScreenPage { title: "{exercise.name}", on_cancel: on_close, footer,
-            p { class: "detail subtitle", {exercise.details()} }
+        style { {include_str!("set_editor.css")} }
+        FullScreenPage { class: "edit-sets", title: name, on_close, footer,
+            p { class: "detail subtitle", {details} }
             ul { role: "list",
                 for Row { item: group, removed } in state.rows() {
                     li { key: "{group.id}",
@@ -84,7 +93,7 @@ fn GroupCard(group: GroupDraft, editor: Signal<SetEditor>) -> Element {
     };
 
     rsx! {
-        div { class: "card editable", role: "group", "aria-label": heading.clone(),
+        div { class: "card", role: "group", "aria-label": heading.clone(),
             h2 { {heading.clone()} }
             if editor.read().can_remove() {
                 RemoveButton {

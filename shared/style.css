@@ -204,6 +204,10 @@ body:has(.screen [aria-modal="true"]) {
     color: var(--error);
 }
 
+.button.add::before {
+    content: "+\2002" / "";
+}
+
 .button:disabled {
     border-color: var(--disabled);
     background: var(--disabled);
@@ -402,6 +406,47 @@ button.row:focus-visible {
 
 .card:has(> .removed) {
     background: var(--background);
+}
+
+/* Covers the screen. Its footer stays below what scrolls. */
+.page {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--background);
+}
+
+.page > .scroll {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.page > .scroll > .content {
+    padding-bottom: 16px;
+}
+
+.page > .scroll header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+/* The negative margin keeps the line as high as its text. */
+.page > .scroll header .link {
+    margin: -11px 0;
+}
+
+.page > footer {
+    border-top: 1px solid var(--divider);
+    padding: 15px 0 calc(env(safe-area-inset-bottom) + 16px);
+}
+
+.page > footer > .content {
+    padding-block: 0;
 }
 
 .backdrop {

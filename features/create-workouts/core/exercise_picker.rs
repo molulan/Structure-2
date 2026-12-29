@@ -2,7 +2,6 @@
 
 use uuid::Uuid;
 
-use super::Entry;
 use crate::shared::data_model::{Exercise, MuscleGroup};
 
 /// The state of the list, from opening it until adding or cancelling.
@@ -17,12 +16,12 @@ pub struct ExercisePicker {
 }
 
 impl ExercisePicker {
-    /// `entries` are the exercises already in the workout.
-    pub fn new(mut exercises: Vec<Exercise>, entries: &[Entry]) -> Self {
+    /// `in_workout` are the exercises already in the workout.
+    pub fn new(mut exercises: Vec<Exercise>, in_workout: Vec<Uuid>) -> Self {
         exercises.sort_by_cached_key(|exercise| exercise.name.to_lowercase());
         Self {
             exercises,
-            in_workout: entries.iter().map(|entry| entry.exercise.id).collect(),
+            in_workout,
             selected: Vec::new(),
             search: String::new(),
         }
@@ -124,7 +123,7 @@ mod tests {
             exercise("Seated row", MuscleGroup::Back, EquipmentType::Cable),
             exercise("Bench press", MuscleGroup::Chest, EquipmentType::Barbell),
         ];
-        ExercisePicker::new(exercises, &[])
+        ExercisePicker::new(exercises, Vec::new())
     }
 
     fn id(picker: &ExercisePicker, name: &str) -> Uuid {
@@ -218,12 +217,8 @@ mod tests {
     fn exercises_in_the_workout_are_marked_and_can_be_selected() {
         let bench_press = exercise("Bench press", MuscleGroup::Chest, EquipmentType::Barbell);
         let push_up = exercise("Push-up", MuscleGroup::Chest, EquipmentType::Bodyweight);
-        let entry = Entry {
-            id: Uuid::new_v4(),
-            exercise: bench_press.clone(),
-            sets: Vec::new(),
-        };
-        let mut picker = ExercisePicker::new(vec![bench_press.clone(), push_up.clone()], &[entry]);
+        let exercises = vec![bench_press.clone(), push_up.clone()];
+        let mut picker = ExercisePicker::new(exercises, vec![bench_press.id]);
         assert!(picker.is_in_workout(bench_press.id));
         assert!(!picker.is_in_workout(push_up.id));
         assert_eq!(picker.number(bench_press.id), None);

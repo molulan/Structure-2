@@ -16,6 +16,7 @@ use create_workouts::{CreateWorkoutScreen, core::Workouts, use_workouts_provider
 use log_workout::{LogWorkoutScreen, core::WorkoutLog, use_workout_log_provider};
 use shared::{
     app_data::app_data_dir,
+    back::use_back_provider,
     json_file::JsonFile,
     tab_bar::{Tab, TabBar},
     ui::SharedStyle,
@@ -39,6 +40,7 @@ fn logged_workouts_file(dir: &Path) -> JsonFile {
 
 #[component]
 fn App() -> Element {
+    use_back_provider();
     use_exercises_provider(|| Exercises::load(exercises_file(&app_data_dir())));
     use_workouts_provider(|| Workouts::load(workouts_file(&app_data_dir())));
     use_workout_log_provider(|| WorkoutLog::load(logged_workouts_file(&app_data_dir())));

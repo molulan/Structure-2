@@ -1,23 +1,31 @@
 //! The list to choose exercises from.
 
 use dioxus::prelude::*;
+use uuid::Uuid;
 
-use super::FullScreenPage;
 use crate::{
     create_exercises::core::Exercises,
-    create_workouts::core::{ExercisePicker, WorkoutForm},
-    shared::{data_model::Exercise, ui::TextField},
+    create_workouts::core::ExercisePicker,
+    shared::{
+        data_model::Exercise,
+        ui::{FullScreenPage, TextField},
+    },
 };
 
+/// `in_workout` are the ids of the exercises already in the workout. `on_add`
+/// gets the ones to add to it, in that order.
 #[component]
-pub fn ExercisePickerPage(on_close: EventHandler) -> Element {
-    let mut form = use_context::<Signal<WorkoutForm>>();
+pub fn ExercisePickerPage(
+    in_workout: Vec<Uuid>,
+    on_add: EventHandler<Vec<Exercise>>,
+    on_close: EventHandler,
+) -> Element {
     let exercises = use_context::<Signal<Exercises>>();
     let mut picker =
-        use_signal(|| ExercisePicker::new(exercises.peek().all().to_vec(), form.peek().entries()));
+        use_signal(|| ExercisePicker::new(exercises.peek().all().to_vec(), in_workout));
 
     let add = move |_| {
-        form.write().add_exercises(picker.read().selected());
+        on_add.call(picker.read().selected());
         on_close.call(());
     };
 
@@ -33,7 +41,8 @@ pub fn ExercisePickerPage(on_close: EventHandler) -> Element {
     };
 
     rsx! {
-        FullScreenPage { title: "Add exercises", on_cancel: on_close, footer: button,
+        style { {include_str!("exercise_picker.css")} }
+        FullScreenPage { class: "add-exercises", title: "Add exercises", on_close, footer: button,
             div { class: "search",
                 svg { view_box: "0 0 18 18", "aria-hidden": "true",
                     circle { cx: "7", cy: "7", r: "6" }

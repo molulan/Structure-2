@@ -1,0 +1,32 @@
+/* Text sizes use --pt, and parts such as buttons, fields and cards come from
+   shared/style.css. */
+
+.add-exercises .search {
+    position: relative;
+    margin-top: 16px;
+}
+
+.add-exercises .search svg {
+    position: absolute;
+    top: calc(50% - 9px);
+    left: 16px;
+    width: 18px;
+    height: 18px;
+    stroke: var(--text-secondary);
+    stroke-width: 2;
+}
+
+.add-exercises .search .field {
+    padding-left: 41px;
+}
+
+.add-exercises .muscle-group h2 {
+    padding: 20px 0 8px;
+    color: var(--text-secondary);
+    font-size: calc(15 * var(--pt));
+    font-weight: 600;
+}
+
+.add-exercises .no-matches {
+    margin-top: 24px;
+}
