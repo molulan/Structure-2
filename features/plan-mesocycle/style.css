@@ -1,0 +1,81 @@
+/* Text sizes use --pt, and parts such as buttons, fields and cards come from
+   shared/style.css. */
+
+/* Keeps what pops up below the tab bar. */
+.plan main {
+    isolation: isolate;
+}
+
+.plan main h1 {
+    margin-bottom: 18px;
+}
+
+.plan .building header:has(h1) {
+    margin-bottom: 14px;
+}
+
+.plan .message-below {
+    margin-top: 15px;
+    scroll-margin: 16px;
+}
+
+/* The list */
+
+.plan .messages > * {
+    margin: -7px 0 13px;
+}
+
+.plan .messages > * + * {
+    margin-top: 0;
+}
+
+.plan main > .detail {
+    margin: -7px 0 13px;
+}
+
+.plan .unfinished {
+    margin-bottom: 18px;
+    padding: 13px 15px 17px;
+}
+
+.plan .unfinished h2 {
+    margin: 2px 0 12px;
+}
+
+/* Building a mesocycle */
+
+.plan input.field.number {
+    /* Room for two digits. */
+    flex: none;
+    width: calc(2ch + 45px);
+}
+
+.plan header.section {
+    margin-top: 22px;
+}
+
+.plan .section + p {
+    margin-top: 2px;
+}
+
+.plan .section ~ .card {
+    margin-top: 8px;
+}
+
+.plan .rest {
+    color: var(--text-secondary);
+}
+
+.plan .row:has(> .rest) {
+    min-height: 44px;
+}
+
+.plan .discard {
+    min-height: 44px;
+    margin-top: 14px;
+    padding-block: 10px;
+}
+
+.plan footer:has(.not-kept) {
+    padding: 5px 0 calc(env(safe-area-inset-bottom) + 8px);
+}

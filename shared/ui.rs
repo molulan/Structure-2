@@ -27,7 +27,7 @@ pub fn SuccessMessage(text: String) -> Element {
 }
 
 #[component]
-pub fn ErrorMessage(text: &'static str) -> Element {
+pub fn ErrorMessage(#[props(into)] text: String) -> Element {
     rsx! {
         p { class: "message error",
             span { class: "icon", "aria-hidden": "true",
@@ -61,11 +61,15 @@ pub fn RemovedRow(name: String, on_undo: EventHandler) -> Element {
 /// Covers the screen until `on_close`, also with Back, with "Cancel" at the
 /// top. `footer` stays below what scrolls. `class` is for the styles of the
 /// feature.
+///
+/// With `back_to`, the name of the page below it, the top has a way back there
+/// instead of "Cancel".
 #[component]
 pub fn FullScreenPage(
     class: &'static str,
     title: String,
     on_close: EventHandler,
+    #[props(default)] back_to: Option<&'static str>,
     #[props(default)] footer: Option<Element>,
     /// Whether another page is open on top of it.
     #[props(default)]
@@ -83,13 +87,26 @@ pub fn FullScreenPage(
             inert: if is_covered { "true" },
             div { class: "scroll",
                 div { class: "content",
-                    header {
-                        h1 { tabindex: -1, onmounted: focus, {title.clone()} }
+                    if let Some(back_to) = back_to {
                         button {
                             r#type: "button",
-                            class: "link",
+                            class: "link back",
                             onclick: move |_| on_close.call(()),
-                            "Cancel"
+                            svg { view_box: "0 0 10 16", "aria-hidden": "true",
+                                path { d: "M8 1l-7 7 7 7" }
+                            }
+                            {back_to}
+                        }
+                    }
+                    header {
+                        h1 { tabindex: -1, onmounted: focus, {title.clone()} }
+                        if back_to.is_none() {
+                            button {
+                                r#type: "button",
+                                class: "link",
+                                onclick: move |_| on_close.call(()),
+                                "Cancel"
+                            }
                         }
                     }
                     {children}

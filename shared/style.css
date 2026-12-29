@@ -452,6 +452,32 @@ button.row:focus-visible {
     content: none;
 }
 
+/* Adds a row to the card. */
+.add-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 15px;
+    font-weight: 600;
+    text-align: left;
+}
+
+.add-row svg {
+    width: 12px;
+    height: 12px;
+    stroke-width: 2.2;
+}
+
+.add-row:disabled {
+    color: var(--text-secondary);
+}
+
+.add-row:focus-visible {
+    outline-offset: -4px;
+}
+
 /* A field with its name on the left. The field wraps when large text leaves too
    little room. */
 .field-row {
@@ -467,6 +493,28 @@ button.row:focus-visible {
     width: auto;
     min-height: 44px;
     padding-block: 9px;
+}
+
+.field-row .field-error {
+    flex-basis: 100%;
+    margin-bottom: 4px;
+}
+
+.field-row .segments {
+    min-height: 44px;
+}
+
+.field-row .segments button {
+    position: relative;
+    min-width: 58px;
+    min-height: 38px;
+}
+
+/* As high to tap as other buttons. */
+.field-row .segments button::after {
+    content: "";
+    position: absolute;
+    inset: -3px 0;
 }
 
 .field-row input.field {
@@ -522,6 +570,27 @@ button.row:focus-visible {
 /* The negative margin keeps the line as high as its text. */
 .page > .scroll header .link {
     margin: -11px 0;
+}
+
+/* The way back to the page below this one. The negative margins keep it as high
+   as its text and icon. */
+.page .back {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: -16px 0 -4px -8px;
+    padding: 0 12px 0 8px;
+}
+
+/* There is no room above it. */
+.page .back:focus-visible {
+    outline-offset: -2px;
+}
+
+.page .back svg {
+    width: 10px;
+    height: 16px;
+    stroke-width: 2.2;
 }
 
 .page > footer {

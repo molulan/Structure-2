@@ -74,6 +74,7 @@ impl Exercise {
 pub struct Workout {
     /// Never changes, so other features can refer to the workout.
     pub id: Uuid,
+    /// Can be empty in a mesocycle.
     pub name: String,
     pub exercises: Vec<WorkoutExercise>,
 }
@@ -109,6 +110,32 @@ pub enum RepTarget {
     },
     /// As many reps as possible.
     Amrap,
+}
+
+/// A day of a microcycle.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Day {
+    /// Belongs to the mesocycle, and isn't one of the saved workouts.
+    Workout(Workout),
+    /// Holds an id, to tell rest days apart.
+    Rest(Uuid),
+}
+
+impl Day {
+    pub fn id(&self) -> Uuid {
+        match self {
+            Day::Workout(workout) => workout.id,
+            Day::Rest(id) => *id,
+        }
+    }
+
+    /// `None` for a rest day.
+    pub fn workout(&self) -> Option<&Workout> {
+        match self {
+            Day::Workout(workout) => Some(workout),
+            Day::Rest(_) => None,
+        }
+    }
 }
 
 /// Everything the user logged.
