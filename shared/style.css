@@ -375,7 +375,7 @@ button.row:focus-visible {
     box-sizing: border-box;
     display: grid;
     flex: none;
-    place-items: center;
+    place-content: center;
     min-width: calc(28 * var(--pt));
     height: calc(28 * var(--pt));
     padding: 0 3px;
@@ -390,6 +390,66 @@ button.row:focus-visible {
     border-color: var(--go);
     background: var(--go);
     color: var(--on-go);
+}
+
+/* Next to each other with a line between them, or below each other when large
+   text leaves too little room. In ch, because on Android --pt only scales
+   text. */
+.halves {
+    display: flex;
+    flex-wrap: wrap;
+    overflow: hidden;
+}
+
+.halves > * {
+    flex: 1 1 calc(12ch + 40px);
+    /* Hides the line of the first one on each row. */
+    margin-left: -1px;
+    border-left: 1px solid transparent;
+    border-image: linear-gradient(
+            transparent 10px,
+            var(--divider) 10px calc(100% - 10px),
+            transparent 0
+        )
+        1;
+}
+
+/* Rows in one card, with a line between them. */
+.card-rows > * {
+    position: relative;
+}
+
+.card-rows > :not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset: auto 15px 0;
+    height: 1px;
+    background: var(--divider);
+}
+
+.card-rows .row {
+    min-height: 62px;
+    padding: 9px 15px;
+}
+
+.card-rows .name {
+    font-weight: 600;
+}
+
+/* A row can be tinted up to the edges of the card, and has no line then. */
+.card-rows > :first-child > .row {
+    border-top-left-radius: 13px;
+    border-top-right-radius: 13px;
+}
+
+.card-rows > :last-child > .row {
+    border-bottom-right-radius: 13px;
+    border-bottom-left-radius: 13px;
+}
+
+.card-rows > :has(> [aria-pressed="true"])::after,
+.card-rows > :has(+ * > [aria-pressed="true"])::after {
+    content: none;
 }
 
 /* In the place of what was removed, with "Undo". */

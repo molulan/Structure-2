@@ -203,13 +203,19 @@ pub fn TextField(
 }
 
 /// A field that opens the phone's own picker to choose one of `labels`.
-/// `picked` and what `on_pick` gets are empty if nothing is picked.
+/// `picked` and what `on_pick` gets are empty if nothing is picked. `none` is
+/// how the picker calls that.
 #[component]
 pub fn PickerField(
     id: &'static str,
     labels: Vec<&'static str>,
     picked: &'static str,
     on_pick: EventHandler<String>,
+    #[props(default = "Select")] none: &'static str,
+    #[props(default = "field")] class: &'static str,
+    /// For a field without a label of its own.
+    #[props(default)]
+    aria_label: Option<&'static str>,
 ) -> Element {
     // Android also gives a select `:focus-visible` after a tap on it or its
     // label. After Tab, the field that gets the focus gets the key up.
@@ -218,15 +224,16 @@ pub fn PickerField(
     rsx! {
         select {
             id,
-            class: "field",
+            class: "{class}",
             class: if picked.is_empty() { "empty" },
             class: if by_keyboard() { "by-keyboard" },
+            "aria-label": aria_label,
             value: picked,
             onchange: move |event| on_pick.call(event.value()),
             onkeyup: move |_| by_keyboard.set(true),
             onmousedown: move |_| by_keyboard.set(false),
             onblur: move |_| by_keyboard.set(false),
-            option { value: "", "Select" }
+            option { value: "", {none} }
             for label in labels {
                 option { value: label, {label} }
             }

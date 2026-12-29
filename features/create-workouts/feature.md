@@ -26,11 +26,16 @@ separate and belong to Plan a mesocycle.
 ### Adding exercises
 - Several exercises can be selected at once from all created ones. They
   are added to the end of the workout, in the order they were selected.
-- Exercises are grouped by muscle group and sorted by name within each
-  group. Groups without exercises are left out.
+- Exercises are in one list, sorted by name and not grouped. Each has its
+  name, muscle group and equipment type.
 - Search matches name, muscle group and equipment type. With several
   words, such as "chest barbell", every word must match one of these.
-  Selected exercises stay selected while hidden by a search.
+- The list can be filtered by one muscle group, one equipment type or both.
+  Only those that a created exercise has can be chosen. Together with a
+  search, an exercise must match everything.
+- Selected exercises stay selected while hidden by a search or filter.
+- The search and filters are cleared when the list closes, also when it is
+  cancelled.
 - An exercise that is already in the workout can be added again. Each time
   is separate, with its own sets.
 - Cancelling adds nothing.
@@ -126,7 +131,13 @@ in `shared/design-system/feature.md`.
 - Tapping a row selects it, tapping again deselects it. Selected rows
   show their number in the order they were tapped. Deselecting one
   renumbers the rest.
-- Without matches for a search: "No exercises found."
+- The search and the filters are in one card. A filter uses the phone's own
+  picker, with "All" first. Once chosen, it is bold and has a × that sets it
+  back to "All".
+- Above the list is how many exercises it shows, "7 exercises" or "1
+  exercise".
+- Without matches, "No exercises found." replaces the list and what is above
+  it.
 - The button at the bottom adds the selected exercises and shows how many.
   It is disabled at zero.
 - Exercises already in the workout show "In workout".
@@ -187,6 +198,8 @@ in `shared/design-system/feature.md`.
   reps as possible".
 
 ## Decisions
+- The exercises aren't grouped by muscle group: the user finds one by name,
+  or uses a filter.
 - Exercises are picked in a full-screen list, not the phone's own picker
   as in Create exercises: several are added at once, and the list gets
   long enough to need search.
