@@ -13,7 +13,10 @@ pub use self::{
     set_editor::{Field, GroupDraft, RepTargetKind, SetEditor},
     set_text::{describe, describe_aloud},
 };
-use crate::shared::data_model::{Exercise, SetGroup, Workout, WorkoutExercise};
+use crate::shared::{
+    data_model::{Exercise, SetGroup, Workout, WorkoutExercise},
+    list::{Direction, Removed, Reordering, Row, rows},
+};
 
 /// Where workouts are kept between app starts.
 pub trait WorkoutStorage {
@@ -85,60 +88,13 @@ pub struct Entry {
     pub sets: Vec<SetGroup>,
 }
 
-/// Something that was removed, and the place to put it back.
-#[derive(Clone, Debug, PartialEq, Eq)]
-struct Removed<T> {
-    index: usize,
-    item: T,
-}
-
-impl<T> Removed<T> {
-    fn take_from(list: &mut Vec<T>, index: usize) -> Self {
-        Self {
-            index,
-            item: list.remove(index),
-        }
-    }
-
-    fn put_back(self, list: &mut Vec<T>) {
-        list.insert(self.index, self.item);
-    }
-}
-
-/// An item of a list to show, or what was removed last in its place.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Row<'a, T> {
-    pub item: &'a T,
-    pub removed: bool,
-}
-
-fn rows<'a, T>(list: &'a [T], removed: Option<&'a Removed<T>>) -> Vec<Row<'a, T>> {
-    let shown = list.iter().map(|item| Row {
-        item,
-        removed: false,
-    });
-    let mut rows: Vec<_> = shown.collect();
-    if let Some(Removed { index, item }) = removed {
-        let removed = true;
-        rows.insert(*index, Row { item, removed });
-    }
-    rows
-}
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Direction {
-    Up,
-    Down,
-}
-
 /// The state of the create workout form.
 #[derive(Debug, Default)]
 pub struct WorkoutForm {
     name: String,
     entries: Vec<Entry>,
     removed: Option<Removed<Entry>>,
-    reordering: bool,
-    last_moved: Option<Uuid>,
+    reordering: Reordering,
     save_result: Option<SaveResult>,
 }
 
@@ -203,12 +159,11 @@ impl WorkoutForm {
     }
 
     pub fn reordering(&self) -> bool {
-        self.reordering
+        self.reordering.is_on()
     }
 
     pub fn set_reordering(&mut self, reordering: bool) {
-        self.reordering = reordering && self.can_reorder();
-        self.last_moved = None;
+        self.reordering.set(reordering && self.can_reorder());
     }
 
     pub fn can_move(&self, entry: Uuid, direction: Direction) -> bool {
@@ -219,13 +174,13 @@ impl WorkoutForm {
         if let Some((from, to)) = self.destination(entry, direction) {
             self.entries.swap(from, to);
             self.changed();
-            self.last_moved = Some(entry);
+            self.reordering.moved(entry);
         }
     }
 
     /// The exercise moved last since reordering started.
     pub fn last_moved(&self) -> Option<Uuid> {
-        self.last_moved
+        self.reordering.last_moved()
     }
 
     /// Whether there is anything to discard.
@@ -283,11 +238,8 @@ impl WorkoutForm {
     /// The current and next index, or `None` at the end of the list.
     fn destination(&self, entry: Uuid, direction: Direction) -> Option<(usize, usize)> {
         let from = self.position(entry)?;
-        let to = match direction {
-            Direction::Up => from.checked_sub(1)?,
-            Direction::Down => from + 1,
-        };
-        (to < self.entries.len()).then_some((from, to))
+        let to = direction.from(from, self.entries.len())?;
+        Some((from, to))
     }
 }
 

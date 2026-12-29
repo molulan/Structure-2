@@ -7,14 +7,15 @@ use dioxus::prelude::*;
 use uuid::Uuid;
 
 use self::{exercise_picker::ExercisePickerPage, set_editor::SetEditorPage};
-use super::core::{
-    Direction, Entry, Row, SaveResult, WorkoutForm, Workouts, describe, describe_aloud,
-};
+use super::core::{Entry, SaveResult, WorkoutForm, Workouts, describe, describe_aloud};
 use crate::{
     create_exercises::core::Exercises,
-    shared::ui::{
-        ErrorMessage, QuestionDialog, RemovedRow, SuccessMessage, TextField, close_keyboard,
-        scroll_to_top,
+    shared::{
+        list::{Direction, Row},
+        ui::{
+            ErrorMessage, QuestionDialog, RemovedRow, SuccessMessage, TextField, close_keyboard,
+            scroll_to_top,
+        },
     },
 };
 

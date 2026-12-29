@@ -2,9 +2,9 @@
 
 use uuid::Uuid;
 
-use super::{Removed, Row, rows};
 use crate::shared::{
     data_model::{RepTarget, SetGroup},
+    list::{Removed, Row, rows},
     weight::{WEIGHT_ERROR, accepts_weight, has_weight_error, is_digits, kg, parse_grams},
 };
 

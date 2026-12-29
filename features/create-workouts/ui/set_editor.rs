@@ -5,9 +5,10 @@ use uuid::Uuid;
 
 use super::RemoveButton;
 use crate::{
-    create_workouts::core::{Field, GroupDraft, RepTargetKind, Row, SetEditor},
+    create_workouts::core::{Field, GroupDraft, RepTargetKind, SetEditor},
     shared::{
         data_model::SetGroup,
+        list::Row,
         ui::{ErrorMessage, FullScreenPage, RemovedRow, TextField},
     },
 };
