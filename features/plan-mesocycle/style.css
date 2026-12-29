@@ -51,6 +51,8 @@
 }
 
 .plan header.section {
+    /* "Reorder" wraps when large text leaves too little room. */
+    flex-wrap: wrap;
     margin-top: 22px;
 }
 
@@ -68,6 +70,27 @@
 
 .plan .row:has(> .rest) {
     min-height: 44px;
+}
+
+.plan .move {
+    display: grid;
+    flex: none;
+    place-items: center;
+    min-height: 56px;
+}
+
+.plan .move svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 2.5;
+}
+
+.plan .move:disabled {
+    color: var(--divider);
+}
+
+.plan .move:focus-visible {
+    outline-offset: -2px;
 }
 
 .plan .discard {

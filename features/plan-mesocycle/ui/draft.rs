@@ -2,12 +2,21 @@
 
 use dioxus::prelude::*;
 
-use super::{Message, use_scroll_to_message};
+use super::{
+    Message,
+    reorder::{Heading, MoveButtons},
+    use_scroll_to_message,
+};
 use crate::{
     plan_mesocycle::core::{
         DayRow, Draft, Failure, Planner, Problem, WRONG_MICROCYCLES, count, workout_count,
     },
-    shared::ui::{ErrorMessage, FullScreenPage, QuestionDialog, TextField},
+    shared::{
+        list::{Direction, Reordering},
+        ui::{
+            ErrorMessage, FullScreenPage, MenuItem, QuestionDialog, RemovedRow, RowMenu, TextField,
+        },
+    },
 };
 
 /// The key of the row with the buttons to add a day.
@@ -25,6 +34,7 @@ pub fn DraftPage(on_close: EventHandler) -> Element {
     let mut planner = use_context::<Signal<Planner>>();
     let mut page = use_signal(|| None);
     let close = move |_| page.set(None);
+    let reordering = use_signal(Reordering::default);
     use_keeping_at_the_end(planner);
 
     let scroll_to_failed_discard = use_scroll_to_message("discard-message");
@@ -58,42 +68,77 @@ pub fn DraftPage(on_close: EventHandler) -> Element {
             is_covered: page.read().is_some(),
             footer: not_kept(&state),
             Fields {}
-            header { class: "section",
-                h2 { "Microcycle" }
-            }
-            if draft.days().is_empty() {
-                p { class: "detail", "The workouts and rest days that repeat." }
-            } else {
-                p { class: "detail",
-                    {count(draft.days().len(), "day")}
-                    " · "
-                    {count(workout_count(draft.days()), "workout")}
+            Heading { text: "Microcycle", can_reorder: draft.can_reorder_days(), reordering,
+                if draft.days().is_empty() {
+                    p { class: "detail", "The workouts and rest days that repeat." }
+                } else {
+                    p { class: "detail",
+                        {count(draft.days().len(), "day")}
+                        " · "
+                        {count(workout_count(draft.days()), "workout")}
+                    }
                 }
             }
             ul { class: "card card-rows", role: "list",
                 for row in draft.day_rows() {
-                    li { key: "{row.day.id()}",
-                        div { class: "row",
-                            DayText { row }
+                    if reordering.read().is_on() {
+                        if !row.removed {
+                            li {
+                                key: "{row.day.id()}",
+                                class: "menu-row",
+                                class: if reordering.read().last_moved() == Some(row.day.id()) { "tinted" },
+                                div { class: "row",
+                                    DayText { row: row.clone() }
+                                }
+                                MoveButtons {
+                                    id: row.day.id(),
+                                    name: row.name.clone(),
+                                    can_move_up: draft.can_move_day(row.day.id(), Direction::Up),
+                                    can_move_down: draft.can_move_day(row.day.id(), Direction::Down),
+                                    reordering,
+                                    on_move: {
+                                        let id = row.day.id();
+                                        move |direction| planner.write().change(|d| d.move_day(id, direction))
+                                    },
+                                }
+                            }
+                        }
+                    } else if row.removed {
+                        li { key: "{row.day.id()}",
+                            RemovedRow {
+                                name: if row.day.workout().is_some() { row.name.clone() } else { "rest day".into() },
+                                on_undo: move |_| planner.write().change(Draft::undo_remove),
+                            }
+                        }
+                    } else {
+                        li {
+                            key: "{row.day.id()}",
+                            class: "menu-row",
+                            class: if draft.is_duplicate(row.day.id()) { "tinted" },
+                            DayItem {
+                                row: row.clone(),
+                            }
                         }
                     }
                 }
-                li { key: "{ADD}", id: "add-day", class: "halves",
-                    for (text, add) in [
-                        ("Workout", Draft::add_workout as fn(&mut Draft)),
-                        ("Rest day", Draft::add_rest_day),
-                    ] {
-                        button {
-                            key: "{text}",
-                            r#type: "button",
-                            class: "add-row",
-                            "aria-label": "Add {text}",
-                            disabled: !draft.can_add_day(),
-                            onclick: move |_| add_day(planner, add),
-                            svg { view_box: "0 0 12 12", "aria-hidden": "true",
-                                path { d: "M1 6h10M6 1v10" }
+                if !reordering.read().is_on() {
+                    li { key: "{ADD}", id: "add-day", class: "halves",
+                        for (text, add) in [
+                            ("Workout", Draft::add_workout as fn(&mut Draft)),
+                            ("Rest day", Draft::add_rest_day),
+                        ] {
+                            button {
+                                key: "{text}",
+                                r#type: "button",
+                                class: "add-row",
+                                "aria-label": "Add {text}",
+                                disabled: !draft.can_add_day(),
+                                onclick: move |_| add_day(planner, add),
+                                svg { view_box: "0 0 12 12", "aria-hidden": "true",
+                                    path { d: "M1 6h10M6 1v10" }
+                                }
+                                {text}
                             }
-                            {text}
                         }
                     }
                 }
@@ -185,6 +230,34 @@ fn Fields() -> Element {
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+/// A workout or a rest day.
+#[component]
+fn DayItem(row: DayRow) -> Element {
+    let mut planner = use_context::<Signal<Planner>>();
+    let id = row.day.id();
+    let is_workout = row.day.workout().is_some();
+
+    rsx! {
+        div { class: "row",
+            DayText { row: row.clone() }
+        }
+        RowMenu { name: row.name,
+            if is_workout {
+                MenuItem {
+                    text: "Duplicate",
+                    disabled: !planner.read().draft().can_add_day(),
+                    onclick: move |_| planner.write().change(|draft| draft.duplicate(id)),
+                }
+            }
+            MenuItem {
+                text: "Delete",
+                is_destructive: true,
+                onclick: move |_| planner.write().change(|draft| draft.remove_day(id)),
             }
         }
     }

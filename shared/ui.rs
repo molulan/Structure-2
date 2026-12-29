@@ -1,6 +1,7 @@
 //! Interface pieces used by more than one screen.
 
 use dioxus::prelude::*;
+use uuid::Uuid;
 
 use super::back::use_back;
 
@@ -161,6 +162,77 @@ pub fn QuestionDialog(
                     {confirm}
                 }
             }
+        }
+    }
+}
+
+/// "···" on a row, which opens a menu with `children`, a `MenuItem` for each
+/// thing that can be done with it. The row needs `position: relative`. `name`
+/// is what the row is about.
+#[component]
+pub fn RowMenu(name: String, children: Element) -> Element {
+    let mut is_open = use_signal(|| false);
+    use_back(move || *is_open.read(), move || is_open.set(false));
+    let id = use_hook(|| format!("menu-{}", Uuid::new_v4()));
+
+    rsx! {
+        button {
+            r#type: "button",
+            class: "more",
+            "aria-label": "More for {name}",
+            "aria-expanded": if is_open() { "true" } else { "false" },
+            onclick: move |_| is_open.set(true),
+            svg { view_box: "0 0 16 16", "aria-hidden": "true",
+                path { d: "M2 8h.01M8 8h.01M14 8h.01" }
+            }
+        }
+        if is_open() {
+            // Catches taps next to the menu.
+            div { class: "menu-cover", onclick: move |_| is_open.set(false) }
+            div {
+                id: "{id}",
+                class: "card card-rows menu",
+                role: "group",
+                "aria-label": "More for {name}",
+                tabindex: -1,
+                onmounted: {
+                    let id = id.clone();
+                    move |_| place_menu(&id)
+                },
+                onclick: move |_| is_open.set(false),
+                {children}
+            }
+        }
+    }
+}
+
+/// Opens the menu above "···" if there is no room below it. It can't be seen
+/// before that.
+fn place_menu(id: &str) {
+    document::eval(&format!(
+        "const menu = document.getElementById({id:?});
+        const page = menu.closest('.scroll').getBoundingClientRect();
+        if (menu.getBoundingClientRect().bottom > page.bottom - 8) menu.classList.add('above');
+        menu.classList.add('placed');
+        menu.scrollIntoView({{ block: 'nearest' }});
+        menu.focus({{ preventScroll: true }});"
+    ));
+}
+
+#[component]
+pub fn MenuItem(
+    text: &'static str,
+    #[props(default)] is_destructive: bool,
+    #[props(default)] disabled: bool,
+    onclick: EventHandler,
+) -> Element {
+    rsx! {
+        button {
+            r#type: "button",
+            class: if is_destructive { "destructive" },
+            disabled,
+            onclick: move |_| onclick.call(()),
+            {text}
         }
     }
 }

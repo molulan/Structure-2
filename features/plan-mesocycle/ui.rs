@@ -1,6 +1,7 @@
 //! Renders Plan. State and rules are in `core`.
 
 mod draft;
+mod reorder;
 
 use dioxus::prelude::*;
 

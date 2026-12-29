@@ -6,6 +6,7 @@ use uuid::Uuid;
 use super::text::day_name;
 use crate::shared::{
     data_model::{Day, Workout},
+    list::{Direction, Removed, Row, rows},
     weight::is_digits,
 };
 
@@ -43,12 +44,19 @@ pub enum Problem {
 pub struct DayRow {
     pub day: Day,
     pub name: String,
+    /// Whether it was removed last, and only shows where it was.
+    pub removed: bool,
 }
 
 /// The state of the pages to build a mesocycle.
 #[derive(Debug)]
 pub struct Draft {
     filled_in: Unfinished,
+    /// What was removed last, until something else is changed.
+    removed: Option<Removed<Day>>,
+    /// The workout that was just made by duplicating, until something else is
+    /// changed.
+    duplicate: Option<Uuid>,
     /// Problems to show, until they are solved.
     marked: Vec<Problem>,
 }
@@ -64,6 +72,8 @@ impl Draft {
                 deload: true,
                 days: Vec::new(),
             }),
+            removed: None,
+            duplicate: None,
             marked: Vec::new(),
         };
         // The user left the field before the app closed.
@@ -120,20 +130,23 @@ impl Draft {
         &self.filled_in.days
     }
 
-    /// The days to show.
+    /// The days, with the one removed last while that can be undone.
     pub fn day_rows(&self) -> Vec<DayRow> {
         let mut number = 1;
-        let to_row = |day: &Day| {
+        let to_row = |Row { item: day, removed }: Row<Day>| {
             let name = day_name(day, number);
-            if day.workout().is_some() {
+            // What was removed has the number that the next workout has now.
+            if day.workout().is_some() && !removed {
                 number += 1;
             }
             DayRow {
                 day: day.clone(),
                 name,
+                removed,
             }
         };
-        self.filled_in.days.iter().map(to_row).collect()
+        let rows = rows(&self.filled_in.days, self.removed.as_ref()).into_iter();
+        rows.map(to_row).collect()
     }
 
     pub fn can_add_day(&self) -> bool {
@@ -156,6 +169,59 @@ impl Draft {
     fn add_day(&mut self, day: Day) {
         if self.can_add_day() {
             self.filled_in.days.push(day);
+            self.changed();
+        }
+    }
+
+    /// Adds a copy of the workout directly after it.
+    pub fn duplicate(&mut self, workout: Uuid) {
+        let Some(index) = self.day_position(workout).filter(|_| self.can_add_day()) else {
+            return;
+        };
+        let Day::Workout(mut copy) = self.filled_in.days[index].clone() else {
+            return;
+        };
+        copy.id = Uuid::new_v4();
+        self.changed();
+        self.duplicate = Some(copy.id);
+        self.filled_in.days.insert(index + 1, Day::Workout(copy));
+    }
+
+    pub fn is_duplicate(&self, day: Uuid) -> bool {
+        self.duplicate == Some(day)
+    }
+
+    pub fn remove_day(&mut self, day: Uuid) {
+        if let Some(index) = self.day_position(day) {
+            let removed = Removed::take_from(&mut self.filled_in.days, index);
+            self.changed();
+            self.removed = Some(removed);
+        }
+    }
+
+    /// Puts back the day that was removed last.
+    pub fn undo_remove(&mut self) {
+        if let Some(removed) = self.removed.take() {
+            removed.put_back(&mut self.filled_in.days);
+            self.changed();
+        }
+    }
+
+    pub fn can_reorder_days(&self) -> bool {
+        self.filled_in.days.len() > 1
+    }
+
+    pub fn can_move_day(&self, day: Uuid, direction: Direction) -> bool {
+        let from = self.day_position(day);
+        from.and_then(|from| direction.from(from, self.filled_in.days.len()))
+            .is_some()
+    }
+
+    pub fn move_day(&mut self, day: Uuid, direction: Direction) {
+        if let Some(from) = self.day_position(day)
+            && let Some(to) = direction.from(from, self.filled_in.days.len())
+        {
+            self.filled_in.days.swap(from, to);
             self.changed();
         }
     }
@@ -184,9 +250,15 @@ impl Draft {
         }
     }
 
-    /// Call after every change. Forgets the problems that it solved.
+    /// Call after every change. Hides what only shows until then.
     fn changed(&mut self) {
+        self.removed = None;
+        self.duplicate = None;
         let problem = self.microcycles_problem();
         self.marked.retain(|&marked| Some(marked) == problem);
+    }
+
+    fn day_position(&self, id: Uuid) -> Option<usize> {
+        self.filled_in.days.iter().position(|day| day.id() == id)
     }
 }

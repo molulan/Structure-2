@@ -3,7 +3,10 @@ use std::{
     rc::Rc,
 };
 
+use uuid::Uuid;
+
 use super::*;
+use crate::shared::{data_model::Day, list::Direction};
 
 #[derive(Clone, Default)]
 struct FakeStorage {
@@ -34,9 +37,21 @@ impl MesocycleStorage for FakeStorage {
     }
 }
 
+fn workout_id(draft: &Draft, number: usize) -> Uuid {
+    let mut workouts = draft.days().iter().filter_map(Day::workout);
+    workouts.nth(number - 1).unwrap().id
+}
+
 fn shown_days(draft: &Draft) -> Vec<String> {
     let rows = draft.day_rows().into_iter();
-    rows.map(|row| row.name).collect()
+    rows.map(|row| {
+        if row.removed {
+            format!("Removed {}", row.name)
+        } else {
+            row.name
+        }
+    })
+    .collect()
 }
 
 // Filling in
@@ -53,7 +68,7 @@ fn a_new_mesocycle_is_empty_with_a_deload() {
 #[test]
 fn everything_filled_in_or_changed_makes_it_unfinished_until_it_is_cleared() {
     type Change = fn(&mut Draft);
-    let changes: [(Change, Change); 3] = [
+    let changes: [(Change, Change); 5] = [
         (
             |draft| draft.set_name("S".into()),
             |draft| draft.set_name(String::new()),
@@ -65,6 +80,14 @@ fn everything_filled_in_or_changed_makes_it_unfinished_until_it_is_cleared() {
         (
             |draft| draft.set_deload(false),
             |draft| draft.set_deload(true),
+        ),
+        (
+            |draft| draft.add_workout(),
+            |draft| draft.remove_day(draft.days()[0].id()),
+        ),
+        (
+            |draft| draft.add_rest_day(),
+            |draft| draft.remove_day(draft.days()[0].id()),
         ),
     ];
     let storage = FakeStorage::default();
@@ -213,7 +236,9 @@ fn a_microcycle_has_31_days_at_most() {
 
     draft.add_workout();
     draft.add_rest_day();
+    draft.duplicate(workout_id(&draft, 1));
     assert_eq!(draft.days().len(), 31);
+    assert!(draft.day_rows().iter().all(|row| !row.removed));
 }
 
 #[test]
@@ -226,6 +251,129 @@ fn workouts_are_numbered_by_their_place() {
     assert_eq!(workout_count(draft.days()), 2);
 }
 
+// Changing the microcycle
+
+#[test]
+fn a_duplicate_comes_directly_after_and_is_separate() {
+    let mut draft = Draft::new(None);
+    draft.add_workout();
+    let original = workout_id(&draft, 1);
+    draft.add_rest_day();
+    draft.duplicate(original);
+    assert_eq!(shown_days(&draft), ["Workout 1", "Workout 2", "Rest day"]);
+
+    let copy = workout_id(&draft, 2);
+    assert_ne!(original, copy);
+    assert!(draft.is_duplicate(copy) && !draft.is_duplicate(original));
+}
+
+#[test]
+fn a_removed_day_can_be_put_back_in_its_place() {
+    let mut draft = Draft::new(None);
+    draft.add_workout();
+    draft.add_rest_day();
+    draft.add_workout();
+    draft.add_workout();
+    let days = draft.days().to_vec();
+    let shown = [
+        ["Removed Workout 1", "Rest day", "Workout 1", "Workout 2"],
+        ["Workout 1", "Removed Rest day", "Workout 2", "Workout 3"],
+        ["Workout 1", "Rest day", "Removed Workout 2", "Workout 2"],
+        ["Workout 1", "Rest day", "Workout 2", "Removed Workout 3"],
+    ];
+    for (day, shown) in days.iter().zip(shown) {
+        draft.remove_day(day.id());
+        assert_eq!(draft.days().len(), 3);
+        assert_eq!(shown_days(&draft), shown);
+        draft.undo_remove();
+        assert_eq!(draft.days(), days);
+        assert!(draft.day_rows().iter().all(|row| !row.removed));
+    }
+}
+
+#[test]
+fn days_move_one_place_and_stop_at_the_ends() {
+    let mut draft = Draft::new(None);
+    assert!(!draft.can_reorder_days());
+    draft.add_workout();
+    assert!(!draft.can_reorder_days());
+    draft.add_rest_day();
+    draft.add_rest_day();
+    assert!(draft.can_reorder_days());
+    let [first, second, third] = [0, 1, 2].map(|index| draft.days()[index].id());
+    let order = |draft: &Draft| draft.days().iter().map(Day::id).collect::<Vec<_>>();
+
+    assert!(!draft.can_move_day(first, Direction::Up));
+    draft.move_day(first, Direction::Up);
+    assert_eq!(order(&draft), [first, second, third]);
+    draft.move_day(first, Direction::Down);
+    assert_eq!(order(&draft), [second, first, third]);
+    draft.move_day(first, Direction::Down);
+    assert!(!draft.can_move_day(first, Direction::Down));
+    draft.move_day(first, Direction::Down);
+    assert_eq!(order(&draft), [second, third, first]);
+    draft.move_day(third, Direction::Up);
+    assert_eq!(order(&draft), [third, second, first]);
+}
+
+/// Everything that counts as changing something else.
+fn changes() -> [fn(&mut Draft); 8] {
+    [
+        |draft| draft.set_name("Other".into()),
+        |draft| draft.set_microcycles("7"),
+        |draft| draft.set_deload(false),
+        |draft| draft.add_workout(),
+        |draft| draft.add_rest_day(),
+        |draft| draft.duplicate(workout_id(draft, 1)),
+        |draft| draft.move_day(workout_id(draft, 1), Direction::Down),
+        |draft| draft.remove_day(draft.days()[1].id()),
+    ]
+}
+
+fn draft_with_two_workouts() -> Draft {
+    let mut draft = Draft::new(None);
+    draft.add_workout();
+    draft.add_workout();
+    draft
+}
+
+#[test]
+fn undo_and_the_tint_of_a_duplicate_go_with_the_next_change() {
+    for change in changes() {
+        let mut draft = draft_with_two_workouts();
+        draft.add_rest_day();
+        draft.remove_day(draft.days()[2].id());
+        let removed = |draft: &Draft| {
+            let rows = draft.day_rows().into_iter();
+            rows.filter(|row| row.removed)
+                .map(|row| row.day.id())
+                .next()
+        };
+        let before = removed(&draft);
+        assert!(before.is_some());
+        change(&mut draft);
+        assert_ne!(removed(&draft), before);
+
+        let first = workout_id(&draft, 1);
+        draft.duplicate(first);
+        let copy = workout_id(&draft, 2);
+        draft.leave_microcycles();
+        assert!(draft.is_duplicate(copy));
+        draft.set_name("Another".into());
+        assert!(!draft.is_duplicate(copy));
+    }
+}
+
+#[test]
+fn looking_without_changing_keeps_undo() {
+    let mut draft = draft_with_two_workouts();
+    let workout = workout_id(&draft, 1);
+    draft.remove_day(workout_id(&draft, 2));
+    draft.set_deload(true);
+    draft.move_day(workout, Direction::Up);
+    assert!(draft.day_rows()[1].removed);
+}
+
 // Discarding
 
 #[test]
@@ -235,6 +383,7 @@ fn discarding_empties_it() {
     planner.change(|draft| {
         draft.set_name("Next".into());
         draft.add_rest_day();
+        draft.remove_day(draft.days()[0].id());
     });
     assert!(planner.discard());
     assert_eq!(planner.draft().unfinished(), None);

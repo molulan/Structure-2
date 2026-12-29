@@ -448,8 +448,34 @@ button.row:focus-visible {
 }
 
 .card-rows > :has(> [aria-pressed="true"])::after,
-.card-rows > :has(+ * > [aria-pressed="true"])::after {
+.card-rows > :has(+ * > [aria-pressed="true"])::after,
+.card-rows > .tinted::after,
+.card-rows > :has(+ .tinted)::after,
+.card-rows > :has(> .removed)::after,
+.card-rows > :has(+ * > .removed)::after {
     content: none;
+}
+
+.card-rows > .tinted {
+    background: var(--tint);
+}
+
+.card-rows > .tinted:first-child,
+.card-rows > :first-child > .removed {
+    border-top-left-radius: 13px;
+    border-top-right-radius: 13px;
+}
+
+.card-rows > .tinted:last-child,
+.card-rows > :last-child > .removed {
+    border-bottom-right-radius: 13px;
+    border-bottom-left-radius: 13px;
+}
+
+.card-rows .removed {
+    min-height: 52px;
+    padding-inline: 15px;
+    background: var(--background);
 }
 
 /* Adds a row to the card. */
@@ -476,6 +502,78 @@ button.row:focus-visible {
 
 .add-row:focus-visible {
     outline-offset: -4px;
+}
+
+/* A row with a menu behind "···", or other buttons on the right. */
+.menu-row {
+    display: flex;
+    align-items: center;
+    padding-right: 2px;
+}
+
+.menu-row > .row {
+    flex: 1;
+    min-width: 0;
+    padding-right: 4px;
+}
+
+.more {
+    display: grid;
+    flex: none;
+    place-items: center;
+}
+
+.more svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 4;
+}
+
+.menu-cover {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+}
+
+.menu {
+    position: absolute;
+    top: calc(50% + 18px);
+    right: 7px;
+    z-index: 2;
+    min-width: 192px;
+    max-width: calc(100% - 14px);
+    box-shadow: 0 4px 24px rgb(0 0 0 / 25%);
+    scroll-margin: 8px;
+}
+
+.menu.above {
+    top: auto;
+    bottom: calc(50% + 18px);
+}
+
+.menu:not(.placed) {
+    visibility: hidden;
+}
+
+.menu > button {
+    display: block;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 15px;
+    font-weight: 600;
+    text-align: left;
+}
+
+.menu > button:focus-visible {
+    outline-offset: -4px;
+}
+
+.menu > .destructive {
+    color: var(--error);
+}
+
+.menu > :disabled {
+    color: var(--text-secondary);
 }
 
 /* A field with its name on the left. The field wraps when large text leaves too
