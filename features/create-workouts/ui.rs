@@ -33,9 +33,8 @@ enum Page {
     Discard,
 }
 
-/// `on_create_exercise` should open the screen to create exercises.
 #[component]
-pub fn CreateWorkoutScreen(on_create_exercise: EventHandler) -> Element {
+pub fn CreateWorkoutScreen() -> Element {
     let mut workouts = use_context::<Signal<Workouts>>();
     let mut form = use_context::<Signal<WorkoutForm>>();
     let exercises = use_context::<Signal<Exercises>>();
@@ -105,8 +104,8 @@ pub fn CreateWorkoutScreen(on_create_exercise: EventHandler) -> Element {
                         button {
                             r#type: "button",
                             class: "button outlined",
-                            onclick: move |_| on_create_exercise.call(()),
-                            "Create an exercise"
+                            onclick: move |_| page.set(Some(Page::AddExercises)),
+                            "New exercise"
                         }
                     } else {
                         button {

@@ -55,6 +55,11 @@ impl Exercises {
         &self.list
     }
 
+    /// The exercise with that `id`, if it is known.
+    pub fn get(&self, id: Uuid) -> Option<&Exercise> {
+        self.list.iter().find(|exercise| exercise.id == id)
+    }
+
     pub fn newest_first(&self) -> impl Iterator<Item = &Exercise> {
         self.list.iter().rev()
     }
@@ -143,7 +148,7 @@ impl ExerciseForm {
         self.save_result.as_ref()
     }
 
-    /// The id of the exercise saved last, to highlight as new.
+    /// The id of the exercise saved last.
     pub fn new_exercise(&self) -> Option<Uuid> {
         self.new_exercise
     }
@@ -229,6 +234,8 @@ mod tests {
         assert_eq!(exercise.name, "Bench press");
         assert_eq!(exercise.primary_muscle_group, MuscleGroup::Chest);
         assert_eq!(exercise.equipment_type, EquipmentType::Barbell);
+        assert_eq!(exercises.get(exercise.id), Some(exercise));
+        assert_eq!(exercises.get(Uuid::new_v4()), None);
     }
 
     #[test]

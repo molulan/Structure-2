@@ -17,7 +17,7 @@ separate and belong to Plan a mesocycle.
 - What is filled in stays when leaving the screen, until it is saved or
   discarded, or the app closes.
 - If no exercises have been created, the user is told that one is needed
-  first and can go to Create exercises.
+  first and can create it, as in "Creating an exercise while adding".
 
 ### Discarding
 - What is filled in can be discarded once there is a name or an exercise.
@@ -39,6 +39,24 @@ separate and belong to Plan a mesocycle.
 - An exercise that is already in the workout can be added again. Each time
   is separate, with its own sets.
 - Cancelling adds nothing.
+
+### Creating an exercise while adding
+- An exercise that is missing can be created while selecting exercises, also
+  when there are none at all. What it needs and how it is saved is as in
+  Create exercises.
+- If a search finds nothing, also without the filters, the text searched for
+  is filled in as the name and can be changed. Otherwise the name starts
+  empty.
+- Once saved, it is selected, after the exercises that already were. It can
+  be deselected like any other. The search and filters are cleared, so that
+  it isn't hidden.
+- It is an exercise like all others at once. It stays when adding is
+  cancelled or the workout is discarded.
+- Going back without saving loses what was filled in for it. The selected
+  exercises stay selected.
+- If storing fails, the user is told. What was filled in and selected stays,
+  and saving can be tried again.
+- When the app closes, what was filled in for it and selected is lost.
 
 ### Sets
 - A new exercise has no sets.
@@ -103,8 +121,7 @@ separate and belong to Plan a mesocycle.
 - `ui.rs`, `ui/` and `style.css`: the Dioxus screens. The pages in `ui/` don't
   know the form and have their own styles, so that other features can use them.
 - `Workout` itself is in `shared/data_model.rs`.
-- The screen gets `on_create_exercise` from `src/main.rs`, so it doesn't
-  know how the app moves between screens.
+- Creating an exercise while adding is `NewExercisePage` of Create exercises.
 
 Not included: seeing, editing or deleting workouts, supersets, pounds.
 
@@ -117,8 +134,8 @@ in `shared/design-system/feature.md`.
 - Save is disabled until the workout can be saved. Only tapping it saves.
 - The keyboard does not open by itself. Its Done key only closes it.
 - If no exercises have been created, "You need at least one exercise
-  first." and "Create an exercise", which opens Create exercises,
-  replace "Add exercises".
+  first." and "New exercise", which opens the page to create one, replace
+  "Add exercises".
 
 ### Cancel
 - Shows at the top once a name or an exercise has been added.
@@ -142,6 +159,18 @@ in `shared/design-system/feature.md`.
   It is disabled at zero.
 - Exercises already in the workout show "In workout".
 - Cancel, or Back on Android, returns without adding anything.
+
+### Creating an exercise while adding
+- "New exercise" is above the list, on the right. Without matches it is a
+  button below "No exercises found.", or "Create “<search>”" if that is
+  filled in as the name.
+- It opens a full screen with the fields of Create exercises. The keyboard
+  does not open by itself. Save is disabled until all fields are filled in.
+- Once saved, the list shows again, scrolled to the new exercise if needed.
+  The same goes for the first exercise, created from the form.
+- Cancel, or Back on Android, returns to where it was opened, without asking.
+- If storing fails, "Couldn’t save. Try again." appears below Save until a
+  field is changed or it is saved.
 
 ### Exercise cards
 - Each card shows the exercise and one line per group of sets, such as
@@ -198,6 +227,8 @@ in `shared/design-system/feature.md`.
   reps as possible".
 
 ## Decisions
+- "New exercise" is above the list, not its last row like other buttons that
+  add something: the list is long, so it would be out of sight.
 - The exercises aren't grouped by muscle group: the user finds one by name,
   or uses a filter.
 - Exercises are picked in a full-screen list, not the phone's own picker

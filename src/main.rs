@@ -54,7 +54,7 @@ fn App() -> Element {
                     LogWorkoutScreen { on_create_workout: move |_| tab.set(Tab::Workouts) }
                 },
                 Tab::Workouts => rsx! {
-                    CreateWorkoutScreen { on_create_exercise: move |_| tab.set(Tab::Exercises) }
+                    CreateWorkoutScreen {}
                 },
                 Tab::Exercises => rsx! {
                     CreateExerciseScreen {}

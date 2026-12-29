@@ -452,6 +452,30 @@ button.row:focus-visible {
     content: none;
 }
 
+/* A field with its name on the left. The field wraps when large text leaves too
+   little room. */
+.field-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 8px;
+    padding: 8px 15px;
+}
+
+.field-row .field {
+    width: auto;
+    min-height: 44px;
+    padding-block: 9px;
+}
+
+.field-row input.field {
+    /* Room for the longest placeholder. */
+    flex: 1 1 calc(16ch + 28px);
+    min-width: 0;
+    padding-inline: 13px;
+}
+
 /* In the place of what was removed, with "Undo". */
 .removed {
     box-sizing: border-box;
@@ -484,7 +508,7 @@ button.row:focus-visible {
     overscroll-behavior: contain;
 }
 
-.page > .scroll > .content {
+.page > .scroll:not(:last-child) > .content {
     padding-bottom: 16px;
 }
 

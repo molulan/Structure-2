@@ -66,13 +66,21 @@ pub fn FullScreenPage(
     class: &'static str,
     title: String,
     on_close: EventHandler,
-    footer: Element,
+    #[props(default)] footer: Option<Element>,
+    /// Whether another page is open on top of it.
+    #[props(default)]
+    is_covered: bool,
     children: Element,
 ) -> Element {
     use_back(|| true, move || on_close.call(()));
 
     rsx! {
-        div { class: "page {class}", role: "dialog", "aria-modal": "true", "aria-label": title.clone(),
+        div {
+            class: "page {class}",
+            role: "dialog",
+            "aria-modal": "true",
+            "aria-label": title.clone(),
+            inert: if is_covered { "true" },
             div { class: "scroll",
                 div { class: "content",
                     header {
@@ -87,8 +95,10 @@ pub fn FullScreenPage(
                     {children}
                 }
             }
-            footer {
-                div { class: "content", {footer} }
+            if let Some(footer) = footer {
+                footer {
+                    div { class: "content", {footer} }
+                }
             }
         }
     }
@@ -262,4 +272,11 @@ pub fn close_keyboard() {
 
 pub fn scroll_to_top() {
     document::eval("scrollTo(0, 0)");
+}
+
+/// Scrolls no further than needed.
+pub fn scroll_into_view(id: &str) {
+    document::eval(&format!(
+        "document.getElementById({id:?})?.scrollIntoView({{ block: 'nearest', behavior: 'smooth' }});"
+    ));
 }

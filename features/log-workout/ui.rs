@@ -11,7 +11,7 @@ use self::{exercise::ExerciseCard, start::StartPage};
 use super::core::{ExerciseRow, Failure, Field, Question, WorkoutLog, WorkoutView, exercise_name};
 use crate::shared::{
     back::use_back,
-    ui::{ErrorMessage, QuestionDialog, RemovedRow, scroll_to_top},
+    ui::{ErrorMessage, QuestionDialog, RemovedRow, scroll_into_view, scroll_to_top},
 };
 
 const NOT_SAVED: &str = "Couldn’t save. Try again.";
@@ -287,13 +287,6 @@ fn use_scroll_to_current() {
             };",
         );
     });
-}
-
-/// Scrolls no further than needed.
-fn scroll_into_view(id: &str) {
-    document::eval(&format!(
-        "document.getElementById({id:?})?.scrollIntoView({{ block: 'nearest', behavior: 'smooth' }});"
-    ));
 }
 
 /// Finishing and discarding close the workout, unless they ask or fail.

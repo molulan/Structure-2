@@ -22,7 +22,7 @@ pub struct ExercisePicker {
 impl ExercisePicker {
     /// `in_workout` are the exercises already in the workout.
     pub fn new(mut exercises: Vec<Exercise>, in_workout: Vec<Uuid>) -> Self {
-        exercises.sort_by_cached_key(|exercise| exercise.name.to_lowercase());
+        sort(&mut exercises);
         Self {
             exercises,
             in_workout,
@@ -93,6 +93,32 @@ impl ExercisePicker {
         exercises.filter(|e| matches(e, &words)).collect()
     }
 
+    /// Whether there are no exercises at all.
+    pub fn is_empty(&self) -> bool {
+        self.exercises.is_empty()
+    }
+
+    /// The name to fill in for a new exercise: the text searched for if no
+    /// exercise matches it, also without the filters. Otherwise empty.
+    pub fn new_name(&self) -> &str {
+        if self.found().is_empty() {
+            self.search.trim()
+        } else {
+            ""
+        }
+    }
+
+    /// Adds an exercise that was just created and selects it. Clears the search
+    /// and the filters, so that it shows.
+    pub fn add_new(&mut self, exercise: Exercise) {
+        self.selected.push(exercise.id);
+        self.exercises.push(exercise);
+        sort(&mut self.exercises);
+        self.search.clear();
+        self.muscle_group = None;
+        self.equipment = None;
+    }
+
     pub fn is_in_workout(&self, exercise: Uuid) -> bool {
         self.in_workout.contains(&exercise)
     }
@@ -122,6 +148,10 @@ impl ExercisePicker {
         let find = |id: &Uuid| self.exercises.iter().find(|exercise| exercise.id == *id);
         self.selected.iter().filter_map(find).cloned().collect()
     }
+}
+
+fn sort(exercises: &mut [Exercise]) {
+    exercises.sort_by_cached_key(|exercise| exercise.name.to_lowercase());
 }
 
 /// Whether every word is in the name, muscle group or equipment type.
@@ -266,6 +296,50 @@ mod tests {
         picker.set_equipment(Some(EquipmentType::Dumbbell));
         assert_eq!(picker.selected_count(), 2);
         assert_eq!(selected(&picker), ["Seated row", "Bench press"]);
+    }
+
+    #[test]
+    fn a_new_exercise_gets_the_name_that_was_searched_for_in_vain() {
+        let mut picker = picker();
+        assert_eq!(picker.new_name(), "");
+        picker.set_search(" Hack squat ".into());
+        assert_eq!(picker.new_name(), "Hack squat");
+        picker.set_muscle_group(Some(MuscleGroup::Chest));
+        assert_eq!(picker.new_name(), "Hack squat");
+        // Only a filter hides the one that matches.
+        picker.set_search("Seated".into());
+        assert!(shown(&picker).is_empty());
+        assert_eq!(picker.new_name(), "");
+    }
+
+    #[test]
+    fn a_new_exercise_shows_in_its_place_and_is_selected_last() {
+        let mut picker = picker();
+        picker.toggle(id(&picker, "Seated row"));
+        picker.set_search("Hack".into());
+        picker.set_muscle_group(Some(MuscleGroup::Chest));
+        picker.set_equipment(Some(EquipmentType::Cable));
+        let hack_squat = exercise("hack squat", MuscleGroup::Quads, EquipmentType::Machine);
+        picker.add_new(hack_squat.clone());
+
+        assert_eq!(picker.search(), "");
+        assert_eq!(picker.muscle_group(), None);
+        assert_eq!(picker.equipment(), None);
+        assert_eq!(shown(&picker)[..2], ["Bench press", "hack squat"]);
+        assert_eq!(shown(&picker).len(), 6);
+        assert_eq!(selected(&picker), ["Seated row", "hack squat"]);
+        picker.toggle(hack_squat.id);
+        assert_eq!(selected(&picker), ["Seated row"]);
+    }
+
+    #[test]
+    fn the_first_exercise_can_be_added() {
+        let mut picker = ExercisePicker::new(Vec::new(), Vec::new());
+        assert!(picker.is_empty());
+        let press = exercise("Bench press", MuscleGroup::Chest, EquipmentType::Barbell);
+        picker.add_new(press.clone());
+        assert!(!picker.is_empty());
+        assert_eq!(picker.selected(), [press]);
     }
 
     #[test]
