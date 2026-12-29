@@ -7,7 +7,7 @@ made in one place. Everything else about a screen stays in its feature.
 
 ## Design
 `design/components.svg` shows the colors, light and dark, and the parts:
-buttons, fields, cards, rows, messages and questions. A screen that needs one
+buttons, fields, cards, rows, menus, messages and questions. A screen that needs one
 of these uses it from here. A feature can use another size where space is
 short, such as for the fields of a set in Log a workout.
 
@@ -28,6 +28,26 @@ short, such as for the fields of a set in Log a workout.
 - Red: errors, deleting and discarding. Green: saved and done.
 - In a question, the safe answer is filled black. The other answer is only
   text: red if it deletes or discards, otherwise black.
+
+### Rows in a card and menus
+- The parts of what the user is putting together, such as the exercises of a
+  workout, are rows in one card. Things that stand on their own and open a
+  page, such as saved mesocycles, are separate cards.
+- Between the rows is a line, with the same margin on both sides as the text.
+  Rows as wide as the screen keep a line that runs to the right edge.
+- What adds a row is the last row of the card, with a +. If the card is empty,
+  it is the only row. A long list can have it above the card instead.
+- A field can be in a row too, with its name on the left. It is 44 px high
+  and only as wide as needed.
+- A row that is picked or was just changed is tinted up to the edges of the
+  card, and follows its corners. There is no line next to it.
+- What can be done with such a row while planning, besides opening it, is in the
+  menu behind ···, also if it is one thing. What stands on its own is deleted
+  on its page. In Log a workout, sets and exercises are deleted by swiping.
+- The menu opens below ···, or above it where there is no room, and stays
+  inside the screen. What deletes is last and red.
+- Tapping elsewhere or Back closes it, and does nothing else.
+- Screen readers read ··· as "More for <name>".
 
 ### Fields, focus and pressing
 - A field in use has an amber line. With an error it stays red, also in use.
