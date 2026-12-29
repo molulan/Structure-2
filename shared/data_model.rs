@@ -112,6 +112,20 @@ pub enum RepTarget {
     Amrap,
 }
 
+/// A training period that repeats one microcycle.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Mesocycle {
+    /// Never changes, so other features can refer to the mesocycle.
+    pub id: Uuid,
+    pub name: String,
+    /// How often the microcycle is done, without the deload.
+    pub microcycles: u8,
+    /// Whether a deload follows.
+    pub deload: bool,
+    /// The microcycle, in order. The sets and targets are for the first time.
+    pub days: Vec<Day>,
+}
+
 /// A day of a microcycle.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Day {

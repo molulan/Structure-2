@@ -10,7 +10,7 @@ use super::{
 use crate::{
     create_exercises::core::Exercises,
     create_workouts::{ExercisePickerPage, SetEditorPage},
-    plan_mesocycle::core::{Draft, Planner, count, exercise_name, set_count},
+    plan_mesocycle::core::{Draft, Planner, Problem, count, exercise_name, set_count},
     shared::{
         data_model::WorkoutExercise,
         list::{Direction, Reordering, Row},
@@ -212,13 +212,18 @@ pub fn WorkoutPage(id: Uuid, on_close: EventHandler) -> Element {
 
 #[component]
 fn ExerciseText(exercise: WorkoutExercise) -> Element {
+    let planner = use_context::<Signal<Planner>>();
     let exercises = use_context::<Signal<Exercises>>();
+    let is_marked = planner
+        .read()
+        .draft()
+        .is_marked(Problem::NoSets(exercise.id));
 
     rsx! {
         span { class: "text",
             span { class: "name", {exercise_name(&exercises.read(), exercise.exercise_id)} }
             if exercise.sets.is_empty() {
-                span { class: "detail", "No sets yet" }
+                span { class: if is_marked { "missing" } else { "detail" }, "No sets yet" }
             }
             super::Sets { sets: exercise.sets }
         }

@@ -5,15 +5,24 @@ mod text;
 
 use std::io;
 
+use uuid::Uuid;
+
 pub use self::{
     draft::{DayRow, Draft, Problem, Unfinished, WRONG_MICROCYCLES},
-    text::{count, exercise_name, set_count, workout_count},
+    text::{count, day_names, exercise_name, length, set_count, workout_count},
 };
+use crate::{create_exercises::core::Exercises, shared::data_model::Mesocycle};
 
 /// Where mesocycles are kept between app starts. After an error, loading must
 /// not have destroyed what could not be read, and saving must have kept what
 /// was saved before.
 pub trait MesocycleStorage {
+    /// Returns an empty list if nothing was saved yet.
+    fn load_library(&self) -> io::Result<Vec<Mesocycle>>;
+
+    /// Replaces the whole library.
+    fn save_library(&self, mesocycles: &[Mesocycle]) -> io::Result<()>;
+
     fn load_unfinished(&self) -> io::Result<Option<Unfinished>>;
 
     /// Replaces the unfinished mesocycle. `None` if there is none anymore.
@@ -23,16 +32,22 @@ pub trait MesocycleStorage {
 /// What could not be stored.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Failure {
+    Save,
     Discard,
 }
 
-/// The mesocycle being built.
+/// The saved mesocycles and the one being built.
 pub struct Planner {
+    /// Oldest first. Always matches what is in storage.
+    library: Vec<Mesocycle>,
+    library_load_failed: bool,
     draft: Draft,
     unfinished_load_failed: bool,
     /// Whether the draft in storage is the current one.
     is_kept: bool,
     keep_failed: bool,
+    /// The name of the mesocycle that was just saved.
+    saved: Option<String>,
     failure: Option<Failure>,
     storage: Box<dyn MesocycleStorage>,
 }
@@ -40,23 +55,51 @@ pub struct Planner {
 impl Planner {
     /// Starts without what cannot be read.
     pub fn load(storage: impl MesocycleStorage + 'static) -> Self {
+        let library = storage.load_library();
+        if let Err(error) = &library {
+            tracing::error!("Could not load mesocycles: {error}");
+        }
         let unfinished = storage.load_unfinished();
         if let Err(error) = &unfinished {
             tracing::error!("Could not load the unfinished mesocycle: {error}");
         }
-        Self {
+        let mut planner = Self {
+            library_load_failed: library.is_err(),
+            library: library.unwrap_or_default(),
             unfinished_load_failed: unfinished.is_err(),
             draft: Draft::new(unfinished.ok().flatten()),
             is_kept: true,
             keep_failed: false,
+            saved: None,
             failure: None,
             storage: Box::new(storage),
+        };
+        // The app closed after saving it, before this was stored.
+        if planner.get(planner.draft.id()).is_some() {
+            planner.empty_draft();
         }
+        planner
     }
 
-    /// Whether an unfinished mesocycle is missing because it could not be read.
+    /// Whether mesocycles saved earlier are missing because they could not be
+    /// read.
+    pub fn library_load_failed(&self) -> bool {
+        self.library_load_failed
+    }
+
+    /// The same for the unfinished one.
     pub fn unfinished_load_failed(&self) -> bool {
         self.unfinished_load_failed
+    }
+
+    /// The saved mesocycles, newest first.
+    pub fn rows(&self) -> Vec<&Mesocycle> {
+        self.library.iter().rev().collect()
+    }
+
+    /// A saved mesocycle.
+    pub fn get(&self, id: Uuid) -> Option<&Mesocycle> {
+        self.library.iter().find(|mesocycle| mesocycle.id == id)
     }
 
     /// What is filled in for a new mesocycle.
@@ -102,13 +145,24 @@ impl Planner {
 
     /// Whether to say that there are no mesocycles yet.
     pub fn is_empty(&self) -> bool {
-        self.draft.unfinished().is_none() && !self.unfinished_load_failed
+        let load_failed = self.library_load_failed || self.unfinished_load_failed;
+        self.rows().is_empty() && self.draft.unfinished().is_none() && !load_failed
     }
 
-    /// Call when the user begins or continues a mesocycle.
+    /// Call when the user begins or continues a mesocycle, or opens a saved one.
     pub fn open(&mut self) {
+        self.saved = None;
+        self.failure = None;
+        if self.draft.unfinished().is_none() {
+            self.draft.unmark();
+        }
         // Going back closes the page before the field tells that it was left.
         self.draft.leave_microcycles();
+    }
+
+    /// The name of the mesocycle that was just saved, until `open`.
+    pub fn saved(&self) -> Option<&str> {
+        self.saved.as_deref()
     }
 
     pub fn failure(&self) -> Option<Failure> {
@@ -127,6 +181,24 @@ impl Planner {
         }
     }
 
+    /// Moves the draft to the library and returns whether that worked. If
+    /// something is missing, marks that instead.
+    pub fn save(&mut self, exercises: &Exercises) -> bool {
+        self.failure = None;
+        let Some(mesocycle) = self.draft.finish(exercises) else {
+            return false;
+        };
+        let name = mesocycle.name.clone();
+        self.library.push(mesocycle);
+        if !self.store_library(Failure::Save) {
+            self.library.pop();
+            return false;
+        }
+        self.saved = Some(name);
+        self.empty_draft();
+        true
+    }
+
     /// Empties the draft and returns whether that worked.
     pub fn discard(&mut self) -> bool {
         self.failure = None;
@@ -142,6 +214,21 @@ impl Planner {
         }
         self.draft = Draft::new(None);
         true
+    }
+
+    fn store_library(&mut self, failure: Failure) -> bool {
+        let result = self.storage.save_library(&self.library);
+        if let Err(error) = &result {
+            tracing::error!("Could not store mesocycles: {error}");
+            self.failure = Some(failure);
+        }
+        result.is_ok()
+    }
+
+    fn empty_draft(&mut self) {
+        self.draft = Draft::new(None);
+        self.is_kept = false;
+        self.keep();
     }
 }
 

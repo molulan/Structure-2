@@ -16,6 +16,8 @@ use crate::{
 
 #[derive(Clone, Default)]
 struct FakeStorage {
+    library: Rc<RefCell<Vec<Mesocycle>>>,
+    library_fails: Rc<Cell<bool>>,
     unfinished: Rc<RefCell<Option<Unfinished>>>,
     unfinished_fails: Rc<Cell<bool>>,
     /// How often the unfinished mesocycle was stored.
@@ -30,6 +32,17 @@ fn check(fails: &Cell<bool>) -> io::Result<()> {
 }
 
 impl MesocycleStorage for FakeStorage {
+    fn load_library(&self) -> io::Result<Vec<Mesocycle>> {
+        check(&self.library_fails)?;
+        Ok(self.library.borrow().clone())
+    }
+
+    fn save_library(&self, mesocycles: &[Mesocycle]) -> io::Result<()> {
+        check(&self.library_fails)?;
+        *self.library.borrow_mut() = mesocycles.to_vec();
+        Ok(())
+    }
+
     fn load_unfinished(&self) -> io::Result<Option<Unfinished>> {
         check(&self.unfinished_fails)?;
         Ok(self.unfinished.borrow().clone())
@@ -121,6 +134,18 @@ fn filled_draft() -> Draft {
     let mut draft = Draft::new(None);
     fill_in(&mut draft, "Strength block");
     draft
+}
+
+fn save(planner: &mut Planner, name: &str) -> Uuid {
+    planner.change(|draft| fill_in(draft, name));
+    let id = planner.draft().id();
+    assert!(planner.save(&exercises()));
+    id
+}
+
+fn library(planner: &Planner) -> Vec<&str> {
+    let rows = planner.rows().into_iter();
+    rows.map(|row| row.name.as_str()).collect()
 }
 
 fn shown_days(draft: &Draft) -> Vec<String> {
@@ -232,24 +257,48 @@ fn a_draft_that_cannot_be_stored_can_go_on() {
 }
 
 #[test]
-fn starts_empty_if_the_unfinished_mesocycle_cannot_be_read() {
+fn starts_without_what_cannot_be_read() {
     let storage = FakeStorage::default();
     let mut planner = Planner::load(storage.clone());
+    save(&mut planner, "Strength block");
     planner.change(|draft| draft.set_name("Next".into()));
-    assert!(!Planner::load(storage.clone()).unfinished_load_failed());
+    let failed = |storage: &FakeStorage| {
+        let planner = Planner::load(storage.clone());
+        (
+            planner.library_load_failed(),
+            planner.unfinished_load_failed(),
+            library(&planner).len(),
+            planner.draft().name().to_string(),
+        )
+    };
+    assert_eq!(failed(&storage), (false, false, 1, "Next".into()));
+    storage.library_fails.set(true);
+    assert_eq!(failed(&storage), (true, false, 0, "Next".into()));
+    storage.library_fails.set(false);
     storage.unfinished_fails.set(true);
-    let loaded = Planner::load(storage);
-    assert!(loaded.unfinished_load_failed());
-    assert!(!loaded.is_empty());
-    assert_eq!(loaded.draft().unfinished(), None);
+    assert_eq!(failed(&storage), (false, true, 1, String::new()));
 }
 
 #[test]
 fn there_are_no_mesocycles_until_something_is_filled_in() {
-    let mut planner = Planner::load(FakeStorage::default());
+    let storage = FakeStorage::default();
+    let mut planner = Planner::load(storage.clone());
     assert!(planner.is_empty());
     planner.change(|draft| draft.set_name("Next".into()));
     assert!(!planner.is_empty());
+    planner.discard();
+    assert!(planner.is_empty());
+    save(&mut planner, "Strength block");
+    assert!(!planner.is_empty());
+
+    // Not next to a message that something couldn't be loaded.
+    for fails in [&storage.library_fails, &storage.unfinished_fails] {
+        *storage.library.borrow_mut() = Vec::new();
+        assert!(Planner::load(storage.clone()).is_empty());
+        fails.set(true);
+        assert!(!Planner::load(storage.clone()).is_empty());
+        fails.set(false);
+    }
 }
 
 #[test]
@@ -333,6 +382,9 @@ fn workouts_without_a_name_are_numbered_by_their_place() {
     assert_eq!(shown_days(&draft), names);
     assert_eq!(draft.workout_number(workout_id(&draft, 3)), Some(3));
     assert_eq!(workout_count(draft.days()), 3);
+
+    // The same as once it is saved.
+    assert_eq!(day_names(draft.days()), names);
 
     draft.set_workout_name(workout_id(&draft, 2), "  ".into());
     assert_eq!(shown_days(&draft)[2], "Workout 2");
@@ -485,6 +537,7 @@ fn looking_without_changing_keeps_undo() {
     draft.set_sets(workout, exercise_ids(&draft, workout)[0], sets(3));
     draft.move_exercise(workout, exercise_ids(&draft, workout)[0], Direction::Up);
     draft.move_day(workout, Direction::Up);
+    draft.finish(&exercises());
     assert!(draft.day_rows()[1].removed);
 }
 
@@ -576,15 +629,285 @@ fn an_unknown_exercise_keeps_its_id_and_sets() {
     let name = exercise_name(&no_exercises(), first.exercise_id);
     assert_eq!(name, "Unknown exercise");
     planner.change(|draft| draft.set_sets(workout, first.id, sets(3)));
-    assert_eq!(storage.unfinished.borrow().as_ref().unwrap().days, before);
+    assert!(planner.save(&no_exercises()));
+    assert_eq!(storage.library.borrow()[0].days, before);
+}
+
+// Saving
+
+#[test]
+fn saving_moves_it_to_the_library() {
+    let storage = FakeStorage::default();
+    let mut planner = Planner::load(storage.clone());
+    planner.change(|draft| {
+        fill_in(draft, "  Strength block ");
+        draft.add_rest_day();
+        draft.set_workout_name(workout_id(draft, 1), " Monday ".into());
+        draft.set_deload(false);
+    });
+    assert!(planner.draft().can_save());
+    let id = planner.draft().id();
+    let days = planner.draft().days().to_vec();
+    assert!(planner.save(&exercises()));
+
+    assert_eq!(planner.saved(), Some("Strength block"));
+    assert_eq!(planner.draft().unfinished(), None);
+    assert_ne!(planner.draft().id(), id);
+    let saved = planner.get(id).unwrap();
+    assert_eq!(saved.name, "Strength block");
+    assert_eq!((saved.microcycles, saved.deload), (6, false));
+    let workout = saved.days[0].workout().unwrap();
+    assert_eq!(workout.name, "Monday");
+    let before = days[0].workout().unwrap();
+    assert_eq!(
+        (workout.id, &workout.exercises),
+        (before.id, &before.exercises)
+    );
+    assert_eq!(saved.days[1], days[1]);
+
+    assert_eq!(*storage.unfinished.borrow(), None);
+    let loaded = Planner::load(storage);
+    assert_eq!(library(&loaded), ["Strength block"]);
+    assert_eq!(loaded.saved(), None);
+}
+
+#[test]
+fn the_newest_mesocycle_is_first() {
+    let mut planner = Planner::load(FakeStorage::default());
+    save(&mut planner, "First");
+    save(&mut planner, "Second");
+    assert_eq!(library(&planner), ["Second", "First"]);
+}
+
+/// Makes a draft with one problem, and gives it.
+type Spoil = fn(&mut Draft) -> Problem;
+
+#[test]
+fn one_thing_missing_is_said_and_marked() {
+    let cases: [(Spoil, &str); 8] = [
+        (
+            |draft| {
+                draft.set_name("  ".into());
+                Problem::NoName
+            },
+            "Enter a name.",
+        ),
+        (
+            |draft| {
+                draft.set_microcycles("");
+                Problem::NoMicrocycles
+            },
+            "Enter the number of microcycles.",
+        ),
+        (
+            |draft| {
+                draft.set_microcycles("53");
+                Problem::WrongMicrocycles
+            },
+            "Enter 1 to 52 microcycles.",
+        ),
+        (
+            |draft| {
+                draft.remove_day(workout_id(draft, 1));
+                Problem::NoWorkout
+            },
+            "Add a workout.",
+        ),
+        (
+            |draft| {
+                draft.remove_day(workout_id(draft, 1));
+                draft.add_rest_day();
+                Problem::NoWorkout
+            },
+            "Add a workout.",
+        ),
+        (
+            |draft| {
+                draft.add_workout();
+                Problem::NoExercises(workout_id(draft, 2))
+            },
+            "Add exercises to Workout 2.",
+        ),
+        (
+            |draft| {
+                let id = workout_id(draft, 1);
+                draft.set_workout_name(id, "Monday: Back".into());
+                draft.add_exercises(id, pick(&["Seated row"]));
+                Problem::NoSets(exercise_ids(draft, id)[2])
+            },
+            "Add sets to Seated row in Monday: Back.",
+        ),
+        (
+            |draft| {
+                let mut unknown = pick(&["Squat"]);
+                unknown[0].id = Uuid::from_u128(99);
+                draft.add_exercises(workout_id(draft, 1), unknown);
+                Problem::NoSets(exercise_ids(draft, workout_id(draft, 1))[2])
+            },
+            "Add sets to Unknown exercise in Workout 1.",
+        ),
+    ];
+    for (spoil, message) in cases {
+        let storage = FakeStorage::default();
+        let mut planner = Planner::load(storage.clone());
+        planner.change(|draft| fill_in(draft, "Strength block"));
+        let mut problem = Problem::NoName;
+        planner.change(|draft| problem = spoil(draft));
+        assert!(!planner.draft().can_save());
+        assert!(!planner.draft().is_marked(problem));
+        assert_eq!(planner.draft().message(), None);
+
+        assert!(!planner.save(&exercises()));
+        assert_eq!(planner.draft().message(), Some(message));
+        assert_eq!(planner.draft().marked(), [problem]);
+        assert!(storage.library.borrow().is_empty());
+        assert_eq!(planner.failure(), None);
+    }
+}
+
+#[test]
+fn several_things_missing_are_all_marked_until_they_are_filled_in() {
+    let mut draft = Draft::new(None);
+    draft.finish(&exercises());
+    let message = Some("Fill in what is marked in red.");
+    assert_eq!(draft.message(), message);
+    let marked = [Problem::NoName, Problem::NoMicrocycles, Problem::NoWorkout];
+    assert_eq!(draft.marked(), marked);
+
+    draft.set_name("Strength block".into());
+    assert_eq!(draft.message(), None);
+    assert_eq!(draft.marked(), &marked[1..]);
+    draft.set_microcycles("0");
+    draft.add_workout();
+    // New problems are only marked after the next try.
+    assert!(draft.marked().is_empty());
+
+    let id = workout_id(&draft, 1);
+    draft.finish(&exercises());
+    let marked = [Problem::WrongMicrocycles, Problem::NoExercises(id)];
+    assert_eq!(draft.marked(), marked);
+    assert_eq!(draft.message(), message);
+    draft.add_exercises(id, pick(&["Squat"]));
+    assert_eq!(draft.marked(), &marked[..1]);
+}
+
+#[test]
+fn a_failed_save_keeps_what_is_filled_in() {
+    let storage = FakeStorage::default();
+    let mut planner = Planner::load(storage.clone());
+    planner.change(|draft| fill_in(draft, "Strength block"));
+    let before = planner.draft().unfinished().cloned();
+    storage.library_fails.set(true);
+    assert!(!planner.save(&exercises()));
+    assert_eq!(planner.failure(), Some(Failure::Save));
+    assert_eq!(planner.saved(), None);
+    assert!(planner.rows().is_empty());
+    assert_eq!(planner.draft().unfinished(), before.as_ref());
+    assert_eq!(*storage.unfinished.borrow(), before);
+
+    planner.change(|draft| draft.add_rest_day());
+    assert_eq!(planner.failure(), None);
+    storage.library_fails.set(false);
+    assert!(planner.save(&exercises()));
+    assert_eq!(library(&planner), ["Strength block"]);
+}
+
+#[test]
+fn a_saved_mesocycle_is_never_also_unfinished() {
+    let storage = FakeStorage::default();
+    let mut planner = Planner::load(storage.clone());
+    planner.change(|draft| fill_in(draft, "Strength block"));
+    // As if the app closed between storing the two.
+    storage.unfinished_fails.set(true);
+    assert!(planner.save(&exercises()));
+    assert!(storage.unfinished.borrow().is_some());
+    assert_eq!(planner.draft().unfinished(), None);
+    assert!(!planner.keep_failed());
+
+    storage.unfinished_fails.set(false);
+    let loaded = Planner::load(storage.clone());
+    assert_eq!(loaded.draft().unfinished(), None);
+    assert_eq!(library(&loaded), ["Strength block"]);
+    assert_eq!(*storage.unfinished.borrow(), None);
+}
+
+#[test]
+fn opening_a_page_hides_the_result_and_the_marks_of_an_empty_draft() {
+    let mut planner = Planner::load(FakeStorage::default());
+    save(&mut planner, "Strength block");
+    planner.save(&exercises());
+    assert!(planner.saved().is_some());
+    assert!(!planner.draft().marked().is_empty());
+    planner.open();
+    assert_eq!(planner.saved(), None);
+    assert!(planner.draft().marked().is_empty());
+    assert_eq!(planner.draft().message(), None);
+
+    planner.change(|draft| draft.set_name("Next".into()));
+    planner.save(&exercises());
+    planner.open();
+    assert!(!planner.draft().marked().is_empty());
+}
+
+#[test]
+fn undoing_a_removal_also_hides_the_problem_that_it_caused() {
+    let mut draft = filled_draft();
+    draft.remove_day(workout_id(&draft, 1));
+    draft.finish(&exercises());
+    assert!(draft.is_marked(Problem::NoWorkout));
+    draft.undo_remove();
+    assert!(draft.marked().is_empty());
+    assert_eq!(draft.message(), None);
+}
+
+#[test]
+fn saving_too_early_keeps_undo() {
+    let mut draft = draft_with_two_workouts();
+    draft.set_name(String::new());
+    draft.remove_day(workout_id(&draft, 2));
+    assert!(draft.finish(&exercises()).is_none());
+    assert!(draft.day_rows()[1].removed);
+
+    let workout = workout_id(&draft, 1);
+    draft.remove_exercise(workout, exercise_ids(&draft, workout)[0]);
+    assert!(draft.finish(&exercises()).is_none());
+    assert!(draft.exercise_rows(workout)[0].removed);
+}
+
+#[test]
+fn trying_again_hides_that_it_failed() {
+    let storage = FakeStorage::default();
+    let mut planner = Planner::load(storage.clone());
+    planner.change(|draft| fill_in(draft, "Strength block"));
+    let fail = |planner: &mut Planner| {
+        storage.library_fails.set(true);
+        planner.save(&exercises());
+        storage.library_fails.set(false);
+        assert_eq!(planner.failure(), Some(Failure::Save));
+    };
+    fail(&mut planner);
+    planner.open();
+    assert_eq!(planner.failure(), None);
+    fail(&mut planner);
+    // Asking about something else keeps it.
+    planner.forget_failure_of(Failure::Discard);
+    assert_eq!(planner.failure(), Some(Failure::Save));
+    assert!(planner.save(&exercises()));
+    assert_eq!(planner.failure(), None);
+
+    planner.change(|draft| fill_in(draft, "Next"));
+    fail(&mut planner);
+    assert!(planner.discard());
+    assert_eq!(planner.failure(), None);
 }
 
 // Discarding
 
 #[test]
-fn discarding_empties_it() {
+fn discarding_empties_it_and_keeps_the_library() {
     let storage = FakeStorage::default();
     let mut planner = Planner::load(storage.clone());
+    save(&mut planner, "Strength block");
     planner.change(|draft| {
         fill_in(draft, "Next");
         draft.add_rest_day();
@@ -595,6 +918,7 @@ fn discarding_empties_it() {
     assert!(planner.draft().day_rows().is_empty());
     let loaded = Planner::load(storage);
     assert_eq!(loaded.draft().unfinished(), None);
+    assert_eq!(library(&loaded), ["Strength block"]);
 }
 
 #[test]
@@ -646,4 +970,17 @@ fn asking_again_hides_that_it_failed() {
     planner.discard();
     planner.forget_failure_of(Failure::Discard);
     assert_eq!(planner.failure(), None);
+}
+
+// The library
+
+#[test]
+fn describes_the_length() {
+    let mut planner = Planner::load(FakeStorage::default());
+    let id = save(&mut planner, "Strength block");
+    let mut mesocycle = planner.get(id).unwrap().clone();
+    assert_eq!(length(&mesocycle), "6 microcycles and a deload");
+    mesocycle.microcycles = 1;
+    mesocycle.deload = false;
+    assert_eq!(length(&mesocycle), "1 microcycle");
 }

@@ -4,7 +4,7 @@ use dioxus::prelude::*;
 use uuid::Uuid;
 
 use super::{
-    Message,
+    Message, NOT_SAVED,
     reorder::{Heading, MoveButtons},
     use_scroll_to_message,
     workout::WorkoutPage,
@@ -19,6 +19,7 @@ use crate::{
         list::{Direction, Reordering},
         ui::{
             ErrorMessage, FullScreenPage, MenuItem, QuestionDialog, RemovedRow, RowMenu, TextField,
+            close_keyboard, scroll_to_top,
         },
     },
 };
@@ -39,11 +40,22 @@ enum Page {
 #[component]
 pub fn DraftPage(on_close: EventHandler) -> Element {
     let mut planner = use_context::<Signal<Planner>>();
+    let exercises = use_context::<Signal<Exercises>>();
     let mut page = use_signal(|| None);
     let close = move |_| page.set(None);
     let reordering = use_signal(Reordering::default);
     use_keeping_at_the_end(planner);
 
+    let scroll_to_message = use_scroll_to_message("save-message");
+    let save = move |_| {
+        close_keyboard();
+        if planner.write().save(&exercises.read()) {
+            on_close.call(());
+            scroll_to_top();
+        } else {
+            scroll_to_message.call(());
+        }
+    };
     let scroll_to_failed_discard = use_scroll_to_message("discard-message");
     let mut discard = move || {
         page.set(None);
@@ -76,7 +88,9 @@ pub fn DraftPage(on_close: EventHandler) -> Element {
             footer: not_kept(&state),
             Fields {}
             Heading { text: "Microcycle", can_reorder: draft.can_reorder_days(), reordering,
-                if draft.days().is_empty() {
+                if draft.is_marked(Problem::NoWorkout) {
+                    p { class: "missing", "Add a workout." }
+                } else if draft.days().is_empty() {
                     p { class: "detail", "The workouts and rest days that repeat." }
                 } else {
                     p { class: "detail",
@@ -154,6 +168,16 @@ pub fn DraftPage(on_close: EventHandler) -> Element {
             }
             button {
                 r#type: "button",
+                class: if draft.can_save() { "button go save" } else { "button outlined save" },
+                onclick: save,
+                "Save"
+            }
+            Message {
+                id: "save-message",
+                text: failure(Failure::Save, NOT_SAVED).or(draft.message().map(Into::into)),
+            }
+            button {
+                r#type: "button",
                 class: "button destructive discard",
                 onclick: ask_to_discard,
                 "Discard mesocycle"
@@ -194,6 +218,8 @@ fn Fields() -> Element {
     let state = planner.read();
     let draft = state.draft();
     let wrong = draft.is_marked(Problem::WrongMicrocycles);
+    let microcycles_invalid = wrong || draft.is_marked(Problem::NoMicrocycles);
+    let name_invalid = draft.is_marked(Problem::NoName);
 
     rsx! {
         div { class: "card card-rows",
@@ -201,7 +227,8 @@ fn Fields() -> Element {
                 label { r#for: "mesocycle-name", "Name" }
                 TextField {
                     id: "mesocycle-name",
-                    class: "field",
+                    class: if name_invalid { "field invalid" } else { "field" },
+                    aria_invalid: if name_invalid { "true" },
                     placeholder: "E.g. Strength block",
                     autocapitalize: "sentences",
                     text: draft.name(),
@@ -215,8 +242,8 @@ fn Fields() -> Element {
                 label { r#for: "microcycles", "Microcycles" }
                 TextField {
                     id: "microcycles",
-                    class: if wrong { "field number invalid" } else { "field number" },
-                    aria_invalid: if wrong { "true" },
+                    class: if microcycles_invalid { "field number invalid" } else { "field number" },
+                    aria_invalid: if microcycles_invalid { "true" },
                     aria_describedby: if wrong { "microcycles-error" },
                     inputmode: "numeric",
                     text: draft.microcycles(),
@@ -300,7 +327,9 @@ fn DayItem(
 
 #[component]
 fn DayText(row: DayRow) -> Element {
+    let planner = use_context::<Signal<Planner>>();
     let exercises = use_context::<Signal<Exercises>>();
+    let state = planner.read();
     let exercises = exercises.read();
 
     let Some(workout) = row.day.workout() else {
@@ -314,14 +343,20 @@ fn DayText(row: DayRow) -> Element {
         .iter()
         .map(|e| name(e.exercise_id))
         .collect();
+    let without_sets = workout.exercises.iter();
+    let without_sets = without_sets.filter(|e| state.draft().is_marked(Problem::NoSets(e.id)));
+    let is_empty_marked = state.draft().is_marked(Problem::NoExercises(workout.id));
 
     rsx! {
         span { class: "text",
             span { class: "name", {row.name} }
             if names.is_empty() {
-                span { class: "detail", "No exercises yet" }
+                span { class: if is_empty_marked { "missing" } else { "detail" }, "No exercises yet" }
             } else {
                 span { class: "detail", {names.join(", ")} }
+            }
+            for exercise in without_sets {
+                span { key: "{exercise.id}", class: "missing", "{name(exercise.exercise_id)} has no sets" }
             }
         }
     }

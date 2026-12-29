@@ -2,19 +2,23 @@
 
 mod draft;
 mod reorder;
+mod saved;
 mod workout;
 
 use dioxus::prelude::*;
+use uuid::Uuid;
 
-use self::draft::DraftPage;
-use super::core::Planner;
+use self::{draft::DraftPage, saved::SavedPage};
+use super::core::{Planner, count, length, workout_count};
 use crate::{
     create_workouts::core::{describe, describe_aloud},
     shared::{
-        data_model::SetGroup,
-        ui::{ErrorMessage, scroll_into_view},
+        data_model::{Mesocycle, SetGroup},
+        ui::{ErrorMessage, SuccessMessage, scroll_into_view},
     },
 };
+
+const NOT_SAVED: &str = "Couldn’t save. Try again.";
 
 /// Call once in the root component, so that messages stay when leaving the
 /// screen. `load` runs when the app starts.
@@ -27,6 +31,8 @@ pub fn use_planner_provider(load: impl FnOnce() -> Planner) {
 enum Page {
     /// The mesocycle being built.
     Draft,
+    /// Holds the id of a saved mesocycle.
+    Saved(Uuid),
 }
 
 #[component]
@@ -54,6 +60,9 @@ pub fn PlanScreen() -> Element {
                 Some(Page::Draft) => rsx! {
                     DraftPage { on_close: close }
                 },
+                Some(Page::Saved(id)) => rsx! {
+                    SavedPage { id, on_close: close }
+                },
                 None => rsx! {},
             }
         }
@@ -64,13 +73,20 @@ pub fn PlanScreen() -> Element {
 fn Library(on_open: EventHandler<Page>) -> Element {
     let planner = use_context::<Signal<Planner>>();
     let state = planner.read();
+    let rows = state.rows();
     let draft = state.draft();
     let is_unfinished = draft.unfinished().is_some();
 
     rsx! {
         div { class: "messages", role: "status",
+            if state.library_load_failed() {
+                ErrorMessage { text: "Couldn’t load your saved mesocycles." }
+            }
             if state.unfinished_load_failed() {
                 ErrorMessage { text: "Couldn’t load your unfinished mesocycle." }
+            }
+            if let Some(name) = state.saved() {
+                SuccessMessage { text: "Saved {name}" }
             }
         }
         if is_unfinished {
@@ -93,12 +109,43 @@ fn Library(on_open: EventHandler<Page>) -> Element {
         if state.is_empty() {
             p { class: "detail", "You have no mesocycles yet." }
         }
+        ul { class: "library", role: "list",
+            for &mesocycle in &rows {
+                li { key: "{mesocycle.id}",
+                    MesocycleCard { mesocycle: mesocycle.clone(), on_open }
+                }
+            }
+        }
         if !is_unfinished {
             button {
                 r#type: "button",
-                class: "button go",
+                class: if rows.is_empty() { "button go" } else { "button outlined" },
                 onclick: move |_| on_open.call(Page::Draft),
                 "New mesocycle"
+            }
+        }
+    }
+}
+
+#[component]
+fn MesocycleCard(mesocycle: Mesocycle, on_open: EventHandler<Page>) -> Element {
+    let id = mesocycle.id;
+
+    rsx! {
+        button {
+            r#type: "button",
+            class: "card mesocycle",
+            onclick: move |_| on_open.call(Page::Saved(id)),
+            span { class: "text",
+                span { class: "name", "{mesocycle.name}" }
+                span { class: "detail",
+                    {length(&mesocycle)}
+                    " · "
+                    {count(workout_count(&mesocycle.days), "workout")}
+                }
+            }
+            svg { view_box: "0 0 8 14", "aria-hidden": "true",
+                path { d: "M1 1l6 6-6 6" }
             }
         }
     }

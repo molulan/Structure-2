@@ -42,6 +42,39 @@
     margin: 2px 0 12px;
 }
 
+.plan .library > li {
+    margin-bottom: 12px;
+}
+
+.plan button.mesocycle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 66px;
+    padding: 11px 19px 11px 15px;
+    text-align: left;
+}
+
+.plan .mesocycle .text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.plan .mesocycle .name {
+    font-weight: 600;
+}
+
+.plan .mesocycle svg {
+    width: 8px;
+    height: 14px;
+    stroke: var(--text-secondary);
+    stroke-width: 2.2;
+}
+
 /* Building a mesocycle */
 
 .plan input.field.number {
@@ -63,6 +96,13 @@
 .plan .section ~ .card,
 .plan .building .first-exercise {
     margin-top: 8px;
+}
+
+/* What is marked after tapping Save too early. */
+.plan .missing {
+    color: var(--error);
+    font-size: calc(15 * var(--pt));
+    font-weight: 600;
 }
 
 .plan .rest {
@@ -94,6 +134,10 @@
     outline-offset: -2px;
 }
 
+.plan .save {
+    margin-top: 28px;
+}
+
 .plan .discard {
     min-height: 44px;
     margin-top: 14px;
@@ -102,4 +146,34 @@
 
 .plan footer:has(.not-kept) {
     padding: 5px 0 calc(env(safe-area-inset-bottom) + 8px);
+}
+
+/* A saved mesocycle */
+
+.plan .saved ol {
+    margin-top: 12px;
+}
+
+.plan .saved .card {
+    margin-bottom: 12px;
+    padding: 12px 15px 11px;
+}
+
+.plan .saved .card.rest {
+    padding-block: 10px;
+    background: none;
+}
+
+.plan .saved .card h2 {
+    font-size: inherit;
+}
+
+.plan .saved .card h3 {
+    margin-top: 6px;
+    font-size: inherit;
+    font-weight: 400;
+}
+
+.plan .saved .sets {
+    display: block;
 }

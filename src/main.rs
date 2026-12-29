@@ -43,6 +43,7 @@ fn logged_workouts_file(dir: &Path) -> JsonFile {
 
 fn mesocycle_files(dir: &Path) -> MesocycleFiles {
     MesocycleFiles {
+        library: JsonFile::new(dir.join("mesocycles.json")),
         unfinished: JsonFile::new(dir.join("unfinished-mesocycle.json")),
     }
 }
@@ -91,12 +92,14 @@ mod tests {
         let logged_workouts = logged_workouts_file(&dir.path(""));
         logged_workouts.write("logged-workouts").unwrap();
         let mesocycles = mesocycle_files(&dir.path(""));
+        mesocycles.library.write("mesocycles").unwrap();
         let unfinished = mesocycles.unfinished;
         unfinished.write("unfinished-mesocycle").unwrap();
         for name in [
             "exercises",
             "workouts",
             "logged-workouts",
+            "mesocycles",
             "unfinished-mesocycle",
         ] {
             let file = JsonFile::new(dir.path(&format!("{name}.json")));

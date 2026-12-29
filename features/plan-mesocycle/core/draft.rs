@@ -3,11 +3,14 @@
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
-use super::text::day_name;
-use crate::shared::{
-    data_model::{Day, Exercise, SetGroup, Workout, WorkoutExercise},
-    list::{Direction, Removed, Row, rows},
-    weight::is_digits,
+use super::text::{day_name, exercise_name, workout_name};
+use crate::{
+    create_exercises::core::Exercises,
+    shared::{
+        data_model::{Day, Exercise, Mesocycle, SetGroup, Workout, WorkoutExercise},
+        list::{Direction, Removed, Row, rows},
+        weight::is_digits,
+    },
 };
 
 const MAX_MICROCYCLES: u8 = 52;
@@ -33,10 +36,17 @@ impl Unfinished {
     }
 }
 
-/// Something that is wrong.
+/// Something that is missing or wrong.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Problem {
+    NoName,
+    NoMicrocycles,
     WrongMicrocycles,
+    NoWorkout,
+    /// Holds the id of the workout.
+    NoExercises(Uuid),
+    /// Holds the id of the exercise in the workout.
+    NoSets(Uuid),
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -76,6 +86,8 @@ pub struct Draft {
     duplicate: Option<Uuid>,
     /// Problems to show, until they are solved.
     marked: Vec<Problem>,
+    /// Why it could not be saved, until something is changed.
+    message: Option<String>,
 }
 
 impl Draft {
@@ -92,10 +104,15 @@ impl Draft {
             removed: None,
             duplicate: None,
             marked: Vec::new(),
+            message: None,
         };
         // The user left the field before the app closed.
         draft.leave_microcycles();
         draft
+    }
+
+    pub fn id(&self) -> Uuid {
+        self.filled_in.id
     }
 
     /// `None` while nothing is filled in or changed.
@@ -327,9 +344,15 @@ impl Draft {
         });
     }
 
-    /// Whether to show the problem. That starts when the user leaves the field.
+    /// Whether to show the problem. That starts when the user tries to save, or
+    /// leaves the field with a wrong number of microcycles.
     pub fn is_marked(&self, problem: Problem) -> bool {
         self.marked.contains(&problem)
+    }
+
+    /// Why it could not be saved, until something is changed.
+    pub fn message(&self) -> Option<&str> {
+        self.message.as_deref()
     }
 
     #[cfg(test)]
@@ -337,11 +360,101 @@ impl Draft {
         &self.marked
     }
 
+    pub fn can_save(&self) -> bool {
+        self.problems().is_empty()
+    }
+
+    /// Hides which problems there are.
+    pub fn unmark(&mut self) {
+        self.marked.clear();
+        self.message = None;
+    }
+
+    /// The mesocycle to save, or `None` while something is missing or wrong.
+    /// Marks that, and says it in the message.
+    pub fn finish(&mut self, exercises: &Exercises) -> Option<Mesocycle> {
+        let problems = self.problems();
+        self.message = match problems[..] {
+            [] => None,
+            [problem] => Some(self.describe(problem, exercises)),
+            _ => Some("Fill in what is marked in red.".into()),
+        };
+        for problem in problems {
+            self.mark(problem);
+        }
+        if self.message.is_some() {
+            return None;
+        }
+
+        let mut days = self.filled_in.days.clone();
+        for day in &mut days {
+            if let Day::Workout(workout) = day {
+                workout.name = workout.name.trim().into();
+            }
+        }
+        Some(Mesocycle {
+            id: self.filled_in.id,
+            name: self.filled_in.name.trim().into(),
+            microcycles: self.filled_in.microcycles.parse().ok()?,
+            deload: self.filled_in.deload,
+            days,
+        })
+    }
+
+    /// Everything that is missing or wrong, from top to bottom.
+    fn problems(&self) -> Vec<Problem> {
+        let mut problems = Vec::new();
+        if self.filled_in.name.trim().is_empty() {
+            problems.push(Problem::NoName);
+        }
+        problems.extend(self.microcycles_problem());
+        if self.filled_in.days.iter().all(|d| d.workout().is_none()) {
+            problems.push(Problem::NoWorkout);
+        }
+        for workout in self.filled_in.days.iter().filter_map(Day::workout) {
+            if workout.exercises.is_empty() {
+                problems.push(Problem::NoExercises(workout.id));
+            }
+            let without_sets = workout.exercises.iter().filter(|e| e.sets.is_empty());
+            problems.extend(without_sets.map(|exercise| Problem::NoSets(exercise.id)));
+        }
+        problems
+    }
+
     fn microcycles_problem(&self) -> Option<Problem> {
         match self.filled_in.microcycles.parse() {
             Ok(1..=MAX_MICROCYCLES) => None,
             Ok(_) => Some(Problem::WrongMicrocycles),
-            Err(_) => None,
+            Err(_) => Some(Problem::NoMicrocycles),
+        }
+    }
+
+    fn describe(&self, problem: Problem, exercises: &Exercises) -> String {
+        let name = |workout: &Workout| {
+            let number = self.workout_number(workout.id).unwrap_or_default();
+            workout_name(workout, number)
+        };
+        match problem {
+            Problem::NoName => "Enter a name.".into(),
+            Problem::NoMicrocycles => "Enter the number of microcycles.".into(),
+            Problem::WrongMicrocycles => WRONG_MICROCYCLES.into(),
+            Problem::NoWorkout => "Add a workout.".into(),
+            Problem::NoExercises(id) => {
+                let workout = self.workout(id).map(name).unwrap_or_default();
+                format!("Add exercises to {workout}.")
+            }
+            Problem::NoSets(id) => {
+                let mut workouts = self.filled_in.days.iter().filter_map(Day::workout);
+                let found = workouts.find_map(|workout| {
+                    let exercise = workout.exercises.iter().find(|e| e.id == id)?;
+                    Some((
+                        exercise_name(exercises, exercise.exercise_id),
+                        name(workout),
+                    ))
+                });
+                let (exercise, workout) = found.unwrap_or_default();
+                format!("Add sets to {exercise} in {workout}.")
+            }
         }
     }
 
@@ -355,8 +468,9 @@ impl Draft {
     fn changed(&mut self) {
         self.removed = None;
         self.duplicate = None;
-        let problem = self.microcycles_problem();
-        self.marked.retain(|&marked| Some(marked) == problem);
+        self.message = None;
+        let problems = self.problems();
+        self.marked.retain(|problem| problems.contains(problem));
     }
 
     /// Only counts as a change if the workout is different after it.

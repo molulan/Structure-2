@@ -1,15 +1,24 @@
-//! Keeps the unfinished mesocycle in a JSON file.
+//! Keeps the saved mesocycles and the unfinished one in a JSON file each.
 
 use std::io;
 
 use super::core::{MesocycleStorage, Unfinished};
-use crate::shared::json_file::JsonFile;
+use crate::shared::{data_model::Mesocycle, json_file::JsonFile};
 
 pub struct MesocycleFiles {
+    pub library: JsonFile,
     pub unfinished: JsonFile,
 }
 
 impl MesocycleStorage for MesocycleFiles {
+    fn load_library(&self) -> io::Result<Vec<Mesocycle>> {
+        self.library.read()
+    }
+
+    fn save_library(&self, mesocycles: &[Mesocycle]) -> io::Result<()> {
+        self.library.write(mesocycles)
+    }
+
     fn load_unfinished(&self) -> io::Result<Option<Unfinished>> {
         self.unfinished.read()
     }
@@ -44,6 +53,7 @@ mod tests {
 
     fn files(dir: &TestDir) -> MesocycleFiles {
         MesocycleFiles {
+            library: JsonFile::new(dir.path("library.json")),
             unfinished: JsonFile::new(dir.path("unfinished.json")),
         }
     }
@@ -63,6 +73,26 @@ mod tests {
         assert_eq!(serde_json::to_value(data).unwrap(), json);
     }
 
+    /// Fails if a change to the data model would lose people's mesocycles.
+    #[test]
+    fn reads_saved_mesocycles_from_the_first_version() {
+        let dir = TestDir::new();
+        let json = format!(
+            r#"[{{"id": "67e55044-10b1-426f-9247-bb680e5fe0c8", "name": "Strength block",
+                "microcycles": 6, "deload": true, "days": {DAYS}}}]"#
+        );
+        dir.file("library.json", &json);
+        let files = files(&dir);
+        let library = files.load_library().unwrap();
+        assert_eq!(library[0].name, "Strength block");
+        assert_eq!((library[0].microcycles, library[0].deload), (6, true));
+        check_days(&library[0].days);
+        check_all_is_read(&library, &json);
+
+        files.save_library(&library).unwrap();
+        assert_eq!(files.load_library().unwrap(), library);
+    }
+
     #[test]
     fn reads_an_unfinished_mesocycle_from_the_first_version() {
         let dir = TestDir::new();
@@ -80,5 +110,15 @@ mod tests {
         assert_eq!(files.load_unfinished().unwrap(), None);
         files.save_unfinished(unfinished.as_ref()).unwrap();
         assert_eq!(files.load_unfinished().unwrap(), unfinished);
+    }
+
+    #[test]
+    fn neither_file_is_loaded_if_it_cannot_be_read() {
+        let dir = TestDir::new();
+        dir.file("library.json", "not json");
+        dir.file("unfinished.json", "not json");
+        let files = files(&dir);
+        assert!(files.load_library().is_err());
+        assert!(files.load_unfinished().is_err());
     }
 }
