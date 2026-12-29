@@ -1,15 +1,19 @@
 //! The overview of the mesocycle being built.
 
 use dioxus::prelude::*;
+use uuid::Uuid;
 
 use super::{
     Message,
     reorder::{Heading, MoveButtons},
     use_scroll_to_message,
+    workout::WorkoutPage,
 };
 use crate::{
+    create_exercises::core::Exercises,
     plan_mesocycle::core::{
-        DayRow, Draft, Failure, Planner, Problem, WRONG_MICROCYCLES, count, workout_count,
+        DayRow, Draft, Failure, Planner, Problem, WRONG_MICROCYCLES, count, exercise_name,
+        workout_count,
     },
     shared::{
         list::{Direction, Reordering},
@@ -25,6 +29,9 @@ const ADD: &str = "add";
 /// What covers the overview.
 #[derive(Clone, Copy, PartialEq)]
 enum Page {
+    Workout(Uuid),
+    /// Asks before deleting a workout.
+    Delete(Uuid),
     /// Asks before discarding the mesocycle.
     Discard,
 }
@@ -117,6 +124,8 @@ pub fn DraftPage(on_close: EventHandler) -> Element {
                             class: if draft.is_duplicate(row.day.id()) { "tinted" },
                             DayItem {
                                 row: row.clone(),
+                                on_open: move |id| page.set(Some(Page::Workout(id))),
+                                on_ask_to_delete: move |id| page.set(Some(Page::Delete(id))),
                             }
                         }
                     }
@@ -155,6 +164,12 @@ pub fn DraftPage(on_close: EventHandler) -> Element {
             }
         }
         match page() {
+            Some(Page::Workout(id)) => rsx! {
+                WorkoutPage { id, on_close: close }
+            },
+            Some(Page::Delete(id)) => rsx! {
+                AskToDelete { id, on_close: close }
+            },
             Some(Page::Discard) => rsx! {
                 QuestionDialog {
                     title: "Discard this mesocycle?",
@@ -235,16 +250,30 @@ fn Fields() -> Element {
     }
 }
 
-/// A workout or a rest day.
+/// A workout, which can be opened, or a rest day.
 #[component]
-fn DayItem(row: DayRow) -> Element {
+fn DayItem(
+    row: DayRow,
+    on_open: EventHandler<Uuid>,
+    on_ask_to_delete: EventHandler<Uuid>,
+) -> Element {
     let mut planner = use_context::<Signal<Planner>>();
     let id = row.day.id();
     let is_workout = row.day.workout().is_some();
+    let asks_first = row.asks_before_deleting();
 
     rsx! {
-        div { class: "row",
-            DayText { row: row.clone() }
+        if is_workout {
+            button {
+                r#type: "button",
+                class: "row",
+                onclick: move |_| on_open.call(id),
+                DayText { row: row.clone() }
+            }
+        } else {
+            div { class: "row",
+                DayText { row: row.clone() }
+            }
         }
         RowMenu { name: row.name,
             if is_workout {
@@ -257,7 +286,13 @@ fn DayItem(row: DayRow) -> Element {
             MenuItem {
                 text: "Delete",
                 is_destructive: true,
-                onclick: move |_| planner.write().change(|draft| draft.remove_day(id)),
+                onclick: move |_| {
+                    if asks_first {
+                        on_ask_to_delete.call(id);
+                    } else {
+                        planner.write().change(|draft| draft.remove_day(id));
+                    }
+                },
             }
         }
     }
@@ -265,16 +300,58 @@ fn DayItem(row: DayRow) -> Element {
 
 #[component]
 fn DayText(row: DayRow) -> Element {
-    if row.day.workout().is_none() {
+    let exercises = use_context::<Signal<Exercises>>();
+    let exercises = exercises.read();
+
+    let Some(workout) = row.day.workout() else {
         return rsx! {
             span { class: "text rest", {row.name} }
         };
     };
+    let name = |id| exercise_name(&exercises, id);
+    let names: Vec<_> = workout
+        .exercises
+        .iter()
+        .map(|e| name(e.exercise_id))
+        .collect();
 
     rsx! {
         span { class: "text",
             span { class: "name", {row.name} }
-            span { class: "detail", "No exercises yet" }
+            if names.is_empty() {
+                span { class: "detail", "No exercises yet" }
+            } else {
+                span { class: "detail", {names.join(", ")} }
+            }
+        }
+    }
+}
+
+#[component]
+fn AskToDelete(id: Uuid, on_close: EventHandler) -> Element {
+    let mut planner = use_context::<Signal<Planner>>();
+    let state = planner.read();
+    let rows = state.draft().day_rows();
+    let Some(row) = rows.iter().find(|row| row.day.id() == id && !row.removed) else {
+        return rsx! {};
+    };
+    let exercises = row
+        .day
+        .workout()
+        .map_or(0, |workout| workout.exercises.len());
+
+    rsx! {
+        QuestionDialog {
+            title: "Delete {row.name}?",
+            detail: "Its {count(exercises, \"exercise\")} will be deleted too.",
+            cancel: "Keep workout",
+            confirm: "Delete workout",
+            is_destructive: true,
+            on_cancel: on_close,
+            on_confirm: move |_| {
+                planner.write().change(|draft| draft.remove_day(id));
+                on_close.call(());
+            },
         }
     }
 }
@@ -302,7 +379,7 @@ fn add_day(mut planner: Signal<Planner>, add: fn(&mut Draft)) {
 }
 
 /// The warning at the bottom of the page while the draft can't be stored.
-fn not_kept(planner: &Planner) -> Option<Element> {
+pub fn not_kept(planner: &Planner) -> Option<Element> {
     planner.keep_failed().then(|| {
         rsx! {
             div { class: "not-kept", role: "status",
@@ -314,7 +391,7 @@ fn not_kept(planner: &Planner) -> Option<Element> {
 
 /// Gives what to call after typing. Stores the draft half a second later, with
 /// everything typed until then.
-fn use_keep_soon(mut planner: Signal<Planner>) -> Callback {
+pub fn use_keep_soon(mut planner: Signal<Planner>) -> Callback {
     let mut is_waiting = use_signal(|| false);
     use_callback(move |()| {
         if is_waiting.replace(true) {
@@ -329,6 +406,6 @@ fn use_keep_soon(mut planner: Signal<Planner>) -> Callback {
 }
 
 /// Stores what was typed last when the page closes.
-fn use_keeping_at_the_end(mut planner: Signal<Planner>) {
+pub fn use_keeping_at_the_end(mut planner: Signal<Planner>) {
     use_drop(move || planner.write().keep());
 }

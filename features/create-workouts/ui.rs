@@ -1,7 +1,7 @@
 //! Renders the create workout screen. State and rules are in `core`.
 
-mod exercise_picker;
-mod set_editor;
+pub mod exercise_picker;
+pub mod set_editor;
 
 use dioxus::prelude::*;
 use uuid::Uuid;

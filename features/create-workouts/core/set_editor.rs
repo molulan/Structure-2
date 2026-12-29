@@ -53,12 +53,13 @@ pub struct GroupDraft {
     highest_reps: String,
     weight: String,
     rir: String,
+    rir_required: bool,
     /// Fields that were left with an error and are not fixed yet.
     left_with_error: Vec<Field>,
 }
 
 impl GroupDraft {
-    fn empty() -> Self {
+    fn empty(rir_required: bool) -> Self {
         Self {
             id: Uuid::new_v4(),
             rep_target: None,
@@ -67,11 +68,12 @@ impl GroupDraft {
             highest_reps: String::new(),
             weight: String::new(),
             rir: String::new(),
+            rir_required,
             left_with_error: Vec::new(),
         }
     }
 
-    fn from_group(group: &SetGroup) -> Self {
+    fn from_group(group: &SetGroup, rir_required: bool) -> Self {
         let (kind, reps, highest_reps) = match group.reps {
             RepTarget::Exact(reps) => (RepTargetKind::Exact, reps.to_string(), String::new()),
             RepTarget::Range { lowest, highest } => (
@@ -88,7 +90,7 @@ impl GroupDraft {
             highest_reps,
             weight: group.weight_grams.map(kg).unwrap_or_default(),
             rir: group.rir.map(|rir| rir.to_string()).unwrap_or_default(),
-            ..Self::empty()
+            ..Self::empty(rir_required)
         }
     }
 
@@ -142,7 +144,7 @@ impl GroupDraft {
                 (highest <= lowest).then_some("The highest must be above the lowest.")
             }
             Field::Weight => has_weight_error(&self.weight).then_some(WEIGHT_ERROR),
-            Field::Rir => None,
+            Field::Rir => (self.rir_required && self.rir.is_empty()).then_some("Enter a RIR."),
         }
     }
 
@@ -187,7 +189,7 @@ impl GroupDraft {
             }
             RepTargetKind::Amrap => RepTarget::Amrap,
         };
-        if self.error(Field::Weight).is_some() {
+        if self.error(Field::Weight).is_some() || self.error(Field::Rir).is_some() {
             return None;
         }
         Some(SetGroup {
@@ -218,18 +220,21 @@ fn heading(above: &[GroupDraft], group: &GroupDraft) -> String {
 pub struct SetEditor {
     groups: Vec<GroupDraft>,
     removed: Option<Removed<GroupDraft>>,
+    rir_required: bool,
 }
 
 impl SetEditor {
     /// Starts with one empty group if the exercise has no sets yet.
-    pub fn new(sets: &[SetGroup]) -> Self {
-        let mut groups: Vec<_> = sets.iter().map(GroupDraft::from_group).collect();
+    pub fn new(sets: &[SetGroup], rir_required: bool) -> Self {
+        let to_draft = |group| GroupDraft::from_group(group, rir_required);
+        let mut groups: Vec<_> = sets.iter().map(to_draft).collect();
         if groups.is_empty() {
-            groups.push(GroupDraft::empty());
+            groups.push(GroupDraft::empty(rir_required));
         }
         Self {
             groups,
             removed: None,
+            rir_required,
         }
     }
 
@@ -250,7 +255,7 @@ impl SetEditor {
     }
 
     pub fn add_group(&mut self) {
-        self.groups.push(GroupDraft::empty());
+        self.groups.push(GroupDraft::empty(self.rir_required));
         self.removed = None;
     }
 
@@ -311,7 +316,7 @@ mod tests {
     use super::*;
 
     fn editor(sets: Vec<SetGroup>) -> SetEditor {
-        SetEditor::new(&sets)
+        SetEditor::new(&sets, false)
     }
 
     /// Types in a field of the group at `index` and returns what it shows then.
@@ -598,6 +603,31 @@ mod tests {
         let mut editor = editor(vec![]);
         assert_eq!(leave(&mut editor, Field::Weight), None);
         assert_eq!(leave(&mut editor, Field::Rir), None);
+    }
+
+    #[test]
+    fn the_rir_can_be_required() {
+        let mut first = SetEditor::new(&[], true);
+        choose(&mut first, 0, RepTargetKind::Amrap);
+        type_in(&mut first, 0, Field::Count, "3");
+        assert!(!first.can_finish());
+        type_in(&mut first, 0, Field::Rir, "2");
+        assert!(first.can_finish());
+
+        let mut editor = SetEditor::new(&[sets(3, RepTarget::Amrap)], true);
+        assert!(!editor.can_finish());
+        assert_eq!(leave(&mut editor, Field::Rir), Some("Enter a RIR."));
+        type_in(&mut editor, 0, Field::Rir, "0");
+        assert_eq!(editor.groups[0].shown_error(Field::Rir), None);
+        assert!(editor.can_finish());
+
+        // Also in a group that is added.
+        editor.add_group();
+        choose(&mut editor, 1, RepTargetKind::Amrap);
+        type_in(&mut editor, 1, Field::Count, "2");
+        assert!(!editor.can_finish());
+        type_in(&mut editor, 1, Field::Rir, "2");
+        assert!(editor.can_finish());
     }
 
     #[test]

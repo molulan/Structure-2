@@ -7,7 +7,7 @@ use std::io;
 
 pub use self::{
     draft::{DayRow, Draft, Problem, Unfinished, WRONG_MICROCYCLES},
-    text::{count, workout_count},
+    text::{count, exercise_name, set_count, workout_count},
 };
 
 /// Where mesocycles are kept between app starts. After an error, loading must

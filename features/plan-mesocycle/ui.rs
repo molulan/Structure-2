@@ -2,12 +2,19 @@
 
 mod draft;
 mod reorder;
+mod workout;
 
 use dioxus::prelude::*;
 
 use self::draft::DraftPage;
 use super::core::Planner;
-use crate::shared::ui::{ErrorMessage, scroll_into_view};
+use crate::{
+    create_workouts::core::{describe, describe_aloud},
+    shared::{
+        data_model::SetGroup,
+        ui::{ErrorMessage, scroll_into_view},
+    },
+};
 
 /// Call once in the root component, so that messages stay when leaving the
 /// screen. `load` runs when the app starts.
@@ -123,4 +130,17 @@ fn use_scroll_to_message(id: &'static str) -> Callback {
         }
     });
     use_callback(move |()| taps += 1)
+}
+
+/// A line for each group of sets.
+#[component]
+fn Sets(sets: Vec<SetGroup>) -> Element {
+    rsx! {
+        for group in sets {
+            span { class: "detail sets",
+                span { "aria-hidden": "true", {describe(&group)} }
+                span { class: "visually-hidden", {describe_aloud(&group)} }
+            }
+        }
+    }
 }

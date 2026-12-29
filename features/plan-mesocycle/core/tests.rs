@@ -6,7 +6,13 @@ use std::{
 use uuid::Uuid;
 
 use super::*;
-use crate::shared::{data_model::Day, list::Direction};
+use crate::{
+    create_exercises::core::{ExerciseStorage, Exercises},
+    shared::{
+        data_model::{Day, EquipmentType, Exercise, MuscleGroup, RepTarget, SetGroup},
+        list::Direction,
+    },
+};
 
 #[derive(Clone, Default)]
 struct FakeStorage {
@@ -37,9 +43,84 @@ impl MesocycleStorage for FakeStorage {
     }
 }
 
+/// What can be chosen in these tests.
+struct FakeExercises(Vec<Exercise>);
+
+impl ExerciseStorage for FakeExercises {
+    fn load(&self) -> io::Result<Vec<Exercise>> {
+        Ok(self.0.clone())
+    }
+
+    fn save(&self, _: &[Exercise]) -> io::Result<()> {
+        Ok(())
+    }
+}
+
+fn exercises() -> Exercises {
+    let exercise = |(index, name): (usize, &str)| Exercise {
+        id: Uuid::from_u128(index as u128),
+        name: name.into(),
+        primary_muscle_group: MuscleGroup::Chest,
+        equipment_type: EquipmentType::Barbell,
+    };
+    let names = ["Bench press", "Squat", "Seated row"];
+    Exercises::load(FakeExercises(
+        names.into_iter().enumerate().map(exercise).collect(),
+    ))
+}
+
+fn no_exercises() -> Exercises {
+    Exercises::load(FakeExercises(Vec::new()))
+}
+
+/// Those with the `names`.
+fn pick(names: &[&str]) -> Vec<Exercise> {
+    let exercises = exercises();
+    let find = |name| exercises.all().iter().find(|e| e.name == name).cloned();
+    names.iter().map(|&name| find(name).unwrap()).collect()
+}
+
+fn sets(count: u8) -> Vec<SetGroup> {
+    vec![SetGroup {
+        count,
+        reps: RepTarget::Exact(10),
+        weight_grams: None,
+        rir: Some(2),
+    }]
+}
+
 fn workout_id(draft: &Draft, number: usize) -> Uuid {
     let mut workouts = draft.days().iter().filter_map(Day::workout);
     workouts.nth(number - 1).unwrap().id
+}
+
+fn exercise_ids(draft: &Draft, workout: Uuid) -> Vec<Uuid> {
+    let exercises = &draft.workout(workout).unwrap().exercises;
+    exercises.iter().map(|exercise| exercise.id).collect()
+}
+
+/// Adds a workout with these exercises, which have 3 sets each.
+fn add_filled_workout(draft: &mut Draft, names: &[&str]) -> Uuid {
+    draft.add_workout();
+    let id = draft.days().last().unwrap().id();
+    draft.add_exercises(id, pick(names));
+    for exercise in exercise_ids(draft, id) {
+        draft.set_sets(id, exercise, sets(3));
+    }
+    id
+}
+
+/// Fills in everything needed to save.
+fn fill_in(draft: &mut Draft, name: &str) {
+    draft.set_name(name.into());
+    draft.set_microcycles("6");
+    add_filled_workout(draft, &["Bench press", "Squat"]);
+}
+
+fn filled_draft() -> Draft {
+    let mut draft = Draft::new(None);
+    fill_in(&mut draft, "Strength block");
+    draft
 }
 
 fn shown_days(draft: &Draft) -> Vec<String> {
@@ -108,8 +189,7 @@ fn what_is_filled_in_is_there_after_the_app_closed() {
     let storage = FakeStorage::default();
     let mut planner = Planner::load(storage.clone());
     planner.change(|draft| {
-        draft.set_name(" Strength ".into());
-        draft.add_workout();
+        fill_in(draft, " Strength ");
         draft.set_deload(false);
         draft.add_rest_day();
     });
@@ -242,13 +322,20 @@ fn a_microcycle_has_31_days_at_most() {
 }
 
 #[test]
-fn workouts_are_numbered_by_their_place() {
+fn workouts_without_a_name_are_numbered_by_their_place() {
     let mut draft = Draft::new(None);
     draft.add_workout();
     draft.add_rest_day();
     draft.add_workout();
-    assert_eq!(shown_days(&draft), ["Workout 1", "Rest day", "Workout 2"]);
-    assert_eq!(workout_count(draft.days()), 2);
+    draft.add_workout();
+    draft.set_workout_name(workout_id(&draft, 2), " Legs ".into());
+    let names = ["Workout 1", "Rest day", "Legs", "Workout 3"];
+    assert_eq!(shown_days(&draft), names);
+    assert_eq!(draft.workout_number(workout_id(&draft, 3)), Some(3));
+    assert_eq!(workout_count(draft.days()), 3);
+
+    draft.set_workout_name(workout_id(&draft, 2), "  ".into());
+    assert_eq!(shown_days(&draft)[2], "Workout 2");
 }
 
 // Changing the microcycle
@@ -256,21 +343,35 @@ fn workouts_are_numbered_by_their_place() {
 #[test]
 fn a_duplicate_comes_directly_after_and_is_separate() {
     let mut draft = Draft::new(None);
-    draft.add_workout();
-    let original = workout_id(&draft, 1);
+    let original = add_filled_workout(&mut draft, &["Bench press", "Squat"]);
+    draft.set_workout_name(original, "Monday".into());
     draft.add_rest_day();
     draft.duplicate(original);
-    assert_eq!(shown_days(&draft), ["Workout 1", "Workout 2", "Rest day"]);
+    assert_eq!(shown_days(&draft), ["Monday", "Monday", "Rest day"]);
 
     let copy = workout_id(&draft, 2);
     assert_ne!(original, copy);
     assert!(draft.is_duplicate(copy) && !draft.is_duplicate(original));
+    let ids = [original, copy].map(|id| exercise_ids(&draft, id));
+    assert!(ids[0].iter().all(|id| !ids[1].contains(id)));
+    let sets_of = |draft: &Draft, workout| {
+        let exercises = &draft.workout(workout).unwrap().exercises;
+        let sets = exercises.iter().map(|e| (e.exercise_id, e.sets.clone()));
+        sets.collect::<Vec<_>>()
+    };
+    let before = sets_of(&draft, original);
+    assert_eq!(sets_of(&draft, copy), before);
+
+    draft.set_sets(copy, ids[1][0], sets(5));
+    draft.set_workout_name(copy, "Friday".into());
+    assert_eq!(sets_of(&draft, original), before);
+    assert_eq!(draft.workout(original).unwrap().name, "Monday");
 }
 
 #[test]
 fn a_removed_day_can_be_put_back_in_its_place() {
     let mut draft = Draft::new(None);
-    draft.add_workout();
+    add_filled_workout(&mut draft, &["Bench press"]);
     draft.add_rest_day();
     draft.add_workout();
     draft.add_workout();
@@ -317,7 +418,7 @@ fn days_move_one_place_and_stop_at_the_ends() {
 }
 
 /// Everything that counts as changing something else.
-fn changes() -> [fn(&mut Draft); 8] {
+fn changes() -> [fn(&mut Draft); 12] {
     [
         |draft| draft.set_name("Other".into()),
         |draft| draft.set_microcycles("7"),
@@ -326,14 +427,23 @@ fn changes() -> [fn(&mut Draft); 8] {
         |draft| draft.add_rest_day(),
         |draft| draft.duplicate(workout_id(draft, 1)),
         |draft| draft.move_day(workout_id(draft, 1), Direction::Down),
+        |draft| draft.set_workout_name(workout_id(draft, 1), "Legs".into()),
+        |draft| draft.add_exercises(workout_id(draft, 1), pick(&["Seated row"])),
+        |draft| {
+            let workout = workout_id(draft, 1);
+            draft.set_sets(workout, exercise_ids(draft, workout)[0], sets(5));
+        },
+        |draft| {
+            let workout = workout_id(draft, 1);
+            draft.move_exercise(workout, exercise_ids(draft, workout)[0], Direction::Down);
+        },
         |draft| draft.remove_day(draft.days()[1].id()),
     ]
 }
 
 fn draft_with_two_workouts() -> Draft {
-    let mut draft = Draft::new(None);
-    draft.add_workout();
-    draft.add_workout();
+    let mut draft = filled_draft();
+    add_filled_workout(&mut draft, &["Bench press"]);
     draft
 }
 
@@ -355,6 +465,7 @@ fn undo_and_the_tint_of_a_duplicate_go_with_the_next_change() {
         assert_ne!(removed(&draft), before);
 
         let first = workout_id(&draft, 1);
+        draft.add_exercises(first, pick(&["Squat"]));
         draft.duplicate(first);
         let copy = workout_id(&draft, 2);
         draft.leave_microcycles();
@@ -370,8 +481,102 @@ fn looking_without_changing_keeps_undo() {
     let workout = workout_id(&draft, 1);
     draft.remove_day(workout_id(&draft, 2));
     draft.set_deload(true);
+    draft.add_exercises(workout, Vec::new());
+    draft.set_sets(workout, exercise_ids(&draft, workout)[0], sets(3));
+    draft.move_exercise(workout, exercise_ids(&draft, workout)[0], Direction::Up);
     draft.move_day(workout, Direction::Up);
     assert!(draft.day_rows()[1].removed);
+}
+
+// Workouts
+
+#[test]
+fn deleting_only_asks_first_if_a_workout_has_exercises() {
+    let mut draft = Draft::new(None);
+    add_filled_workout(&mut draft, &["Squat"]);
+    draft.add_workout();
+    draft.add_rest_day();
+    let rows = draft.day_rows();
+    let asks: Vec<_> = rows.iter().map(DayRow::asks_before_deleting).collect();
+    assert_eq!(asks, [true, false, false]);
+}
+
+#[test]
+fn counts_sets_and_not_their_groups() {
+    let mut draft = Draft::new(None);
+    let id = add_filled_workout(&mut draft, &["Squat"]);
+    let exercise = exercise_ids(&draft, id)[0];
+    draft.set_sets(id, exercise, [sets(3), sets(2)].concat());
+    assert_eq!(set_count(&draft.workout(id).unwrap().exercises[0]), 5);
+
+    let texts = [0, 1, 2].map(|number| count(number, "set"));
+    assert_eq!(texts, ["0 sets", "1 set", "2 sets"]);
+}
+
+#[test]
+fn exercises_are_added_last_without_sets_and_can_repeat() {
+    let mut draft = Draft::new(None);
+    let id = add_filled_workout(&mut draft, &["Squat"]);
+    draft.add_exercises(id, pick(&["Seated row", "Squat"]));
+    let exercises = &draft.workout(id).unwrap().exercises;
+    assert_eq!(exercises.len(), 3);
+    assert_eq!(exercises[0].exercise_id, exercises[2].exercise_id);
+    assert_ne!(exercises[0].id, exercises[2].id);
+    let sets_of: Vec<_> = exercises.iter().map(|e| e.sets.clone()).collect();
+    assert_eq!(sets_of, [sets(3), vec![], vec![]]);
+}
+
+#[test]
+fn a_removed_exercise_can_be_put_back_in_its_place() {
+    let mut draft = Draft::new(None);
+    let id = add_filled_workout(&mut draft, &["Bench press", "Squat"]);
+    let other = add_filled_workout(&mut draft, &["Squat"]);
+    let before = draft.days().to_vec();
+    for (index, exercise) in exercise_ids(&draft, id).into_iter().enumerate() {
+        draft.remove_exercise(id, exercise);
+        assert_eq!(exercise_ids(&draft, id).len(), 1);
+        let rows = draft.exercise_rows(id);
+        assert_eq!(rows.iter().position(|row| row.removed), Some(index));
+        assert_eq!(rows[index].item.id, exercise);
+        assert_eq!(draft.exercise_rows(other).len(), 1);
+        assert!(draft.day_rows().iter().all(|row| !row.removed));
+
+        draft.undo_remove();
+        assert_eq!(draft.days(), before);
+        assert!(draft.exercise_rows(id).iter().all(|row| !row.removed));
+    }
+}
+
+#[test]
+fn exercises_move_one_place_and_stop_at_the_ends() {
+    let mut draft = Draft::new(None);
+    let id = add_filled_workout(&mut draft, &["Bench press", "Squat"]);
+    let [first, second] = exercise_ids(&draft, id)[..] else {
+        panic!();
+    };
+    assert!(!draft.can_move_exercise(id, first, Direction::Up));
+    assert!(draft.can_move_exercise(id, first, Direction::Down));
+    draft.move_exercise(id, first, Direction::Down);
+    assert_eq!(exercise_ids(&draft, id), [second, first]);
+    draft.move_exercise(id, first, Direction::Down);
+    assert_eq!(exercise_ids(&draft, id), [second, first]);
+}
+
+#[test]
+fn an_unknown_exercise_keeps_its_id_and_sets() {
+    let storage = FakeStorage::default();
+    let mut planner = Planner::load(storage.clone());
+    planner.change(|draft| fill_in(draft, "Strength block"));
+    let before = planner.draft().days().to_vec();
+
+    // The exercises can't be read anymore.
+    let mut planner = Planner::load(storage.clone());
+    let workout = workout_id(planner.draft(), 1);
+    let first = planner.draft().workout(workout).unwrap().exercises[0].clone();
+    let name = exercise_name(&no_exercises(), first.exercise_id);
+    assert_eq!(name, "Unknown exercise");
+    planner.change(|draft| draft.set_sets(workout, first.id, sets(3)));
+    assert_eq!(storage.unfinished.borrow().as_ref().unwrap().days, before);
 }
 
 // Discarding
@@ -381,9 +586,9 @@ fn discarding_empties_it() {
     let storage = FakeStorage::default();
     let mut planner = Planner::load(storage.clone());
     planner.change(|draft| {
-        draft.set_name("Next".into());
+        fill_in(draft, "Next");
         draft.add_rest_day();
-        draft.remove_day(draft.days()[0].id());
+        draft.remove_day(draft.days()[1].id());
     });
     assert!(planner.discard());
     assert_eq!(planner.draft().unfinished(), None);

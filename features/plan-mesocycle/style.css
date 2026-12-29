@@ -60,7 +60,8 @@
     margin-top: 2px;
 }
 
-.plan .section ~ .card {
+.plan .section ~ .card,
+.plan .building .first-exercise {
     margin-top: 8px;
 }
 

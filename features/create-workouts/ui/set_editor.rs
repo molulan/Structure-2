@@ -13,16 +13,18 @@ use crate::{
     },
 };
 
-/// `name` and `details` are of the exercise. `on_done` gets the changed sets.
+/// `name` and `details` are of the exercise, which has no details if it is
+/// unknown. `on_done` gets the changed sets.
 #[component]
 pub fn SetEditorPage(
     name: String,
-    details: String,
+    details: Option<String>,
     sets: Vec<SetGroup>,
+    #[props(default)] rir_required: bool,
     on_done: EventHandler<Vec<SetGroup>>,
     on_close: EventHandler,
 ) -> Element {
-    let mut editor = use_signal(|| SetEditor::new(&sets));
+    let mut editor = use_signal(|| SetEditor::new(&sets, rir_required));
 
     let done = move |_| {
         if let Some(sets) = editor.read().to_sets() {
@@ -35,7 +37,13 @@ pub fn SetEditorPage(
     let can_finish = state.can_finish();
     let footer = rsx! {
         if !can_finish {
-            p { class: "detail hint", "Fill in sets and reps to continue." }
+            p { class: "detail hint",
+                if rir_required {
+                    "Fill in sets, reps and RIR to continue."
+                } else {
+                    "Fill in sets and reps to continue."
+                }
+            }
         }
         button { r#type: "button", class: "button go", disabled: !can_finish, onclick: done, "Done" }
     };
@@ -43,7 +51,7 @@ pub fn SetEditorPage(
     rsx! {
         style { {include_str!("set_editor.css")} }
         FullScreenPage { class: "edit-sets", title: name, on_close, footer,
-            p { class: "detail subtitle", {details} }
+            p { class: "detail subtitle", {details.unwrap_or_default()} }
             ul { role: "list",
                 for Row { item: group, removed } in state.rows() {
                     li { key: "{group.id}",
@@ -55,7 +63,7 @@ pub fn SetEditorPage(
                                 }
                             }
                         } else {
-                            GroupCard { group: group.clone(), editor }
+                            GroupCard { group: group.clone(), rir_required, editor }
                         }
                     }
                 }
@@ -71,7 +79,7 @@ pub fn SetEditorPage(
 }
 
 #[component]
-fn GroupCard(group: GroupDraft, editor: Signal<SetEditor>) -> Element {
+fn GroupCard(group: GroupDraft, rir_required: bool, editor: Signal<SetEditor>) -> Element {
     let id = group.id;
     let heading = editor.read().heading(id);
     let errors = |fields: &[Field]| {
@@ -140,10 +148,10 @@ fn GroupCard(group: GroupDraft, editor: Signal<SetEditor>) -> Element {
                 div { class: "rir",
                     // The field itself is read as "Reps in reserve".
                     label { class: "label", r#for: field_id(id, Field::Rir), "aria-hidden": "true", "RIR" }
-                    {field(Field::Rir, "Reps in reserve", "None")}
+                    {field(Field::Rir, "Reps in reserve", if rir_required { "" } else { "None" })}
                 }
             }
-            {errors(&[Field::Reps, Field::HighestReps, Field::Weight])}
+            {errors(&[Field::Reps, Field::HighestReps, Field::Weight, Field::Rir])}
         }
     }
 }

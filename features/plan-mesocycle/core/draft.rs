@@ -5,7 +5,7 @@ use uuid::Uuid;
 
 use super::text::day_name;
 use crate::shared::{
-    data_model::{Day, Workout},
+    data_model::{Day, Exercise, SetGroup, Workout, WorkoutExercise},
     list::{Direction, Removed, Row, rows},
     weight::is_digits,
 };
@@ -39,6 +39,15 @@ pub enum Problem {
     WrongMicrocycles,
 }
 
+#[derive(Clone, Debug, PartialEq, Eq)]
+enum RemovedPart {
+    Day(Removed<Day>),
+    Exercise {
+        workout: Uuid,
+        exercise: Removed<WorkoutExercise>,
+    },
+}
+
 /// A day to show.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct DayRow {
@@ -48,12 +57,20 @@ pub struct DayRow {
     pub removed: bool,
 }
 
+impl DayRow {
+    /// Because its exercises are deleted with it.
+    pub fn asks_before_deleting(&self) -> bool {
+        let workout = self.day.workout();
+        workout.is_some_and(|workout| !workout.exercises.is_empty())
+    }
+}
+
 /// The state of the pages to build a mesocycle.
 #[derive(Debug)]
 pub struct Draft {
     filled_in: Unfinished,
     /// What was removed last, until something else is changed.
-    removed: Option<Removed<Day>>,
+    removed: Option<RemovedPart>,
     /// The workout that was just made by duplicating, until something else is
     /// changed.
     duplicate: Option<Uuid>,
@@ -132,6 +149,10 @@ impl Draft {
 
     /// The days, with the one removed last while that can be undone.
     pub fn day_rows(&self) -> Vec<DayRow> {
+        let removed = match &self.removed {
+            Some(RemovedPart::Day(removed)) => Some(removed),
+            _ => None,
+        };
         let mut number = 1;
         let to_row = |Row { item: day, removed }: Row<Day>| {
             let name = day_name(day, number);
@@ -145,7 +166,7 @@ impl Draft {
                 removed,
             }
         };
-        let rows = rows(&self.filled_in.days, self.removed.as_ref()).into_iter();
+        let rows = rows(&self.filled_in.days, removed).into_iter();
         rows.map(to_row).collect()
     }
 
@@ -182,6 +203,9 @@ impl Draft {
             return;
         };
         copy.id = Uuid::new_v4();
+        for exercise in &mut copy.exercises {
+            exercise.id = Uuid::new_v4();
+        }
         self.changed();
         self.duplicate = Some(copy.id);
         self.filled_in.days.insert(index + 1, Day::Workout(copy));
@@ -195,16 +219,22 @@ impl Draft {
         if let Some(index) = self.day_position(day) {
             let removed = Removed::take_from(&mut self.filled_in.days, index);
             self.changed();
-            self.removed = Some(removed);
+            self.removed = Some(RemovedPart::Day(removed));
         }
     }
 
-    /// Puts back the day that was removed last.
+    /// Puts back the day or exercise that was removed last.
     pub fn undo_remove(&mut self) {
-        if let Some(removed) = self.removed.take() {
-            removed.put_back(&mut self.filled_in.days);
-            self.changed();
+        match self.removed.take() {
+            Some(RemovedPart::Day(removed)) => removed.put_back(&mut self.filled_in.days),
+            Some(RemovedPart::Exercise { workout, exercise }) => {
+                if let Some(workout) = self.workout_mut(workout) {
+                    exercise.put_back(&mut workout.exercises);
+                }
+            }
+            None => return,
         }
+        self.changed();
     }
 
     pub fn can_reorder_days(&self) -> bool {
@@ -224,6 +254,77 @@ impl Draft {
             self.filled_in.days.swap(from, to);
             self.changed();
         }
+    }
+
+    pub fn workout(&self, id: Uuid) -> Option<&Workout> {
+        let mut workouts = self.filled_in.days.iter().filter_map(Day::workout);
+        workouts.find(|workout| workout.id == id)
+    }
+
+    /// Its place among the workouts, from 1.
+    pub fn workout_number(&self, id: Uuid) -> Option<usize> {
+        let mut workouts = self.filled_in.days.iter().filter_map(Day::workout);
+        Some(workouts.position(|workout| workout.id == id)? + 1)
+    }
+
+    pub fn set_workout_name(&mut self, workout: Uuid, name: String) {
+        self.change_workout(workout, |workout| workout.name = name);
+    }
+
+    /// The exercises of a workout, with the one removed last while that can be
+    /// undone.
+    pub fn exercise_rows(&self, workout: Uuid) -> Vec<Row<'_, WorkoutExercise>> {
+        let removed = match &self.removed {
+            Some(RemovedPart::Exercise {
+                workout: from,
+                exercise,
+            }) if *from == workout => Some(exercise),
+            _ => None,
+        };
+        let workout = self.workout(workout);
+        workout.map_or_else(Vec::new, |workout| rows(&workout.exercises, removed))
+    }
+
+    /// Adds the exercises to the end, without sets.
+    pub fn add_exercises(&mut self, workout: Uuid, exercises: Vec<Exercise>) {
+        let exercises = exercises.into_iter().map(|exercise| WorkoutExercise {
+            id: Uuid::new_v4(),
+            exercise_id: exercise.id,
+            sets: Vec::new(),
+        });
+        self.change_workout(workout, |workout| workout.exercises.extend(exercises));
+    }
+
+    pub fn set_sets(&mut self, workout: Uuid, exercise: Uuid, sets: Vec<SetGroup>) {
+        self.change_workout(workout, |workout| {
+            if let Some(exercise) = workout.exercises.iter_mut().find(|e| e.id == exercise) {
+                exercise.sets = sets;
+            }
+        });
+    }
+
+    pub fn remove_exercise(&mut self, workout: Uuid, exercise: Uuid) {
+        let mut removed = None;
+        self.change_workout(workout, |workout| {
+            let index = workout.exercises.iter().position(|e| e.id == exercise);
+            removed = index.map(|index| Removed::take_from(&mut workout.exercises, index));
+        });
+        if let Some(exercise) = removed {
+            self.removed = Some(RemovedPart::Exercise { workout, exercise });
+        }
+    }
+
+    pub fn can_move_exercise(&self, workout: Uuid, exercise: Uuid, direction: Direction) -> bool {
+        let workout = self.workout(workout);
+        workout.is_some_and(|workout| destination(workout, exercise, direction).is_some())
+    }
+
+    pub fn move_exercise(&mut self, workout: Uuid, exercise: Uuid, direction: Direction) {
+        self.change_workout(workout, |workout| {
+            if let Some((from, to)) = destination(workout, exercise, direction) {
+                workout.exercises.swap(from, to);
+            }
+        });
     }
 
     /// Whether to show the problem. That starts when the user leaves the field.
@@ -258,7 +359,32 @@ impl Draft {
         self.marked.retain(|&marked| Some(marked) == problem);
     }
 
+    /// Only counts as a change if the workout is different after it.
+    fn change_workout(&mut self, id: Uuid, change: impl FnOnce(&mut Workout)) {
+        if let Some(workout) = self.workout_mut(id) {
+            let before = workout.clone();
+            change(workout);
+            if *workout != before {
+                self.changed();
+            }
+        }
+    }
+
+    fn workout_mut(&mut self, id: Uuid) -> Option<&mut Workout> {
+        self.filled_in.days.iter_mut().find_map(|day| match day {
+            Day::Workout(workout) if workout.id == id => Some(workout),
+            _ => None,
+        })
+    }
+
     fn day_position(&self, id: Uuid) -> Option<usize> {
         self.filled_in.days.iter().position(|day| day.id() == id)
     }
+}
+
+/// The current and next index of the exercise.
+fn destination(workout: &Workout, exercise: Uuid, direction: Direction) -> Option<(usize, usize)> {
+    let from = workout.exercises.iter().position(|e| e.id == exercise)?;
+    let to = direction.from(from, workout.exercises.len())?;
+    Some((from, to))
 }
