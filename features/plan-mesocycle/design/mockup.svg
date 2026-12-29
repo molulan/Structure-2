@@ -1,0 +1,1682 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="10090" viewBox="0 0 1760 10090" font-family="system-ui, -apple-system, Roboto, sans-serif">
+<rect width="1760" height="10090" fill="#E9E9E6"/>
+<text x="40" y="60" font-size="30" font-weight="700" fill="#1A1A18">Building a mesocycle</text><text x="40" y="90" font-size="18" fill="#5C5C57"></text>
+<text x="40" y="2088" font-size="30" font-weight="700" fill="#1A1A18">Changing the microcycle</text><text x="40" y="2118" font-size="18" fill="#5C5C57"></text>
+<text x="40" y="4116" font-size="30" font-weight="700" fill="#1A1A18">Unfinished and saved mesocycles</text><text x="40" y="4146" font-size="18" fill="#5C5C57"></text>
+<text x="40" y="6144" font-size="30" font-weight="700" fill="#1A1A18">Missing, wrong and lost</text><text x="40" y="6174" font-size="18" fill="#5C5C57"></text>
+<text x="40" y="9096" font-size="30" font-weight="700" fill="#1A1A18">Dark theme</text><text x="40" y="9126" font-size="18" fill="#5C5C57"></text>
+<defs><clipPath id="screen"><rect x="1" y="1" width="388" height="842" rx="43"/></clipPath></defs>
+<g transform="translate(40 170)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">1. No mesocycles yet</text>
+<rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#85857F" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<text x="16" y="98" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Plan</text>
+<text x="16" y="132" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">You have no mesocycles yet.</text>
+<rect x="16" y="150" width="358" height="52" rx="10" fill="#FBA94C" stroke="#FBA94C" stroke-width="1.5"/>
+<text x="195.0" y="182.0" font-size="17" fill="#1A1A19" font-weight="600" text-anchor="middle">New mesocycle</text>
+</g>
+<path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(470 170)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">2. New mesocycle</text>
+<rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#85857F" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Plan</text>
+<text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">New mesocycle</text>
+<rect x="16" y="144" width="358" height="180" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="180" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Name</text>
+<rect x="92" y="152" width="266" height="44" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="106" y="180.0" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">E.g. Strength block</text>
+<path d="M32 204H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="240" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Microcycles</text>
+<rect x="294" y="212" width="64" height="44" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="308" y="240" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start"></text>
+<path d="M32 264H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="300" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Deload afterwards</text>
+<rect x="234" y="272" width="124" height="44" rx="10" fill="#F5F5F3" stroke="#85857F" stroke-width="1"/>
+<rect x="238.0" y="276" width="58.0" height="36" rx="7" fill="#1A1A18" stroke="#1A1A18" stroke-width="1"/>
+<text x="267.0" y="299.0" font-size="15" fill="#fff" font-weight="600" text-anchor="middle">Yes</text>
+<text x="325.0" y="299.0" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="middle">No</text>
+<text x="16" y="364" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Microcycle</text>
+<text x="16" y="388" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">The workouts and rest days that repeat.</text>
+<rect x="16" y="402" width="358" height="52" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<path d="M32 428h12M38 422v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="434" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Workout</text>
+<path d="M195 414v28" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 428h12M221 422v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="237" y="434" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Rest day</text>
+<rect x="16" y="482" width="358" height="52" rx="10" fill="#FFFFFF" stroke="#1A1A18" stroke-width="1.5"/>
+<text x="195.0" y="514.0" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Save</text>
+<text x="195" y="576" font-size="17" fill="#B91C1C" font-weight="600" text-anchor="middle">Discard mesocycle</text>
+</g>
+<path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(900 170)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">3. Workouts and rest days added</text>
+<rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#85857F" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Plan</text>
+<text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">New mesocycle</text>
+<rect x="16" y="144" width="358" height="180" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="180" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Name</text>
+<rect x="92" y="152" width="266" height="44" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="106" y="180.0" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Strength block</text>
+<path d="M32 204H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="240" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Microcycles</text>
+<rect x="294" y="212" width="64" height="44" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="308" y="240" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">6</text>
+<path d="M32 264H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="300" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Deload afterwards</text>
+<rect x="234" y="272" width="124" height="44" rx="10" fill="#F5F5F3" stroke="#85857F" stroke-width="1"/>
+<rect x="238.0" y="276" width="58.0" height="36" rx="7" fill="#1A1A18" stroke="#1A1A18" stroke-width="1"/>
+<text x="267.0" y="299.0" font-size="15" fill="#fff" font-weight="600" text-anchor="middle">Yes</text>
+<text x="325.0" y="299.0" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="middle">No</text>
+<text x="16" y="364" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Microcycle</text>
+<text x="374" y="364" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="end">Reorder</text>
+<text x="16" y="387" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">7 days · 6 workouts</text>
+<rect x="16" y="400" width="358" height="468" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<circle cx="344" cy="431.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="431.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="431.0" r="2" fill="#1A1A18"/>
+<text x="32" y="426" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Workout 1</text>
+<text x="32" y="447" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">No exercises yet</text>
+<circle cx="344" cy="493.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="493.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="493.0" r="2" fill="#1A1A18"/>
+<text x="32" y="488" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Workout 2</text>
+<text x="32" y="509" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">No exercises yet</text>
+<path d="M32 462H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="555.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="555.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="555.0" r="2" fill="#1A1A18"/>
+<text x="32" y="550" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Workout 3</text>
+<text x="32" y="571" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">No exercises yet</text>
+<path d="M32 524H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="608.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="608.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="608.0" r="2" fill="#1A1A18"/>
+<text x="32" y="614" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Rest day</text>
+<path d="M32 586H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="661.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="661.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="661.0" r="2" fill="#1A1A18"/>
+<text x="32" y="656" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Workout 4</text>
+<text x="32" y="677" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">No exercises yet</text>
+<path d="M32 630H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="723.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="723.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="723.0" r="2" fill="#1A1A18"/>
+<text x="32" y="718" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Workout 5</text>
+<text x="32" y="739" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">No exercises yet</text>
+<path d="M32 692H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="785.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="785.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="785.0" r="2" fill="#1A1A18"/>
+<text x="32" y="780" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Workout 6</text>
+<text x="32" y="801" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">No exercises yet</text>
+<path d="M32 754H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 816H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 842h12M38 836v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="848" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Workout</text>
+<path d="M195 828v28" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 842h12M221 836v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="237" y="848" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Rest day</text>
+</g>
+<path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(1330 170)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">4. Tapped Workout 1</text>
+<rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#85857F" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">New mesocycle</text>
+<text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Workout 1</text>
+<rect x="16" y="144" width="358" height="60" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="180" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Name</text>
+<rect x="92" y="152" width="266" height="44" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="106" y="180.0" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Workout 1</text>
+<text x="16" y="244" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Exercises</text>
+<rect x="16" y="262" width="358" height="52" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<path d="M32 288h12M38 282v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="294" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Add exercises</text>
+</g>
+<path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(40 1094)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">5. Exercises added, sets being filled in</text>
+<rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#85857F" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">New mesocycle</text>
+<text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Workout 1</text>
+<rect x="16" y="144" width="358" height="60" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="180" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Name</text>
+<rect x="92" y="152" width="266" height="44" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="106" y="180.0" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Monday: Chest, Shoulders</text>
+<text x="16" y="244" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Exercises</text>
+<text x="374" y="244" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="end">Reorder</text>
+<text x="16" y="267" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 exercises · 6 sets</text>
+<rect x="16" y="280" width="358" height="238" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="306" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Bench press</text>
+<text x="32" y="327" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 × 6–8 × 80 kg @ RIR 2</text>
+<circle cx="344" cy="311" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="311" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="311" r="2" fill="#1A1A18"/>
+<path d="M32 342H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="368" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Overhead press</text>
+<text x="32" y="389" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 × 10 @ RIR 2</text>
+<circle cx="344" cy="373" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="373" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="373" r="2" fill="#1A1A18"/>
+<path d="M32 404H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="430" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Lateral raise</text>
+<text x="32" y="451" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">No sets yet</text>
+<circle cx="344" cy="435" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="435" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="435" r="2" fill="#1A1A18"/>
+<path d="M32 466H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 492h12M38 486v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="498" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Add exercises</text>
+</g>
+<path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(470 1094)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">6. Every workout shows all its exercises</text>
+<rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#85857F" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Plan</text>
+<text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">New mesocycle</text>
+<rect x="16" y="144" width="358" height="180" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="180" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Name</text>
+<rect x="92" y="152" width="266" height="44" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="106" y="180.0" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Strength block</text>
+<path d="M32 204H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="240" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Microcycles</text>
+<rect x="294" y="212" width="64" height="44" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="308" y="240" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">6</text>
+<path d="M32 264H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="300" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Deload afterwards</text>
+<rect x="234" y="272" width="124" height="44" rx="10" fill="#F5F5F3" stroke="#85857F" stroke-width="1"/>
+<rect x="238.0" y="276" width="58.0" height="36" rx="7" fill="#1A1A18" stroke="#1A1A18" stroke-width="1"/>
+<text x="267.0" y="299.0" font-size="15" fill="#fff" font-weight="600" text-anchor="middle">Yes</text>
+<text x="325.0" y="299.0" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="middle">No</text>
+<text x="16" y="364" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Microcycle</text>
+<text x="374" y="364" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="end">Reorder</text>
+<text x="16" y="387" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">7 days · 6 workouts</text>
+<rect x="16" y="400" width="358" height="528" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<circle cx="344" cy="441.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="441.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="441.0" r="2" fill="#1A1A18"/>
+<text x="32" y="426" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Monday: Chest, Shoulders</text>
+<text x="32" y="447" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Bench press, Overhead press,</text>
+<text x="32" y="467" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lateral raise</text>
+<circle cx="344" cy="513.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="513.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="513.0" r="2" fill="#1A1A18"/>
+<text x="32" y="508" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Tuesday: Back</text>
+<text x="32" y="529" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lat pulldown, Seated row, Face pull</text>
+<path d="M32 482H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="585.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="585.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="585.0" r="2" fill="#1A1A18"/>
+<text x="32" y="570" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Wednesday: Legs</text>
+<text x="32" y="591" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Squat, Leg curl, Leg extension,</text>
+<text x="32" y="611" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Calf raise</text>
+<path d="M32 544H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="648.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="648.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="648.0" r="2" fill="#1A1A18"/>
+<text x="32" y="654" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Rest day</text>
+<path d="M32 626H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="711.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="711.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="711.0" r="2" fill="#1A1A18"/>
+<text x="32" y="696" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Friday: Chest, Triceps</text>
+<text x="32" y="717" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Incline press, Cable fly,</text>
+<text x="32" y="737" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Triceps pushdown</text>
+<path d="M32 670H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="783.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="783.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="783.0" r="2" fill="#1A1A18"/>
+<text x="32" y="778" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Saturday: Back, Biceps</text>
+<text x="32" y="799" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Pull-up, Biceps curl, Hammer curl</text>
+<path d="M32 752H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="845.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="845.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="845.0" r="2" fill="#1A1A18"/>
+<text x="32" y="840" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Workout 6</text>
+<text x="32" y="861" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">No exercises yet</text>
+<path d="M32 814H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 876H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 902h12M38 896v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="908" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Workout</text>
+<path d="M195 888v28" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 902h12M221 896v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="237" y="908" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Rest day</text>
+</g>
+<path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(900 1094)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">7. Scrolled down, ready to save</text>
+<rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#85857F" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<rect x="16" y="60" width="358" height="446" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<circle cx="344" cy="91.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="91.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="91.0" r="2" fill="#1A1A18"/>
+<text x="32" y="86" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Tuesday: Back</text>
+<text x="32" y="107" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lat pulldown, Seated row, Face pull</text>
+<circle cx="344" cy="163.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="163.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="163.0" r="2" fill="#1A1A18"/>
+<text x="32" y="148" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Wednesday: Legs</text>
+<text x="32" y="169" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Squat, Leg curl, Leg extension,</text>
+<text x="32" y="189" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Calf raise</text>
+<path d="M32 122H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="226.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="226.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="226.0" r="2" fill="#1A1A18"/>
+<text x="32" y="232" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Rest day</text>
+<path d="M32 204H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="289.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="289.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="289.0" r="2" fill="#1A1A18"/>
+<text x="32" y="274" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Friday: Chest, Triceps</text>
+<text x="32" y="295" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Incline press, Cable fly,</text>
+<text x="32" y="315" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Triceps pushdown</text>
+<path d="M32 248H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="361.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="361.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="361.0" r="2" fill="#1A1A18"/>
+<text x="32" y="356" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Saturday: Back, Biceps</text>
+<text x="32" y="377" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Pull-up, Biceps curl, Hammer curl</text>
+<path d="M32 330H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="423.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="423.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="423.0" r="2" fill="#1A1A18"/>
+<text x="32" y="418" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Sunday: Arms</text>
+<text x="32" y="439" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Close-grip press, Barbell curl</text>
+<path d="M32 392H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 454H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 480h12M38 474v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="486" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Workout</text>
+<path d="M195 466v28" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 480h12M221 474v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="237" y="486" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Rest day</text>
+<rect x="3" y="49" width="384" height="11" fill="#F5F5F3"/>
+<rect x="16" y="534" width="358" height="52" rx="10" fill="#FBA94C" stroke="#FBA94C" stroke-width="1.5"/>
+<text x="195.0" y="566.0" font-size="17" fill="#1A1A19" font-weight="600" text-anchor="middle">Save</text>
+<text x="195" y="628" font-size="17" fill="#B91C1C" font-weight="600" text-anchor="middle">Discard mesocycle</text>
+</g>
+<path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(1330 1094)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">8. Saved</text>
+<rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#85857F" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<text x="16" y="98" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Plan</text>
+<path d="M16 125l5 5 9-10" fill="none" stroke="#166534" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="130" font-size="15" fill="#166534" font-weight="600" text-anchor="start">Saved Strength block</text>
+<rect x="16" y="148" width="358" height="66" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="176" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Strength block</text>
+<text x="32" y="198" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">6 microcycles and a deload · 6 workouts</text>
+<path d="M348 175l6 6-6 6" fill="none" stroke="#5C5C57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="16" y="226" width="358" height="66" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="254" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Upper / lower</text>
+<text x="32" y="276" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">8 microcycles · 4 workouts</text>
+<path d="M348 253l6 6-6 6" fill="none" stroke="#5C5C57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="16" y="304" width="358" height="52" rx="10" fill="#FFFFFF" stroke="#1A1A18" stroke-width="1.5"/>
+<text x="195.0" y="336.0" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">New mesocycle</text>
+</g>
+<path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(40 2198)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">9. Tapped ··· on a workout</text>
+<rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#85857F" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Plan</text>
+<text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">New mesocycle</text>
+<rect x="16" y="144" width="358" height="180" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="180" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Name</text>
+<rect x="92" y="152" width="266" height="44" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="106" y="180.0" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Strength block</text>
+<path d="M32 204H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="240" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Microcycles</text>
+<rect x="294" y="212" width="64" height="44" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="308" y="240" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">6</text>
+<path d="M32 264H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="300" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Deload afterwards</text>
+<rect x="234" y="272" width="124" height="44" rx="10" fill="#F5F5F3" stroke="#85857F" stroke-width="1"/>
+<rect x="238.0" y="276" width="58.0" height="36" rx="7" fill="#1A1A18" stroke="#1A1A18" stroke-width="1"/>
+<text x="267.0" y="299.0" font-size="15" fill="#fff" font-weight="600" text-anchor="middle">Yes</text>
+<text x="325.0" y="299.0" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="middle">No</text>
+<text x="16" y="364" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Microcycle</text>
+<text x="374" y="364" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="end">Reorder</text>
+<text x="16" y="387" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">7 days · 6 workouts</text>
+<rect x="16" y="400" width="358" height="528" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<circle cx="344" cy="441.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="441.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="441.0" r="2" fill="#1A1A18"/>
+<text x="32" y="426" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Monday: Chest, Shoulders</text>
+<text x="32" y="447" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Bench press, Overhead press,</text>
+<text x="32" y="467" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lateral raise</text>
+<circle cx="344" cy="513.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="513.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="513.0" r="2" fill="#1A1A18"/>
+<text x="32" y="508" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Tuesday: Back</text>
+<text x="32" y="529" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lat pulldown, Seated row, Face pull</text>
+<path d="M32 482H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="585.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="585.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="585.0" r="2" fill="#1A1A18"/>
+<text x="32" y="570" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Wednesday: Legs</text>
+<text x="32" y="591" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Squat, Leg curl, Leg extension,</text>
+<text x="32" y="611" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Calf raise</text>
+<path d="M32 544H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="648.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="648.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="648.0" r="2" fill="#1A1A18"/>
+<text x="32" y="654" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Rest day</text>
+<path d="M32 626H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="711.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="711.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="711.0" r="2" fill="#1A1A18"/>
+<text x="32" y="696" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Friday: Chest, Triceps</text>
+<text x="32" y="717" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Incline press, Cable fly,</text>
+<text x="32" y="737" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Triceps pushdown</text>
+<path d="M32 670H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="783.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="783.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="783.0" r="2" fill="#1A1A18"/>
+<text x="32" y="778" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Saturday: Back, Biceps</text>
+<text x="32" y="799" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Pull-up, Biceps curl, Hammer curl</text>
+<path d="M32 752H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="845.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="845.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="845.0" r="2" fill="#1A1A18"/>
+<text x="32" y="840" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Workout 6</text>
+<text x="32" y="861" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">No exercises yet</text>
+<path d="M32 814H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 876H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 902h12M38 896v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="908" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Workout</text>
+<path d="M195 888v28" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 902h12M221 896v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="237" y="908" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Rest day</text>
+<g filter="drop-shadow(0 4px 12px rgba(0,0,0,.25))">
+<rect x="174" y="458" width="192" height="104" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+</g>
+<text x="190" y="490" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Duplicate</text>
+<path d="M190 510H350" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="190" y="542" font-size="17" fill="#B91C1C" font-weight="600" text-anchor="start">Delete</text>
+</g>
+<path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(470 2198)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">10. Duplicated</text>
+<rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#85857F" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Plan</text>
+<text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">New mesocycle</text>
+<rect x="16" y="144" width="358" height="180" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="180" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Name</text>
+<rect x="92" y="152" width="266" height="44" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="106" y="180.0" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Strength block</text>
+<path d="M32 204H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="240" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Microcycles</text>
+<rect x="294" y="212" width="64" height="44" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="308" y="240" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">6</text>
+<path d="M32 264H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="300" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Deload afterwards</text>
+<rect x="234" y="272" width="124" height="44" rx="10" fill="#F5F5F3" stroke="#85857F" stroke-width="1"/>
+<rect x="238.0" y="276" width="58.0" height="36" rx="7" fill="#1A1A18" stroke="#1A1A18" stroke-width="1"/>
+<text x="267.0" y="299.0" font-size="15" fill="#fff" font-weight="600" text-anchor="middle">Yes</text>
+<text x="325.0" y="299.0" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="middle">No</text>
+<text x="16" y="364" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Microcycle</text>
+<text x="374" y="364" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="end">Reorder</text>
+<text x="16" y="387" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">8 days · 7 workouts</text>
+<rect x="16" y="400" width="358" height="610" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<circle cx="344" cy="441.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="441.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="441.0" r="2" fill="#1A1A18"/>
+<text x="32" y="426" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Monday: Chest, Shoulders</text>
+<text x="32" y="447" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Bench press, Overhead press,</text>
+<text x="32" y="467" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lateral raise</text>
+<rect x="16.5" y="482" width="357" height="82" fill="#FFEBD0"/>
+<circle cx="344" cy="523.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="523.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="523.0" r="2" fill="#1A1A18"/>
+<text x="32" y="508" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Monday: Chest, Shoulders</text>
+<text x="32" y="529" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Bench press, Overhead press,</text>
+<text x="32" y="549" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lateral raise</text>
+<circle cx="344" cy="595.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="595.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="595.0" r="2" fill="#1A1A18"/>
+<text x="32" y="590" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Tuesday: Back</text>
+<text x="32" y="611" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lat pulldown, Seated row, Face pull</text>
+<circle cx="344" cy="667.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="667.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="667.0" r="2" fill="#1A1A18"/>
+<text x="32" y="652" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Wednesday: Legs</text>
+<text x="32" y="673" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Squat, Leg curl, Leg extension,</text>
+<text x="32" y="693" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Calf raise</text>
+<path d="M32 626H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="730.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="730.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="730.0" r="2" fill="#1A1A18"/>
+<text x="32" y="736" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Rest day</text>
+<path d="M32 708H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="793.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="793.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="793.0" r="2" fill="#1A1A18"/>
+<text x="32" y="778" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Friday: Chest, Triceps</text>
+<text x="32" y="799" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Incline press, Cable fly,</text>
+<text x="32" y="819" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Triceps pushdown</text>
+<path d="M32 752H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="865.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="865.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="865.0" r="2" fill="#1A1A18"/>
+<text x="32" y="860" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Saturday: Back, Biceps</text>
+<text x="32" y="881" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Pull-up, Biceps curl, Hammer curl</text>
+<path d="M32 834H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="927.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="927.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="927.0" r="2" fill="#1A1A18"/>
+<text x="32" y="922" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Workout 7</text>
+<text x="32" y="943" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">No exercises yet</text>
+<path d="M32 896H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 958H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 984h12M38 978v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="990" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Workout</text>
+<path d="M195 970v28" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 984h12M221 978v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="237" y="990" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Rest day</text>
+</g>
+<path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(900 2198)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">11. Deleting a workout with exercises</text>
+<rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#85857F" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Plan</text>
+<text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">New mesocycle</text>
+<rect x="16" y="144" width="358" height="180" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="180" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Name</text>
+<rect x="92" y="152" width="266" height="44" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="106" y="180.0" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Strength block</text>
+<path d="M32 204H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="240" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Microcycles</text>
+<rect x="294" y="212" width="64" height="44" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="308" y="240" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">6</text>
+<path d="M32 264H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="300" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Deload afterwards</text>
+<rect x="234" y="272" width="124" height="44" rx="10" fill="#F5F5F3" stroke="#85857F" stroke-width="1"/>
+<rect x="238.0" y="276" width="58.0" height="36" rx="7" fill="#1A1A18" stroke="#1A1A18" stroke-width="1"/>
+<text x="267.0" y="299.0" font-size="15" fill="#fff" font-weight="600" text-anchor="middle">Yes</text>
+<text x="325.0" y="299.0" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="middle">No</text>
+<text x="16" y="364" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Microcycle</text>
+<text x="374" y="364" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="end">Reorder</text>
+<text x="16" y="387" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">7 days · 6 workouts</text>
+<rect x="16" y="400" width="358" height="528" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<circle cx="344" cy="441.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="441.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="441.0" r="2" fill="#1A1A18"/>
+<text x="32" y="426" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Monday: Chest, Shoulders</text>
+<text x="32" y="447" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Bench press, Overhead press,</text>
+<text x="32" y="467" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lateral raise</text>
+<circle cx="344" cy="513.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="513.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="513.0" r="2" fill="#1A1A18"/>
+<text x="32" y="508" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Tuesday: Back</text>
+<text x="32" y="529" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lat pulldown, Seated row, Face pull</text>
+<path d="M32 482H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="585.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="585.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="585.0" r="2" fill="#1A1A18"/>
+<text x="32" y="570" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Wednesday: Legs</text>
+<text x="32" y="591" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Squat, Leg curl, Leg extension,</text>
+<text x="32" y="611" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Calf raise</text>
+<path d="M32 544H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="648.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="648.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="648.0" r="2" fill="#1A1A18"/>
+<text x="32" y="654" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Rest day</text>
+<path d="M32 626H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="711.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="711.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="711.0" r="2" fill="#1A1A18"/>
+<text x="32" y="696" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Friday: Chest, Triceps</text>
+<text x="32" y="717" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Incline press, Cable fly,</text>
+<text x="32" y="737" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Triceps pushdown</text>
+<path d="M32 670H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="783.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="783.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="783.0" r="2" fill="#1A1A18"/>
+<text x="32" y="778" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Saturday: Back, Biceps</text>
+<text x="32" y="799" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Pull-up, Biceps curl, Hammer curl</text>
+<path d="M32 752H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="845.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="845.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="845.0" r="2" fill="#1A1A18"/>
+<text x="32" y="840" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Workout 6</text>
+<text x="32" y="861" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">No exercises yet</text>
+<path d="M32 814H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 876H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 902h12M38 896v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="908" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Workout</text>
+<path d="M195 888v28" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 902h12M221 896v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="237" y="908" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Rest day</text>
+<rect width="390" height="844" rx="44" fill="#000" opacity=".5"/>
+<rect x="35" y="310" width="320" height="216" rx="16" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="55" y="350" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Delete Tuesday: Back?</text>
+<text x="55" y="376" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Its 3 exercises will be deleted too.</text>
+<rect x="55" y="396" width="280" height="52" rx="10" fill="#1A1A18" stroke="#1A1A18" stroke-width="1.5"/>
+<text x="195.0" y="428.0" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">Keep workout</text>
+<text x="195" y="490" font-size="17" fill="#B91C1C" font-weight="600" text-anchor="middle">Delete workout</text>
+</g>
+<path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(1330 2198)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">12. Deleted</text>
+<rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#85857F" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Plan</text>
+<text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">New mesocycle</text>
+<rect x="16" y="144" width="358" height="180" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="180" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Name</text>
+<rect x="92" y="152" width="266" height="44" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="106" y="180.0" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Strength block</text>
+<path d="M32 204H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="240" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Microcycles</text>
+<rect x="294" y="212" width="64" height="44" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="308" y="240" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">6</text>
+<path d="M32 264H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="300" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Deload afterwards</text>
+<rect x="234" y="272" width="124" height="44" rx="10" fill="#F5F5F3" stroke="#85857F" stroke-width="1"/>
+<rect x="238.0" y="276" width="58.0" height="36" rx="7" fill="#1A1A18" stroke="#1A1A18" stroke-width="1"/>
+<text x="267.0" y="299.0" font-size="15" fill="#fff" font-weight="600" text-anchor="middle">Yes</text>
+<text x="325.0" y="299.0" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="middle">No</text>
+<text x="16" y="364" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Microcycle</text>
+<text x="374" y="364" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="end">Reorder</text>
+<text x="16" y="387" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">6 days · 5 workouts</text>
+<rect x="16" y="400" width="358" height="518" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<circle cx="344" cy="441.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="441.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="441.0" r="2" fill="#1A1A18"/>
+<text x="32" y="426" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Monday: Chest, Shoulders</text>
+<text x="32" y="447" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Bench press, Overhead press,</text>
+<text x="32" y="467" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lateral raise</text>
+<rect x="17" y="482" width="356" height="52" rx="0" fill="#F5F5F3" stroke="#F5F5F3" stroke-width="1"/>
+<text x="32" y="514" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Removed Tuesday: Back</text>
+<text x="358" y="514" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="end">Undo</text>
+<circle cx="344" cy="575.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="575.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="575.0" r="2" fill="#1A1A18"/>
+<text x="32" y="560" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Wednesday: Legs</text>
+<text x="32" y="581" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Squat, Leg curl, Leg extension,</text>
+<text x="32" y="601" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Calf raise</text>
+<circle cx="344" cy="638.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="638.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="638.0" r="2" fill="#1A1A18"/>
+<text x="32" y="644" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Rest day</text>
+<path d="M32 616H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="701.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="701.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="701.0" r="2" fill="#1A1A18"/>
+<text x="32" y="686" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Friday: Chest, Triceps</text>
+<text x="32" y="707" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Incline press, Cable fly,</text>
+<text x="32" y="727" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Triceps pushdown</text>
+<path d="M32 660H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="773.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="773.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="773.0" r="2" fill="#1A1A18"/>
+<text x="32" y="768" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Saturday: Back, Biceps</text>
+<text x="32" y="789" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Pull-up, Biceps curl, Hammer curl</text>
+<path d="M32 742H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="835.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="835.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="835.0" r="2" fill="#1A1A18"/>
+<text x="32" y="830" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Workout 5</text>
+<text x="32" y="851" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">No exercises yet</text>
+<path d="M32 804H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 866H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 892h12M38 886v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="898" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Workout</text>
+<path d="M195 878v28" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 892h12M221 886v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="237" y="898" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Rest day</text>
+</g>
+<path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(40 3122)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">13. Reordering</text>
+<rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#85857F" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Plan</text>
+<text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">New mesocycle</text>
+<rect x="16" y="144" width="358" height="180" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="180" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Name</text>
+<rect x="92" y="152" width="266" height="44" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="106" y="180.0" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Strength block</text>
+<path d="M32 204H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="240" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Microcycles</text>
+<rect x="294" y="212" width="64" height="44" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="308" y="240" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">6</text>
+<path d="M32 264H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="300" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Deload afterwards</text>
+<rect x="234" y="272" width="124" height="44" rx="10" fill="#F5F5F3" stroke="#85857F" stroke-width="1"/>
+<rect x="238.0" y="276" width="58.0" height="36" rx="7" fill="#1A1A18" stroke="#1A1A18" stroke-width="1"/>
+<text x="267.0" y="299.0" font-size="15" fill="#fff" font-weight="600" text-anchor="middle">Yes</text>
+<text x="325.0" y="299.0" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="middle">No</text>
+<text x="16" y="364" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Microcycle</text>
+<text x="374" y="364" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="end">Done</text>
+<text x="16" y="387" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">7 days · 6 workouts</text>
+<rect x="16" y="400" width="358" height="508" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<path d="M16.5 482V414a13.5 13.5 0 0 1 13.5 -13.5H360a13.5 13.5 0 0 1 13.5 13.5V482z" fill="#FFEBD0"/>
+<text x="32" y="426" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Tuesday: Back</text>
+<text x="32" y="447" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lat pulldown, Seated row,</text>
+<text x="32" y="467" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Face pull</text>
+<path d="M298 444.0l7-7 7 7" fill="none" stroke="#E2E2DE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M342 438.0l7 7 7-7" fill="none" stroke="#1A1A18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="508" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Monday: Chest, Shoulders</text>
+<text x="32" y="529" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Bench press, Overhead press,</text>
+<text x="32" y="549" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lateral raise</text>
+<path d="M298 526.0l7-7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M342 520.0l7 7 7-7" fill="none" stroke="#1A1A18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 564H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="590" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Wednesday: Legs</text>
+<text x="32" y="611" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Squat, Leg curl, Leg extension,</text>
+<text x="32" y="631" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Calf raise</text>
+<path d="M298 608.0l7-7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M342 602.0l7 7 7-7" fill="none" stroke="#1A1A18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 646H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="680" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Rest day</text>
+<path d="M298 677.0l7-7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M342 671.0l7 7 7-7" fill="none" stroke="#1A1A18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 702H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="728" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Friday: Chest, Triceps</text>
+<text x="32" y="749" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Incline press, Cable fly,</text>
+<text x="32" y="769" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Triceps pushdown</text>
+<path d="M298 746.0l7-7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M342 740.0l7 7 7-7" fill="none" stroke="#1A1A18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 784H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="810" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Saturday: Back, Biceps</text>
+<text x="32" y="831" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Pull-up, Biceps curl, Hammer curl</text>
+<path d="M298 818.0l7-7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M342 812.0l7 7 7-7" fill="none" stroke="#1A1A18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 846H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="872" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Workout 6</text>
+<text x="32" y="893" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">No exercises yet</text>
+<path d="M298 880.0l7-7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M342 874.0l7 7 7-7" fill="none" stroke="#E2E2DE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(470 3122)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">14. Tapped ··· on an exercise</text>
+<rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#85857F" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">New mesocycle</text>
+<text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Workout 1</text>
+<rect x="16" y="144" width="358" height="60" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="180" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Name</text>
+<rect x="92" y="152" width="266" height="44" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="106" y="180.0" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Monday: Chest, Shoulders</text>
+<text x="16" y="244" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Exercises</text>
+<text x="374" y="244" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="end">Reorder</text>
+<text x="16" y="267" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 exercises · 9 sets</text>
+<rect x="16" y="280" width="358" height="238" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="306" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Bench press</text>
+<text x="32" y="327" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 × 6–8 × 80 kg @ RIR 2</text>
+<circle cx="344" cy="311" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="311" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="311" r="2" fill="#1A1A18"/>
+<path d="M32 342H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="368" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Overhead press</text>
+<text x="32" y="389" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 × 10 @ RIR 2</text>
+<circle cx="344" cy="373" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="373" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="373" r="2" fill="#1A1A18"/>
+<path d="M32 404H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="430" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Lateral raise</text>
+<text x="32" y="451" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 × 12–15 × 10 kg @ RIR 1</text>
+<circle cx="344" cy="435" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="435" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="435" r="2" fill="#1A1A18"/>
+<path d="M32 466H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 492h12M38 486v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="498" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Add exercises</text>
+<g filter="drop-shadow(0 4px 12px rgba(0,0,0,.25))">
+<rect x="174" y="328" width="192" height="52" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+</g>
+<text x="190" y="360" font-size="17" fill="#B91C1C" font-weight="600" text-anchor="start">Delete</text>
+</g>
+<path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(900 3122)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">15. Deleting an exercise with sets</text>
+<rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#85857F" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">New mesocycle</text>
+<text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Workout 1</text>
+<rect x="16" y="144" width="358" height="60" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="180" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Name</text>
+<rect x="92" y="152" width="266" height="44" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="106" y="180.0" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Monday: Chest, Shoulders</text>
+<text x="16" y="244" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Exercises</text>
+<text x="374" y="244" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="end">Reorder</text>
+<text x="16" y="267" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 exercises · 9 sets</text>
+<rect x="16" y="280" width="358" height="238" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="306" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Bench press</text>
+<text x="32" y="327" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 × 6–8 × 80 kg @ RIR 2</text>
+<circle cx="344" cy="311" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="311" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="311" r="2" fill="#1A1A18"/>
+<path d="M32 342H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="368" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Overhead press</text>
+<text x="32" y="389" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 × 10 @ RIR 2</text>
+<circle cx="344" cy="373" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="373" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="373" r="2" fill="#1A1A18"/>
+<path d="M32 404H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="430" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Lateral raise</text>
+<text x="32" y="451" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 × 12–15 × 10 kg @ RIR 1</text>
+<circle cx="344" cy="435" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="435" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="435" r="2" fill="#1A1A18"/>
+<path d="M32 466H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 492h12M38 486v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="498" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Add exercises</text>
+<rect width="390" height="844" rx="44" fill="#000" opacity=".5"/>
+<rect x="35" y="310" width="320" height="216" rx="16" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="55" y="350" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Delete Bench press?</text>
+<text x="55" y="376" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Its 3 sets will be deleted too.</text>
+<rect x="55" y="396" width="280" height="52" rx="10" fill="#1A1A18" stroke="#1A1A18" stroke-width="1.5"/>
+<text x="195.0" y="428.0" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">Keep exercise</text>
+<text x="195" y="490" font-size="17" fill="#B91C1C" font-weight="600" text-anchor="middle">Delete exercise</text>
+</g>
+<path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(40 4226)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">16. Left while building</text>
+<rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#85857F" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<text x="16" y="98" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Plan</text>
+<rect x="16" y="124" width="358" height="146" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="154" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Not saved yet</text>
+<text x="32" y="182" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Strength block</text>
+<rect x="32" y="202" width="326" height="50" rx="10" fill="#FBA94C" stroke="#FBA94C" stroke-width="1.5"/>
+<text x="195.0" y="233.0" font-size="17" fill="#1A1A19" font-weight="600" text-anchor="middle">Continue</text>
+<rect x="16" y="288" width="358" height="66" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="316" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Upper / lower</text>
+<text x="32" y="338" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">8 microcycles · 4 workouts</text>
+<path d="M348 315l6 6-6 6" fill="none" stroke="#5C5C57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(470 4226)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">17. A saved mesocycle</text>
+<rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#85857F" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Plan</text>
+<text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Strength block</text>
+<text x="16" y="148" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">6 microcycles and a deload</text>
+<rect x="16" y="166" width="358" height="198" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="196" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="start">Monday: Chest, Shoulders</text>
+<text x="32" y="224" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Bench press</text>
+<text x="32" y="245" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 × 6–8 × 80 kg @ RIR 2</text>
+<text x="32" y="274" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Overhead press</text>
+<text x="32" y="295" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 × 10 @ RIR 2</text>
+<text x="32" y="324" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Lateral raise</text>
+<text x="32" y="345" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 × 12–15 × 10 kg @ RIR 1</text>
+<rect x="16" y="376" width="358" height="198" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="406" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="start">Tuesday: Back</text>
+<text x="32" y="434" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Lat pulldown</text>
+<text x="32" y="455" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 × 10–12 × 60 kg @ RIR 2</text>
+<text x="32" y="484" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Seated row</text>
+<text x="32" y="505" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 × 10 × 55 kg @ RIR 2</text>
+<text x="32" y="534" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Face pull</text>
+<text x="32" y="555" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">2 × 12–15 × 20 kg @ RIR 1</text>
+<rect x="16" y="586" width="358" height="248" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="616" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="start">Wednesday: Legs</text>
+<text x="32" y="644" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Squat</text>
+<text x="32" y="665" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 × 5 × 120 kg @ RIR 2</text>
+<text x="32" y="694" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Leg curl</text>
+<text x="32" y="715" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 × 10–12 × 40 kg @ RIR 1</text>
+<text x="32" y="744" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Leg extension</text>
+<text x="32" y="765" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">2 × 12–15 × 45 kg @ RIR 1</text>
+<text x="32" y="794" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Calf raise</text>
+<text x="32" y="815" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">4 × 10–12 × 60 kg @ RIR 1</text>
+</g>
+<path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(900 4226)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">18. Scrolled down</text>
+<rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#85857F" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<rect x="16" y="60" width="358" height="44" rx="14" fill="#F5F5F3" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="88" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Rest day</text>
+<rect x="16" y="116" width="358" height="198" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="146" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="start">Friday: Chest, Triceps</text>
+<text x="32" y="174" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Incline press</text>
+<text x="32" y="195" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 × 8–10 × 28 kg @ RIR 2</text>
+<text x="32" y="224" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Cable fly</text>
+<text x="32" y="245" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 × 12 × 15 kg @ RIR 1</text>
+<text x="32" y="274" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Triceps pushdown</text>
+<text x="32" y="295" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 × 12–15 × 25 kg @ RIR 1</text>
+<rect x="16" y="326" width="358" height="198" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="356" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="start">Saturday: Back, Biceps</text>
+<text x="32" y="384" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Pull-up</text>
+<text x="32" y="405" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 × AMRAP @ RIR 2</text>
+<text x="32" y="434" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Biceps curl</text>
+<text x="32" y="455" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 × 10 × 14 kg @ RIR 1</text>
+<text x="32" y="484" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Hammer curl</text>
+<text x="32" y="505" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">2 × 12 × 12 kg @ RIR 1</text>
+<rect x="16" y="536" width="358" height="148" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="566" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="start">Sunday: Arms</text>
+<text x="32" y="594" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Close-grip press</text>
+<text x="32" y="615" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 × 8 × 60 kg @ RIR 2</text>
+<text x="32" y="644" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Barbell curl</text>
+<text x="32" y="665" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 × 10 × 30 kg @ RIR 1</text>
+<text x="195" y="732" font-size="17" fill="#B91C1C" font-weight="600" text-anchor="middle">Delete mesocycle</text>
+</g>
+<path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(1330 4226)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">19. Deleting a mesocycle</text>
+<rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#85857F" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<rect x="16" y="60" width="358" height="44" rx="14" fill="#F5F5F3" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="88" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Rest day</text>
+<rect x="16" y="116" width="358" height="198" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="146" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="start">Friday: Chest, Triceps</text>
+<text x="32" y="174" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Incline press</text>
+<text x="32" y="195" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 × 8–10 × 28 kg @ RIR 2</text>
+<text x="32" y="224" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Cable fly</text>
+<text x="32" y="245" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 × 12 × 15 kg @ RIR 1</text>
+<text x="32" y="274" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Triceps pushdown</text>
+<text x="32" y="295" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 × 12–15 × 25 kg @ RIR 1</text>
+<rect x="16" y="326" width="358" height="198" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="356" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="start">Saturday: Back, Biceps</text>
+<text x="32" y="384" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Pull-up</text>
+<text x="32" y="405" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 × AMRAP @ RIR 2</text>
+<text x="32" y="434" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Biceps curl</text>
+<text x="32" y="455" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 × 10 × 14 kg @ RIR 1</text>
+<text x="32" y="484" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Hammer curl</text>
+<text x="32" y="505" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">2 × 12 × 12 kg @ RIR 1</text>
+<rect x="16" y="536" width="358" height="148" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="566" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="start">Sunday: Arms</text>
+<text x="32" y="594" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Close-grip press</text>
+<text x="32" y="615" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 × 8 × 60 kg @ RIR 2</text>
+<text x="32" y="644" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Barbell curl</text>
+<text x="32" y="665" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 × 10 × 30 kg @ RIR 1</text>
+<text x="195" y="732" font-size="17" fill="#B91C1C" font-weight="600" text-anchor="middle">Delete mesocycle</text>
+<rect width="390" height="844" rx="44" fill="#000" opacity=".5"/>
+<rect x="35" y="310" width="320" height="216" rx="16" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="55" y="350" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Delete Strength block?</text>
+<text x="55" y="376" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Its 6 workouts will be deleted too.</text>
+<rect x="55" y="396" width="280" height="52" rx="10" fill="#1A1A18" stroke="#1A1A18" stroke-width="1.5"/>
+<text x="195.0" y="428.0" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">Keep mesocycle</text>
+<text x="195" y="490" font-size="17" fill="#B91C1C" font-weight="600" text-anchor="middle">Delete mesocycle</text>
+</g>
+<path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(40 5150)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">20. Deleted</text>
+<rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#85857F" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<text x="16" y="98" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Plan</text>
+<rect x="16" y="124" width="358" height="52" rx="14" fill="#F5F5F3" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="156" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Removed Strength block</text>
+<text x="358" y="156" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="end">Undo</text>
+<rect x="16" y="188" width="358" height="66" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="216" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Upper / lower</text>
+<text x="32" y="238" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">8 microcycles · 4 workouts</text>
+<path d="M348 215l6 6-6 6" fill="none" stroke="#5C5C57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="16" y="266" width="358" height="52" rx="10" fill="#FFFFFF" stroke="#1A1A18" stroke-width="1.5"/>
+<text x="195.0" y="298.0" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">New mesocycle</text>
+</g>
+<path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(40 6254)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">21. Not everything is filled in</text>
+<rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#85857F" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<rect x="16" y="60" width="358" height="446" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<circle cx="344" cy="91.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="91.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="91.0" r="2" fill="#1A1A18"/>
+<text x="32" y="86" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Tuesday: Back</text>
+<text x="32" y="107" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lat pulldown, Seated row, Face pull</text>
+<circle cx="344" cy="163.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="163.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="163.0" r="2" fill="#1A1A18"/>
+<text x="32" y="148" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Wednesday: Legs</text>
+<text x="32" y="169" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Squat, Leg curl, Leg extension,</text>
+<text x="32" y="189" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Calf raise</text>
+<path d="M32 122H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="226.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="226.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="226.0" r="2" fill="#1A1A18"/>
+<text x="32" y="232" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Rest day</text>
+<path d="M32 204H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="289.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="289.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="289.0" r="2" fill="#1A1A18"/>
+<text x="32" y="274" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Friday: Chest, Triceps</text>
+<text x="32" y="295" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Incline press, Cable fly,</text>
+<text x="32" y="315" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Triceps pushdown</text>
+<path d="M32 248H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="361.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="361.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="361.0" r="2" fill="#1A1A18"/>
+<text x="32" y="356" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Saturday: Back, Biceps</text>
+<text x="32" y="377" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Pull-up, Biceps curl, Hammer curl</text>
+<path d="M32 330H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="423.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="423.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="423.0" r="2" fill="#1A1A18"/>
+<text x="32" y="418" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Workout 6</text>
+<text x="32" y="439" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">No exercises yet</text>
+<path d="M32 392H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 454H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 480h12M38 474v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="486" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Workout</text>
+<path d="M195 466v28" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 480h12M221 474v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="237" y="486" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Rest day</text>
+<rect x="3" y="49" width="384" height="11" fill="#F5F5F3"/>
+<rect x="16" y="534" width="358" height="52" rx="10" fill="#FFFFFF" stroke="#1A1A18" stroke-width="1.5"/>
+<text x="195.0" y="566.0" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Save</text>
+<text x="195" y="628" font-size="17" fill="#B91C1C" font-weight="600" text-anchor="middle">Discard mesocycle</text>
+</g>
+<path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(470 6254)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">22. Tapped Save too early</text>
+<rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#85857F" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<rect x="16" y="60" width="358" height="446" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<circle cx="344" cy="91.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="91.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="91.0" r="2" fill="#1A1A18"/>
+<text x="32" y="86" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Tuesday: Back</text>
+<text x="32" y="107" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lat pulldown, Seated row, Face pull</text>
+<circle cx="344" cy="163.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="163.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="163.0" r="2" fill="#1A1A18"/>
+<text x="32" y="148" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Wednesday: Legs</text>
+<text x="32" y="169" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Squat, Leg curl, Leg extension,</text>
+<text x="32" y="189" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Calf raise</text>
+<path d="M32 122H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="226.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="226.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="226.0" r="2" fill="#1A1A18"/>
+<text x="32" y="232" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Rest day</text>
+<path d="M32 204H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="289.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="289.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="289.0" r="2" fill="#1A1A18"/>
+<text x="32" y="274" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Friday: Chest, Triceps</text>
+<text x="32" y="295" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Incline press, Cable fly,</text>
+<text x="32" y="315" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Triceps pushdown</text>
+<path d="M32 248H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="361.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="361.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="361.0" r="2" fill="#1A1A18"/>
+<text x="32" y="356" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Saturday: Back, Biceps</text>
+<text x="32" y="377" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Pull-up, Biceps curl, Hammer curl</text>
+<path d="M32 330H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="423.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="423.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="423.0" r="2" fill="#1A1A18"/>
+<text x="32" y="418" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Workout 6</text>
+<text x="32" y="439" font-size="15" fill="#B91C1C" font-weight="600" text-anchor="start">No exercises yet</text>
+<path d="M32 392H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 454H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 480h12M38 474v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="486" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Workout</text>
+<path d="M195 466v28" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 480h12M221 474v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="237" y="486" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Rest day</text>
+<rect x="3" y="49" width="384" height="11" fill="#F5F5F3"/>
+<rect x="16" y="534" width="358" height="52" rx="10" fill="#FFFFFF" stroke="#1A1A18" stroke-width="1.5"/>
+<text x="195.0" y="566.0" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Save</text>
+<circle cx="24" cy="611" r="7" fill="none" stroke="#B91C1C" stroke-width="2"/>
+<path d="M24 608v3M24 614v.1" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="616" font-size="15" fill="#B91C1C" font-weight="600" text-anchor="start">Add exercises to Workout 6.</text>
+<text x="195" y="662" font-size="17" fill="#B91C1C" font-weight="600" text-anchor="middle">Discard mesocycle</text>
+</g>
+<path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(900 6254)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">23. Tapped Save with almost nothing</text>
+<rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#85857F" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Plan</text>
+<text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">New mesocycle</text>
+<rect x="16" y="144" width="358" height="180" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="180" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Name</text>
+<rect x="92" y="152" width="266" height="44" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="106" y="180.0" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">E.g. Strength block</text>
+<path d="M32 204H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="240" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Microcycles</text>
+<rect x="294" y="212" width="64" height="44" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="308" y="240" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start"></text>
+<path d="M32 264H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="300" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Deload afterwards</text>
+<rect x="234" y="272" width="124" height="44" rx="10" fill="#F5F5F3" stroke="#85857F" stroke-width="1"/>
+<rect x="238.0" y="276" width="58.0" height="36" rx="7" fill="#1A1A18" stroke="#1A1A18" stroke-width="1"/>
+<text x="267.0" y="299.0" font-size="15" fill="#fff" font-weight="600" text-anchor="middle">Yes</text>
+<text x="325.0" y="299.0" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="middle">No</text>
+<text x="16" y="364" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Microcycle</text>
+<rect x="92" y="152" width="266" height="44" rx="10" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2"/>
+<text x="106" y="180" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">E.g. Strength block</text>
+<rect x="294" y="212" width="64" height="44" rx="10" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2"/>
+<text x="16" y="388" font-size="15" fill="#B91C1C" font-weight="600" text-anchor="start">Add a workout.</text>
+<rect x="16" y="402" width="358" height="52" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<path d="M32 428h12M38 422v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="434" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Workout</text>
+<path d="M195 414v28" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 428h12M221 422v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="237" y="434" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Rest day</text>
+<rect x="16" y="482" width="358" height="52" rx="10" fill="#FFFFFF" stroke="#1A1A18" stroke-width="1.5"/>
+<text x="195.0" y="514.0" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Save</text>
+<circle cx="24" cy="559" r="7" fill="none" stroke="#B91C1C" stroke-width="2"/>
+<path d="M24 556v3M24 562v.1" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="564" font-size="15" fill="#B91C1C" font-weight="600" text-anchor="start">Fill in what is marked in red.</text>
+<text x="195" y="610" font-size="17" fill="#B91C1C" font-weight="600" text-anchor="middle">Discard mesocycle</text>
+</g>
+<path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(1330 6254)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">24. Wrong length</text>
+<rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#85857F" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Plan</text>
+<text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">New mesocycle</text>
+<rect x="16" y="144" width="358" height="208" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="180" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Name</text>
+<rect x="92" y="152" width="266" height="44" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="106" y="180.0" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Strength block</text>
+<path d="M32 204H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="240" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Microcycles</text>
+<rect x="294" y="212" width="64" height="44" rx="10" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2"/>
+<text x="308" y="240" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">0</text>
+<circle cx="40" cy="273" r="7" fill="none" stroke="#B91C1C" stroke-width="2"/>
+<path d="M40 270v3M40 276v.1" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="56" y="278" font-size="15" fill="#B91C1C" font-weight="600" text-anchor="start">Enter 1 to 52 microcycles.</text>
+<path d="M32 292H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="328" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Deload afterwards</text>
+<rect x="234" y="300" width="124" height="44" rx="10" fill="#F5F5F3" stroke="#85857F" stroke-width="1"/>
+<rect x="238.0" y="304" width="58.0" height="36" rx="7" fill="#1A1A18" stroke="#1A1A18" stroke-width="1"/>
+<text x="267.0" y="327.0" font-size="15" fill="#fff" font-weight="600" text-anchor="middle">Yes</text>
+<text x="325.0" y="327.0" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="middle">No</text>
+<text x="16" y="392" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Microcycle</text>
+<text x="374" y="392" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="end">Reorder</text>
+<text x="16" y="415" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">7 days · 6 workouts</text>
+<rect x="16" y="428" width="358" height="528" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<circle cx="344" cy="469.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="469.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="469.0" r="2" fill="#1A1A18"/>
+<text x="32" y="454" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Monday: Chest, Shoulders</text>
+<text x="32" y="475" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Bench press, Overhead press,</text>
+<text x="32" y="495" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lateral raise</text>
+<circle cx="344" cy="541.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="541.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="541.0" r="2" fill="#1A1A18"/>
+<text x="32" y="536" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Tuesday: Back</text>
+<text x="32" y="557" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lat pulldown, Seated row, Face pull</text>
+<path d="M32 510H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="613.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="613.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="613.0" r="2" fill="#1A1A18"/>
+<text x="32" y="598" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Wednesday: Legs</text>
+<text x="32" y="619" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Squat, Leg curl, Leg extension,</text>
+<text x="32" y="639" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Calf raise</text>
+<path d="M32 572H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="676.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="676.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="676.0" r="2" fill="#1A1A18"/>
+<text x="32" y="682" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Rest day</text>
+<path d="M32 654H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="739.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="739.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="739.0" r="2" fill="#1A1A18"/>
+<text x="32" y="724" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Friday: Chest, Triceps</text>
+<text x="32" y="745" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Incline press, Cable fly,</text>
+<text x="32" y="765" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Triceps pushdown</text>
+<path d="M32 698H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="811.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="811.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="811.0" r="2" fill="#1A1A18"/>
+<text x="32" y="806" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Saturday: Back, Biceps</text>
+<text x="32" y="827" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Pull-up, Biceps curl, Hammer curl</text>
+<path d="M32 780H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="873.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="873.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="873.0" r="2" fill="#1A1A18"/>
+<text x="32" y="868" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Workout 6</text>
+<text x="32" y="889" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">No exercises yet</text>
+<path d="M32 842H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 904H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 930h12M38 924v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="936" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Workout</text>
+<path d="M195 916v28" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 930h12M221 924v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="237" y="936" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Rest day</text>
+</g>
+<path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(40 7178)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">25. RIR missing</text>
+<rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#85857F" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<text x="16" y="98" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Bench press</text>
+<text x="374" y="98" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="end">Cancel</text>
+<text x="16" y="122" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Chest · Barbell</text>
+<rect x="16" y="140" width="358" height="252" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="170" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Sets 1–3</text>
+<text x="32" y="202" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Sets</text>
+<rect x="32" y="212" width="72" height="48" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="46" y="242.0" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">3</text>
+<text x="114" y="202" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Rep target</text>
+<rect x="114" y="212" width="244" height="48" rx="10" fill="#F5F5F3" stroke="#85857F" stroke-width="1"/>
+<text x="157.33333333333334" y="241.0" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="middle">Exact</text>
+<rect x="196.66666666666669" y="216" width="78.66666666666667" height="40" rx="7" fill="#1A1A18" stroke="#1A1A18" stroke-width="1"/>
+<text x="236.00000000000003" y="241.0" font-size="15" fill="#fff" font-weight="600" text-anchor="middle">Range</text>
+<text x="314.6666666666667" y="241.0" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="middle">AMRAP</text>
+<text x="32" y="286" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Reps</text>
+<rect x="32" y="296" width="60" height="48" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="46" y="326.0" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">6</text>
+<text x="97" y="325" font-size="15" fill="#1A1A18" font-weight="400" text-anchor="start">–</text>
+<rect x="112" y="296" width="60" height="48" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="126" y="326.0" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">8</text>
+<text x="182" y="286" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Weight (kg)</text>
+<rect x="182" y="296" width="92" height="48" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="196" y="326.0" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">80</text>
+<text x="284" y="286" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">RIR</text>
+<rect x="284" y="296" width="74" height="48" rx="10" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2"/>
+<text x="298" y="326" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start"></text>
+<circle cx="40" cy="367" r="7" fill="none" stroke="#B91C1C" stroke-width="2"/>
+<path d="M40 364v3M40 370v.1" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="56" y="372" font-size="15" fill="#B91C1C" font-weight="600" text-anchor="start">Enter a RIR.</text>
+<rect x="16" y="404" width="358" height="52" rx="10" fill="#FFFFFF" stroke="#1A1A18" stroke-width="1.5"/>
+<text x="195.0" y="436.0" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">+ Add sets</text>
+<path d="M1 716H389" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="195" y="746" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="middle">Fill in sets, reps and RIR to continue.</text>
+<rect x="16" y="760" width="358" height="52" rx="10" fill="#E2E2DE" stroke="#E2E2DE" stroke-width="1.5"/>
+<text x="195.0" y="792.0" font-size="17" fill="#5C5C57" font-weight="600" text-anchor="middle">Done</text>
+</g>
+<path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(470 7178)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">26. No exercises created yet</text>
+<rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#85857F" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">New mesocycle</text>
+<text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Workout 1</text>
+<rect x="16" y="144" width="358" height="60" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="180" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Name</text>
+<rect x="92" y="152" width="266" height="44" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="106" y="180.0" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Workout 1</text>
+<text x="16" y="244" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Exercises</text>
+<text x="16" y="267" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">You need at least one exercise first.</text>
+<rect x="16" y="281" width="358" height="52" rx="10" fill="#FFFFFF" stroke="#1A1A18" stroke-width="1.5"/>
+<text x="195.0" y="313.0" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">New exercise</text>
+</g>
+<path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(900 7178)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">27. Couldn’t save</text>
+<rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#85857F" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<rect x="16" y="60" width="358" height="446" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<circle cx="344" cy="91.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="91.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="91.0" r="2" fill="#1A1A18"/>
+<text x="32" y="86" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Tuesday: Back</text>
+<text x="32" y="107" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lat pulldown, Seated row, Face pull</text>
+<circle cx="344" cy="163.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="163.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="163.0" r="2" fill="#1A1A18"/>
+<text x="32" y="148" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Wednesday: Legs</text>
+<text x="32" y="169" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Squat, Leg curl, Leg extension,</text>
+<text x="32" y="189" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Calf raise</text>
+<path d="M32 122H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="226.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="226.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="226.0" r="2" fill="#1A1A18"/>
+<text x="32" y="232" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Rest day</text>
+<path d="M32 204H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="289.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="289.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="289.0" r="2" fill="#1A1A18"/>
+<text x="32" y="274" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Friday: Chest, Triceps</text>
+<text x="32" y="295" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Incline press, Cable fly,</text>
+<text x="32" y="315" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Triceps pushdown</text>
+<path d="M32 248H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="361.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="361.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="361.0" r="2" fill="#1A1A18"/>
+<text x="32" y="356" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Saturday: Back, Biceps</text>
+<text x="32" y="377" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Pull-up, Biceps curl, Hammer curl</text>
+<path d="M32 330H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="423.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="423.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="423.0" r="2" fill="#1A1A18"/>
+<text x="32" y="418" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Sunday: Arms</text>
+<text x="32" y="439" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Close-grip press, Barbell curl</text>
+<path d="M32 392H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 454H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 480h12M38 474v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="486" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Workout</text>
+<path d="M195 466v28" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 480h12M221 474v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="237" y="486" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Rest day</text>
+<rect x="3" y="49" width="384" height="11" fill="#F5F5F3"/>
+<rect x="16" y="534" width="358" height="52" rx="10" fill="#FBA94C" stroke="#FBA94C" stroke-width="1.5"/>
+<text x="195.0" y="566.0" font-size="17" fill="#1A1A19" font-weight="600" text-anchor="middle">Save</text>
+<circle cx="24" cy="611" r="7" fill="none" stroke="#B91C1C" stroke-width="2"/>
+<path d="M24 608v3M24 614v.1" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="616" font-size="15" fill="#B91C1C" font-weight="600" text-anchor="start">Couldn’t save. Try again.</text>
+<text x="195" y="662" font-size="17" fill="#B91C1C" font-weight="600" text-anchor="middle">Discard mesocycle</text>
+</g>
+<path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(1330 7178)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">28. Discarding</text>
+<rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#85857F" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<rect x="16" y="60" width="358" height="446" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<circle cx="344" cy="91.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="91.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="91.0" r="2" fill="#1A1A18"/>
+<text x="32" y="86" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Tuesday: Back</text>
+<text x="32" y="107" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lat pulldown, Seated row, Face pull</text>
+<circle cx="344" cy="163.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="163.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="163.0" r="2" fill="#1A1A18"/>
+<text x="32" y="148" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Wednesday: Legs</text>
+<text x="32" y="169" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Squat, Leg curl, Leg extension,</text>
+<text x="32" y="189" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Calf raise</text>
+<path d="M32 122H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="226.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="226.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="226.0" r="2" fill="#1A1A18"/>
+<text x="32" y="232" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Rest day</text>
+<path d="M32 204H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="289.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="289.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="289.0" r="2" fill="#1A1A18"/>
+<text x="32" y="274" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Friday: Chest, Triceps</text>
+<text x="32" y="295" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Incline press, Cable fly,</text>
+<text x="32" y="315" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Triceps pushdown</text>
+<path d="M32 248H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="361.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="361.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="361.0" r="2" fill="#1A1A18"/>
+<text x="32" y="356" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Saturday: Back, Biceps</text>
+<text x="32" y="377" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Pull-up, Biceps curl, Hammer curl</text>
+<path d="M32 330H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="423.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="423.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="423.0" r="2" fill="#1A1A18"/>
+<text x="32" y="418" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Sunday: Arms</text>
+<text x="32" y="439" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Close-grip press, Barbell curl</text>
+<path d="M32 392H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 454H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 480h12M38 474v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="486" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Workout</text>
+<path d="M195 466v28" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 480h12M221 474v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="237" y="486" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Rest day</text>
+<rect x="3" y="49" width="384" height="11" fill="#F5F5F3"/>
+<rect x="16" y="534" width="358" height="52" rx="10" fill="#FBA94C" stroke="#FBA94C" stroke-width="1.5"/>
+<text x="195.0" y="566.0" font-size="17" fill="#1A1A19" font-weight="600" text-anchor="middle">Save</text>
+<text x="195" y="628" font-size="17" fill="#B91C1C" font-weight="600" text-anchor="middle">Discard mesocycle</text>
+<rect width="390" height="844" rx="44" fill="#000" opacity=".5"/>
+<rect x="35" y="310" width="320" height="216" rx="16" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text x="55" y="350" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Discard this mesocycle?</text>
+<text x="55" y="376" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">What you have filled in will be lost.</text>
+<rect x="55" y="396" width="280" height="52" rx="10" fill="#1A1A18" stroke="#1A1A18" stroke-width="1.5"/>
+<text x="195.0" y="428.0" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">Keep editing</text>
+<text x="195" y="490" font-size="17" fill="#B91C1C" font-weight="600" text-anchor="middle">Discard</text>
+</g>
+<path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(40 8102)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">29. Not kept on the phone</text>
+<rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#85857F" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Plan</text>
+<text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">New mesocycle</text>
+<rect x="16" y="144" width="358" height="180" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="32" y="180" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Name</text>
+<rect x="92" y="152" width="266" height="44" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="106" y="180.0" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Strength block</text>
+<path d="M32 204H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="240" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Microcycles</text>
+<rect x="294" y="212" width="64" height="44" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="308" y="240" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">6</text>
+<path d="M32 264H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="300" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Deload afterwards</text>
+<rect x="234" y="272" width="124" height="44" rx="10" fill="#F5F5F3" stroke="#85857F" stroke-width="1"/>
+<rect x="238.0" y="276" width="58.0" height="36" rx="7" fill="#1A1A18" stroke="#1A1A18" stroke-width="1"/>
+<text x="267.0" y="299.0" font-size="15" fill="#fff" font-weight="600" text-anchor="middle">Yes</text>
+<text x="325.0" y="299.0" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="middle">No</text>
+<text x="16" y="364" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Microcycle</text>
+<text x="374" y="364" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="end">Reorder</text>
+<text x="16" y="387" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">7 days · 6 workouts</text>
+<rect x="16" y="400" width="358" height="528" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<circle cx="344" cy="441.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="441.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="441.0" r="2" fill="#1A1A18"/>
+<text x="32" y="426" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Monday: Chest, Shoulders</text>
+<text x="32" y="447" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Bench press, Overhead press,</text>
+<text x="32" y="467" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lateral raise</text>
+<circle cx="344" cy="513.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="513.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="513.0" r="2" fill="#1A1A18"/>
+<text x="32" y="508" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Tuesday: Back</text>
+<text x="32" y="529" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lat pulldown, Seated row, Face pull</text>
+<path d="M32 482H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="585.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="585.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="585.0" r="2" fill="#1A1A18"/>
+<text x="32" y="570" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Wednesday: Legs</text>
+<text x="32" y="591" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Squat, Leg curl, Leg extension,</text>
+<text x="32" y="611" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Calf raise</text>
+<path d="M32 544H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="648.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="648.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="648.0" r="2" fill="#1A1A18"/>
+<text x="32" y="654" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Rest day</text>
+<path d="M32 626H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="711.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="711.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="711.0" r="2" fill="#1A1A18"/>
+<text x="32" y="696" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Friday: Chest, Triceps</text>
+<text x="32" y="717" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Incline press, Cable fly,</text>
+<text x="32" y="737" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Triceps pushdown</text>
+<path d="M32 670H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="783.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="783.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="783.0" r="2" fill="#1A1A18"/>
+<text x="32" y="778" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Saturday: Back, Biceps</text>
+<text x="32" y="799" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Pull-up, Biceps curl, Hammer curl</text>
+<path d="M32 752H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="845.0" r="2" fill="#1A1A18"/>
+<circle cx="350" cy="845.0" r="2" fill="#1A1A18"/>
+<circle cx="356" cy="845.0" r="2" fill="#1A1A18"/>
+<text x="32" y="840" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Workout 6</text>
+<text x="32" y="861" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">No exercises yet</text>
+<path d="M32 814H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 876H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 902h12M38 896v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="908" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Workout</text>
+<path d="M195 888v28" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 902h12M221 896v12" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="237" y="908" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Rest day</text>
+<rect x="2" y="784" width="386" height="60" rx="0" fill="#F5F5F3" stroke="#F5F5F3" stroke-width="1"/>
+<path d="M2 784H388" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="24" cy="799" r="7" fill="none" stroke="#B91C1C" stroke-width="2"/>
+<path d="M24 796v3M24 802v.1" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="804" font-size="15" fill="#B91C1C" font-weight="600" text-anchor="start">Couldn’t keep this. It may be lost when the</text>
+<text x="40" y="823" font-size="15" fill="#B91C1C" font-weight="600" text-anchor="start">app closes.</text>
+</g>
+<path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(470 8102)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">30. Couldn’t read the library</text>
+<rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#85857F" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<text x="16" y="98" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Plan</text>
+<circle cx="24" cy="125" r="7" fill="none" stroke="#B91C1C" stroke-width="2"/>
+<path d="M24 122v3M24 128v.1" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="130" font-size="15" fill="#B91C1C" font-weight="600" text-anchor="start">Couldn’t load your saved mesocycles.</text>
+<rect x="16" y="150" width="358" height="52" rx="10" fill="#FBA94C" stroke="#FBA94C" stroke-width="1.5"/>
+<text x="195.0" y="182.0" font-size="17" fill="#1A1A19" font-weight="600" text-anchor="middle">New mesocycle</text>
+</g>
+<path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(40 9206)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">31. Plan</text>
+<rect width="390" height="844" rx="44" fill="#121211" stroke="#7A7A74" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#F2F2EF" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<text x="16" y="98" font-size="28" fill="#F2F2EF" font-weight="700" text-anchor="start">Plan</text>
+<rect x="16" y="124" width="358" height="146" rx="14" fill="#1E1E1C" stroke="#343431" stroke-width="1"/>
+<text x="32" y="154" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Not saved yet</text>
+<text x="32" y="182" font-size="20" fill="#F2F2EF" font-weight="700" text-anchor="start">Strength block</text>
+<rect x="32" y="202" width="326" height="50" rx="10" fill="#FBA94C" stroke="#FBA94C" stroke-width="1.5"/>
+<text x="195.0" y="233.0" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Continue</text>
+<rect x="16" y="288" width="358" height="66" rx="14" fill="#1E1E1C" stroke="#343431" stroke-width="1"/>
+<text x="32" y="316" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Upper / lower</text>
+<text x="32" y="338" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">8 microcycles · 4 workouts</text>
+<path d="M348 315l6 6-6 6" fill="none" stroke="#A8A8A2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M130 832h130" stroke="#F2F2EF" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(470 9206)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">32. Overview</text>
+<rect width="390" height="844" rx="44" fill="#121211" stroke="#7A7A74" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#F2F2EF" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<path d="M24 71l-7 7 7 7" fill="none" stroke="#F2F2EF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="84" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Plan</text>
+<text x="16" y="122" font-size="28" fill="#F2F2EF" font-weight="700" text-anchor="start">New mesocycle</text>
+<rect x="16" y="144" width="358" height="180" rx="14" fill="#1E1E1C" stroke="#343431" stroke-width="1"/>
+<text x="32" y="180" font-size="17" fill="#F2F2EF" font-weight="400" text-anchor="start">Name</text>
+<rect x="92" y="152" width="266" height="44" rx="10" fill="#1E1E1C" stroke="#7A7A74" stroke-width="1"/>
+<text x="106" y="180.0" font-size="17" fill="#F2F2EF" font-weight="400" text-anchor="start">Strength block</text>
+<path d="M32 204H358" fill="none" stroke="#343431" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="240" font-size="17" fill="#F2F2EF" font-weight="400" text-anchor="start">Microcycles</text>
+<rect x="294" y="212" width="64" height="44" rx="10" fill="#1E1E1C" stroke="#7A7A74" stroke-width="1"/>
+<text x="308" y="240" font-size="17" fill="#F2F2EF" font-weight="400" text-anchor="start">6</text>
+<path d="M32 264H358" fill="none" stroke="#343431" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="300" font-size="17" fill="#F2F2EF" font-weight="400" text-anchor="start">Deload afterwards</text>
+<rect x="234" y="272" width="124" height="44" rx="10" fill="#121211" stroke="#7A7A74" stroke-width="1"/>
+<rect x="238.0" y="276" width="58.0" height="36" rx="7" fill="#F2F2EF" stroke="#F2F2EF" stroke-width="1"/>
+<text x="267.0" y="299.0" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="middle">Yes</text>
+<text x="325.0" y="299.0" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="middle">No</text>
+<text x="16" y="364" font-size="20" fill="#F2F2EF" font-weight="700" text-anchor="start">Microcycle</text>
+<text x="374" y="364" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="end">Reorder</text>
+<text x="16" y="387" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">7 days · 6 workouts</text>
+<rect x="16" y="400" width="358" height="528" rx="14" fill="#1E1E1C" stroke="#343431" stroke-width="1"/>
+<circle cx="344" cy="441.0" r="2" fill="#F2F2EF"/>
+<circle cx="350" cy="441.0" r="2" fill="#F2F2EF"/>
+<circle cx="356" cy="441.0" r="2" fill="#F2F2EF"/>
+<text x="32" y="426" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Monday: Chest, Shoulders</text>
+<text x="32" y="447" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Bench press, Overhead press,</text>
+<text x="32" y="467" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Lateral raise</text>
+<circle cx="344" cy="513.0" r="2" fill="#F2F2EF"/>
+<circle cx="350" cy="513.0" r="2" fill="#F2F2EF"/>
+<circle cx="356" cy="513.0" r="2" fill="#F2F2EF"/>
+<text x="32" y="508" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Tuesday: Back</text>
+<text x="32" y="529" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Lat pulldown, Seated row, Face pull</text>
+<path d="M32 482H358" fill="none" stroke="#343431" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="585.0" r="2" fill="#F2F2EF"/>
+<circle cx="350" cy="585.0" r="2" fill="#F2F2EF"/>
+<circle cx="356" cy="585.0" r="2" fill="#F2F2EF"/>
+<text x="32" y="570" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Wednesday: Legs</text>
+<text x="32" y="591" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Squat, Leg curl, Leg extension,</text>
+<text x="32" y="611" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Calf raise</text>
+<path d="M32 544H358" fill="none" stroke="#343431" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="648.0" r="2" fill="#F2F2EF"/>
+<circle cx="350" cy="648.0" r="2" fill="#F2F2EF"/>
+<circle cx="356" cy="648.0" r="2" fill="#F2F2EF"/>
+<text x="32" y="654" font-size="17" fill="#A8A8A2" font-weight="400" text-anchor="start">Rest day</text>
+<path d="M32 626H358" fill="none" stroke="#343431" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="711.0" r="2" fill="#F2F2EF"/>
+<circle cx="350" cy="711.0" r="2" fill="#F2F2EF"/>
+<circle cx="356" cy="711.0" r="2" fill="#F2F2EF"/>
+<text x="32" y="696" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Friday: Chest, Triceps</text>
+<text x="32" y="717" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Incline press, Cable fly,</text>
+<text x="32" y="737" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Triceps pushdown</text>
+<path d="M32 670H358" fill="none" stroke="#343431" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="783.0" r="2" fill="#F2F2EF"/>
+<circle cx="350" cy="783.0" r="2" fill="#F2F2EF"/>
+<circle cx="356" cy="783.0" r="2" fill="#F2F2EF"/>
+<text x="32" y="778" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Saturday: Back, Biceps</text>
+<text x="32" y="799" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Pull-up, Biceps curl, Hammer curl</text>
+<path d="M32 752H358" fill="none" stroke="#343431" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="845.0" r="2" fill="#F2F2EF"/>
+<circle cx="350" cy="845.0" r="2" fill="#F2F2EF"/>
+<circle cx="356" cy="845.0" r="2" fill="#F2F2EF"/>
+<text x="32" y="840" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Workout 6</text>
+<text x="32" y="861" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">No exercises yet</text>
+<path d="M32 814H358" fill="none" stroke="#343431" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 876H358" fill="none" stroke="#343431" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 902h12M38 896v12" fill="none" stroke="#F2F2EF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="908" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Workout</text>
+<path d="M195 888v28" fill="none" stroke="#343431" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 902h12M221 896v12" fill="none" stroke="#F2F2EF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="237" y="908" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Rest day</text>
+</g>
+<path d="M130 832h130" stroke="#F2F2EF" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(900 9206)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">33. Workout</text>
+<rect width="390" height="844" rx="44" fill="#121211" stroke="#7A7A74" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#F2F2EF" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<path d="M24 71l-7 7 7 7" fill="none" stroke="#F2F2EF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="84" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">New mesocycle</text>
+<text x="16" y="122" font-size="28" fill="#F2F2EF" font-weight="700" text-anchor="start">Workout 1</text>
+<rect x="16" y="144" width="358" height="60" rx="14" fill="#1E1E1C" stroke="#343431" stroke-width="1"/>
+<text x="32" y="180" font-size="17" fill="#F2F2EF" font-weight="400" text-anchor="start">Name</text>
+<rect x="92" y="152" width="266" height="44" rx="10" fill="#1E1E1C" stroke="#7A7A74" stroke-width="1"/>
+<text x="106" y="180.0" font-size="17" fill="#F2F2EF" font-weight="400" text-anchor="start">Monday: Chest, Shoulders</text>
+<text x="16" y="244" font-size="20" fill="#F2F2EF" font-weight="700" text-anchor="start">Exercises</text>
+<text x="374" y="244" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="end">Reorder</text>
+<text x="16" y="267" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">3 exercises · 9 sets</text>
+<rect x="16" y="280" width="358" height="238" rx="14" fill="#1E1E1C" stroke="#343431" stroke-width="1"/>
+<text x="32" y="306" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Bench press</text>
+<text x="32" y="327" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">3 × 6–8 × 80 kg @ RIR 2</text>
+<circle cx="344" cy="311" r="2" fill="#F2F2EF"/>
+<circle cx="350" cy="311" r="2" fill="#F2F2EF"/>
+<circle cx="356" cy="311" r="2" fill="#F2F2EF"/>
+<path d="M32 342H358" fill="none" stroke="#343431" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="368" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Overhead press</text>
+<text x="32" y="389" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">3 × 10 @ RIR 2</text>
+<circle cx="344" cy="373" r="2" fill="#F2F2EF"/>
+<circle cx="350" cy="373" r="2" fill="#F2F2EF"/>
+<circle cx="356" cy="373" r="2" fill="#F2F2EF"/>
+<path d="M32 404H358" fill="none" stroke="#343431" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="430" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Lateral raise</text>
+<text x="32" y="451" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">3 × 12–15 × 10 kg @ RIR 1</text>
+<circle cx="344" cy="435" r="2" fill="#F2F2EF"/>
+<circle cx="350" cy="435" r="2" fill="#F2F2EF"/>
+<circle cx="356" cy="435" r="2" fill="#F2F2EF"/>
+<path d="M32 466H358" fill="none" stroke="#343431" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 492h12M38 486v12" fill="none" stroke="#F2F2EF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="498" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Add exercises</text>
+</g>
+<path d="M130 832h130" stroke="#F2F2EF" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(1330 9206)">
+<text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">34. Tapped Save too early</text>
+<rect width="390" height="844" rx="44" fill="#121211" stroke="#7A7A74" stroke-width="2"/>
+<text x="52" y="37" font-size="16" fill="#F2F2EF" font-weight="600" text-anchor="start">9:41</text>
+<g clip-path="url(#screen)">
+<rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
+<rect x="16" y="60" width="358" height="446" rx="14" fill="#1E1E1C" stroke="#343431" stroke-width="1"/>
+<circle cx="344" cy="91.0" r="2" fill="#F2F2EF"/>
+<circle cx="350" cy="91.0" r="2" fill="#F2F2EF"/>
+<circle cx="356" cy="91.0" r="2" fill="#F2F2EF"/>
+<text x="32" y="86" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Tuesday: Back</text>
+<text x="32" y="107" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Lat pulldown, Seated row, Face pull</text>
+<circle cx="344" cy="163.0" r="2" fill="#F2F2EF"/>
+<circle cx="350" cy="163.0" r="2" fill="#F2F2EF"/>
+<circle cx="356" cy="163.0" r="2" fill="#F2F2EF"/>
+<text x="32" y="148" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Wednesday: Legs</text>
+<text x="32" y="169" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Squat, Leg curl, Leg extension,</text>
+<text x="32" y="189" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Calf raise</text>
+<path d="M32 122H358" fill="none" stroke="#343431" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="226.0" r="2" fill="#F2F2EF"/>
+<circle cx="350" cy="226.0" r="2" fill="#F2F2EF"/>
+<circle cx="356" cy="226.0" r="2" fill="#F2F2EF"/>
+<text x="32" y="232" font-size="17" fill="#A8A8A2" font-weight="400" text-anchor="start">Rest day</text>
+<path d="M32 204H358" fill="none" stroke="#343431" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="289.0" r="2" fill="#F2F2EF"/>
+<circle cx="350" cy="289.0" r="2" fill="#F2F2EF"/>
+<circle cx="356" cy="289.0" r="2" fill="#F2F2EF"/>
+<text x="32" y="274" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Friday: Chest, Triceps</text>
+<text x="32" y="295" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Incline press, Cable fly,</text>
+<text x="32" y="315" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Triceps pushdown</text>
+<path d="M32 248H358" fill="none" stroke="#343431" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="361.0" r="2" fill="#F2F2EF"/>
+<circle cx="350" cy="361.0" r="2" fill="#F2F2EF"/>
+<circle cx="356" cy="361.0" r="2" fill="#F2F2EF"/>
+<text x="32" y="356" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Saturday: Back, Biceps</text>
+<text x="32" y="377" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Pull-up, Biceps curl, Hammer curl</text>
+<path d="M32 330H358" fill="none" stroke="#343431" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="344" cy="423.0" r="2" fill="#F2F2EF"/>
+<circle cx="350" cy="423.0" r="2" fill="#F2F2EF"/>
+<circle cx="356" cy="423.0" r="2" fill="#F2F2EF"/>
+<text x="32" y="418" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Workout 6</text>
+<text x="32" y="439" font-size="15" fill="#FCA5A5" font-weight="600" text-anchor="start">No exercises yet</text>
+<path d="M32 392H358" fill="none" stroke="#343431" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 454H358" fill="none" stroke="#343431" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 480h12M38 474v12" fill="none" stroke="#F2F2EF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="54" y="486" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Workout</text>
+<path d="M195 466v28" fill="none" stroke="#343431" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 480h12M221 474v12" fill="none" stroke="#F2F2EF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="237" y="486" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Rest day</text>
+<rect x="3" y="49" width="384" height="11" fill="#121211"/>
+<rect x="16" y="534" width="358" height="52" rx="10" fill="#1E1E1C" stroke="#F2F2EF" stroke-width="1.5"/>
+<text x="195.0" y="566.0" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="middle">Save</text>
+<circle cx="24" cy="611" r="7" fill="none" stroke="#FCA5A5" stroke-width="2"/>
+<path d="M24 608v3M24 614v.1" fill="none" stroke="#FCA5A5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="616" font-size="15" fill="#FCA5A5" font-weight="600" text-anchor="start">Add exercises to Workout 6.</text>
+<text x="195" y="662" font-size="17" fill="#FCA5A5" font-weight="600" text-anchor="middle">Discard mesocycle</text>
+</g>
+<path d="M130 832h130" stroke="#F2F2EF" stroke-width="5" stroke-linecap="round"/></g>
+</svg>
