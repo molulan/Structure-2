@@ -1,7 +1,7 @@
 ---
 name: Plan a mesocycle
 area: Plan
-status: planned
+status: built
 depends_on: [create-exercises, create-workouts, shared/data-model]
 ---
 
@@ -80,6 +80,24 @@ User plans a training period of several weeks and keeps it in a library.
   exercise entry in a workout, as in Create workouts.
 - If they can't be read, the file is set aside and never replaced, as in
   Create workouts, and the user is told. New mesocycles are kept.
+
+### Code
+- `core.rs`: `Planner`, which holds the library and the mesocycle being built,
+  and stores them through the `MesocycleStorage` trait. No Dioxus, like
+  everything in `core/`.
+  - `core/draft.rs`: what is filled in, how it changes and what is missing.
+  - `core/text.rs`: names and counts. `core/tests.rs`: the unit tests.
+- `storage.rs`: stores the library in `mesocycles.json` and the unfinished
+  mesocycle in `unfinished-mesocycle.json`. `src/main.rs` picks the files.
+  They are separate, so that storing what is typed can't damage the library.
+  An unfinished mesocycle has the id it is saved with. If the app closes
+  between storing the two, that id is in both, and only the saved one counts.
+- `ui.rs`, `ui/` and `style.css`: the Dioxus screens. What is typed is stored
+  half a second later, because storing on every key is slow. All other
+  changes are stored right away.
+- The exercise list and the set editor are `ExercisePickerPage` and
+  `SetEditorPage` of Create workouts.
+- `Mesocycle` itself is in `shared/data_model.rs`.
 
 Not included: starting a mesocycle and everything after that, which belongs to
 Log a mesocycle; planning microcycles that differ from each other;

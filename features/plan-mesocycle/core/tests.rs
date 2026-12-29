@@ -144,8 +144,8 @@ fn save(planner: &mut Planner, name: &str) -> Uuid {
 }
 
 fn library(planner: &Planner) -> Vec<&str> {
-    let rows = planner.rows().into_iter();
-    rows.map(|row| row.name.as_str()).collect()
+    let rows = planner.rows().into_iter().filter(|row| !row.removed);
+    rows.map(|row| row.item.name.as_str()).collect()
 }
 
 fn shown_days(draft: &Draft) -> Vec<String> {
@@ -832,6 +832,25 @@ fn a_saved_mesocycle_is_never_also_unfinished() {
 }
 
 #[test]
+fn a_mesocycle_deleted_after_saving_does_not_come_back_as_unfinished() {
+    let storage = FakeStorage::default();
+    let mut planner = Planner::load(storage.clone());
+    planner.change(|draft| fill_in(draft, "Strength block"));
+    let id = planner.draft().id();
+    storage.unfinished_fails.set(true);
+    assert!(planner.save(&exercises()));
+    assert!(!planner.delete(id));
+    assert_eq!(planner.failure(), Some(Failure::Delete));
+    assert_eq!(library(&planner), ["Strength block"]);
+
+    storage.unfinished_fails.set(false);
+    assert!(planner.delete(id));
+    let loaded = Planner::load(storage);
+    assert_eq!(loaded.draft().unfinished(), None);
+    assert!(loaded.rows().is_empty());
+}
+
+#[test]
 fn opening_a_page_hides_the_result_and_the_marks_of_an_empty_draft() {
     let mut planner = Planner::load(FakeStorage::default());
     save(&mut planner, "Strength block");
@@ -975,6 +994,71 @@ fn asking_again_hides_that_it_failed() {
 // The library
 
 #[test]
+fn a_deleted_mesocycle_can_be_put_back_in_its_place() {
+    let storage = FakeStorage::default();
+    let mut planner = Planner::load(storage.clone());
+    let ids = ["A", "B", "C"].map(|name| save(&mut planner, name));
+    let before = storage.library.borrow().clone();
+    for (index, id) in ids.into_iter().enumerate() {
+        assert!(planner.delete(id));
+        assert_eq!(planner.get(id), None);
+        assert_eq!(storage.library.borrow().len(), 2);
+        let removed = planner.rows().iter().position(|row| row.removed);
+        assert_eq!(removed, Some(2 - index));
+        planner.undo_delete();
+        assert_eq!(*storage.library.borrow(), before);
+        assert_eq!(library(&planner), ["C", "B", "A"]);
+        assert!(planner.rows().iter().all(|row| !row.removed));
+    }
+}
+
+#[test]
+fn undo_ends_when_another_is_deleted_or_saved() {
+    let mut planner = Planner::load(FakeStorage::default());
+    let [a, b, _] = ["A", "B", "C"].map(|name| save(&mut planner, name));
+    assert!(planner.saved().is_some());
+    planner.delete(a);
+    assert_eq!(planner.saved(), None);
+    // Not by building one, or opening one.
+    planner.open();
+    planner.change(|draft| draft.set_name("D".into()));
+    assert!(planner.rows().iter().any(|row| row.removed));
+    planner.delete(b);
+    let removed = |planner: &Planner| {
+        let rows = planner.rows().into_iter().filter(|row| row.removed);
+        rows.map(|row| row.item.name.clone()).collect::<Vec<_>>()
+    };
+    assert_eq!(removed(&planner), ["B"]);
+    save(&mut planner, "D");
+    assert!(removed(&planner).is_empty());
+    planner.undo_delete();
+    assert_eq!(library(&planner), ["D", "C"]);
+}
+
+#[test]
+fn a_failed_deletion_or_undo_changes_nothing() {
+    let storage = FakeStorage::default();
+    let mut planner = Planner::load(storage.clone());
+    let [a, b] = ["A", "B"].map(|name| save(&mut planner, name));
+    planner.delete(a);
+
+    storage.library_fails.set(true);
+    assert!(!planner.delete(b));
+    assert_eq!(planner.failure(), Some(Failure::Delete));
+    assert_eq!(library(&planner), ["B"]);
+    planner.forget_failure();
+    assert_eq!(planner.failure(), None);
+    planner.undo_delete();
+    assert_eq!(planner.failure(), Some(Failure::Undo));
+    assert_eq!(library(&planner), ["B"]);
+
+    storage.library_fails.set(false);
+    planner.undo_delete();
+    assert_eq!(planner.failure(), None);
+    assert_eq!(library(&planner), ["B", "A"]);
+}
+
+#[test]
 fn describes_the_length() {
     let mut planner = Planner::load(FakeStorage::default());
     let id = save(&mut planner, "Strength block");
@@ -983,4 +1067,33 @@ fn describes_the_length() {
     mesocycle.microcycles = 1;
     mesocycle.deload = false;
     assert_eq!(length(&mesocycle), "1 microcycle");
+}
+
+#[test]
+fn a_failed_save_keeps_undo_of_a_deletion() {
+    let storage = FakeStorage::default();
+    let mut planner = Planner::load(storage.clone());
+    let id = save(&mut planner, "A");
+    planner.delete(id);
+    planner.change(|draft| fill_in(draft, "B"));
+    storage.library_fails.set(true);
+    assert!(!planner.save(&exercises()));
+    assert!(planner.rows()[0].removed);
+    storage.library_fails.set(false);
+    planner.undo_delete();
+    assert_eq!(library(&planner), ["A"]);
+}
+
+#[test]
+fn a_successful_deletion_hides_that_it_failed_before() {
+    let storage = FakeStorage::default();
+    let mut planner = Planner::load(storage.clone());
+    let id = save(&mut planner, "A");
+    storage.library_fails.set(true);
+    assert!(!planner.delete(id));
+    storage.library_fails.set(false);
+    assert!(planner.delete(id));
+    assert_eq!(planner.failure(), None);
+    // Something can still be put back.
+    assert!(!planner.is_empty());
 }

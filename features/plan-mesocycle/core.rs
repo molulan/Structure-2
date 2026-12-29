@@ -11,7 +11,13 @@ pub use self::{
     draft::{DayRow, Draft, Problem, Unfinished, WRONG_MICROCYCLES},
     text::{count, day_names, exercise_name, length, set_count, workout_count},
 };
-use crate::{create_exercises::core::Exercises, shared::data_model::Mesocycle};
+use crate::{
+    create_exercises::core::Exercises,
+    shared::{
+        data_model::Mesocycle,
+        list::{Removed, Row, rows},
+    },
+};
 
 /// Where mesocycles are kept between app starts. After an error, loading must
 /// not have destroyed what could not be read, and saving must have kept what
@@ -34,12 +40,15 @@ pub trait MesocycleStorage {
 pub enum Failure {
     Save,
     Discard,
+    Delete,
+    Undo,
 }
 
 /// The saved mesocycles and the one being built.
 pub struct Planner {
     /// Oldest first. Always matches what is in storage.
     library: Vec<Mesocycle>,
+    removed: Option<Removed<Mesocycle>>,
     library_load_failed: bool,
     draft: Draft,
     unfinished_load_failed: bool,
@@ -66,6 +75,7 @@ impl Planner {
         let mut planner = Self {
             library_load_failed: library.is_err(),
             library: library.unwrap_or_default(),
+            removed: None,
             unfinished_load_failed: unfinished.is_err(),
             draft: Draft::new(unfinished.ok().flatten()),
             is_kept: true,
@@ -92,9 +102,12 @@ impl Planner {
         self.unfinished_load_failed
     }
 
-    /// The saved mesocycles, newest first.
-    pub fn rows(&self) -> Vec<&Mesocycle> {
-        self.library.iter().rev().collect()
+    /// The saved mesocycles, newest first, with the one deleted last while that
+    /// can be undone.
+    pub fn rows(&self) -> Vec<Row<'_, Mesocycle>> {
+        let mut rows = rows(&self.library, self.removed.as_ref());
+        rows.reverse();
+        rows
     }
 
     /// A saved mesocycle.
@@ -160,7 +173,8 @@ impl Planner {
         self.draft.leave_microcycles();
     }
 
-    /// The name of the mesocycle that was just saved, until `open`.
+    /// The name of the mesocycle that was just saved, until `open` or a
+    /// deletion.
     pub fn saved(&self) -> Option<&str> {
         self.saved.as_deref()
     }
@@ -194,6 +208,7 @@ impl Planner {
             self.library.pop();
             return false;
         }
+        self.removed = None;
         self.saved = Some(name);
         self.empty_draft();
         true
@@ -214,6 +229,44 @@ impl Planner {
         }
         self.draft = Draft::new(None);
         true
+    }
+
+    /// Deletes a saved mesocycle and returns whether that worked.
+    pub fn delete(&mut self, id: Uuid) -> bool {
+        self.failure = None;
+        // After saving, it may still be stored as unfinished too. It would be
+        // back at the next start if it was only gone from the library.
+        self.keep();
+        if !self.is_kept {
+            self.failure = Some(Failure::Delete);
+            return false;
+        }
+        let Some(index) = self.library.iter().position(|m| m.id == id) else {
+            return false;
+        };
+        let removed = Removed::take_from(&mut self.library, index);
+        if !self.store_library(Failure::Delete) {
+            removed.put_back(&mut self.library);
+            return false;
+        }
+        self.removed = Some(removed);
+        self.saved = None;
+        true
+    }
+
+    /// Puts back the mesocycle that was deleted last.
+    pub fn undo_delete(&mut self) {
+        self.failure = None;
+        let Some(removed) = self.removed.clone() else {
+            return;
+        };
+        let index = removed.index;
+        removed.put_back(&mut self.library);
+        if self.store_library(Failure::Undo) {
+            self.removed = None;
+        } else {
+            self.library.remove(index);
+        }
     }
 
     fn store_library(&mut self, failure: Failure) -> bool {

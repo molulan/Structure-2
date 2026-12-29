@@ -3,23 +3,28 @@
 use dioxus::prelude::*;
 use uuid::Uuid;
 
-use super::Sets;
+use super::{Message, NOT_SAVED, Sets, use_scroll_to_message};
 use crate::{
     create_exercises::core::Exercises,
-    plan_mesocycle::core::{Planner, day_names, exercise_name, length},
-    shared::ui::FullScreenPage,
+    plan_mesocycle::core::{
+        Failure, Planner, count, day_names, exercise_name, length, workout_count,
+    },
+    shared::ui::{FullScreenPage, QuestionDialog},
 };
 
 #[component]
 pub fn SavedPage(id: Uuid, on_close: EventHandler) -> Element {
-    let planner = use_context::<Signal<Planner>>();
+    let mut planner = use_context::<Signal<Planner>>();
     let exercises = use_context::<Signal<Exercises>>();
+    let mut is_asking = use_signal(|| false);
+    let scroll_to_message = use_scroll_to_message("delete-message");
     let state = planner.read();
     let exercises = exercises.read();
     let Some(mesocycle) = state.get(id) else {
         return rsx! {};
     };
     let names = day_names(&mesocycle.days);
+    let workouts = count(workout_count(&mesocycle.days), "workout");
 
     rsx! {
         FullScreenPage {
@@ -27,6 +32,7 @@ pub fn SavedPage(id: Uuid, on_close: EventHandler) -> Element {
             title: mesocycle.name.clone(),
             back_to: "Plan",
             on_close,
+            is_covered: is_asking(),
             p { class: "detail", {length(mesocycle)} }
             ol { role: "list",
                 for (day, name) in mesocycle.days.iter().zip(names) {
@@ -42,6 +48,37 @@ pub fn SavedPage(id: Uuid, on_close: EventHandler) -> Element {
                         li { key: "{day.id()}", class: "card rest", {name} }
                     }
                 }
+            }
+            button {
+                r#type: "button",
+                class: "button destructive delete",
+                onclick: move |_| {
+                    planner.write().forget_failure_of(Failure::Delete);
+                    is_asking.set(true);
+                },
+                "Delete mesocycle"
+            }
+            Message {
+                id: "delete-message",
+                text: (state.failure() == Some(Failure::Delete)).then(|| NOT_SAVED.into()),
+            }
+        }
+        if is_asking() {
+            QuestionDialog {
+                title: "Delete {mesocycle.name}?",
+                detail: "Its {workouts} will be deleted too.",
+                cancel: "Keep mesocycle",
+                confirm: "Delete mesocycle",
+                is_destructive: true,
+                on_cancel: move |_| is_asking.set(false),
+                on_confirm: move |_| {
+                    is_asking.set(false);
+                    if planner.write().delete(id) {
+                        on_close.call(());
+                    } else {
+                        scroll_to_message.call(());
+                    }
+                },
             }
         }
     }

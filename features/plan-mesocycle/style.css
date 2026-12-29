@@ -46,6 +46,10 @@
     margin-bottom: 12px;
 }
 
+.plan .library .removed {
+    padding-inline: 15px;
+}
+
 .plan button.mesocycle {
     display: flex;
     align-items: center;
@@ -176,4 +180,10 @@
 
 .plan .saved .sets {
     display: block;
+}
+
+.plan .delete {
+    min-height: 44px;
+    margin-top: 20px;
+    padding-block: 10px;
 }

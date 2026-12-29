@@ -9,12 +9,13 @@ use dioxus::prelude::*;
 use uuid::Uuid;
 
 use self::{draft::DraftPage, saved::SavedPage};
-use super::core::{Planner, count, length, workout_count};
+use super::core::{Failure, Planner, count, length, workout_count};
 use crate::{
     create_workouts::core::{describe, describe_aloud},
     shared::{
         data_model::{Mesocycle, SetGroup},
-        ui::{ErrorMessage, SuccessMessage, scroll_into_view},
+        list::Row,
+        ui::{ErrorMessage, RemovedRow, SuccessMessage, scroll_into_view},
     },
 };
 
@@ -71,7 +72,8 @@ pub fn PlanScreen() -> Element {
 
 #[component]
 fn Library(on_open: EventHandler<Page>) -> Element {
-    let planner = use_context::<Signal<Planner>>();
+    let mut planner = use_context::<Signal<Planner>>();
+    let scroll_to_message = use_scroll_to_message("undo-message");
     let state = planner.read();
     let rows = state.rows();
     let draft = state.draft();
@@ -110,16 +112,32 @@ fn Library(on_open: EventHandler<Page>) -> Element {
             p { class: "detail", "You have no mesocycles yet." }
         }
         ul { class: "library", role: "list",
-            for &mesocycle in &rows {
+            for Row { item: mesocycle, removed } in &rows {
                 li { key: "{mesocycle.id}",
-                    MesocycleCard { mesocycle: mesocycle.clone(), on_open }
+                    if *removed {
+                        div { class: "card",
+                            RemovedRow {
+                                name: mesocycle.name.clone(),
+                                on_undo: move |_| {
+                                    planner.write().undo_delete();
+                                    scroll_to_message.call(());
+                                },
+                            }
+                        }
+                        Message {
+                            id: "undo-message",
+                            text: (state.failure() == Some(Failure::Undo)).then(|| NOT_SAVED.into()),
+                        }
+                    } else {
+                        MesocycleCard { mesocycle: Mesocycle::clone(mesocycle), on_open }
+                    }
                 }
             }
         }
         if !is_unfinished {
             button {
                 r#type: "button",
-                class: if rows.is_empty() { "button go" } else { "button outlined" },
+                class: if rows.iter().all(|row| row.removed) { "button go" } else { "button outlined" },
                 onclick: move |_| on_open.call(Page::Draft),
                 "New mesocycle"
             }
