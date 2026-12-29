@@ -1,4 +1,8 @@
-/* Colors, text sizes and messages, the same on every screen. */
+/* Colors, text sizes, parts, pressing and focus, the same on every screen. What
+   they mean is in shared/design-system/feature.md.
+
+   A screen has the class "screen" around it. The rules for tags in a screen are
+   in :where(), so any class of a part or feature overrides them. */
 
 /* Text sizes are written as calc(N * var(--pt)), so they follow the phone's
    text size setting. One --pt is 1px at the default setting. */
@@ -21,12 +25,16 @@ body {
     --text-secondary: #5c5c57;
     --border: #85857f;
     --divider: #dededa;
-    --accent: #c2410c;
-    --on-accent: #ffffff;
+    --amber-line: #c86f00;
+    --go: #fba94c;
+    --on-go: #1a1a18;
+    --button: #1a1a18;
+    --on-button: #ffffff;
+    --current-tab: #ffddae;
     --disabled: #e2e2de;
     --success: #166534;
     --error: #b91c1c;
-    --tint: #fce9df;
+    --tint: #ffebd0;
     --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' fill='none' stroke='%235c5c57' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 2l6 6 6-6'/%3E%3C/svg%3E");
 
     margin: 0;
@@ -42,14 +50,386 @@ body {
         --text-secondary: #a8a8a2;
         --border: #7a7a74;
         --divider: #343431;
-        --accent: #fb923c;
-        --on-accent: #1a1a18;
+        --amber-line: #fba94c;
+        --button: #f2f2ef;
+        --on-button: #1a1a18;
+        --current-tab: #553b17;
         --disabled: #30302d;
         --success: #86efac;
         --error: #fca5a5;
-        --tint: #3a271a;
+        --tint: #33271a;
         --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' fill='none' stroke='%23a8a8a2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 2l6 6 6-6'/%3E%3C/svg%3E");
     }
+}
+
+button,
+select {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Holding a button would select its text, which ends the press. */
+button {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Text fields don't fade: their line already shows that they are in use. */
+button:active:not(:disabled),
+select:active {
+    opacity: 0.6;
+}
+
+/* Parts with no room around them need the line inside, with a negative offset. */
+:focus-visible {
+    outline: 2px solid var(--amber-line);
+    outline-offset: 2px;
+}
+
+/* Room for that line when the focus scrolls. */
+:focus-visible:not(input) {
+    scroll-margin: 4px;
+}
+
+/* Only focused to tell screen readers what opened. */
+[tabindex="-1"] {
+    outline: none;
+}
+
+/* Keeps what is under a question or page in place. */
+body:has(.screen [aria-modal="true"]) {
+    overflow: hidden;
+}
+
+.screen {
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+    font-size: calc(17 * var(--pt));
+    line-height: 1.3;
+}
+
+.content {
+    box-sizing: border-box;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: calc(env(safe-area-inset-top) + 16px) 16px
+        calc(env(safe-area-inset-bottom) + 16px);
+}
+
+:where(.screen) :where(h1, h2, h3, p) {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+:where(.screen h1) {
+    font-size: calc(28 * var(--pt));
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+:where(.screen h2) {
+    font-size: calc(20 * var(--pt));
+    font-weight: 700;
+}
+
+:where(.screen) :where(ul, ol) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+:where(.screen button) {
+    box-sizing: border-box;
+    min-width: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: inherit;
+    font: inherit;
+}
+
+:where(.screen svg) {
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.detail {
+    color: var(--text-secondary);
+    font-size: calc(15 * var(--pt));
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Buttons as wide as the screen. Without one of the next classes they are only
+   text. */
+.button {
+    display: block;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 15px;
+    font-weight: 600;
+}
+
+/* Goes forward or finishes. */
+.button.go {
+    background: var(--go);
+    color: var(--on-go);
+}
+
+.button.outlined {
+    border: 1.5px solid var(--button);
+    background: var(--field);
+}
+
+/* The safe answer to a question. */
+.button.filled {
+    background: var(--button);
+    color: var(--on-button);
+}
+
+/* Deletes or discards. */
+.button.destructive {
+    color: var(--error);
+}
+
+.button:disabled {
+    border-color: var(--disabled);
+    background: var(--disabled);
+    color: var(--text-secondary);
+}
+
+/* A button in text. */
+.link {
+    flex: none;
+    font-weight: 600;
+    text-align: right;
+}
+
+.card {
+    position: relative;
+    box-sizing: border-box;
+    border: 1px solid var(--divider);
+    border-radius: 14px;
+    background: var(--field);
+}
+
+.label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: calc(15 * var(--pt));
+    font-weight: 600;
+}
+
+.field {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 52px;
+    margin: 0;
+    padding: 12px 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--field);
+    color: var(--text);
+    caret-color: var(--amber-line);
+    font: inherit;
+    /* iOS zooms in on focused fields with text below 16px. */
+    font-size: max(16px, calc(17 * var(--pt)));
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.field::placeholder {
+    color: var(--text-secondary);
+    opacity: 1;
+}
+
+select.field {
+    padding-right: 44px;
+    background: var(--field) var(--chevron) no-repeat right 15px center;
+}
+
+select.field.empty {
+    color: var(--text-secondary);
+}
+
+select.field:not(.by-keyboard) {
+    outline: none;
+}
+
+input.field:focus {
+    border-color: var(--amber-line);
+    box-shadow: inset 0 0 0 1px var(--amber-line);
+    outline: none;
+}
+
+/* Stays red in use. */
+input.field.invalid {
+    border-color: var(--error);
+    box-shadow: inset 0 0 0 1px var(--error);
+}
+
+/* One of a few choices. */
+.segments {
+    box-sizing: border-box;
+    display: flex;
+    min-height: 50px;
+    padding: 2px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--background);
+}
+
+.segments button {
+    flex: 1 1 auto;
+    padding: 0 4px;
+    border-radius: 7px;
+    font-size: calc(15 * var(--pt));
+    font-weight: 600;
+}
+
+/* Above the choice next to it. */
+.segments button:focus-visible {
+    position: relative;
+    z-index: 1;
+}
+
+.segments [aria-pressed="true"] {
+    background: var(--button);
+    color: var(--on-button);
+}
+
+/* A list as wide as the screen, with a line below each row. */
+.rows {
+    margin: 0 -16px;
+}
+
+.rows li {
+    position: relative;
+}
+
+.rows li::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 16px;
+    height: 1px;
+    background: var(--divider);
+}
+
+.row {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    min-height: 64px;
+    padding: 10px 16px;
+}
+
+.row .text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.row .name {
+    font-weight: 500;
+}
+
+button.row {
+    gap: 12px;
+    width: 100%;
+    border-radius: 0;
+    text-align: left;
+}
+
+/* Above the line below the row. */
+button.row:focus-visible {
+    position: relative;
+    z-index: 1;
+    outline-offset: -2px;
+}
+
+.row[aria-pressed="true"] {
+    background: var(--tint);
+}
+
+/* A circle, with a number once the row is picked. */
+.row .number {
+    box-sizing: border-box;
+    display: grid;
+    flex: none;
+    place-items: center;
+    min-width: calc(28 * var(--pt));
+    height: calc(28 * var(--pt));
+    padding: 0 3px;
+    border: 2px solid var(--border);
+    border-radius: calc(14 * var(--pt));
+    background: var(--field);
+    font-size: calc(15 * var(--pt));
+    font-weight: 700;
+}
+
+.row[aria-pressed="true"] .number {
+    border-color: var(--go);
+    background: var(--go);
+    color: var(--on-go);
+}
+
+/* In the place of what was removed, with "Undo". */
+.removed {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 50px;
+    padding: 4px 13px;
+    overflow-wrap: anywhere;
+}
+
+.card:has(> .removed) {
+    background: var(--background);
+}
+
+.backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    padding: 16px;
+    background: rgb(0 0 0 / 50%);
+    overflow-y: auto;
+}
+
+.dialog {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 320px;
+    margin: auto;
+    padding: 20px 20px 8px;
+    border-radius: 16px;
+    background: var(--field);
+}
+
+.dialog .detail {
+    margin: 6px 0 20px;
+}
+
+.dialog .button + .button {
+    margin-top: 8px;
 }
 
 .message {

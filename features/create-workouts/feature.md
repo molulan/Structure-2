@@ -2,70 +2,46 @@
 name: Create workouts
 area: Plan
 status: built
-depends_on: [create-exercises, shared/data-model]
+depends_on: [create-exercises, shared/data-model, shared/design-system]
 ---
 
-## Spec
+## Behavior
 User creates workouts by selecting exercises and defining
 sets for each, with targets for reps, weight and reps in reserve
 (RIR). A workout is a reusable template assigned to training
 days in a mesocycle.
 
-### Form
+### Creating a workout
+- A workout can be saved once it has a name and at least one exercise, and
+  every exercise has sets. Spaces around the name are removed.
 - What is filled in stays when leaving the screen, until it is saved or
   discarded, or the app closes.
-- One scrolling screen: name, exercises, then Save.
-- Save is disabled until there is a name, at least one exercise, and
-  every exercise has sets. Spaces around the name are removed.
-- The keyboard does not open by itself. Its Done key only closes it.
-- If no exercises have been created, "You need at least one exercise
-  first." and "Create an exercise", which opens Create exercises,
-  replace "Add exercises".
+- If no exercises have been created, the user is told that one is needed
+  first and can go to Create exercises.
 
-### Cancel
-- Shows at the top once a name or an exercise has been added.
-- Asks "Discard this workout? What you have filled in will be lost." with
-  "Keep editing" and "Discard". Back on Android keeps editing.
-- "Discard" empties the form and scrolls to the top. Saved workouts are
-  not affected.
+### Discarding
+- What is filled in can be discarded once there is a name or an exercise.
+  That empties the form. Saved workouts are not affected.
 
 ### Adding exercises
-- "Add exercises" opens a full-screen list of all created exercises,
-  grouped by muscle group and sorted by name within each group. Groups
-  without exercises are left out.
-- Tapping a row selects it, tapping again deselects it. Selected rows
-  show their number in the order they were tapped. Deselecting one
-  renumbers the rest.
+- Several exercises can be selected at once from all created ones. They
+  are added to the end of the workout, in the order they were selected.
+- Exercises are grouped by muscle group and sorted by name within each
+  group. Groups without exercises are left out.
 - Search matches name, muscle group and equipment type. With several
   words, such as "chest barbell", every word must match one of these.
-  Selected exercises stay selected while hidden by a search. Without
-  matches: "No exercises found."
-- The button at the bottom adds the selected exercises to the end of the
-  workout in that order, and shows how many. It is disabled at zero.
-- Exercises already in the workout show "In workout" and can be added
-  again. Each time makes a separate card with its own sets.
-- Cancel, or Back on Android, returns without adding anything.
+  Selected exercises stay selected while hidden by a search.
+- An exercise that is already in the workout can be added again. Each time
+  is separate, with its own sets.
+- Cancelling adds nothing.
 
-### Exercise cards
-- Each card shows the exercise and one line per group of sets, such as
-  "3 × 3–6 × 100 kg @ RIR 2". Weight and RIR are left out when not set:
-  "2 × AMRAP".
-- A new exercise has no sets. Its card shows "No sets yet" and "Add sets"
-  instead of "Edit".
-- Tapping the card, anywhere but the ×, opens its sets.
-
-### Editing sets
-- A full screen for one exercise. Sets with the same targets form a
-  group. The heading of a group numbers its sets within the exercise:
-  "Sets 1–3", then "Sets 4–5", or "Set 4" for a single set. It is just
-  "Sets" until the number of sets in that group and the ones above is
-  filled in.
-- An exercise without sets opens with one empty group. "Add sets"
-  adds another empty group below. In an empty group nothing is
-  filled in and no rep target is chosen; "Choose a rep target" shows
-  where the reps go.
-- The × removes a group, with Undo as for exercises: "Removed sets 4–5".
-  It is hidden when there is only one group.
+### Sets
+- A new exercise has no sets.
+- Sets with the same targets form a group. An exercise can have several
+  groups, and they can be removed, except the last one.
+- Every group needs a number of sets and a rep target with its numbers.
+  Weight and RIR are optional, for every rep target. Nothing is filled in
+  or chosen beforehand.
 - Rep target, one per group:
   - Exact: one number, such as 10.
   - Range: lowest and highest, such as 8–12.
@@ -79,49 +55,24 @@ days in a mesocycle.
   and period work as the decimal sign, also first: ",5" is 0.5 kg. Only a
   decimal sign is an error.
 - RIR is a whole number from 0 to 10.
-- Every group needs a number of sets and a rep target with its numbers.
-  Weight and RIR are optional, for every rep target. Empty shows "None".
-- Fields use the number keyboard. Tapping one selects its value, so
-  typing replaces it. Characters that don't fit are not accepted.
-- After leaving a field with an error, it turns red with a message below
-  until fixed: "Enter at least 1 set.", "Enter at least 1 rep.", "Enter
-  the highest number of reps.", "The highest must be above the lowest."
-  or "Enter a weight or leave it empty."
-- If changing back to Range brings back a highest that is not above the
-  lowest, it is marked straight away.
-- Done is disabled while any group has a required field missing or an
-  error, also a group that is still completely empty. "Fill in sets and
-  reps to continue." shows above it until then. So sets on a card
-  are always complete.
-- Done returns to the workout with the changes. Cancel, or Back on
-  Android, returns without them. Nothing is stored until the workout is
-  saved.
+- Characters that don't fit are not accepted.
+- Changes to the sets of an exercise can only be kept when every group is
+  complete and without errors, so sets in a workout are always complete.
+  They can also be cancelled. Nothing is stored until the workout is saved.
 
 ### Reordering and removing
-- "Reorder" shows when there are two or more exercises. It turns the
-  cards into short rows with up and down buttons, and hides
-  "Add exercises". "Done" brings the cards back.
-- The row moved last is tinted. Up is disabled on the first row, down on
-  the last.
-- The × on a card removes it at once. "Removed <name>" with Undo takes
-  its place until the form is changed, reordered or successfully saved. It
-  stays when saving fails. Undo restores the exercise with its sets.
+- Exercises can be reordered when there are two or more.
+- Exercises can be removed. Removing an exercise or a group of sets can be
+  undone, which restores it whole.
+- Undoing the removal of an exercise is possible until the form is changed,
+  reordered or successfully saved. For a group of sets it is possible until
+  the sets are changed again, or the changes are kept or cancelled.
 
 ### Saving
-- Only tapping Save saves.
-- The keyboard closes, the form clears and the screen scrolls to the top.
-  "Saved <name>" appears below the button until the form is changed.
-- If storing fails, "Couldn’t save. Try again." appears there instead.
-  The form stays filled in and Save stays enabled.
-
-### Appearance
-- Colors, text sizes, contrast, width and safe areas follow
-  Create exercises.
-- Buttons, including icons, are at least 44 × 44 px to tap and have a
-  text label for screen readers, such as "Move Bench press up".
-- With large text, the fields of a group wrap instead of being cut off.
-- Screen readers read RIR as "Reps in reserve" and AMRAP as "As many
-  reps as possible".
+- A workout is only saved when the user confirms it.
+- The user is told that it was saved, and the form is emptied.
+- If storing fails, the user is told. The form stays filled in and can be
+  saved again.
 
 ### Data
 - Workouts are stored on the phone in `workouts.json`, in the app's
@@ -152,6 +103,89 @@ days in a mesocycle.
 
 Not included: seeing, editing or deleting workouts, supersets, pounds.
 
+## Design
+`design/mockup.svg`. Colors, shared parts and what goes for every screen are
+in `shared/design-system/feature.md`.
+
+### Form
+- One scrolling screen: name, exercises, then Save.
+- Save is disabled until the workout can be saved. Only tapping it saves.
+- The keyboard does not open by itself. Its Done key only closes it.
+- If no exercises have been created, "You need at least one exercise
+  first." and "Create an exercise", which opens Create exercises,
+  replace "Add exercises".
+
+### Cancel
+- Shows at the top once a name or an exercise has been added.
+- Asks "Discard this workout? What you have filled in will be lost." with
+  "Keep editing" and "Discard". Back on Android keeps editing.
+- "Discard" empties the form and scrolls to the top.
+
+### Adding exercises
+- "Add exercises" opens a full-screen list.
+- Tapping a row selects it, tapping again deselects it. Selected rows
+  show their number in the order they were tapped. Deselecting one
+  renumbers the rest.
+- Without matches for a search: "No exercises found."
+- The button at the bottom adds the selected exercises and shows how many.
+  It is disabled at zero.
+- Exercises already in the workout show "In workout".
+- Cancel, or Back on Android, returns without adding anything.
+
+### Exercise cards
+- Each card shows the exercise and one line per group of sets, such as
+  "3 × 3–6 × 100 kg @ RIR 2". Weight and RIR are left out when not set:
+  "2 × AMRAP".
+- Without sets it shows "No sets yet" and "Add sets" instead of "Edit".
+- Tapping the card, anywhere but the ×, opens its sets.
+
+### Editing sets
+- A full screen for one exercise. The heading of a group numbers its sets
+  within the exercise: "Sets 1–3", then "Sets 4–5", or "Set 4" for a single
+  set. It is just "Sets" until the number of sets in that group and the
+  ones above is filled in.
+- An exercise without sets opens with one empty group. "Add sets"
+  adds another empty group below. In an empty group, "Choose a rep target"
+  shows where the reps go.
+- The × removes a group, with Undo as for exercises: "Removed sets 4–5".
+  It is hidden when there is only one group.
+- An empty weight or RIR shows "None".
+- Fields use the number keyboard. Tapping one selects its value, so
+  typing replaces it.
+- After leaving a field with an error, it turns red with a message below
+  until fixed: "Enter at least 1 set.", "Enter at least 1 rep.", "Enter
+  the highest number of reps.", "The highest must be above the lowest."
+  or "Enter a weight or leave it empty."
+- If changing back to Range brings back a highest that is not above the
+  lowest, it is marked straight away.
+- Done is disabled while any group is incomplete or has an error, also a
+  group that is still completely empty. "Fill in sets and reps to
+  continue." shows above it until then.
+- Done returns to the workout with the changes. Cancel, or Back on
+  Android, returns without them.
+
+### Reordering and removing
+- "Reorder" shows when there are two or more exercises. It turns the
+  cards into short rows with up and down buttons, and hides
+  "Add exercises". "Done" brings the cards back.
+- The row moved last is light amber. Up is disabled on the first row, down
+  on the last.
+- The × on a card removes it at once. "Removed <name>" with Undo takes
+  its place for as long as Undo is possible. It stays when saving fails.
+
+### After Save
+- The keyboard closes and the screen scrolls to the top. "Saved <name>"
+  appears below the button until the form is changed.
+- If storing fails, "Couldn’t save. Try again." appears there instead, and
+  Save stays enabled.
+
+### Large text and screen readers
+- With large text, the fields of a group wrap instead of being cut off.
+- Buttons have a text label for screen readers, such as "Move Bench press
+  up".
+- Screen readers read RIR as "Reps in reserve" and AMRAP as "As many
+  reps as possible".
+
 ## Decisions
 - Exercises are picked in a full-screen list, not the phone's own picker
   as in Create exercises: several are added at once, and the list gets
@@ -175,6 +209,3 @@ Not included: seeing, editing or deleting workouts, supersets, pounds.
 - Cancel empties the form instead of going back, because there is
   no page to go back to yet. Reconsider with #12.
 - Cancel asks first, because a workout takes long to fill in.
-
-## Current design
-`design/mockup.svg`. Built in `ui.rs`, `ui/` and `style.css`.

@@ -23,7 +23,7 @@ pub fn ExercisePickerPage(on_close: EventHandler) -> Element {
 
     let count = picker.read().selected_count();
     let button = rsx! {
-        button { r#type: "button", class: "primary", disabled: count == 0, onclick: add,
+        button { r#type: "button", class: "button go", disabled: count == 0, onclick: add,
             match count {
                 0 => rsx! { "Add exercises" },
                 1 => rsx! { "Add 1 exercise" },
@@ -41,6 +41,7 @@ pub fn ExercisePickerPage(on_close: EventHandler) -> Element {
                 }
                 TextField {
                     id: "exercise-search",
+                    class: "field",
                     placeholder: "Search exercises",
                     aria_label: "Search exercises",
                     autocapitalize: "none",
@@ -51,7 +52,7 @@ pub fn ExercisePickerPage(on_close: EventHandler) -> Element {
             for (group, exercises) in picker.read().groups() {
                 section { key: "{group.label()}", class: "muscle-group",
                     h2 { {group.label()} }
-                    ul { role: "list",
+                    ul { class: "rows", role: "list",
                         for exercise in exercises {
                             li { key: "{exercise.id}",
                                 ExerciseRow { exercise: exercise.clone(), picker }
@@ -75,7 +76,7 @@ fn ExerciseRow(exercise: Exercise, picker: Signal<ExercisePicker>) -> Element {
     rsx! {
         button {
             r#type: "button",
-            class: "exercise-row",
+            class: "row",
             "aria-pressed": if number.is_some() { "true" } else { "false" },
             onclick: move |_| picker.write().toggle(id),
             span { class: "text",

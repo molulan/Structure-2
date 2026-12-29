@@ -3,10 +3,10 @@
 use dioxus::prelude::*;
 use uuid::Uuid;
 
-use super::{FullScreenPage, RemoveButton, RemovedRow};
+use super::{FullScreenPage, RemoveButton};
 use crate::{
     create_workouts::core::{Entry, Field, GroupDraft, RepTargetKind, Row, SetEditor, WorkoutForm},
-    shared::ui::{ErrorMessage, TextField},
+    shared::ui::{ErrorMessage, RemovedRow, TextField},
 };
 
 #[component]
@@ -28,7 +28,7 @@ pub fn SetEditorPage(entry: Entry, on_close: EventHandler) -> Element {
         if !can_finish {
             p { class: "detail hint", "Fill in sets and reps to continue." }
         }
-        button { r#type: "button", class: "primary", disabled: !can_finish, onclick: done, "Done" }
+        button { r#type: "button", class: "button go", disabled: !can_finish, onclick: done, "Done" }
     };
 
     rsx! {
@@ -38,9 +38,11 @@ pub fn SetEditorPage(entry: Entry, on_close: EventHandler) -> Element {
                 for Row { item: group, removed } in state.rows() {
                     li { key: "{group.id}",
                         if removed {
-                            RemovedRow {
-                                name: state.heading(group.id).to_lowercase(),
-                                on_undo: move |_| editor.write().undo_remove(),
+                            div { class: "card",
+                                RemovedRow {
+                                    name: state.heading(group.id).to_lowercase(),
+                                    on_undo: move |_| editor.write().undo_remove(),
+                                }
                             }
                         } else {
                             GroupCard { group: group.clone(), editor }
@@ -50,7 +52,7 @@ pub fn SetEditorPage(entry: Entry, on_close: EventHandler) -> Element {
             }
             button {
                 r#type: "button",
-                class: "secondary add",
+                class: "button outlined add",
                 onclick: move |_| editor.write().add_group(),
                 "Add sets"
             }
@@ -82,7 +84,7 @@ fn GroupCard(group: GroupDraft, editor: Signal<SetEditor>) -> Element {
     };
 
     rsx! {
-        div { class: "card", role: "group", "aria-label": heading.clone(),
+        div { class: "card editable", role: "group", "aria-label": heading.clone(),
             h2 { {heading.clone()} }
             if editor.read().can_remove() {
                 RemoveButton {
@@ -92,7 +94,7 @@ fn GroupCard(group: GroupDraft, editor: Signal<SetEditor>) -> Element {
             }
             div { class: "fields",
                 div { class: "count",
-                    label { r#for: field_id(id, Field::Count), "Sets" }
+                    label { class: "label", r#for: field_id(id, Field::Count), "Sets" }
                     {field(Field::Count, "Number of sets", "")}
                 }
                 div { class: "rep-target",
@@ -122,12 +124,12 @@ fn GroupCard(group: GroupDraft, editor: Signal<SetEditor>) -> Element {
                     }
                 }
                 div { class: "weight",
-                    label { r#for: field_id(id, Field::Weight), "Weight (kg)" }
+                    label { class: "label", r#for: field_id(id, Field::Weight), "Weight (kg)" }
                     {field(Field::Weight, "Weight in kg", "None")}
                 }
                 div { class: "rir",
                     // The field itself is read as "Reps in reserve".
-                    label { r#for: field_id(id, Field::Rir), "aria-hidden": "true", "RIR" }
+                    label { class: "label", r#for: field_id(id, Field::Rir), "aria-hidden": "true", "RIR" }
                     {field(Field::Rir, "Reps in reserve", "None")}
                 }
             }
@@ -176,7 +178,7 @@ fn NumberField(
     rsx! {
         TextField {
             id: field_id(group.id, field),
-            class: if has_error { "invalid" },
+            class: if has_error { "field invalid" } else { "field" },
             inputmode,
             placeholder,
             aria_label: name,

@@ -39,6 +39,70 @@ pub fn ErrorMessage(text: &'static str) -> Element {
     }
 }
 
+/// Takes the place of what was removed. `name` is what that was.
+#[component]
+pub fn RemovedRow(name: String, on_undo: EventHandler) -> Element {
+    rsx! {
+        div { class: "removed",
+            span { role: "status", "Removed {name}" }
+            button {
+                r#type: "button",
+                class: "link",
+                "aria-label": "Undo removing {name}",
+                onclick: move |_| on_undo.call(()),
+                "Undo"
+            }
+        }
+    }
+}
+
+/// Covers the screen to ask before something that can't be undone. The first
+/// button is the safe answer.
+#[component]
+pub fn QuestionDialog(
+    title: String,
+    detail: String,
+    cancel: &'static str,
+    confirm: &'static str,
+    /// Whether confirming deletes or discards something.
+    is_destructive: bool,
+    on_cancel: EventHandler,
+    on_confirm: EventHandler,
+) -> Element {
+    rsx! {
+        div { class: "backdrop",
+            div {
+                class: "dialog",
+                role: "alertdialog",
+                tabindex: -1,
+                "aria-modal": "true",
+                "aria-labelledby": "question-title",
+                "aria-describedby": "question-detail",
+                onmounted: focus,
+                h2 { id: "question-title", {title} }
+                p { id: "question-detail", class: "detail", {detail} }
+                button {
+                    r#type: "button",
+                    class: "button filled",
+                    onclick: move |_| on_cancel.call(()),
+                    {cancel}
+                }
+                button {
+                    r#type: "button",
+                    class: if is_destructive { "button destructive" } else { "button" },
+                    onclick: move |_| on_confirm.call(()),
+                    {confirm}
+                }
+            }
+        }
+    }
+}
+
+/// Moves screen readers to what just opened, and closes the keyboard.
+pub async fn focus(event: MountedEvent) {
+    let _ = event.set_focus(true).await;
+}
+
 /// A field for one line of text. `text` is what the app holds, and may differ
 /// from what was typed: `on_text` can leave out what does not fit.
 ///
@@ -94,6 +158,38 @@ pub fn TextField(
                 }
             },
             ..attributes,
+        }
+    }
+}
+
+/// A field that opens the phone's own picker to choose one of `labels`.
+/// `picked` and what `on_pick` gets are empty if nothing is picked.
+#[component]
+pub fn PickerField(
+    id: &'static str,
+    labels: Vec<&'static str>,
+    picked: &'static str,
+    on_pick: EventHandler<String>,
+) -> Element {
+    // Android also gives a select `:focus-visible` after a tap on it or its
+    // label. After Tab, the field that gets the focus gets the key up.
+    let mut by_keyboard = use_signal(|| false);
+
+    rsx! {
+        select {
+            id,
+            class: "field",
+            class: if picked.is_empty() { "empty" },
+            class: if by_keyboard() { "by-keyboard" },
+            value: picked,
+            onchange: move |event| on_pick.call(event.value()),
+            onkeyup: move |_| by_keyboard.set(true),
+            onmousedown: move |_| by_keyboard.set(false),
+            onblur: move |_| by_keyboard.set(false),
+            option { value: "", "Select" }
+            for label in labels {
+                option { value: label, {label} }
+            }
         }
     }
 }

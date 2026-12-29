@@ -2,50 +2,32 @@
 name: Create exercises
 area: Plan
 status: built
-depends_on: [shared/data-model]
+depends_on: [shared/data-model, shared/design-system]
 ---
 
-## Spec
+## Behavior
 User creates exercises with a name, primary muscle group
 and equipment type. Exercises are reusable across workouts
 and mesocycles.
 
-### Form
-- One scrolling screen: the form, then the list of exercises.
-- All fields are required. Save is disabled until they are filled.
-  Spaces around the name are removed.
+### Creating an exercise
+- All fields are required. The exercise can't be saved until they are
+  filled in. Spaces around the name are removed.
 - Muscle group and equipment type are picked from fixed lists,
-  defined with `Exercise` in `shared/data_model.rs`, using the
-  phone's own picker.
-- The keyboard does not open by itself. Its Done key only closes it.
+  defined with `Exercise` in `shared/data_model.rs`.
 
 ### Saving
-- Only tapping Save saves.
-- The keyboard closes, the form clears and "Saved <name>" appears
-  below the button until any field is changed.
-- If storing fails, "Couldn’t save. Try again." appears there instead.
-  The form stays filled in and Save stays enabled. The message goes when
-  a field is changed or a save succeeds.
-- One line is always reserved for that message, so the list only
-  moves when a long name makes it wrap.
-- The new exercise is tinted in the list for about 2 seconds.
+- An exercise is only saved when the user confirms it.
+- The user is told that it was saved, and the form is emptied.
+- If storing fails, the user is told. The form stays filled in and can be
+  saved again.
 
 ### List
-- "Your exercises" with their number, newest first. Each row shows
-  the name, muscle group and equipment type. Long names wrap.
-- When empty: "Exercises you save appear here."
-- If saved exercises can't be loaded: "Couldn’t load your saved
-  exercises. New exercises you save will be kept." It replaces the empty
-  text and stays above the list until the app closes. The next start
-  shows no message, because the unreadable file has been set aside.
-- Rows are not tappable.
-
-### Appearance
-- Light or dark follows the phone, also while the app is open.
-- Text follows the phone's text size setting. On Android a change
-  shows the next time the app starts.
-- Text contrast is at least 4.5:1 and field borders at least 3:1.
-- The content is at most 480 px wide and stays inside the safe areas.
+- Shows all saved exercises, newest first, with their number. Each has its
+  name, muscle group and equipment type.
+- If saved exercises can't be loaded, the user is told so, and that new
+  ones will be kept, until the app closes. The next start doesn't tell,
+  because the unreadable file has been set aside.
 
 ### Data
 - Exercises are stored on the phone in `exercises.json`, in the app's
@@ -74,6 +56,33 @@ and mesocycles.
 
 Not included: editing, deleting, duplicate-name checks.
 
+## Design
+`design/mockup.svg`. Colors, shared parts and what goes for every screen are
+in `shared/design-system/feature.md`.
+
+### Form
+- One scrolling screen: the form, then the list of exercises.
+- Save is disabled until all fields are filled in. Only tapping it saves.
+- The muscle group and equipment type use the phone's own picker.
+- The keyboard does not open by itself. Its Done key only closes it.
+
+### After Save
+- The keyboard closes and "Saved <name>" appears below the button until
+  any field is changed.
+- If storing fails, "Couldn’t save. Try again." appears there instead, and
+  Save stays enabled. The message goes when a field is changed or a save
+  succeeds.
+- One line is always reserved for that message, so the list only
+  moves when a long name makes it wrap.
+- The new exercise is light amber in the list for about 2 seconds.
+
+### List
+- "Your exercises". Long names wrap. Rows are not tappable.
+- When empty: "Exercises you save appear here."
+- If saved exercises can't be loaded: "Couldn’t load your saved
+  exercises. New exercises you save will be kept." It replaces the empty
+  text and stays above the list until the app closes.
+
 ## Decisions
 - Muscle group and equipment type are fixed lists, not free text,
   so other features can group exercises reliably.
@@ -85,6 +94,3 @@ Not included: editing, deleting, duplicate-name checks.
   list is small and always read whole.
 - Ids are random, not counted up, so the id of a deleted exercise can
   never be reused by another one.
-
-## Current design
-`design/mockup.svg`. Built in `ui.rs` and `style.css`.

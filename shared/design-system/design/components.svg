@@ -1,0 +1,328 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="2100" viewBox="0 0 1760 2100" font-family="system-ui, -apple-system, Roboto, sans-serif">
+<title>Colors and shared parts of all screens, in light and dark theme</title>
+<rect x="0" y="0" width="1760" height="2100" rx="0" fill="#E9E9E6"/>
+<g transform="translate(40 40)">
+<rect x="0" y="0" width="1680" height="1000" rx="24" fill="#F5F5F3"/>
+<text x="40" y="64" font-size="30" fill="#1A1A18" font-weight="700" text-anchor="start">Light theme</text>
+<text x="40" y="120" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Colors</text>
+<rect x="40.5" y="140.5" width="55" height="55" rx="14" fill="#FBA94C" stroke="#85857F" stroke-width="1"/>
+<text x="108" y="157" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Amber</text>
+<text x="108" y="175" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">Going forward</text>
+<text x="108" y="193" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">#FBA94C</text>
+<rect x="272.5" y="140.5" width="55" height="55" rx="14" fill="#C86F00" stroke="#85857F" stroke-width="1"/>
+<text x="340" y="157" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Amber line</text>
+<text x="340" y="175" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">The field in use</text>
+<text x="340" y="193" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">#C86F00</text>
+<rect x="504.5" y="140.5" width="55" height="55" rx="14" fill="#FFDDAE" stroke="#85857F" stroke-width="1"/>
+<text x="572" y="157" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Light amber</text>
+<text x="572" y="175" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">Current tab</text>
+<text x="572" y="193" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">#FFDDAE</text>
+<rect x="736.5" y="140.5" width="55" height="55" rx="14" fill="#FFEBD0" stroke="#85857F" stroke-width="1"/>
+<text x="804" y="157" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Light amber row</text>
+<text x="804" y="175" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">Picked or just changed</text>
+<text x="804" y="193" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">#FFEBD0</text>
+<rect x="968.5" y="140.5" width="55" height="55" rx="14" fill="#1A1A18" stroke="#85857F" stroke-width="1"/>
+<text x="1036" y="157" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Black</text>
+<text x="1036" y="175" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">Text, other buttons</text>
+<text x="1036" y="193" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">#1A1A18</text>
+<rect x="1200.5" y="140.5" width="55" height="55" rx="14" fill="#5C5C57" stroke="#85857F" stroke-width="1"/>
+<text x="1268" y="157" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Grey text</text>
+<text x="1268" y="175" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">Details, hints</text>
+<text x="1268" y="193" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">#5C5C57</text>
+<rect x="1432.5" y="140.5" width="55" height="55" rx="14" fill="#E2E2DE" stroke="#85857F" stroke-width="1"/>
+<text x="1500" y="157" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Grey</text>
+<text x="1500" y="175" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">Disabled</text>
+<text x="1500" y="193" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">#E2E2DE</text>
+<rect x="40.5" y="232.5" width="55" height="55" rx="14" fill="#166534" stroke="#85857F" stroke-width="1"/>
+<text x="108" y="249" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Green</text>
+<text x="108" y="267" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">Saved, done</text>
+<text x="108" y="285" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">#166534</text>
+<rect x="272.5" y="232.5" width="55" height="55" rx="14" fill="#B91C1C" stroke="#85857F" stroke-width="1"/>
+<text x="340" y="249" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Red</text>
+<text x="340" y="267" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">Errors, discarding</text>
+<text x="340" y="285" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">#B91C1C</text>
+<rect x="504.5" y="232.5" width="55" height="55" rx="14" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="572" y="249" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Card</text>
+<text x="572" y="267" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">Cards and fields</text>
+<text x="572" y="285" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">#FFFFFF</text>
+<rect x="736.5" y="232.5" width="55" height="55" rx="14" fill="#F5F5F3" stroke="#85857F" stroke-width="1"/>
+<text x="804" y="249" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Background</text>
+<text x="804" y="267" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">Behind everything</text>
+<text x="804" y="285" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">#F5F5F3</text>
+<rect x="968.5" y="232.5" width="55" height="55" rx="14" fill="#85857F" stroke="#85857F" stroke-width="1"/>
+<text x="1036" y="249" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Border</text>
+<text x="1036" y="267" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">Around fields</text>
+<text x="1036" y="285" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">#85857F</text>
+<rect x="1200.5" y="232.5" width="55" height="55" rx="14" fill="#DEDEDA" stroke="#85857F" stroke-width="1"/>
+<text x="1268" y="249" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Line</text>
+<text x="1268" y="267" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">Cards and between rows</text>
+<text x="1268" y="285" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">#DEDEDA</text>
+<rect x="1432.5" y="232.5" width="55" height="55" rx="14" fill="#B91C1C" stroke="#85857F" stroke-width="1"/>
+<text x="1500" y="249" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Red area</text>
+<text x="1500" y="267" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">Behind a swipe</text>
+<text x="1500" y="285" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">#B91C1C</text>
+<text x="40" y="374" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Buttons</text>
+<text x="40" y="404" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Goes forward or finishes</text>
+<rect x="40" y="414" width="358" height="52" rx="10" fill="#FBA94C"/>
+<text x="219" y="446" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Save</text>
+<text x="40" y="492" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Not possible yet</text>
+<rect x="40" y="502" width="358" height="52" rx="10" fill="#E2E2DE"/>
+<text x="219" y="534" font-size="17" fill="#5C5C57" font-weight="600" text-anchor="middle">Save</text>
+<text x="40" y="580" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Other</text>
+<rect x="40.75" y="590.75" width="356.5" height="50.5" rx="10" fill="#FFFFFF" stroke="#1A1A18" stroke-width="1.5"/>
+<text x="219" y="622" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">+  Add exercises</text>
+<text x="40" y="668" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Safe answer to a question</text>
+<rect x="40" y="678" width="358" height="52" rx="10" fill="#1A1A18"/>
+<text x="219" y="710" font-size="17" fill="#FFFFFF" font-weight="600" text-anchor="middle">Keep editing</text>
+<text x="40" y="756" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Loses something</text>
+<rect x="40" y="766" width="358" height="52" rx="10" fill="#F5F5F3"/>
+<text x="219" y="798" font-size="17" fill="#B91C1C" font-weight="600" text-anchor="middle">Discard</text>
+<text x="40" y="844" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">In text</text>
+<text x="40" y="876" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Edit</text>
+<text x="110" y="876" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Cancel</text>
+<text x="200" y="876" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Undo</text>
+<text x="40" y="924" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Icons</text>
+<path d="M42 942l12 12M54 942l-12 12" fill="none" stroke="#5C5C57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M101 951l7-7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M161 944l7 7 7-7" fill="none" stroke="#DEDEDA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="450" y="374" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Fields</text>
+<text x="450" y="404" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Empty</text>
+<rect x="450.5" y="414.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="466" y="446" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">For example, Bench press</text>
+<text x="450" y="492" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Filled in</text>
+<rect x="450.5" y="502.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="466" y="534" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Bench press</text>
+<text x="450" y="580" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">In use</text>
+<rect x="451.0" y="591.0" width="356" height="50" rx="10" fill="#FFFFFF" stroke="#C86F00" stroke-width="2"/>
+<text x="466" y="622" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Bench pr</text>
+<path d="M537 606v20" fill="none" stroke="#C86F00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="450" y="668" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Picked from a list</text>
+<rect x="450.5" y="678.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="466" y="710" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Chest</text>
+<path d="M778 701l6 6 6-6" fill="none" stroke="#5C5C57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="450" y="756" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">With an error</text>
+<rect x="451.0" y="767.0" width="356" height="50" rx="10" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2"/>
+<text x="466" y="798" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start"></text>
+<circle cx="458" cy="838" r="7" fill="none" stroke="#B91C1C" stroke-width="2"/>
+<path d="M458 834.5v4M458 841.4v.1" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="474" y="843" font-size="15" fill="#B91C1C" font-weight="600" text-anchor="start">Enter the highest number of reps.</text>
+<text x="450" y="894" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">One of a few choices</text>
+<rect x="450.5" y="904.5" width="357" height="49" rx="10" fill="#F5F5F3" stroke="#85857F" stroke-width="1"/>
+<text x="512.3333333333334" y="934" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="middle">Exact</text>
+<rect x="570.6666666666666" y="908" width="116.66666666666667" height="42" rx="7" fill="#1A1A18"/>
+<text x="629.0" y="934" font-size="15" fill="#FFFFFF" font-weight="600" text-anchor="middle">Range</text>
+<text x="745.6666666666667" y="934" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="middle">AMRAP</text>
+<text x="860" y="374" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Cards and rows</text>
+<text x="860" y="404" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Card</text>
+<rect x="860.5" y="414.5" width="357" height="96" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="876" y="444" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Overhead press</text>
+<text x="876" y="465" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Shoulders · Dumbbell</text>
+<text x="876" y="494" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">3 × 10 × 22.5 kg @ RIR 2</text>
+<text x="1202" y="494" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="end">Edit</text>
+<path d="M1187 436l12 12M1199 436l-12 12" fill="none" stroke="#5C5C57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="860" y="541" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Removed</text>
+<rect x="860.5" y="551.5" width="357" height="51" rx="14" fill="#F5F5F3" stroke="#DEDEDA" stroke-width="1"/>
+<text x="876" y="583" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Removed Overhead press</text>
+<text x="1202" y="583" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="end">Undo</text>
+<text x="860" y="633" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Picked, and not picked</text>
+<rect x="860" y="643" width="358" height="64" rx="0" fill="#FFEBD0"/>
+<text x="876" y="671" font-size="17" fill="#1A1A18" font-weight="500" text-anchor="start">Bench press</text>
+<text x="876" y="692" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Barbell</text>
+<circle cx="1188" cy="675" r="14" fill="#FBA94C"/>
+<text x="1188" y="680.5" font-size="15" fill="#1A1A18" font-weight="700" text-anchor="middle">1</text>
+<rect x="876" y="707" width="342" height="1" rx="0" fill="#DEDEDA"/>
+<text x="876" y="735" font-size="17" fill="#1A1A18" font-weight="500" text-anchor="start">Incline press</text>
+<text x="876" y="756" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Dumbbell</text>
+<circle cx="1188" cy="739" r="13" fill="#FFFFFF" stroke="#85857F" stroke-width="2"/>
+<text x="860" y="801" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Delete, behind a swipe</text>
+<rect x="860" y="811" width="84" height="44" rx="10" fill="#B91C1C"/>
+<text x="902" y="838.5" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">Delete</text>
+<text x="1270" y="374" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Messages and questions</text>
+<text x="1270" y="404" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">It worked</text>
+<path d="M1272 425l5 5 9-10" fill="none" stroke="#166534" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1294" y="430" font-size="15" fill="#166534" font-weight="600" text-anchor="start">Saved Bench press</text>
+<text x="1270" y="470" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">It didn’t work</text>
+<circle cx="1278" cy="491" r="7" fill="none" stroke="#B91C1C" stroke-width="2"/>
+<path d="M1278 487.5v4M1278 494.4v.1" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1294" y="496" font-size="15" fill="#B91C1C" font-weight="600" text-anchor="start">Couldn’t save. Try again.</text>
+<text x="1270" y="541" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Before something is lost</text>
+<rect x="1270" y="551" width="358" height="234" rx="16" fill="#7B7B7A"/>
+<rect x="1289" y="569" width="320" height="198" rx="16" fill="#FFFFFF"/>
+<text x="1309" y="609" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Discard this workout?</text>
+<text x="1309" y="634" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">What you have filled in will be lost.</text>
+<rect x="1309" y="655" width="280" height="52" rx="10" fill="#1A1A18"/>
+<text x="1449" y="687" font-size="17" fill="#FFFFFF" font-weight="600" text-anchor="middle">Keep editing</text>
+<text x="1449" y="743" font-size="17" fill="#B91C1C" font-weight="600" text-anchor="middle">Discard</text>
+<text x="1270" y="824" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Keyboard focus</text>
+<rect x="1267" y="833" width="364" height="58" rx="13" fill="none" stroke="#C86F00" stroke-width="2"/>
+<rect x="1270" y="836" width="358" height="52" rx="10" fill="#FBA94C"/>
+<text x="1449" y="868" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Save</text>
+<text x="1270" y="918" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Pressed</text>
+<g opacity=".6">
+<rect x="1270" y="928" width="358" height="52" rx="10" fill="#FBA94C"/>
+<text x="1449" y="960" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Save</text>
+</g>
+</g>
+<g transform="translate(40 1080)">
+<rect x="0" y="0" width="1680" height="1000" rx="24" fill="#121211"/>
+<text x="40" y="64" font-size="30" fill="#F2F2EF" font-weight="700" text-anchor="start">Dark theme</text>
+<text x="40" y="120" font-size="20" fill="#F2F2EF" font-weight="700" text-anchor="start">Colors</text>
+<rect x="40.5" y="140.5" width="55" height="55" rx="14" fill="#FBA94C" stroke="#7A7A74" stroke-width="1"/>
+<text x="108" y="157" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Amber</text>
+<text x="108" y="175" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">Going forward</text>
+<text x="108" y="193" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">#FBA94C</text>
+<rect x="272.5" y="140.5" width="55" height="55" rx="14" fill="#FBA94C" stroke="#7A7A74" stroke-width="1"/>
+<text x="340" y="157" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Amber line</text>
+<text x="340" y="175" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">The field in use</text>
+<text x="340" y="193" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">#FBA94C</text>
+<rect x="504.5" y="140.5" width="55" height="55" rx="14" fill="#553B17" stroke="#7A7A74" stroke-width="1"/>
+<text x="572" y="157" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Light amber</text>
+<text x="572" y="175" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">Current tab</text>
+<text x="572" y="193" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">#553B17</text>
+<rect x="736.5" y="140.5" width="55" height="55" rx="14" fill="#33271A" stroke="#7A7A74" stroke-width="1"/>
+<text x="804" y="157" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Light amber row</text>
+<text x="804" y="175" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">Picked or just changed</text>
+<text x="804" y="193" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">#33271A</text>
+<rect x="968.5" y="140.5" width="55" height="55" rx="14" fill="#F2F2EF" stroke="#7A7A74" stroke-width="1"/>
+<text x="1036" y="157" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">White</text>
+<text x="1036" y="175" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">Text, other buttons</text>
+<text x="1036" y="193" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">#F2F2EF</text>
+<rect x="1200.5" y="140.5" width="55" height="55" rx="14" fill="#A8A8A2" stroke="#7A7A74" stroke-width="1"/>
+<text x="1268" y="157" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Grey text</text>
+<text x="1268" y="175" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">Details, hints</text>
+<text x="1268" y="193" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">#A8A8A2</text>
+<rect x="1432.5" y="140.5" width="55" height="55" rx="14" fill="#30302D" stroke="#7A7A74" stroke-width="1"/>
+<text x="1500" y="157" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Grey</text>
+<text x="1500" y="175" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">Disabled</text>
+<text x="1500" y="193" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">#30302D</text>
+<rect x="40.5" y="232.5" width="55" height="55" rx="14" fill="#86EFAC" stroke="#7A7A74" stroke-width="1"/>
+<text x="108" y="249" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Green</text>
+<text x="108" y="267" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">Saved, done</text>
+<text x="108" y="285" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">#86EFAC</text>
+<rect x="272.5" y="232.5" width="55" height="55" rx="14" fill="#FCA5A5" stroke="#7A7A74" stroke-width="1"/>
+<text x="340" y="249" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Red</text>
+<text x="340" y="267" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">Errors, discarding</text>
+<text x="340" y="285" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">#FCA5A5</text>
+<rect x="504.5" y="232.5" width="55" height="55" rx="14" fill="#1E1E1C" stroke="#7A7A74" stroke-width="1"/>
+<text x="572" y="249" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Card</text>
+<text x="572" y="267" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">Cards and fields</text>
+<text x="572" y="285" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">#1E1E1C</text>
+<rect x="736.5" y="232.5" width="55" height="55" rx="14" fill="#121211" stroke="#7A7A74" stroke-width="1"/>
+<text x="804" y="249" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Background</text>
+<text x="804" y="267" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">Behind everything</text>
+<text x="804" y="285" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">#121211</text>
+<rect x="968.5" y="232.5" width="55" height="55" rx="14" fill="#7A7A74" stroke="#7A7A74" stroke-width="1"/>
+<text x="1036" y="249" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Border</text>
+<text x="1036" y="267" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">Around fields</text>
+<text x="1036" y="285" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">#7A7A74</text>
+<rect x="1200.5" y="232.5" width="55" height="55" rx="14" fill="#343431" stroke="#7A7A74" stroke-width="1"/>
+<text x="1268" y="249" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Line</text>
+<text x="1268" y="267" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">Cards and between rows</text>
+<text x="1268" y="285" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">#343431</text>
+<rect x="1432.5" y="232.5" width="55" height="55" rx="14" fill="#DC2626" stroke="#7A7A74" stroke-width="1"/>
+<text x="1500" y="249" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Red area</text>
+<text x="1500" y="267" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">Behind a swipe</text>
+<text x="1500" y="285" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">#DC2626</text>
+<text x="40" y="374" font-size="20" fill="#F2F2EF" font-weight="700" text-anchor="start">Buttons</text>
+<text x="40" y="404" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Goes forward or finishes</text>
+<rect x="40" y="414" width="358" height="52" rx="10" fill="#FBA94C"/>
+<text x="219" y="446" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Save</text>
+<text x="40" y="492" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Not possible yet</text>
+<rect x="40" y="502" width="358" height="52" rx="10" fill="#30302D"/>
+<text x="219" y="534" font-size="17" fill="#A8A8A2" font-weight="600" text-anchor="middle">Save</text>
+<text x="40" y="580" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Other</text>
+<rect x="40.75" y="590.75" width="356.5" height="50.5" rx="10" fill="#1E1E1C" stroke="#F2F2EF" stroke-width="1.5"/>
+<text x="219" y="622" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="middle">+  Add exercises</text>
+<text x="40" y="668" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Safe answer to a question</text>
+<rect x="40" y="678" width="358" height="52" rx="10" fill="#F2F2EF"/>
+<text x="219" y="710" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Keep editing</text>
+<text x="40" y="756" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Loses something</text>
+<rect x="40" y="766" width="358" height="52" rx="10" fill="#121211"/>
+<text x="219" y="798" font-size="17" fill="#FCA5A5" font-weight="600" text-anchor="middle">Discard</text>
+<text x="40" y="844" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">In text</text>
+<text x="40" y="876" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Edit</text>
+<text x="110" y="876" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Cancel</text>
+<text x="200" y="876" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Undo</text>
+<text x="40" y="924" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Icons</text>
+<path d="M42 942l12 12M54 942l-12 12" fill="none" stroke="#A8A8A2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M101 951l7-7 7 7" fill="none" stroke="#F2F2EF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M161 944l7 7 7-7" fill="none" stroke="#343431" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="450" y="374" font-size="20" fill="#F2F2EF" font-weight="700" text-anchor="start">Fields</text>
+<text x="450" y="404" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Empty</text>
+<rect x="450.5" y="414.5" width="357" height="51" rx="10" fill="#1E1E1C" stroke="#7A7A74" stroke-width="1"/>
+<text x="466" y="446" font-size="17" fill="#A8A8A2" font-weight="400" text-anchor="start">For example, Bench press</text>
+<text x="450" y="492" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Filled in</text>
+<rect x="450.5" y="502.5" width="357" height="51" rx="10" fill="#1E1E1C" stroke="#7A7A74" stroke-width="1"/>
+<text x="466" y="534" font-size="17" fill="#F2F2EF" font-weight="400" text-anchor="start">Bench press</text>
+<text x="450" y="580" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">In use</text>
+<rect x="451.0" y="591.0" width="356" height="50" rx="10" fill="#1E1E1C" stroke="#FBA94C" stroke-width="2"/>
+<text x="466" y="622" font-size="17" fill="#F2F2EF" font-weight="400" text-anchor="start">Bench pr</text>
+<path d="M537 606v20" fill="none" stroke="#FBA94C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="450" y="668" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Picked from a list</text>
+<rect x="450.5" y="678.5" width="357" height="51" rx="10" fill="#1E1E1C" stroke="#7A7A74" stroke-width="1"/>
+<text x="466" y="710" font-size="17" fill="#F2F2EF" font-weight="400" text-anchor="start">Chest</text>
+<path d="M778 701l6 6 6-6" fill="none" stroke="#A8A8A2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="450" y="756" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">With an error</text>
+<rect x="451.0" y="767.0" width="356" height="50" rx="10" fill="#1E1E1C" stroke="#FCA5A5" stroke-width="2"/>
+<text x="466" y="798" font-size="17" fill="#F2F2EF" font-weight="400" text-anchor="start"></text>
+<circle cx="458" cy="838" r="7" fill="none" stroke="#FCA5A5" stroke-width="2"/>
+<path d="M458 834.5v4M458 841.4v.1" fill="none" stroke="#FCA5A5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="474" y="843" font-size="15" fill="#FCA5A5" font-weight="600" text-anchor="start">Enter the highest number of reps.</text>
+<text x="450" y="894" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">One of a few choices</text>
+<rect x="450.5" y="904.5" width="357" height="49" rx="10" fill="#121211" stroke="#7A7A74" stroke-width="1"/>
+<text x="512.3333333333334" y="934" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="middle">Exact</text>
+<rect x="570.6666666666666" y="908" width="116.66666666666667" height="42" rx="7" fill="#F2F2EF"/>
+<text x="629.0" y="934" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="middle">Range</text>
+<text x="745.6666666666667" y="934" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="middle">AMRAP</text>
+<text x="860" y="374" font-size="20" fill="#F2F2EF" font-weight="700" text-anchor="start">Cards and rows</text>
+<text x="860" y="404" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Card</text>
+<rect x="860.5" y="414.5" width="357" height="96" rx="14" fill="#1E1E1C" stroke="#343431" stroke-width="1"/>
+<text x="876" y="444" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Overhead press</text>
+<text x="876" y="465" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Shoulders · Dumbbell</text>
+<text x="876" y="494" font-size="17" fill="#F2F2EF" font-weight="400" text-anchor="start">3 × 10 × 22.5 kg @ RIR 2</text>
+<text x="1202" y="494" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="end">Edit</text>
+<path d="M1187 436l12 12M1199 436l-12 12" fill="none" stroke="#A8A8A2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="860" y="541" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Removed</text>
+<rect x="860.5" y="551.5" width="357" height="51" rx="14" fill="#121211" stroke="#343431" stroke-width="1"/>
+<text x="876" y="583" font-size="17" fill="#F2F2EF" font-weight="400" text-anchor="start">Removed Overhead press</text>
+<text x="1202" y="583" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="end">Undo</text>
+<text x="860" y="633" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Picked, and not picked</text>
+<rect x="860" y="643" width="358" height="64" rx="0" fill="#33271A"/>
+<text x="876" y="671" font-size="17" fill="#F2F2EF" font-weight="500" text-anchor="start">Bench press</text>
+<text x="876" y="692" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Barbell</text>
+<circle cx="1188" cy="675" r="14" fill="#FBA94C"/>
+<text x="1188" y="680.5" font-size="15" fill="#1A1A18" font-weight="700" text-anchor="middle">1</text>
+<rect x="876" y="707" width="342" height="1" rx="0" fill="#343431"/>
+<text x="876" y="735" font-size="17" fill="#F2F2EF" font-weight="500" text-anchor="start">Incline press</text>
+<text x="876" y="756" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Dumbbell</text>
+<circle cx="1188" cy="739" r="13" fill="#1E1E1C" stroke="#7A7A74" stroke-width="2"/>
+<text x="860" y="801" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Delete, behind a swipe</text>
+<rect x="860" y="811" width="84" height="44" rx="10" fill="#DC2626"/>
+<text x="902" y="838.5" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">Delete</text>
+<text x="1270" y="374" font-size="20" fill="#F2F2EF" font-weight="700" text-anchor="start">Messages and questions</text>
+<text x="1270" y="404" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">It worked</text>
+<path d="M1272 425l5 5 9-10" fill="none" stroke="#86EFAC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1294" y="430" font-size="15" fill="#86EFAC" font-weight="600" text-anchor="start">Saved Bench press</text>
+<text x="1270" y="470" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">It didn’t work</text>
+<circle cx="1278" cy="491" r="7" fill="none" stroke="#FCA5A5" stroke-width="2"/>
+<path d="M1278 487.5v4M1278 494.4v.1" fill="none" stroke="#FCA5A5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1294" y="496" font-size="15" fill="#FCA5A5" font-weight="600" text-anchor="start">Couldn’t save. Try again.</text>
+<text x="1270" y="541" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Before something is lost</text>
+<rect x="1270" y="551" width="358" height="234" rx="16" fill="#090909"/>
+<rect x="1289" y="569" width="320" height="198" rx="16" fill="#1E1E1C"/>
+<text x="1309" y="609" font-size="20" fill="#F2F2EF" font-weight="700" text-anchor="start">Discard this workout?</text>
+<text x="1309" y="634" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">What you have filled in will be lost.</text>
+<rect x="1309" y="655" width="280" height="52" rx="10" fill="#F2F2EF"/>
+<text x="1449" y="687" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Keep editing</text>
+<text x="1449" y="743" font-size="17" fill="#FCA5A5" font-weight="600" text-anchor="middle">Discard</text>
+<text x="1270" y="824" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Keyboard focus</text>
+<rect x="1267" y="833" width="364" height="58" rx="13" fill="none" stroke="#FBA94C" stroke-width="2"/>
+<rect x="1270" y="836" width="358" height="52" rx="10" fill="#FBA94C"/>
+<text x="1449" y="868" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Save</text>
+<text x="1270" y="918" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Pressed</text>
+<g opacity=".6">
+<rect x="1270" y="928" width="358" height="52" rx="10" fill="#FBA94C"/>
+<text x="1449" y="960" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Save</text>
+</g>
+</g>
+</svg>
