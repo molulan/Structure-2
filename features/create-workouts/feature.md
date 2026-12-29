@@ -8,8 +8,8 @@ depends_on: [create-exercises, shared/data-model, shared/design-system]
 ## Behavior
 User creates workouts by selecting exercises and defining
 sets for each, with targets for reps, weight and reps in reserve
-(RIR). A workout is a reusable template assigned to training
-days in a mesocycle.
+(RIR). A workout is a reusable template. Workouts in a mesocycle are
+separate and belong to Plan a mesocycle.
 
 ### Creating a workout
 - A workout can be saved once it has a name and at least one exercise, and
