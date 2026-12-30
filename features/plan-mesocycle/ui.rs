@@ -15,7 +15,7 @@ use crate::{
     shared::{
         data_model::{Mesocycle, SetGroup},
         list::Row,
-        ui::{ErrorMessage, RemovedRow, SuccessMessage, scroll_into_view},
+        ui::{ContinueCard, ErrorMessage, RemovedRow, SuccessMessage, scroll_into_view},
     },
 };
 
@@ -96,20 +96,13 @@ fn Library(on_open: EventHandler<Page>) -> Element {
             }
         }
         if is_unfinished {
-            div { class: "card unfinished",
-                p { class: "detail", "Not saved yet" }
-                h2 {
-                    match draft.name().trim() {
-                        "" => "New mesocycle",
-                        name => name,
-                    }
-                }
-                button {
-                    r#type: "button",
-                    class: "button go",
-                    onclick: move |_| on_open.call(Page::Draft),
-                    "Continue"
-                }
+            ContinueCard {
+                state: "Not saved yet",
+                name: match draft.name().trim() {
+                    "" => "New mesocycle",
+                    name => name,
+                },
+                on_continue: move |_| on_open.call(Page::Draft),
             }
         }
         if state.is_empty() {

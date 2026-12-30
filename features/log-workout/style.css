@@ -10,9 +10,6 @@
     --rir-3: #ffb866;
     --rir-2: #fb9438;
     --on-low-rir: #1a1a18;
-
-    /* Keeps the tab bar above what pops up. */
-    isolation: isolate;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -47,7 +44,7 @@
     font: inherit;
 }
 
-.log-workout h1 {
+.log-workout .open-workout h1 {
     margin-bottom: 12px;
 }
 
@@ -62,19 +59,21 @@
     outline: none;
 }
 
-/* Choosing a workout */
+/* Train and choosing a workout */
 
 .log-workout .notes {
-    margin: -2px 0 12px;
-    color: var(--text-secondary);
+    margin-bottom: 15px;
+}
+
+.log-workout .start-workout .notes {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 6px 0 10px;
 }
 
 .log-workout .notes:empty {
     display: none;
-}
-
-.log-workout .notes:has(+ .create) {
-    margin: 4px 0 18px;
 }
 
 .log-workout .workouts {
@@ -109,7 +108,7 @@
     margin-top: 10px;
 }
 
-.log-workout main > * > .error-message,
+.log-workout .content > * > .error-message,
 .log-workout .workouts .error-message {
     padding: 6px 0 2px;
 }

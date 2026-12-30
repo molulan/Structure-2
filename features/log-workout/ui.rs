@@ -1,4 +1,4 @@
-//! Renders the log a workout screen. State and rules are in `core`.
+//! Renders Train. State and rules are in `core`.
 
 mod exercise;
 mod set;
@@ -11,10 +11,16 @@ use self::{exercise::ExerciseCard, start::StartPage};
 use super::core::{ExerciseRow, Failure, Field, Question, WorkoutLog, WorkoutView, exercise_name};
 use crate::shared::{
     back::use_back,
-    ui::{ErrorMessage, QuestionDialog, RemovedRow, scroll_into_view, scroll_to_top},
+    ui::{
+        ContinueCard, ErrorMessage, FullScreenPage, QuestionDialog, RemovedRow, SuccessMessage,
+        close_keyboard, scroll_into_view, scroll_to_top,
+    },
 };
 
 const NOT_SAVED: &str = "Couldn’t save. Try again.";
+
+/// The title of the list to choose a workout from.
+const START: &str = "Start a single workout";
 
 /// The key of the row with "Undo". There is one at most.
 const REMOVED: &str = "removed";
@@ -24,10 +30,20 @@ pub fn use_workout_log_provider(load: impl FnOnce() -> WorkoutLog) {
     use_context_provider(|| Signal::new(load()));
 }
 
+/// What covers Train.
+#[derive(Clone, PartialEq)]
+enum Page {
+    /// The list of workouts to start one of.
+    Start,
+    /// The open workout.
+    Workout,
+}
+
 /// What only matters to the interface.
 #[derive(Clone, Copy)]
 struct Screen {
     log: Signal<WorkoutLog>,
+    page: Signal<Option<Page>>,
     /// The set or exercise that was swiped to show "Delete".
     swiped: Signal<Option<Uuid>>,
     /// The field to type in next.
@@ -35,6 +51,23 @@ struct Screen {
 }
 
 impl Screen {
+    /// Goes to the page, or to Train.
+    fn open(mut self, page: Option<Page>) {
+        close_keyboard();
+        self.close_popups();
+        self.log.write().forget_failure();
+        self.page.set(page);
+    }
+
+    /// Goes to Train once the open workout is finished or discarded. That may
+    /// have asked first or failed.
+    fn leave_when_closed(self) {
+        if self.log.peek().workout().is_none() {
+            self.open(None);
+            scroll_to_top();
+        }
+    }
+
     /// Whether "Delete" or the choices for reps in reserve show.
     fn has_popup(self) -> bool {
         self.swiped.read().is_some() || self.log.read().rir_choices().is_some()
@@ -53,15 +86,23 @@ impl Screen {
 
 /// `on_create_workout` should open the screen to create workouts.
 #[component]
-pub fn LogWorkoutScreen(on_create_workout: EventHandler) -> Element {
+pub fn TrainScreen(on_create_workout: EventHandler) -> Element {
     let log = use_context::<Signal<WorkoutLog>>();
     let swiped = use_signal(|| None);
     let focus = use_signal(|| None);
-    let screen = use_context_provider(|| Screen { log, swiped, focus });
+    let page = use_signal(|| log.peek().workout().map(|_| Page::Workout));
+    let screen = use_context_provider(|| Screen {
+        log,
+        page,
+        swiped,
+        focus,
+    });
 
     use_back(move || screen.has_popup(), move || screen.close_popups());
     use_closing_taps(screen);
     use_effect(move || {
+        // Also closes a row that still slid open when the user left the workout.
+        page.read();
         let swiped = swiped().map(row_id).unwrap_or_default();
         document::eval(&format!(
             "for (const row of document.querySelectorAll('.log-workout .swipe'))
@@ -76,18 +117,38 @@ pub fn LogWorkoutScreen(on_create_workout: EventHandler) -> Element {
     });
 
     let state = log.read();
+    let workout = state.workout();
     rsx! {
         style { {include_str!("style.css")} }
         div { class: if screen.has_popup() { "screen log-workout popup" } else { "screen log-workout" },
-            main { class: "content", inert: if state.question().is_some() { "true" },
-                match state.workout() {
-                    Some(workout) => rsx! {
-                        OpenWorkout { workout }
-                    },
-                    None => rsx! {
-                        StartPage { on_create_workout }
-                    },
+            main { class: "content", inert: if page.read().is_some() { "true" },
+                h1 { class: "visually-hidden", "Train" }
+                div { class: "notes", role: "status",
+                    if let Some(name) = state.finished() {
+                        SuccessMessage { text: "Finished {name}" }
+                    }
                 }
+                if let Some(workout) = &workout {
+                    ContinueCard {
+                        state: "Workout in progress",
+                        name: workout.name.clone(),
+                        detail: workout.progress(),
+                        on_continue: move |_| screen.open(Some(Page::Workout)),
+                    }
+                } else {
+                    button {
+                        r#type: "button",
+                        class: "button go",
+                        onclick: move |_| screen.open(Some(Page::Start)),
+                        {START}
+                    }
+                }
+            }
+            if page() == Some(Page::Start) {
+                StartPage { on_create_workout }
+            }
+            if let Some(workout) = workout {
+                OpenWorkout { workout }
             }
             if let Some(question) = state.question() {
                 AskQuestion { question: question.clone() }
@@ -96,8 +157,8 @@ pub fn LogWorkoutScreen(on_create_workout: EventHandler) -> Element {
     }
 }
 
-/// While something popped up, a tap next to it only closes it, also on a button
-/// or the tab bar. Swiping and scrolling still work.
+/// While something popped up, a tap next to it only closes it, also on a button.
+/// Swiping and scrolling still work.
 fn use_closing_taps(screen: Screen) {
     use_future(move || async move {
         let mut taps = document::eval(
@@ -121,51 +182,59 @@ fn use_closing_taps(screen: Screen) {
 
 #[component]
 fn OpenWorkout(workout: WorkoutView) -> Element {
-    let Screen { mut log, .. } = use_context();
+    let screen: Screen = use_context();
+    let Screen { mut log, page, .. } = screen;
     use_scroll_to_current();
     let failure = log.read().failure();
 
     rsx! {
-        h1 { "{workout.name}" }
-        ul { class: "exercises", role: "list",
-            for row in workout.exercises {
-                match row {
-                    ExerciseRow::Exercise(exercise) => rsx! {
-                        li { key: "{exercise.id}", class: "card",
-                            ExerciseCard { exercise }
-                        }
-                    },
-                    ExerciseRow::Removed(name) => rsx! {
-                        li { key: "{REMOVED}", class: "card",
-                            DeletedRow { name: exercise_name(name.as_deref()) }
-                        }
-                    },
+        FullScreenPage {
+            class: "open-workout",
+            title: workout.name.clone(),
+            back_to: "Train",
+            on_close: move |_| screen.open(None),
+            is_covered: log.read().question().is_some(),
+            is_open: page() == Some(Page::Workout),
+            ul { class: "exercises", role: "list",
+                for row in workout.exercises {
+                    match row {
+                        ExerciseRow::Exercise(exercise) => rsx! {
+                            li { key: "{exercise.id}", class: "card",
+                                ExerciseCard { exercise }
+                            }
+                        },
+                        ExerciseRow::Removed(name) => rsx! {
+                            li { key: "{REMOVED}", class: "card",
+                                DeletedRow { name: exercise_name(name.as_deref()) }
+                            }
+                        },
+                    }
                 }
             }
-        }
-        button {
-            r#type: "button",
-            class: if workout.all_logged { "button go finish" } else { "button outlined finish" },
-            disabled: !workout.can_finish,
-            onclick: move |_| {
-                log.write().finish();
-                scroll_to_top_when_closed(log);
-            },
-            "Finish workout"
-        }
-        FailureMessage { shows: failure == Some(Failure::Finish), text: NOT_SAVED }
-        button {
-            r#type: "button",
-            class: "button destructive discard",
-            onclick: move |_| {
-                log.write().discard();
-                scroll_to_top_when_closed(log);
-            },
-            "Discard workout"
-        }
-        FailureMessage {
-            shows: failure == Some(Failure::Discard),
-            text: "Couldn’t discard this workout. Try again.",
+            button {
+                r#type: "button",
+                class: if workout.all_logged { "button go finish" } else { "button outlined finish" },
+                disabled: !workout.can_finish,
+                onclick: move |_| {
+                    log.write().finish();
+                    screen.leave_when_closed();
+                },
+                "Finish workout"
+            }
+            FailureMessage { shows: failure == Some(Failure::Finish), text: NOT_SAVED }
+            button {
+                r#type: "button",
+                class: "button destructive discard",
+                onclick: move |_| {
+                    log.write().discard();
+                    screen.leave_when_closed();
+                },
+                "Discard workout"
+            }
+            FailureMessage {
+                shows: failure == Some(Failure::Discard),
+                text: "Couldn’t discard this workout. Try again.",
+            }
         }
     }
 }
@@ -185,7 +254,8 @@ fn DeletedRow(name: String) -> Element {
 /// Asks before finishing early, discarding or deleting logged sets.
 #[component]
 fn AskQuestion(question: Question) -> Element {
-    let Screen { mut log, .. } = use_context();
+    let screen: Screen = use_context();
+    let mut log = screen.log;
     let text = question.text();
 
     rsx! {
@@ -198,7 +268,7 @@ fn AskQuestion(question: Question) -> Element {
             on_cancel: move |_| log.write().cancel(),
             on_confirm: move |_| {
                 log.write().confirm();
-                scroll_to_top_when_closed(log);
+                screen.leave_when_closed();
             },
         }
     }
@@ -211,6 +281,10 @@ fn Swipe(id: Uuid, name: String, on_delete: EventHandler, children: Element) -> 
     let mut swiped = screen.swiped;
     let mut previous_left = use_signal(|| 0.0);
     let onscroll = move |event: ScrollEvent| {
+        // Hidden behind Train, where nothing would show that it is open.
+        if *screen.page.peek() != Some(Page::Workout) {
+            return;
+        }
         let left = event.scroll_left();
         let end = f64::from(event.scroll_width() - event.client_width());
         let is_opening = left > previous_left.replace(left);
@@ -283,13 +357,6 @@ fn use_scroll_to_current() {
             };",
         );
     });
-}
-
-/// Finishing and discarding close the workout, unless they ask or fail.
-fn scroll_to_top_when_closed(log: Signal<WorkoutLog>) {
-    if log.peek().workout().is_none() {
-        scroll_to_top();
-    }
 }
 
 fn row_id(id: Uuid) -> String {

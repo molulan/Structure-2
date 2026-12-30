@@ -392,6 +392,19 @@ button.row:focus-visible {
         1;
 }
 
+/* Something that was begun, with a button to go on. */
+.continue {
+    padding: 13px 15px 15px;
+}
+
+.continue h2 {
+    margin: 4px 0 2px;
+}
+
+.continue .button {
+    margin-top: 14px;
+}
+
 /* Rows in one card, with a line between them. */
 .card-rows > * {
     position: relative;
@@ -615,6 +628,10 @@ button.row:focus-visible {
     display: flex;
     flex-direction: column;
     background: var(--background);
+}
+
+.page.closed {
+    visibility: hidden;
 }
 
 .page > .scroll {

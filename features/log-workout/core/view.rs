@@ -12,6 +12,9 @@ use crate::shared::data_model::{RepTarget, SetGroup, StartedExercise, StartedWor
 pub struct WorkoutView {
     pub name: String,
     pub exercises: Vec<ExerciseRow>,
+    /// How many sets are logged, of all exercises together.
+    pub logged: usize,
+    pub total: usize,
     /// Whether at least one set is logged.
     pub can_finish: bool,
     pub all_logged: bool,
@@ -88,6 +91,8 @@ pub fn view(workout: &StartedWorkout, session: &Session) -> WorkoutView {
     WorkoutView {
         name: workout.name.clone(),
         exercises: rows,
+        logged,
+        total,
         can_finish: logged > 0,
         all_logged: logged > 0 && logged == total,
     }
@@ -194,5 +199,22 @@ mod tests {
         test.log.delete_set(test.id(0, 0));
         test.log.delete_set(test.id(0, 0));
         assert!(!test.exercise(0).is_done());
+    }
+
+    #[test]
+    fn a_workout_counts_the_sets_that_are_there_now() {
+        let mut test = Test::start(vec![exact(3), exact(2), exact(1)]);
+        let count = |test: &Test| {
+            let workout = test.log.workout().unwrap();
+            (workout.logged, workout.total)
+        };
+        assert_eq!(count(&test), (0, 6));
+        test.done(0, 0);
+        test.done(1, 0);
+        assert_eq!(count(&test), (2, 6));
+        test.add_set(0);
+        test.log.delete_set(test.id(1, 0));
+        test.delete_exercise(2);
+        assert_eq!(count(&test), (1, 5));
     }
 }

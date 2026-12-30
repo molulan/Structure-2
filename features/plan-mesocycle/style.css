@@ -33,13 +33,8 @@
     margin: -7px 0 13px;
 }
 
-.plan .unfinished {
+.plan .continue {
     margin-bottom: 18px;
-    padding: 13px 15px 17px;
-}
-
-.plan .unfinished h2 {
-    margin: 2px 0 12px;
 }
 
 .plan .library > li {

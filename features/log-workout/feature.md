@@ -146,8 +146,10 @@ User does a saved workout and logs weight, reps and reps in reserve
   - `core/test_utils.rs`: what the tests of these files share.
 - `storage.rs`: stores everything in a `JsonFile` from `shared/`.
   `src/main.rs` picks it, so that is the place to swap it.
-- `ui.rs`, `ui/` and `style.css`: the Dioxus screens. `shared/back.rs`
-  makes Back on Android close what is open.
+- `ui.rs`, `ui/` and `style.css`: the Dioxus screens, which are Train and the
+  pages over it. The page of the open workout stays rendered while Train shows,
+  so it is where it was left. `shared/back.rs` makes Back on Android close what
+  is open.
 - `LoggedWorkouts` itself is in `shared/data_model.rs`, for Progression
   and Statistics.
 - The screen gets `on_create_workout` from `src/main.rs`, so it doesn't

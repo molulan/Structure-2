@@ -179,6 +179,11 @@ impl WorkoutLog {
         self.failure
     }
 
+    /// Call when the user leaves the page where it shows.
+    pub fn forget_failure(&mut self) {
+        self.failure = None;
+    }
+
     pub fn question(&self) -> Option<&Question> {
         self.session.question.as_ref()
     }
@@ -764,6 +769,34 @@ mod tests {
         assert_eq!(test.exercise(0).name, None);
         test.done(0, 0);
         assert!(test.set(0, 0).is_logged);
+    }
+
+    #[test]
+    fn leaving_the_page_only_hides_the_failure() {
+        let mut test = Test::start(vec![exact(3), exact(2)]);
+        test.log.toggle_fold(test.exercise(1).id);
+        test.type_text(0, 0, Field::Reps, "9");
+        test.log.delete_set(test.id(0, 1));
+        test.storage.fails.set(true);
+        test.done(0, 0);
+        assert!(test.log.failure().is_some());
+        // With what is typed, open and deleted.
+        let before = test.log.workout();
+        test.log.forget_failure();
+        assert_eq!(test.log.failure(), None);
+        assert_eq!(test.log.workout(), before);
+        test.storage.fails.set(false);
+        test.log.undo_delete();
+        assert_eq!(test.sets(0).len(), 3);
+    }
+
+    #[test]
+    fn leaving_the_page_keeps_what_was_finished() {
+        let mut test = Test::start(vec![exact(1)]);
+        test.done(0, 0);
+        test.log.finish();
+        test.log.forget_failure();
+        assert_eq!(test.log.finished(), Some("Push day"));
     }
 
     #[test]

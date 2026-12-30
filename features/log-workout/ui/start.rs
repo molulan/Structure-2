@@ -3,56 +3,58 @@
 use dioxus::prelude::*;
 use uuid::Uuid;
 
-use super::{FailureMessage, Screen, scroll_to_top};
+use super::{FailureMessage, Page, START, Screen};
 use crate::{
     create_exercises::core::Exercises,
     create_workouts::core::Workouts,
     log_workout::core::{Failure, exercise_name},
     shared::{
         data_model::Workout,
-        ui::{ErrorMessage, SuccessMessage},
+        ui::{ErrorMessage, FullScreenPage},
     },
 };
 
 #[component]
 pub fn StartPage(on_create_workout: EventHandler) -> Element {
-    let Screen { log, .. } = use_context();
+    let screen: Screen = use_context();
     let workouts = use_context::<Signal<Workouts>>();
     let exercises = use_context::<Signal<Exercises>>();
     let workouts = workouts.read();
     let is_empty = workouts.newest_first().next().is_none();
-    let log = log.read();
+    let log = screen.log.read();
 
     rsx! {
-        h1 { "Start a workout" }
-        div { class: "notes", role: "status",
-            if let Some(name) = log.finished() {
-                SuccessMessage { text: "Finished {name}" }
+        FullScreenPage {
+            class: "start-workout",
+            title: START,
+            back_to: "Train",
+            on_close: move |_| screen.open(None),
+            div { class: "notes", role: "status",
+                if workouts.load_failed() {
+                    ErrorMessage { text: "Couldn’t load your saved workouts." }
+                } else if is_empty {
+                    p { "You need a workout first." }
+                }
+                if exercises.read().load_failed() {
+                    ErrorMessage { text: "Couldn’t load your saved exercises." }
+                }
             }
-            if workouts.load_failed() {
-                ErrorMessage { text: "Couldn’t load your saved workouts." }
-            } else if is_empty {
-                p { "You need a workout first." }
+            if is_empty {
+                button {
+                    r#type: "button",
+                    class: "button outlined create",
+                    onclick: move |_| on_create_workout.call(()),
+                    "Create a workout"
+                }
             }
-            if exercises.read().load_failed() {
-                ErrorMessage { text: "Couldn’t load your saved exercises." }
-            }
-        }
-        if is_empty {
-            button {
-                r#type: "button",
-                class: "button outlined create",
-                onclick: move |_| on_create_workout.call(()),
-                "Create a workout"
-            }
-        }
-        ul { class: "workouts", role: "list",
-            for workout in workouts.newest_first() {
-                li { key: "{workout.id}",
-                    WorkoutCard { workout: workout.clone() }
-                    FailureMessage {
-                        shows: log.failure() == Some(Failure::Start(workout.id)),
-                        text: "Couldn’t start this workout. Try again.",
+            ul { class: "workouts", role: "list",
+                for workout in workouts.newest_first() {
+                    li { key: "{workout.id}",
+                        WorkoutCard { workout: workout.clone() }
+                        FailureMessage {
+                            shows: log.failure() == Some(Failure::Start(workout.id)),
+                            text: "Couldn’t start this workout. Try again.",
+                        }
                     }
                 }
             }
@@ -62,7 +64,8 @@ pub fn StartPage(on_create_workout: EventHandler) -> Element {
 
 #[component]
 fn WorkoutCard(workout: Workout) -> Element {
-    let Screen { mut log, .. } = use_context();
+    let screen: Screen = use_context();
+    let mut log = screen.log;
     let exercises = use_context::<Signal<Exercises>>();
     let find_name = move |id: Uuid| {
         let exercises = exercises.read();
@@ -82,7 +85,7 @@ fn WorkoutCard(workout: Workout) -> Element {
             onclick: move |_| {
                 log.write().start(&workout, find_name);
                 if log.peek().workout().is_some() {
-                    scroll_to_top();
+                    screen.open(Some(Page::Workout));
                 }
             },
             span { class: "name", {name} }

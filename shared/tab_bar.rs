@@ -7,17 +7,17 @@ use super::ui::scroll_to_top;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Tab {
-    Log,
+    Train,
     Plan,
     Workouts,
 }
 
 impl Tab {
-    const ALL: [Self; 3] = [Self::Log, Self::Plan, Self::Workouts];
+    const ALL: [Self; 3] = [Self::Train, Self::Plan, Self::Workouts];
 
     fn label(self) -> &'static str {
         match self {
-            Tab::Log => "Log",
+            Tab::Train => "Train",
             Tab::Plan => "Plan",
             Tab::Workouts => "Workouts",
         }
@@ -25,7 +25,7 @@ impl Tab {
 
     fn icon(self) -> &'static str {
         match self {
-            Tab::Log => "M2.5 12l6 6 13-13",
+            Tab::Train => "M2.5 12l6 6 13-13",
             Tab::Plan => {
                 "M5.5 5h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-14a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3.5 10.5h18M8.5 2.5v4.5M16.5 2.5v4.5"
             }

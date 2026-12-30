@@ -85,15 +85,30 @@ pub fn FullScreenPage(
     /// Whether another page is open on top of it.
     #[props(default)]
     is_covered: bool,
+    /// While this is false, the page can't be seen but stays rendered, so that
+    /// it is where it was left when it opens again.
+    #[props(default = true)]
+    is_open: bool,
     children: Element,
 ) -> Element {
-    use_back(|| true, move || on_close.call(()));
+    let title_id = use_hook(|| format!("title-{}", Uuid::new_v4()));
+    let is_shown = use_memo(use_reactive!(|(is_open,)| is_open));
+    use_back(move || *is_shown.read(), move || on_close.call(()));
+    use_effect({
+        let title_id = title_id.clone();
+        move || {
+            if is_shown() {
+                focus_in_place(&title_id);
+            }
+        }
+    });
 
     rsx! {
         div {
             class: "page {class}",
+            class: if !is_open { "closed" },
             role: "dialog",
-            "aria-modal": "true",
+            "aria-modal": if is_open { "true" },
             "aria-label": title.clone(),
             inert: if is_covered { "true" },
             div { class: "scroll",
@@ -110,7 +125,7 @@ pub fn FullScreenPage(
                         }
                     }
                     header {
-                        h1 { tabindex: -1, onmounted: focus, {title.clone()} }
+                        h1 { id: "{title_id}", tabindex: -1, {title.clone()} }
                         if back_to.is_none() {
                             button {
                                 r#type: "button",
@@ -247,9 +262,44 @@ pub fn MenuItem(
     }
 }
 
+/// Something that was begun, in the place of the button to begin it.
+#[component]
+pub fn ContinueCard(
+    /// Above the name, such as "Not saved yet".
+    state: &'static str,
+    name: String,
+    /// Below the name.
+    #[props(default)]
+    detail: Option<String>,
+    on_continue: EventHandler,
+) -> Element {
+    rsx! {
+        div { class: "card continue",
+            p { class: "detail", {state} }
+            h2 { {name} }
+            if let Some(detail) = detail {
+                p { class: "detail", {detail} }
+            }
+            button {
+                r#type: "button",
+                class: "button go",
+                onclick: move |_| on_continue.call(()),
+                "Continue"
+            }
+        }
+    }
+}
+
 /// Moves screen readers to what just opened, and closes the keyboard.
 pub async fn focus(event: MountedEvent) {
     let _ = event.set_focus(true).await;
+}
+
+/// The same, without scrolling to it.
+fn focus_in_place(id: &str) {
+    document::eval(&format!(
+        "document.getElementById({id:?})?.focus({{ preventScroll: true }});"
+    ));
 }
 
 /// A field for one line of text. `text` is what the app holds, and may differ
