@@ -40,17 +40,16 @@ and mesocycles.
 
 ### Code
 - `core.rs`: the `Exercises` list and `ExerciseForm`, which holds the
-  fields, validates, saves and decides which messages show and
-  which exercise is tinted.
+  fields, validates, saves and decides which messages show.
   It stores through the `ExerciseStorage` trait.
   No Dioxus. Unit tests are here.
 - `storage.rs`: stores exercises in a `JsonFile` from `shared/`.
   `src/main.rs` picks it, so that is the place to swap it.
-- `ui.rs` and `style.css`: the Dioxus screen, and `NewExercisePage` to create
-  an exercise from another feature. `FirstExercise` and `ExercisesNotLoaded`
-  are for where that is done. They show core state and
-  pass input to core. Closing the keyboard and how long the tint lasts
-  are handled here. Colors, text sizes and messages come from `shared/`.
+- `ui.rs` and `style.css`: `NewExercisePage`, the Dioxus page that other
+  features open to create an exercise. `FirstExercise` and `ExercisesNotLoaded`
+  are for where that is done. They show core state and pass input to core.
+  Closing the keyboard is handled here. Colors, text sizes and messages come
+  from `shared/`.
 - `Exercise` itself is in `shared/data_model.rs`.
 
 Not included: a page of their own with all exercises, editing, deleting,

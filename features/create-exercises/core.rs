@@ -43,10 +43,6 @@ impl Exercises {
         self.load_failed
     }
 
-    pub fn len(&self) -> usize {
-        self.list.len()
-    }
-
     pub fn is_empty(&self) -> bool {
         self.list.is_empty()
     }
@@ -60,10 +56,6 @@ impl Exercises {
         self.list.iter().find(|exercise| exercise.id == id)
     }
 
-    pub fn newest_first(&self) -> impl Iterator<Item = &Exercise> {
-        self.list.iter().rev()
-    }
-
     /// Adds the exercise only if it could be stored.
     fn add(&mut self, exercise: Exercise) -> io::Result<()> {
         self.list.push(exercise);
@@ -75,22 +67,13 @@ impl Exercises {
     }
 }
 
-/// The result of the last save, to show until a field is changed.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub enum SaveResult {
-    /// Holds the name of the exercise.
-    Saved(String),
-    Failed,
-}
-
-/// The state of the create exercise form, for one visit to the screen.
+/// The state of the page to create an exercise, for one visit to it.
 #[derive(Debug, Default)]
 pub struct ExerciseForm {
     name: String,
     muscle_group: Option<MuscleGroup>,
     equipment: Option<EquipmentType>,
-    save_result: Option<SaveResult>,
-    new_exercise: Option<Uuid>,
+    save_failed: bool,
 }
 
 impl ExerciseForm {
@@ -108,49 +91,39 @@ impl ExerciseForm {
 
     pub fn set_name(&mut self, name: String) {
         self.name = name;
-        self.save_result = None;
+        self.save_failed = false;
     }
 
     pub fn set_muscle_group(&mut self, muscle_group: Option<MuscleGroup>) {
         self.muscle_group = muscle_group;
-        self.save_result = None;
+        self.save_failed = false;
     }
 
     pub fn set_equipment(&mut self, equipment: Option<EquipmentType>) {
         self.equipment = equipment;
-        self.save_result = None;
+        self.save_failed = false;
     }
 
     pub fn can_save(&self) -> bool {
         self.to_exercise().is_some()
     }
 
-    /// Adds the exercise to `exercises` and clears the fields. Keeps the fields
-    /// if storing fails. Does nothing while a field is missing.
-    pub fn save(&mut self, exercises: &mut Exercises) {
-        let Some(exercise) = self.to_exercise() else {
-            return;
-        };
-        let (id, name) = (exercise.id, exercise.name.clone());
-        if let Err(error) = exercises.add(exercise) {
+    /// Adds the exercise to `exercises`, clears the fields and returns it. Keeps
+    /// the fields if storing fails. Does nothing while a field is missing.
+    pub fn save(&mut self, exercises: &mut Exercises) -> Option<Exercise> {
+        let exercise = self.to_exercise()?;
+        if let Err(error) = exercises.add(exercise.clone()) {
             tracing::error!("Could not save exercise: {error}");
-            self.save_result = Some(SaveResult::Failed);
-            return;
+            self.save_failed = true;
+            return None;
         }
-        *self = Self {
-            save_result: Some(SaveResult::Saved(name)),
-            new_exercise: Some(id),
-            ..Self::default()
-        };
+        *self = Self::default();
+        Some(exercise)
     }
 
-    pub fn save_result(&self) -> Option<&SaveResult> {
-        self.save_result.as_ref()
-    }
-
-    /// The id of the exercise saved last.
-    pub fn new_exercise(&self) -> Option<Uuid> {
-        self.new_exercise
+    /// Whether the last save failed, until a field is changed.
+    pub fn save_failed(&self) -> bool {
+        self.save_failed
     }
 
     /// The exercise to save, or `None` while a field is missing.
@@ -210,11 +183,7 @@ mod tests {
     }
 
     fn names(exercises: &Exercises) -> Vec<&str> {
-        exercises.newest_first().map(|e| e.name.as_str()).collect()
-    }
-
-    fn saved(name: &str) -> SaveResult {
-        SaveResult::Saved(name.into())
+        exercises.all().iter().map(|e| e.name.as_str()).collect()
     }
 
     fn filled_form(name: &str) -> ExerciseForm {
@@ -228,9 +197,10 @@ mod tests {
     #[test]
     fn saving_adds_the_exercise_with_a_trimmed_name() {
         let mut exercises = no_exercises();
-        filled_form("  Bench press ").save(&mut exercises);
-        assert_eq!(exercises.len(), 1);
+        let saved = filled_form("  Bench press ").save(&mut exercises);
+        assert_eq!(exercises.list.len(), 1);
         let exercise = &exercises.list[0];
+        assert_eq!(saved.as_ref(), Some(exercise));
         assert_eq!(exercise.name, "Bench press");
         assert_eq!(exercise.primary_muscle_group, MuscleGroup::Chest);
         assert_eq!(exercise.equipment_type, EquipmentType::Barbell);
@@ -249,8 +219,8 @@ mod tests {
         for mut form in [blank_name, no_muscle, no_equipment] {
             let mut exercises = no_exercises();
             assert!(!form.can_save());
-            form.save(&mut exercises);
-            assert_eq!(form.save_result(), None);
+            assert_eq!(form.save(&mut exercises), None);
+            assert!(!form.save_failed());
             assert!(exercises.is_empty());
         }
     }
@@ -267,7 +237,7 @@ mod tests {
     }
 
     #[test]
-    fn changing_any_field_hides_the_result_but_not_the_highlight() {
+    fn changing_any_field_hides_that_saving_failed() {
         let changes: [fn(&mut ExerciseForm); 3] = [
             |form| form.set_name("R".into()),
             |form| form.set_muscle_group(Some(MuscleGroup::Back)),
@@ -276,32 +246,24 @@ mod tests {
         for change in changes {
             let storage = FakeStorage::default();
             let mut exercises = Exercises::load(storage.clone());
-            let mut form = filled_form("Bench press");
-            assert_eq!(form.save_result(), None);
-            form.save(&mut exercises);
-            assert_eq!(form.save_result(), Some(&saved("Bench press")));
-            change(&mut form);
-            assert_eq!(form.save_result(), None);
-            assert_eq!(form.new_exercise(), Some(exercises.list[0].id));
-
             storage.fails.set(true);
             let mut form = filled_form("Row");
             form.save(&mut exercises);
-            assert_eq!(form.save_result(), Some(&SaveResult::Failed));
+            assert!(form.save_failed());
             change(&mut form);
-            assert_eq!(form.save_result(), None);
+            assert!(!form.save_failed());
         }
     }
 
     #[test]
-    fn saved_exercises_are_loaded_again_newest_first() {
+    fn saved_exercises_are_loaded_again() {
         let storage = FakeStorage::default();
         let mut exercises = Exercises::load(storage.clone());
         filled_form("First").save(&mut exercises);
         filled_form("Second").save(&mut exercises);
 
         let loaded = Exercises::load(storage);
-        assert_eq!(names(&loaded), ["Second", "First"]);
+        assert_eq!(names(&loaded), ["First", "Second"]);
         assert_eq!(loaded.list, exercises.list);
         assert_ne!(loaded.list[0].id, loaded.list[1].id);
     }
@@ -313,15 +275,15 @@ mod tests {
         let mut form = filled_form("Bench press");
 
         storage.fails.set(true);
-        form.save(&mut exercises);
+        assert_eq!(form.save(&mut exercises), None);
         assert!(exercises.is_empty());
         assert_eq!(form.name(), "Bench press");
         assert!(form.can_save());
-        assert_eq!(form.save_result(), Some(&SaveResult::Failed));
+        assert!(form.save_failed());
 
         storage.fails.set(false);
         form.save(&mut exercises);
-        assert_eq!(form.save_result(), Some(&saved("Bench press")));
+        assert!(!form.save_failed());
         assert_eq!(names(&exercises), ["Bench press"]);
     }
 

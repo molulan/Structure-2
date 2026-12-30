@@ -13,7 +13,7 @@ mod plan_mesocycle;
 #[path = "../shared/mod.rs"]
 mod shared;
 
-use create_exercises::{CreateExerciseScreen, core::Exercises, use_exercises_provider};
+use create_exercises::{core::Exercises, use_exercises_provider};
 use create_workouts::{CreateWorkoutScreen, core::Workouts, use_workouts_provider};
 use log_workout::{LogWorkoutScreen, core::WorkoutLog, use_workout_log_provider};
 use plan_mesocycle::{MesocycleFiles, PlanScreen, core::Planner, use_planner_provider};
@@ -69,9 +69,6 @@ fn App() -> Element {
                 },
                 Tab::Workouts => rsx! {
                     CreateWorkoutScreen {}
-                },
-                Tab::Exercises => rsx! {
-                    CreateExerciseScreen {}
                 },
             }
         }
