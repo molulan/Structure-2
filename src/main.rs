@@ -14,7 +14,7 @@ mod plan_mesocycle;
 mod shared;
 
 use create_exercises::{core::Exercises, use_exercises_provider};
-use create_workouts::{CreateWorkoutScreen, core::Workouts, use_workouts_provider};
+use create_workouts::{core::Workouts, use_workouts_provider};
 use log_workout::{TrainScreen, core::WorkoutLog, use_workout_log_provider};
 use plan_mesocycle::{MesocycleFiles, PlanScreen, core::Planner, use_planner_provider};
 use shared::{
@@ -55,18 +55,17 @@ fn App() -> Element {
     use_workouts_provider(|| Workouts::load(workouts_file(&app_data_dir())));
     use_workout_log_provider(|| WorkoutLog::load(logged_workouts_file(&app_data_dir())));
     use_planner_provider(|| Planner::load(mesocycle_files(&app_data_dir())));
-    let mut tab = use_signal(|| Tab::Train);
+    let tab = use_signal(|| Tab::Train);
 
     rsx! {
         SharedStyle {}
         TabBar { tab,
             TabScreen { is_current: tab() == Tab::Train,
-                TrainScreen { on_create_workout: move |_| tab.set(Tab::Workouts) }
+                TrainScreen {}
             }
             TabScreen { is_current: tab() == Tab::Plan,
                 PlanScreen { is_current: tab() == Tab::Plan }
             }
-            TabScreen { is_current: tab() == Tab::Workouts, CreateWorkoutScreen {} }
         }
     }
 }

@@ -9,11 +9,14 @@ use uuid::Uuid;
 
 use self::{exercise::ExerciseCard, start::StartPage};
 use super::core::{ExerciseRow, Failure, Field, Question, WorkoutLog, WorkoutView, exercise_name};
-use crate::shared::{
-    back::use_back,
-    ui::{
-        ContinueCard, ErrorMessage, FullScreenPage, QuestionDialog, RemovedRow, SuccessMessage,
-        close_keyboard, scroll_into_view, scroll_to_top,
+use crate::{
+    create_workouts::CreateWorkoutPage,
+    shared::{
+        back::use_back,
+        ui::{
+            ContinueCard, ErrorMessage, FullScreenPage, QuestionDialog, RemovedRow, SuccessMessage,
+            close_keyboard, scroll_into_view, scroll_to_top,
+        },
     },
 };
 
@@ -34,7 +37,11 @@ pub fn use_workout_log_provider(load: impl FnOnce() -> WorkoutLog) {
 #[derive(Clone, PartialEq)]
 enum Page {
     /// The list of workouts to start one of.
-    Start,
+    Start {
+        /// The name of the workout that was just saved.
+        saved: Option<String>,
+    },
+    CreateWorkout,
     /// The open workout.
     Workout,
 }
@@ -84,9 +91,8 @@ impl Screen {
     }
 }
 
-/// `on_create_workout` should open the screen to create workouts.
 #[component]
-pub fn TrainScreen(on_create_workout: EventHandler) -> Element {
+pub fn TrainScreen() -> Element {
     let log = use_context::<Signal<WorkoutLog>>();
     let swiped = use_signal(|| None);
     let focus = use_signal(|| None);
@@ -139,19 +145,29 @@ pub fn TrainScreen(on_create_workout: EventHandler) -> Element {
                     button {
                         r#type: "button",
                         class: "button go",
-                        onclick: move |_| screen.open(Some(Page::Start)),
+                        onclick: move |_| screen.open(Some(Page::Start { saved: None })),
                         {START}
                     }
                 }
             }
-            if page() == Some(Page::Start) {
-                StartPage { on_create_workout }
+            if let Some(Page::Start { saved }) = page() {
+                StartPage { saved }
             }
             if let Some(workout) = workout {
                 OpenWorkout { workout }
             }
             if let Some(question) = state.question() {
                 AskQuestion { question: question.clone() }
+            }
+        }
+        // Outside of the styles for logging.
+        if page() == Some(Page::CreateWorkout) {
+            div { class: "screen",
+                CreateWorkoutPage {
+                    back_to: START,
+                    on_saved: move |name| screen.open(Some(Page::Start { saved: Some(name) })),
+                    on_close: move |_| screen.open(Some(Page::Start { saved: None })),
+                }
             }
         }
     }

@@ -1,4 +1,4 @@
-//! Renders the create workout screen. State and rules are in `core`.
+//! Renders the page to create a workout. State and rules are in `core`.
 
 pub mod exercise_picker;
 pub mod set_editor;
@@ -7,20 +7,20 @@ use dioxus::prelude::*;
 use uuid::Uuid;
 
 use self::{exercise_picker::ExercisePickerPage, set_editor::SetEditorPage};
-use super::core::{Entry, SaveResult, WorkoutForm, Workouts, describe, describe_aloud};
+use super::core::{Entry, WorkoutForm, Workouts, describe, describe_aloud};
 use crate::{
     create_exercises::{FirstExercise, core::Exercises},
     shared::{
         list::{Direction, Row},
         ui::{
-            ErrorMessage, QuestionDialog, RemovedRow, SuccessMessage, TextField, close_keyboard,
-            scroll_to_top,
+            ErrorMessage, FullScreenPage, QuestionDialog, RemovedRow, TextField, close_keyboard,
+            scroll_into_view,
         },
     },
 };
 
 /// Call once in the root component, so the form stays filled in when leaving
-/// the screen. `load` runs when the app starts.
+/// the page. `load` runs when the app starts.
 pub fn use_workouts_provider(load: impl FnOnce() -> Workouts) {
     use_context_provider(|| Signal::new(load()));
     use_context_provider(|| Signal::new(WorkoutForm::default()));
@@ -34,134 +34,142 @@ enum Page {
     Discard,
 }
 
+/// Covers the screen to create a workout. `on_saved` gets its name once it is
+/// stored. What is filled in stays after `on_close`.
 #[component]
-pub fn CreateWorkoutScreen() -> Element {
+pub fn CreateWorkoutPage(
+    /// The name of the page below it.
+    back_to: &'static str,
+    on_saved: EventHandler<String>,
+    on_close: EventHandler,
+) -> Element {
     let mut workouts = use_context::<Signal<Workouts>>();
     let mut form = use_context::<Signal<WorkoutForm>>();
     let exercises = use_context::<Signal<Exercises>>();
     let mut page = use_signal(|| None);
     let close = move |_| page.set(None);
 
+    let leave = move |_| {
+        form.write().forget_failure();
+        on_close.call(());
+    };
     let save = move |_| {
-        form.write().save(&mut workouts.write());
         close_keyboard();
-        if let Some(SaveResult::Saved(_)) = form.read().save_result() {
-            scroll_to_top();
+        let saved = form.write().save(&mut workouts.write());
+        if let Some(name) = saved {
+            on_saved.call(name);
         }
     };
     let discard = move |_| {
         form.write().discard();
-        page.set(None);
-        scroll_to_top();
+        on_close.call(());
     };
 
     rsx! {
         style { {include_str!("style.css")} }
-        div { class: "screen create-workout",
-            main { class: "content", inert: if page.read().is_some() { "true" },
-                header {
-                    h1 { "Create workout" }
-                    if form.read().can_discard() {
-                        button {
-                            r#type: "button",
-                            class: "link",
-                            onclick: move |_| page.set(Some(Page::Discard)),
-                            "Cancel"
-                        }
+        FullScreenPage {
+            class: "create-workout",
+            title: "New workout",
+            back_to,
+            on_close: leave,
+            is_covered: page.read().is_some(),
+            // Not a <form>: the keyboard's Done key would submit it.
+            label { class: "label", r#for: "workout-name", "Name" }
+            TextField {
+                id: "workout-name",
+                class: "field",
+                placeholder: "E.g. Push day",
+                autocapitalize: "sentences",
+                text: form.read().name(),
+                on_text: move |name| form.write().set_name(name),
+            }
+
+            header { class: "exercises",
+                h2 { "Exercises" }
+                if form.read().can_reorder() {
+                    button {
+                        r#type: "button",
+                        class: "link",
+                        onclick: move |_| {
+                            let reordering = form.read().reordering();
+                            form.write().set_reordering(!reordering);
+                        },
+                        if form.read().reordering() { "Done" } else { "Reorder" }
                     }
                 }
-
-                // Not a <form>: the keyboard's Done key would submit it.
-                label { class: "label", r#for: "workout-name", "Name" }
-                TextField {
-                    id: "workout-name",
-                    class: "field",
-                    placeholder: "E.g. Push day",
-                    autocapitalize: "sentences",
-                    text: form.read().name(),
-                    on_text: move |name| form.write().set_name(name),
-                }
-
-                header { class: "exercises",
-                    h2 { "Exercises" }
-                    if form.read().can_reorder() {
-                        button {
-                            r#type: "button",
-                            class: "link",
-                            onclick: move |_| {
-                                let reordering = form.read().reordering();
-                                form.write().set_reordering(!reordering);
-                            },
-                            if form.read().reordering() { "Done" } else { "Reorder" }
-                        }
-                    }
-                }
-                if form.read().reordering() {
-                    ReorderList {}
+            }
+            if form.read().reordering() {
+                ReorderList {}
+            } else {
+                ExerciseCards { on_edit: move |entry| page.set(Some(Page::EditSets(entry))) }
+                if exercises.read().is_empty() {
+                    FirstExercise { on_create: move |_| page.set(Some(Page::AddExercises)) }
                 } else {
-                    ExerciseCards { on_edit: move |entry| page.set(Some(Page::EditSets(entry))) }
-                    if exercises.read().is_empty() {
-                        FirstExercise { on_create: move |_| page.set(Some(Page::AddExercises)) }
-                    } else {
-                        button {
-                            r#type: "button",
-                            class: "button outlined add",
-                            onclick: move |_| page.set(Some(Page::AddExercises)),
-                            "Add exercises"
-                        }
+                    button {
+                        r#type: "button",
+                        class: "button outlined add",
+                        onclick: move |_| page.set(Some(Page::AddExercises)),
+                        "Add exercises"
                     }
                 }
+            }
 
+            button {
+                r#type: "button",
+                class: "button go save",
+                disabled: !form.read().can_save(),
+                onclick: save,
+                "Save"
+            }
+            div { role: "status",
+                if form.read().save_failed() {
+                    div {
+                        id: "workout-not-saved",
+                        class: "not-saved",
+                        onmounted: |_| scroll_into_view("workout-not-saved"),
+                        ErrorMessage { text: "Couldn’t save. Try again." }
+                    }
+                }
+            }
+            if form.read().can_discard() {
                 button {
                     r#type: "button",
-                    class: "button go save",
-                    disabled: !form.read().can_save(),
-                    onclick: save,
-                    "Save"
-                }
-                div { class: "status", role: "status",
-                    match form.read().save_result() {
-                        Some(SaveResult::Saved(name)) => rsx! {
-                            SuccessMessage { text: "Saved {name}" }
-                        },
-                        Some(SaveResult::Failed) => rsx! {
-                            ErrorMessage { text: "Couldn’t save. Try again." }
-                        },
-                        None => rsx! {},
-                    }
+                    class: "button destructive discard",
+                    onclick: move |_| page.set(Some(Page::Discard)),
+                    "Discard workout"
                 }
             }
+        }
 
-            match page() {
-                Some(Page::AddExercises) => rsx! {
-                    ExercisePickerPage {
-                        in_workout: exercise_ids(form.read().entries()),
-                        on_add: move |exercises| form.write().add_exercises(exercises),
-                        on_close: close,
-                    }
-                },
-                Some(Page::EditSets(Entry { id, exercise, sets })) => rsx! {
-                    SetEditorPage {
-                        name: exercise.name.clone(),
-                        details: exercise.details(),
-                        sets,
-                        on_done: move |sets| form.write().set_sets(id, sets),
-                        on_close: close,
-                    }
-                },
-                Some(Page::Discard) => rsx! {
-                    QuestionDialog {
-                        title: "Discard this workout?",
-                        detail: "What you have filled in will be lost.",
-                        cancel: "Keep editing",
-                        confirm: "Discard",
-                        is_destructive: true,
-                        on_cancel: close,
-                        on_confirm: discard,
-                    }
-                },
-                None => rsx! {},
-            }
+        match page() {
+            Some(Page::AddExercises) => rsx! {
+                ExercisePickerPage {
+                    in_workout: exercise_ids(form.read().entries()),
+                    on_add: move |exercises| form.write().add_exercises(exercises),
+                    on_close: close,
+                }
+            },
+            Some(Page::EditSets(Entry { id, exercise, sets })) => rsx! {
+                SetEditorPage {
+                    name: exercise.name.clone(),
+                    details: exercise.details(),
+                    sets,
+                    on_done: move |sets| form.write().set_sets(id, sets),
+                    on_close: close,
+                }
+            },
+            Some(Page::Discard) => rsx! {
+                QuestionDialog {
+                    title: "Discard this workout?",
+                    detail: "What you have filled in will be lost.",
+                    cancel: "Keep editing",
+                    confirm: "Discard",
+                    is_destructive: true,
+                    on_cancel: close,
+                    on_confirm: discard,
+                }
+            },
+            None => rsx! {},
         }
     }
 }

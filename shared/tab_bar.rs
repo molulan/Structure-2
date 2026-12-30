@@ -9,17 +9,15 @@ use super::ui::scroll_to_top;
 pub enum Tab {
     Train,
     Plan,
-    Workouts,
 }
 
 impl Tab {
-    const ALL: [Self; 3] = [Self::Train, Self::Plan, Self::Workouts];
+    const ALL: [Self; 2] = [Self::Train, Self::Plan];
 
     fn label(self) -> &'static str {
         match self {
             Tab::Train => "Train",
             Tab::Plan => "Plan",
-            Tab::Workouts => "Workouts",
         }
     }
 
@@ -29,7 +27,6 @@ impl Tab {
             Tab::Plan => {
                 "M5.5 5h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-14a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3.5 10.5h18M8.5 2.5v4.5M16.5 2.5v4.5"
             }
-            Tab::Workouts => "M9.5 6h12M9.5 12h12M9.5 18h12M3.5 6h.1M3.5 12h.1M3.5 18h.1",
         }
     }
 }

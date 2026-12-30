@@ -127,7 +127,9 @@ separate and belong to Plan a mesocycle.
   - `core/set_text.rs`: how sets read on a card and to screen readers.
 - `storage.rs`: stores workouts in a `JsonFile` from `shared/`.
   `src/main.rs` picks it, so that is the place to swap it.
-- `ui.rs`, `ui/` and `style.css`: the Dioxus screens. The pages in `ui/` don't
+- `ui.rs`, `ui/` and `style.css`: the Dioxus screens. `CreateWorkoutPage` is
+  opened by Log a workout, and says when it closes or saved one. What is filled
+  in is in the `Signal<WorkoutForm>` context, so it stays. The pages in `ui/` don't
   know the form and have their own styles, so that other features can use them.
 - `Workout` itself is in `shared/data_model.rs`.
 - Creating an exercise while adding is `NewExercisePage` of Create exercises.

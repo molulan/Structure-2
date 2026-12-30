@@ -140,6 +140,7 @@ User does a saved workout and logs weight, reps and reps in reserve
   typed and what is open on the screen. It stores through the
   `LoggedWorkoutStorage` trait. No Dioxus, like everything in `core/`.
   - `core/typed.rs`: the values of sets, with what is typed or filled in.
+  - `core/start.rs`: how to create a workout from the list to start one.
   - `core/view.rs`: what the screen of the open workout shows.
   - `core/text.rs`: how values, exercises and questions read on screen and
     to screen readers.
@@ -152,8 +153,8 @@ User does a saved workout and logs weight, reps and reps in reserve
   is open.
 - `LoggedWorkouts` itself is in `shared/data_model.rs`, for Progression
   and Statistics.
-- The screen gets `on_create_workout` from `src/main.rs`, so it doesn't
-  know how the app moves between screens.
+- Creating a workout is `CreateWorkoutPage` of Create workouts. The list also
+  reads its `WorkoutForm` from the context, to show what isn't saved yet.
 
 Not included: swapping, adding or reordering exercises during a
 workout, supersets as a special type of set, seeing or changing finished

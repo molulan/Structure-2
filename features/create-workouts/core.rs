@@ -55,6 +55,14 @@ impl Workouts {
         self.load_failed
     }
 
+    pub fn len(&self) -> usize {
+        self.list.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.list.is_empty()
+    }
+
     pub fn newest_first(&self) -> impl Iterator<Item = &Workout> {
         self.list.iter().rev()
     }
@@ -68,14 +76,6 @@ impl Workouts {
         }
         result
     }
-}
-
-/// The result of the last save, to show until the form is changed.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub enum SaveResult {
-    /// Holds the name of the workout.
-    Saved(String),
-    Failed,
 }
 
 /// An exercise in the form.
@@ -95,12 +95,20 @@ pub struct WorkoutForm {
     entries: Vec<Entry>,
     removed: Option<Removed<Entry>>,
     reordering: Reordering,
-    save_result: Option<SaveResult>,
+    save_failed: bool,
 }
 
 impl WorkoutForm {
     pub fn name(&self) -> &str {
         &self.name
+    }
+
+    /// What the workout is called before it is saved.
+    pub fn title(&self) -> &str {
+        match self.name.trim() {
+            "" => "New workout",
+            name => name,
+        }
     }
 
     pub fn entries(&self) -> &[Entry] {
@@ -198,11 +206,11 @@ impl WorkoutForm {
             && self.entries.iter().all(|entry| !entry.sets.is_empty())
     }
 
-    /// Adds the workout to `workouts` and empties the form. Keeps the form if
-    /// storing fails. Does nothing while something is missing.
-    pub fn save(&mut self, workouts: &mut Workouts) {
+    /// Adds the workout to `workouts`, empties the form and returns the name.
+    /// Keeps the form if storing fails. Does nothing while something is missing.
+    pub fn save(&mut self, workouts: &mut Workouts) -> Option<String> {
         if !self.can_save() {
-            return;
+            return None;
         }
         let name = self.name.trim().to_string();
         let result = workouts.add(Workout {
@@ -212,23 +220,27 @@ impl WorkoutForm {
         });
         if let Err(error) = result {
             tracing::error!("Could not save workout: {error}");
-            self.save_result = Some(SaveResult::Failed);
-            return;
+            self.save_failed = true;
+            return None;
         }
-        *self = Self {
-            save_result: Some(SaveResult::Saved(name)),
-            ..Self::default()
-        };
+        *self = Self::default();
+        Some(name)
     }
 
-    pub fn save_result(&self) -> Option<&SaveResult> {
-        self.save_result.as_ref()
+    /// Whether the last save failed, until the form is changed or left.
+    pub fn save_failed(&self) -> bool {
+        self.save_failed
+    }
+
+    /// Call when the user leaves the form.
+    pub fn forget_failure(&mut self) {
+        self.save_failed = false;
     }
 
     /// Hides what only shows until the next change.
     fn changed(&mut self) {
         self.removed = None;
-        self.save_result = None;
+        self.save_failed = false;
     }
 
     fn position(&self, entry: Uuid) -> Option<usize> {
@@ -331,12 +343,8 @@ mod tests {
         form.set_reordering(true);
         let entries = form.entries.clone();
         assert!(form.can_save());
-        form.save(&mut workouts);
 
-        assert_eq!(
-            form.save_result(),
-            Some(&SaveResult::Saved("Push day".into()))
-        );
+        assert_eq!(form.save(&mut workouts).as_deref(), Some("Push day"));
         assert_eq!(form.name(), "");
         assert!(form.entries().is_empty());
         assert!(!form.reordering());
@@ -372,8 +380,9 @@ mod tests {
         for mut form in [no_exercises, blank_name, no_sets] {
             let storage = FakeStorage::default();
             assert!(!form.can_save());
-            form.save(&mut Workouts::load(storage.clone()));
-            assert_eq!(form.save_result(), None);
+            let saved = form.save(&mut Workouts::load(storage.clone()));
+            assert_eq!(saved, None);
+            assert!(!form.save_failed());
             assert!(storage.saved.borrow().is_empty());
         }
     }
@@ -398,8 +407,8 @@ mod tests {
         let entries = form.entries.clone();
 
         storage.fails.set(true);
-        form.save(&mut workouts);
-        assert_eq!(form.save_result(), Some(&SaveResult::Failed));
+        assert_eq!(form.save(&mut workouts), None);
+        assert!(form.save_failed());
         assert_eq!(form.name(), "Push day");
         assert_eq!(form.entries, entries);
         assert!(form.can_save());
@@ -407,7 +416,33 @@ mod tests {
 
         storage.fails.set(false);
         form.save(&mut workouts);
-        assert_eq!(workouts.list.len(), 1);
+        assert_eq!(workouts.len(), 1);
+    }
+
+    #[test]
+    fn leaving_the_form_only_hides_the_failure() {
+        let mut form = filled_form("Push day", &["Bench press", "Push-up", "Dip"]);
+        form.remove(form.entries[0].id);
+        form.set_reordering(true);
+        form.save_failed = true;
+        form.forget_failure();
+        assert!(!form.save_failed());
+        assert_eq!(form.name(), "Push day");
+        assert_eq!(form.rows().len(), 3);
+        assert!(form.reordering());
+    }
+
+    #[test]
+    fn a_workout_without_a_name_is_called_new_workout() {
+        let mut form = WorkoutForm::default();
+        for (name, title) in [
+            ("", "New workout"),
+            ("  ", "New workout"),
+            (" Push day ", "Push day"),
+        ] {
+            form.set_name(name.into());
+            assert_eq!(form.title(), title);
+        }
     }
 
     #[test]
@@ -419,7 +454,7 @@ mod tests {
 
         storage.fails.set(true);
         form.save(&mut workouts);
-        assert_eq!(form.save_result(), Some(&SaveResult::Failed));
+        assert!(form.save_failed());
         form.undo_remove();
         assert_eq!(names(&form), ["Bench press", "Push-up"]);
 
@@ -436,7 +471,7 @@ mod tests {
         storage.fails.set(true);
         let mut workouts = Workouts::load(storage.clone());
         assert!(workouts.load_failed());
-        assert_eq!(workouts.newest_first().count(), 0);
+        assert!(workouts.is_empty());
 
         // The ones saved earlier are still missing.
         storage.fails.set(false);
@@ -456,7 +491,7 @@ mod tests {
     }
 
     #[test]
-    fn every_change_hides_the_save_result_and_undo() {
+    fn every_change_hides_that_saving_failed_and_undo() {
         let changes: [fn(&mut WorkoutForm); 5] = [
             |form| form.set_name("Pull day".into()),
             |form| form.add_exercises(vec![exercise("Seated row")]),
@@ -467,36 +502,36 @@ mod tests {
         for change in changes {
             let mut form = filled_form("Push day", &["Bench press", "Push-up", "Dip"]);
             form.remove(form.entries[2].id);
-            form.save_result = Some(SaveResult::Failed);
+            form.save_failed = true;
             change(&mut form);
-            assert_eq!(form.save_result(), None);
+            assert!(!form.save_failed());
             assert_eq!(form.removed, None);
         }
     }
 
     #[test]
-    fn removing_and_undoing_hide_the_save_result() {
+    fn removing_and_undoing_hide_that_saving_failed() {
         let mut form = filled_form("Push day", &["Bench press", "Push-up"]);
-        form.save_result = Some(SaveResult::Failed);
+        form.save_failed = true;
         form.remove(form.entries[0].id);
-        assert_eq!(form.save_result(), None);
+        assert!(!form.save_failed());
 
-        form.save_result = Some(SaveResult::Failed);
+        form.save_failed = true;
         form.undo_remove();
-        assert_eq!(form.save_result(), None);
+        assert!(!form.save_failed());
     }
 
     #[test]
-    fn looking_without_changing_keeps_the_save_result_and_undo() {
+    fn looking_without_changing_keeps_the_failure_and_undo() {
         let mut form = filled_form("Push day", &["Bench press", "Push-up", "Dip"]);
         form.remove(form.entries[2].id);
-        form.save_result = Some(SaveResult::Failed);
+        form.save_failed = true;
 
         form.set_sets(form.entries[0].id, sets(3));
         form.add_exercises(Vec::new());
         form.set_reordering(true);
         form.set_reordering(false);
-        assert!(form.save_result().is_some());
+        assert!(form.save_failed());
         assert!(form.removed.is_some());
     }
 
@@ -588,6 +623,11 @@ mod tests {
         assert!(!form.can_discard());
         form.add_exercises(vec![exercise("Push-up")]);
         assert!(form.can_discard());
+
+        // It can be put back, but doesn't count until then.
+        form.remove(form.entries[0].id);
+        assert!(!form.can_discard());
+        assert_eq!(form.rows().len(), 1);
     }
 
     #[test]

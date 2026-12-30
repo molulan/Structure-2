@@ -392,6 +392,15 @@ button.row:focus-visible {
         1;
 }
 
+/* How many there are in the list below, with a button for a new one. */
+.summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 12px;
+}
+
 /* Something that was begun, with a button to go on. */
 .continue {
     padding: 13px 15px 15px;

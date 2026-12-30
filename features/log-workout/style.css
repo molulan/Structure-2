@@ -76,8 +76,25 @@
     display: none;
 }
 
-.log-workout .workouts {
-    margin-top: 14px;
+.log-workout .start-workout .continue {
+    margin-bottom: 15px;
+}
+
+.log-workout .start-workout .notes:empty + .continue {
+    margin-top: 13px;
+}
+
+.log-workout .start-workout .summary {
+    margin-bottom: 11px;
+}
+
+.log-workout .start-workout .notes:empty + .summary {
+    margin-top: 7px;
+}
+
+/* The negative margin keeps the line as high as its text. */
+.log-workout .summary .link {
+    margin: -11px 0;
 }
 
 .log-workout .workouts li {

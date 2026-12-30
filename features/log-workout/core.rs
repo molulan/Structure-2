@@ -1,5 +1,6 @@
 //! State and rules for logging a workout. Must not depend on a UI framework.
 
+mod start;
 #[cfg(test)]
 mod test_utils;
 mod text;
@@ -16,6 +17,7 @@ use uuid::Uuid;
 
 use self::typed::{Typed, Values, values};
 pub use self::{
+    start::NewWorkout,
     text::{EMPTY, NumberText, exercise_name},
     view::{ExerciseRow, ExerciseView, SetRow, SetView, WorkoutView},
 };
