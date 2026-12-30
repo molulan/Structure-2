@@ -122,6 +122,38 @@ pub fn NewExercisePage(
     }
 }
 
+/// Told where exercises are added, for as long as `Exercises::load_failed`.
+#[component]
+pub fn ExercisesNotLoaded() -> Element {
+    rsx! {
+        ErrorMessage {
+            text: "Couldn’t load your saved exercises.",
+            detail: "New exercises you save will be kept.",
+        }
+    }
+}
+
+/// For another feature, in the place of its button to add exercises while
+/// there are none.
+#[component]
+pub fn FirstExercise(on_create: EventHandler) -> Element {
+    let exercises = use_context::<Signal<Exercises>>();
+
+    rsx! {
+        if exercises.read().load_failed() {
+            ExercisesNotLoaded {}
+        } else {
+            p { class: "detail", "You need at least one exercise first." }
+        }
+        button {
+            r#type: "button",
+            class: "button outlined first-exercise",
+            onclick: move |_| on_create.call(()),
+            "New exercise"
+        }
+    }
+}
+
 #[component]
 fn NameField(form: Signal<ExerciseForm>) -> Element {
     rsx! {

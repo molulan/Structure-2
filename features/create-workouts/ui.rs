@@ -9,7 +9,7 @@ use uuid::Uuid;
 use self::{exercise_picker::ExercisePickerPage, set_editor::SetEditorPage};
 use super::core::{Entry, SaveResult, WorkoutForm, Workouts, describe, describe_aloud};
 use crate::{
-    create_exercises::core::Exercises,
+    create_exercises::{FirstExercise, core::Exercises},
     shared::{
         list::{Direction, Row},
         ui::{
@@ -101,13 +101,7 @@ pub fn CreateWorkoutScreen() -> Element {
                 } else {
                     ExerciseCards { on_edit: move |entry| page.set(Some(Page::EditSets(entry))) }
                     if exercises.read().is_empty() {
-                        p { class: "detail", "You need at least one exercise first." }
-                        button {
-                            r#type: "button",
-                            class: "button outlined",
-                            onclick: move |_| page.set(Some(Page::AddExercises)),
-                            "New exercise"
-                        }
+                        FirstExercise { on_create: move |_| page.set(Some(Page::AddExercises)) }
                     } else {
                         button {
                             r#type: "button",

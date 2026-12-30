@@ -5,6 +5,10 @@
     margin-bottom: 14px;
 }
 
+.add-exercises .message {
+    margin: -6px 0 10px;
+}
+
 .add-exercises .search {
     position: relative;
     padding: 7px 7px 0;

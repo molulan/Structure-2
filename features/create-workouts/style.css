@@ -49,7 +49,7 @@
     font-size: calc(15 * var(--pt));
 }
 
-.create-workout .detail + .outlined {
+.create-workout .first-exercise {
     margin-top: 12px;
 }
 

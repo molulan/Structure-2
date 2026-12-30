@@ -769,3 +769,8 @@ button.row:focus-visible {
     stroke-width: 2;
     overflow: visible;
 }
+
+.message .detail {
+    display: block;
+    font-weight: 400;
+}

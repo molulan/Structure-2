@@ -28,7 +28,12 @@ pub fn SuccessMessage(text: String) -> Element {
 }
 
 #[component]
-pub fn ErrorMessage(#[props(into)] text: String) -> Element {
+pub fn ErrorMessage(
+    #[props(into)] text: String,
+    /// What it means, on a line of its own.
+    #[props(default)]
+    detail: Option<&'static str>,
+) -> Element {
     rsx! {
         p { class: "message error",
             span { class: "icon", "aria-hidden": "true",
@@ -37,7 +42,12 @@ pub fn ErrorMessage(#[props(into)] text: String) -> Element {
                     path { d: "M8 4.5v4M8 11.4v.1" }
                 }
             }
-            span { {text} }
+            span {
+                {text}
+                if let Some(detail) = detail {
+                    span { class: "detail", {detail} }
+                }
+            }
         }
     }
 }

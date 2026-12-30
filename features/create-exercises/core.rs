@@ -331,8 +331,14 @@ mod tests {
         assert!(!Exercises::load(storage.clone()).load_failed());
 
         storage.fails.set(true);
-        let exercises = Exercises::load(storage);
+        let mut exercises = Exercises::load(storage.clone());
         assert!(exercises.is_empty());
+        assert!(exercises.load_failed());
+
+        // The ones saved earlier are still missing.
+        storage.fails.set(false);
+        filled_form("Bench press").save(&mut exercises);
+        assert_eq!(names(&exercises), ["Bench press"]);
         assert!(exercises.load_failed());
     }
 }

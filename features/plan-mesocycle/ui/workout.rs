@@ -8,7 +8,7 @@ use super::{
     reorder::{Heading, MoveButtons},
 };
 use crate::{
-    create_exercises::core::Exercises,
+    create_exercises::{FirstExercise, core::Exercises},
     create_workouts::{ExercisePickerPage, SetEditorPage},
     plan_mesocycle::core::{Draft, Planner, Problem, count, exercise_name, set_count},
     shared::{
@@ -164,13 +164,7 @@ pub fn WorkoutPage(id: Uuid, on_close: EventHandler) -> Element {
                 }
             }
             if !can_add && !reordering.read().is_on() {
-                p { class: "detail", "You need at least one exercise first." }
-                button {
-                    r#type: "button",
-                    class: "button outlined first-exercise",
-                    onclick: move |_| page.set(Some(Page::AddExercises)),
-                    "New exercise"
-                }
+                FirstExercise { on_create: move |_| page.set(Some(Page::AddExercises)) }
             }
         }
         match page() {

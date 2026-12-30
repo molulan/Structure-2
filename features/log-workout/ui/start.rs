@@ -18,6 +18,7 @@ use crate::{
 pub fn StartPage(on_create_workout: EventHandler) -> Element {
     let Screen { log, .. } = use_context();
     let workouts = use_context::<Signal<Workouts>>();
+    let exercises = use_context::<Signal<Exercises>>();
     let workouts = workouts.read();
     let is_empty = workouts.newest_first().next().is_none();
     let log = log.read();
@@ -32,6 +33,9 @@ pub fn StartPage(on_create_workout: EventHandler) -> Element {
                 ErrorMessage { text: "Couldn’t load your saved workouts." }
             } else if is_empty {
                 p { "You need a workout first." }
+            }
+            if exercises.read().load_failed() {
+                ErrorMessage { text: "Couldn’t load your saved exercises." }
             }
         }
         if is_empty {
