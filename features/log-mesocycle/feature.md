@@ -33,7 +33,8 @@ mesocycle.
   - Example: after Workout B come Rest and Workout C. Whether the user
     opens the app the next day or four days later, C is next.
 - Any workout to do in the current microcycle can be started, not only the
-  next one. If C is done before B, B is still next.
+  next one. If C is done before B, B is still next. A skipped one can be
+  started too, but is never next.
 - Workouts of later microcycles can't be started.
 
 ### Doing a workout
@@ -77,11 +78,24 @@ mesocycle.
   never used as targets.
 
 ### Skipping a workout
-- Any workout to do in the current microcycle can be skipped, except while
-  it is open.
-- Skipping can be undone until a workout of a later microcycle is open,
-  done or skipped, or the mesocycle has ended. If skipping it completed the
-  microcycle, that microcycle is the current one again.
+- Only the next workout can be skipped, and not after it has begun, unless
+  it was discarded. The one after it that is still to do is then next, and
+  can be skipped too.
+  - Example: A is next, and the user wants to do C today. They start C, and
+    A is still next. They can't skip C before A and B are done or skipped.
+- A skipped workout of the current microcycle can still be started. It stays
+  skipped until it is finished, and also after discarding it. Once finished,
+  it is done.
+- Skipping can't be undone.
+- Workouts of a microcycle that is over can't be started anymore, also not
+  skipped ones. So skipping the last workout to do can't be taken back.
+  - Example: A is skipped, then B and C are done. The next microcycle begins,
+    and A stays skipped.
+- A workout that is open when its microcycle ends can still be finished, and
+  counts in that microcycle.
+  - Example: A is skipped, then started. While it is open, the user skips C,
+    the last one to do. The next microcycle begins, and finishing A makes it
+    done in the one before.
 
 ### Going on and ending
 - When every workout in a microcycle is done or skipped, the next
@@ -101,9 +115,9 @@ mesocycle.
   stays open and can still be finished.
 
 ### Saving
-- Starting, skipping, undoing a skip, adding a microcycle and ending are each
-  stored on the phone right away, and only count once stored. If storing
-  fails, the user is told and nothing changes.
+- Starting, skipping, adding a microcycle and ending are each stored on the
+  phone right away, and only count once stored. If storing fails, the user
+  is told and nothing changes.
 - Finishing a workout and marking it as done can't come apart, also when
   the app closes right after finishing.
 
@@ -134,6 +148,12 @@ reminders and dates.
   optional, because it doesn't apply to every exercise.
 - The microcycle of a started mesocycle can't be changed. For other
   workouts, the user starts a new mesocycle.
+- Only the next workout can be skipped, because skipping a later one ahead
+  of time has no use: a later one can be started without skipping anything.
+- A microcycle doesn't go on by itself while a workout is still to do: the
+  app can't know whether it was left out on purpose or only moved.
+- Skipping can't be undone, because it isn't needed: after a wrong tap, the
+  skipped workout can simply be started.
 - The deload plans nothing: it only has to be easy, and the user chooses
   how. Reconsider with #29, which can plan a lighter microcycle.
 - An exercise that was left out completely comes back, although left out sets
