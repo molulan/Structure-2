@@ -79,7 +79,7 @@ pub fn CreateWorkoutScreen(on_create_exercise: EventHandler) -> Element {
                 TextField {
                     id: "workout-name",
                     class: "field",
-                    placeholder: "For example, Push day",
+                    placeholder: "E.g. Push day",
                     autocapitalize: "sentences",
                     text: form.read().name(),
                     on_text: move |name| form.write().set_name(name),

@@ -35,7 +35,7 @@ pub fn CreateExerciseScreen() -> Element {
             TextField {
                 id: "exercise-name",
                 class: "field",
-                placeholder: "For example, Bench press",
+                placeholder: "E.g. Bench press",
                 autocapitalize: "sentences",
                 text: form.read().name(),
                 on_text: move |name| form.write().set_name(name),

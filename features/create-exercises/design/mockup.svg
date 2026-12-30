@@ -10,7 +10,7 @@
 <text x="16" y="102" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Create exercise</text>
 <text x="16" y="148" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Name</text>
 <rect x="16.5" y="159.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
-<text x="32" y="191" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">For example, Bench press</text>
+<text x="32" y="191" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">E.g. Bench press</text>
 <text x="16" y="242" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Primary muscle group</text>
 <rect x="16.5" y="253.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
 <text x="32" y="285" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Select</text>
@@ -143,7 +143,7 @@
 <text x="16" y="102" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Create exercise</text>
 <text x="16" y="148" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Name</text>
 <rect x="16.5" y="159.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
-<text x="32" y="191" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">For example, Bench press</text>
+<text x="32" y="191" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">E.g. Bench press</text>
 <text x="16" y="242" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Primary muscle group</text>
 <rect x="16.5" y="253.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
 <text x="32" y="285" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Select</text>
@@ -209,7 +209,7 @@
 <text x="16" y="102" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Create exercise</text>
 <text x="16" y="148" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Name</text>
 <rect x="16.5" y="159.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
-<text x="32" y="191" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">For example, Bench press</text>
+<text x="32" y="191" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">E.g. Bench press</text>
 <text x="16" y="242" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Primary muscle group</text>
 <rect x="16.5" y="253.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
 <text x="32" y="285" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Select</text>
@@ -318,7 +318,7 @@
 <text x="16" y="102" font-size="28" fill="#F2F2EF" font-weight="700" text-anchor="start">Create exercise</text>
 <text x="16" y="148" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Name</text>
 <rect x="16.5" y="159.5" width="357" height="51" rx="10" fill="#1E1E1C" stroke="#7A7A74" stroke-width="1"/>
-<text x="32" y="191" font-size="17" fill="#A8A8A2" font-weight="400" text-anchor="start">For example, Bench press</text>
+<text x="32" y="191" font-size="17" fill="#A8A8A2" font-weight="400" text-anchor="start">E.g. Bench press</text>
 <text x="16" y="242" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Primary muscle group</text>
 <rect x="16.5" y="253.5" width="357" height="51" rx="10" fill="#1E1E1C" stroke="#7A7A74" stroke-width="1"/>
 <text x="32" y="285" font-size="17" fill="#A8A8A2" font-weight="400" text-anchor="start">Select</text>
@@ -383,7 +383,7 @@
 <text x="16" y="102" font-size="28" fill="#F2F2EF" font-weight="700" text-anchor="start">Create exercise</text>
 <text x="16" y="148" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Name</text>
 <rect x="16.5" y="159.5" width="357" height="51" rx="10" fill="#1E1E1C" stroke="#7A7A74" stroke-width="1"/>
-<text x="32" y="191" font-size="17" fill="#A8A8A2" font-weight="400" text-anchor="start">For example, Bench press</text>
+<text x="32" y="191" font-size="17" fill="#A8A8A2" font-weight="400" text-anchor="start">E.g. Bench press</text>
 <text x="16" y="242" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Primary muscle group</text>
 <rect x="16.5" y="253.5" width="357" height="51" rx="10" fill="#1E1E1C" stroke="#7A7A74" stroke-width="1"/>
 <text x="32" y="285" font-size="17" fill="#A8A8A2" font-weight="400" text-anchor="start">Select</text>
