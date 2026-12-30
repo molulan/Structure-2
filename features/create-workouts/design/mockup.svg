@@ -1,12 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="6878" viewBox="0 0 1760 6878" font-family="system-ui, -apple-system, Roboto, sans-serif">
-<title>Create workouts screen: adding exercises, editing sets with exact, range and AMRAP rep targets, reordering, removing, saving, error states, and dark theme</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="7048" viewBox="0 0 1760 7048" font-family="system-ui, -apple-system, Roboto, sans-serif">
+<title>Create workouts: adding exercises, editing sets with exact, range and AMRAP rep targets, reordering, removing, saving, discarding, error states, and dark theme</title>
 <defs><clipPath id="phone"><rect width="390" height="844" rx="44"/></clipPath></defs>
-<rect width="1760" height="6878" fill="#E9E9E6"/>
+<rect width="1760" height="7048" fill="#E9E9E6"/>
 <text x="40" y="70" font-size="30" fill="#1A1A18" font-weight="700">Creating a workout</text>
 <g transform="translate(40 136)">
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">1. First open</text>
 <rect width="390" height="844" rx="44" fill="#F5F5F3"/><g clip-path="url(#phone)"><g transform="translate(0 0)">
-<text x="16" y="102" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Create workout</text>
+<path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Start a single workout</text>
+<text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">New workout</text>
+<g transform="translate(0 20)">
 <text x="16" y="148" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Name</text>
 <rect x="16.5" y="159.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
 <text x="32" y="191" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">E.g. Push day</text>
@@ -15,7 +18,7 @@
 <text x="195" y="303" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">+  Add exercises</text>
 <rect x="16" y="347" width="358" height="52" rx="10" fill="#E2E2DE"/>
 <text x="195" y="379" font-size="17" fill="#5C5C57" font-weight="600" text-anchor="middle">Save</text>
-</g>
+</g></g>
 <rect x="0" y="0" width="390" height="54" rx="0" fill="#F5F5F3"/>
 </g>
 <text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
@@ -81,8 +84,10 @@
 <g transform="translate(900 136)">
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">3. Exercises added</text>
 <rect width="390" height="844" rx="44" fill="#F5F5F3"/><g clip-path="url(#phone)"><g transform="translate(0 0)">
-<text x="374" y="101" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="end">Cancel</text>
-<text x="16" y="102" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Create workout</text>
+<path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Start a single workout</text>
+<text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">New workout</text>
+<g transform="translate(0 20)">
 <text x="16" y="148" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Name</text>
 <rect x="16.5" y="159.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
 <text x="32" y="191" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Push day</text>
@@ -110,7 +115,8 @@
 <text x="195" y="633" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">+  Add exercises</text>
 <rect x="16" y="677" width="358" height="52" rx="10" fill="#E2E2DE"/>
 <text x="195" y="709" font-size="17" fill="#5C5C57" font-weight="600" text-anchor="middle">Save</text>
-</g>
+<text x="195" y="767" font-size="17" fill="#B91C1C" font-weight="600" text-anchor="middle">Discard workout</text>
+</g></g>
 <rect x="0" y="0" width="390" height="54" rx="0" fill="#F5F5F3"/>
 </g>
 <text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
@@ -290,8 +296,10 @@
 <g transform="translate(900 1060)">
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">7. Ready to save</text>
 <rect width="390" height="844" rx="44" fill="#F5F5F3"/><g clip-path="url(#phone)"><g transform="translate(0 0)">
-<text x="374" y="101" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="end">Cancel</text>
-<text x="16" y="102" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Create workout</text>
+<path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Start a single workout</text>
+<text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">New workout</text>
+<g transform="translate(0 20)">
 <text x="16" y="148" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Name</text>
 <rect x="16.5" y="159.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
 <text x="32" y="191" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Push day</text>
@@ -320,7 +328,8 @@
 <text x="195" y="657" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">+  Add exercises</text>
 <rect x="16" y="701" width="358" height="52" rx="10" fill="#FBA94C"/>
 <text x="195" y="733" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Save</text>
-</g>
+<text x="195" y="791" font-size="17" fill="#B91C1C" font-weight="600" text-anchor="middle">Discard workout</text>
+</g></g>
 <rect x="0" y="0" width="390" height="54" rx="0" fill="#F5F5F3"/>
 </g>
 <text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
@@ -329,27 +338,30 @@
 <rect width="390" height="844" rx="44" fill="none" stroke="#777777" stroke-width="2"/></g>
 <g transform="translate(1330 1060)">
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">8. Saved</text>
-<rect width="390" height="844" rx="44" fill="#F5F5F3"/><g clip-path="url(#phone)"><g transform="translate(0 0)">
-<text x="16" y="102" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Create workout</text>
-<text x="16" y="148" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Name</text>
-<rect x="16.5" y="159.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
-<text x="32" y="191" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">E.g. Push day</text>
-<text x="16" y="255" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Exercises</text>
-<rect x="16.75" y="271.75" width="356.5" height="50.5" rx="10" fill="#FFFFFF" stroke="#1A1A18" stroke-width="1.5"/>
-<text x="195" y="303" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">+  Add exercises</text>
-<rect x="16" y="347" width="358" height="52" rx="10" fill="#E2E2DE"/>
-<text x="195" y="379" font-size="17" fill="#5C5C57" font-weight="600" text-anchor="middle">Save</text>
-<path d="M18 423l5 5 9-10" fill="none" stroke="#166534" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="40" y="428" font-size="15" fill="#166534" font-weight="600" text-anchor="start">Saved Push day</text>
-</g>
-<rect x="0" y="0" width="390" height="54" rx="0" fill="#F5F5F3"/>
+<rect width="390" height="844" rx="44" fill="#F5F5F3"/><g clip-path="url(#phone)">
+<path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Train</text>
+<text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Start a single workout</text>
+<path d="M17 146l5 5 9-10" fill="none" stroke="#166534" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="151" font-size="15" fill="#166534" font-weight="600" text-anchor="start">Saved Push day</text>
+<text x="16" y="184" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 workouts</text>
+<text x="374" y="184" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="end">New workout</text>
+<rect x="16.5" y="198.5" width="357" height="69" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="31" y="228" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Push day</text>
+<text x="31" y="250" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Bench press, Overhead press, Push-up</text>
+<rect x="16.5" y="280.5" width="357" height="69" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="31" y="310" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Pull day</text>
+<text x="31" y="332" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lat pulldown, Seated row, Biceps curl</text>
+<rect x="16.5" y="362.5" width="357" height="69" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<text x="31" y="392" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Leg day</text>
+<text x="31" y="414" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Squat, Leg curl, Calf raise</text>
 </g>
 <text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
 <rect x="132" y="12" width="126" height="35" rx="18" fill="#000000"/>
 <rect x="128" y="831" width="134" height="5" rx="3" fill="#1A1A18"/>
 <rect width="390" height="844" rx="44" fill="none" stroke="#777777" stroke-width="2"/></g>
-<text x="40" y="1994" font-size="30" fill="#1A1A18" font-weight="700">Variations</text>
-<g transform="translate(40 2060)">
+<text x="40" y="2034" font-size="30" fill="#1A1A18" font-weight="700">Variations</text>
+<g transform="translate(40 2100)">
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">9. Exact and AMRAP rep targets</text>
 <rect width="390" height="844" rx="44" fill="#F5F5F3"/><g clip-path="url(#phone)"><g transform="translate(0 0)">
 <text x="16" y="102" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Pull-up</text>
@@ -410,7 +422,7 @@
 <rect x="132" y="12" width="126" height="35" rx="18" fill="#000000"/>
 <rect x="128" y="831" width="134" height="5" rx="3" fill="#1A1A18"/>
 <rect width="390" height="844" rx="44" fill="none" stroke="#777777" stroke-width="2"/></g>
-<g transform="translate(470 2060)">
+<g transform="translate(470 2100)">
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">10. Add the same exercise again</text>
 <rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#777777" stroke-width="2"/>
 <text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
@@ -465,11 +477,13 @@
 <text x="195.0" y="781.0" font-size="17" fill="#1A1A19" font-weight="600" text-anchor="middle">Add 2 exercises</text>
 </g>
 <path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/><rect width="390" height="844" rx="44" fill="none" stroke="#777777" stroke-width="2"/></g>
-<g transform="translate(900 2060)">
+<g transform="translate(900 2100)">
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">11. Reorder exercises</text>
 <rect width="390" height="844" rx="44" fill="#F5F5F3"/><g clip-path="url(#phone)"><g transform="translate(0 0)">
-<text x="374" y="101" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="end">Cancel</text>
-<text x="16" y="102" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Create workout</text>
+<path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Start a single workout</text>
+<text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">New workout</text>
+<g transform="translate(0 20)">
 <text x="16" y="148" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Name</text>
 <rect x="16.5" y="159.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
 <text x="32" y="191" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Push day</text>
@@ -493,18 +507,21 @@
 <path d="M341 408l7 7 7-7" fill="none" stroke="#DEDEDA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="16" y="463" width="358" height="52" rx="10" fill="#FBA94C"/>
 <text x="195" y="495" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Save</text>
-</g>
+<text x="195" y="553" font-size="17" fill="#B91C1C" font-weight="600" text-anchor="middle">Discard workout</text>
+</g></g>
 <rect x="0" y="0" width="390" height="54" rx="0" fill="#F5F5F3"/>
 </g>
 <text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
 <rect x="132" y="12" width="126" height="35" rx="18" fill="#000000"/>
 <rect x="128" y="831" width="134" height="5" rx="3" fill="#1A1A18"/>
 <rect width="390" height="844" rx="44" fill="none" stroke="#777777" stroke-width="2"/></g>
-<g transform="translate(1330 2060)">
+<g transform="translate(1330 2100)">
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">12. Exercise removed</text>
 <rect width="390" height="844" rx="44" fill="#F5F5F3"/><g clip-path="url(#phone)"><g transform="translate(0 0)">
-<text x="374" y="101" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="end">Cancel</text>
-<text x="16" y="102" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Create workout</text>
+<path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Start a single workout</text>
+<text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">New workout</text>
+<g transform="translate(0 20)">
 <text x="16" y="148" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Name</text>
 <rect x="16.5" y="159.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
 <text x="32" y="191" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Push day</text>
@@ -530,18 +547,22 @@
 <text x="195" y="611" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">+  Add exercises</text>
 <rect x="16" y="655" width="358" height="52" rx="10" fill="#FBA94C"/>
 <text x="195" y="687" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Save</text>
-</g>
+<text x="195" y="745" font-size="17" fill="#B91C1C" font-weight="600" text-anchor="middle">Discard workout</text>
+</g></g>
 <rect x="0" y="0" width="390" height="54" rx="0" fill="#F5F5F3"/>
 </g>
 <text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
 <rect x="132" y="12" width="126" height="35" rx="18" fill="#000000"/>
 <rect x="128" y="831" width="134" height="5" rx="3" fill="#1A1A18"/>
 <rect width="390" height="844" rx="44" fill="none" stroke="#777777" stroke-width="2"/></g>
-<text x="40" y="2994" font-size="30" fill="#1A1A18" font-weight="700">Errors and cancelling</text>
-<g transform="translate(40 3060)">
+<text x="40" y="3074" font-size="30" fill="#1A1A18" font-weight="700">Errors and discarding</text>
+<g transform="translate(40 3140)">
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">13. No exercises created yet</text>
 <rect width="390" height="844" rx="44" fill="#F5F5F3"/><g clip-path="url(#phone)"><g transform="translate(0 0)">
-<text x="16" y="102" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Create workout</text>
+<path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Start a single workout</text>
+<text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">New workout</text>
+<g transform="translate(0 20)">
 <text x="16" y="148" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Name</text>
 <rect x="16.5" y="159.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
 <text x="32" y="191" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">E.g. Push day</text>
@@ -551,14 +572,14 @@
 <text x="195" y="334" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">New exercise</text>
 <rect x="16" y="378" width="358" height="52" rx="10" fill="#E2E2DE"/>
 <text x="195" y="410" font-size="17" fill="#5C5C57" font-weight="600" text-anchor="middle">Save</text>
-</g>
+</g></g>
 <rect x="0" y="0" width="390" height="54" rx="0" fill="#F5F5F3"/>
 </g>
 <text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
 <rect x="132" y="12" width="126" height="35" rx="18" fill="#000000"/>
 <rect x="128" y="831" width="134" height="5" rx="3" fill="#1A1A18"/>
 <rect width="390" height="844" rx="44" fill="none" stroke="#777777" stroke-width="2"/></g>
-<g transform="translate(470 3060)">
+<g transform="translate(470 3140)">
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">14. Reps missing</text>
 <rect width="390" height="844" rx="44" fill="#F5F5F3"/><g clip-path="url(#phone)"><g transform="translate(0 0)">
 <text x="16" y="102" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Bench press</text>
@@ -628,11 +649,13 @@
 <rect x="132" y="12" width="126" height="35" rx="18" fill="#000000"/>
 <rect x="128" y="831" width="134" height="5" rx="3" fill="#1A1A18"/>
 <rect width="390" height="844" rx="44" fill="none" stroke="#777777" stroke-width="2"/></g>
-<g transform="translate(900 3060)">
+<g transform="translate(900 3140)">
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">15. Couldn’t save</text>
-<rect width="390" height="844" rx="44" fill="#F5F5F3"/><g clip-path="url(#phone)"><g transform="translate(0 0)">
-<text x="374" y="101" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="end">Cancel</text>
-<text x="16" y="102" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Create workout</text>
+<rect width="390" height="844" rx="44" fill="#F5F5F3"/><g clip-path="url(#phone)"><g transform="translate(0 -72)">
+<path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Start a single workout</text>
+<text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">New workout</text>
+<g transform="translate(0 20)">
 <text x="16" y="148" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Name</text>
 <rect x="16.5" y="159.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
 <text x="32" y="191" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Push day</text>
@@ -664,18 +687,21 @@
 <circle cx="24" cy="777" r="7" fill="none" stroke="#B91C1C" stroke-width="2"/>
 <path d="M24 773.5v4M24 780.4v.1" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="40" y="782" font-size="15" fill="#B91C1C" font-weight="600" text-anchor="start">Couldn’t save. Try again.</text>
-</g>
+<text x="195" y="828" font-size="17" fill="#B91C1C" font-weight="600" text-anchor="middle">Discard workout</text>
+</g></g>
 <rect x="0" y="0" width="390" height="54" rx="0" fill="#F5F5F3"/>
 </g>
 <text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
 <rect x="132" y="12" width="126" height="35" rx="18" fill="#000000"/>
 <rect x="128" y="831" width="134" height="5" rx="3" fill="#1A1A18"/>
 <rect width="390" height="844" rx="44" fill="none" stroke="#777777" stroke-width="2"/></g>
-<g transform="translate(1330 3060)">
-<text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">16. Cancel</text>
+<g transform="translate(1330 3140)">
+<text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">16. Discarding</text>
 <rect width="390" height="844" rx="44" fill="#F5F5F3"/><g clip-path="url(#phone)"><g transform="translate(0 0)">
-<text x="374" y="101" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="end">Cancel</text>
-<text x="16" y="102" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Create workout</text>
+<path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Start a single workout</text>
+<text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">New workout</text>
+<g transform="translate(0 20)">
 <text x="16" y="148" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Name</text>
 <rect x="16.5" y="159.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
 <text x="32" y="191" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Push day</text>
@@ -704,7 +730,8 @@
 <text x="195" y="657" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">+  Add exercises</text>
 <rect x="16" y="701" width="358" height="52" rx="10" fill="#FBA94C"/>
 <text x="195" y="733" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Save</text>
-</g>
+<text x="195" y="791" font-size="17" fill="#B91C1C" font-weight="600" text-anchor="middle">Discard workout</text>
+</g></g>
 <rect x="0" y="0" width="390" height="54" rx="0" fill="#F5F5F3"/>
 <rect width="390" height="844" fill="#000000" fill-opacity="0.5"/>
 <rect x="35" y="310" width="320" height="224" rx="16" fill="#FFFFFF"/>
@@ -718,8 +745,8 @@
 <rect x="132" y="12" width="126" height="35" rx="18" fill="#000000"/>
 <rect x="128" y="831" width="134" height="5" rx="3" fill="#1A1A18"/>
 <rect width="390" height="844" rx="44" fill="none" stroke="#777777" stroke-width="2"/></g>
-<text x="40" y="3994" font-size="30" fill="#1A1A18" font-weight="700">Finding and creating an exercise</text>
-<g transform="translate(40 4060)">
+<text x="40" y="4114" font-size="30" fill="#1A1A18" font-weight="700">Finding and creating an exercise</text>
+<g transform="translate(40 4180)">
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">17. Only chest</text>
 <rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#777777" stroke-width="2"/>
 <text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
@@ -758,7 +785,7 @@
 <text x="195.0" y="781.0" font-size="17" fill="#1A1A19" font-weight="600" text-anchor="middle">Add 1 exercise</text>
 </g>
 <path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/><rect width="390" height="844" rx="44" fill="none" stroke="#777777" stroke-width="2"/></g>
-<g transform="translate(470 4060)">
+<g transform="translate(470 4180)">
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">18. Nothing found</text>
 <rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#777777" stroke-width="2"/>
 <text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
@@ -785,7 +812,7 @@
 <text x="195.0" y="781.0" font-size="17" fill="#1A1A19" font-weight="600" text-anchor="middle">Add 1 exercise</text>
 </g>
 <path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/><rect width="390" height="844" rx="44" fill="none" stroke="#777777" stroke-width="2"/></g>
-<g transform="translate(900 4060)">
+<g transform="translate(900 4180)">
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">19. New exercise, with that name</text>
 <rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#777777" stroke-width="2"/>
 <text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
@@ -811,7 +838,7 @@
 <text x="195.0" y="360.0" font-size="17" fill="#5C5C57" font-weight="600" text-anchor="middle">Save</text>
 </g>
 <path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/><rect width="390" height="844" rx="44" fill="none" stroke="#777777" stroke-width="2"/></g>
-<g transform="translate(1330 4060)">
+<g transform="translate(1330 4180)">
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">20. Saved: selected in the list</text>
 <rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#777777" stroke-width="2"/>
 <text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
@@ -871,7 +898,7 @@
 <text x="195.0" y="781.0" font-size="17" fill="#1A1A19" font-weight="600" text-anchor="middle">Add 2 exercises</text>
 </g>
 <path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/><rect width="390" height="844" rx="44" fill="none" stroke="#777777" stroke-width="2"/></g>
-<g transform="translate(40 4984)">
+<g transform="translate(40 5104)">
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">21. Couldn’t save the exercise</text>
 <rect width="390" height="844" rx="44" fill="#F5F5F3" stroke="#777777" stroke-width="2"/>
 <text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
@@ -900,8 +927,67 @@
 <text x="40" y="410" font-size="15" fill="#B91C1C" font-weight="600" text-anchor="start">Couldn’t save. Try again.</text>
 </g>
 <path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/><rect width="390" height="844" rx="44" fill="none" stroke="#777777" stroke-width="2"/></g>
-<text x="40" y="5918" font-size="30" fill="#1A1A18" font-weight="700">Dark theme</text>
-<g transform="translate(40 5984)">
+<g transform="translate(470 5104)">
+<text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">22. Exercises not loaded, none created since</text>
+<rect width="390" height="844" rx="44" fill="#F5F5F3"/><g clip-path="url(#phone)"><g transform="translate(0 0)">
+<path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Start a single workout</text>
+<text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">New workout</text>
+<g transform="translate(0 20)">
+<text x="16" y="148" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Name</text>
+<rect x="16.5" y="159.5" width="357" height="51" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<text x="32" y="191" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">E.g. Push day</text>
+<text x="16" y="255" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Exercises</text>
+<circle cx="24" cy="281" r="7" fill="none" stroke="#B91C1C" stroke-width="2"/><path d="M24 277.5v4M24 284.4v.1" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="286" font-size="15" fill="#B91C1C" font-weight="600" text-anchor="start">Couldn’t load your saved exercises.</text>
+<text x="40" y="306" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">New exercises you save will be kept.</text>
+<g transform="translate(0 20)"><rect x="16.75" y="302.75" width="356.5" height="50.5" rx="10" fill="#FFFFFF" stroke="#1A1A18" stroke-width="1.5"/>
+<text x="195" y="334" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">New exercise</text>
+<rect x="16" y="378" width="358" height="52" rx="10" fill="#E2E2DE"/>
+<text x="195" y="410" font-size="17" fill="#5C5C57" font-weight="600" text-anchor="middle">Save</text>
+</g></g></g>
+<rect x="0" y="0" width="390" height="54" rx="0" fill="#F5F5F3"/>
+</g>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<rect x="132" y="12" width="126" height="35" rx="18" fill="#000000"/>
+<rect x="128" y="831" width="134" height="5" rx="3" fill="#1A1A18"/>
+<rect width="390" height="844" rx="44" fill="none" stroke="#777777" stroke-width="2"/></g>
+<g transform="translate(900 5104)">
+<text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">23. Exercises not loaded, new one created</text>
+<rect width="390" height="844" rx="44" fill="#F5F5F3"/><g clip-path="url(#phone)">
+<text x="16" y="98" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Add exercises</text>
+<text x="374" y="98" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="end">Cancel</text>
+<circle cx="24" cy="124" r="7" fill="none" stroke="#B91C1C" stroke-width="2"/><path d="M24 120.5v4M24 127.4v.1" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="129" font-size="15" fill="#B91C1C" font-weight="600" text-anchor="start">Couldn’t load your saved exercises.</text>
+<text x="40" y="149" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">New exercises you save will be kept.</text>
+<g transform="translate(0 44)"><rect x="16" y="120" width="358" height="112" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
+<rect x="24" y="128" width="342" height="44" rx="10" fill="#FFFFFF" stroke="#85857F" stroke-width="1"/>
+<circle cx="44" cy="148" r="7" fill="none" stroke="#5C5C57" stroke-width="2"/>
+<path d="M49 153l6 6" fill="none" stroke="#5C5C57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="156" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Search exercises</text>
+<text x="32" y="212" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Muscle group</text>
+<path d="M160 204l6 6 6-6" fill="none" stroke="#5C5C57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M195 192v28" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="213" y="212" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Equipment</text>
+<path d="M341 204l6 6 6-6" fill="none" stroke="#5C5C57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="16" y="264" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">1 exercise</text>
+<text x="374" y="264" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="end">New exercise</text>
+<rect x="16" y="280" width="358" height="62" rx="14" fill="#FFEBD0" stroke="#DEDEDA" stroke-width="1"/>
+<circle cx="344" cy="311" r="14" fill="#FBA94C"/>
+<text x="344" y="316" font-size="15" fill="#1A1A18" font-weight="700" text-anchor="middle">1</text>
+<text x="32" y="306" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Hack squat</text>
+<text x="32" y="327" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Quads · Machine</text>
+</g><path d="M1 733H389" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="2" y="734" width="386" height="107" rx="0" fill="#F5F5F3" stroke="#F5F5F3" stroke-width="1"/>
+<rect x="16" y="749" width="358" height="52" rx="10" fill="#FBA94C" stroke="#FBA94C" stroke-width="1.5"/>
+<text x="195.0" y="781.0" font-size="17" fill="#1A1A19" font-weight="600" text-anchor="middle">Add 1 exercise</text>
+</g>
+<text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
+<rect x="132" y="12" width="126" height="35" rx="18" fill="#000000"/>
+<rect x="128" y="831" width="134" height="5" rx="3" fill="#1A1A18"/>
+<rect width="390" height="844" rx="44" fill="none" stroke="#777777" stroke-width="2"/></g>
+<text x="40" y="6078" font-size="30" fill="#1A1A18" font-weight="700">Dark theme</text>
+<g transform="translate(40 6144)">
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">2. Add exercises</text>
 <rect width="390" height="844" rx="44" fill="#121211" stroke="#777777" stroke-width="2"/>
 <text x="52" y="37" font-size="16" fill="#F2F2EF" font-weight="600" text-anchor="start">9:41</text>
@@ -957,7 +1043,7 @@
 <text x="195.0" y="781.0" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Add 3 exercises</text>
 </g>
 <path d="M130 832h130" stroke="#F2F2EF" stroke-width="5" stroke-linecap="round"/><rect width="390" height="844" rx="44" fill="none" stroke="#777777" stroke-width="2"/></g>
-<g transform="translate(470 5984)">
+<g transform="translate(470 6144)">
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">6. Sets filled in</text>
 <rect width="390" height="844" rx="44" fill="#121211"/><g clip-path="url(#phone)"><g transform="translate(0 0)">
 <text x="16" y="102" font-size="28" fill="#F2F2EF" font-weight="700" text-anchor="start">Bench press</text>
@@ -1024,11 +1110,13 @@
 <rect x="132" y="12" width="126" height="35" rx="18" fill="#000000"/>
 <rect x="128" y="831" width="134" height="5" rx="3" fill="#F2F2EF"/>
 <rect width="390" height="844" rx="44" fill="none" stroke="#777777" stroke-width="2"/></g>
-<g transform="translate(900 5984)">
+<g transform="translate(900 6144)">
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">7. Ready to save</text>
 <rect width="390" height="844" rx="44" fill="#121211"/><g clip-path="url(#phone)"><g transform="translate(0 0)">
-<text x="374" y="101" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="end">Cancel</text>
-<text x="16" y="102" font-size="28" fill="#F2F2EF" font-weight="700" text-anchor="start">Create workout</text>
+<path d="M24 71l-7 7 7 7" fill="none" stroke="#F2F2EF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="84" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Start a single workout</text>
+<text x="16" y="122" font-size="28" fill="#F2F2EF" font-weight="700" text-anchor="start">New workout</text>
+<g transform="translate(0 20)">
 <text x="16" y="148" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Name</text>
 <rect x="16.5" y="159.5" width="357" height="51" rx="10" fill="#1E1E1C" stroke="#7A7A74" stroke-width="1"/>
 <text x="32" y="191" font-size="17" fill="#F2F2EF" font-weight="400" text-anchor="start">Push day</text>
@@ -1057,29 +1145,33 @@
 <text x="195" y="657" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="middle">+  Add exercises</text>
 <rect x="16" y="701" width="358" height="52" rx="10" fill="#FBA94C"/>
 <text x="195" y="733" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Save</text>
-</g>
+<text x="195" y="791" font-size="17" fill="#FCA5A5" font-weight="600" text-anchor="middle">Discard workout</text>
+</g></g>
 <rect x="0" y="0" width="390" height="54" rx="0" fill="#121211"/>
 </g>
 <text x="52" y="37" font-size="16" fill="#F2F2EF" font-weight="600" text-anchor="start">9:41</text>
 <rect x="132" y="12" width="126" height="35" rx="18" fill="#000000"/>
 <rect x="128" y="831" width="134" height="5" rx="3" fill="#F2F2EF"/>
 <rect width="390" height="844" rx="44" fill="none" stroke="#777777" stroke-width="2"/></g>
-<g transform="translate(1330 5984)">
+<g transform="translate(1330 6144)">
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">8. Saved</text>
-<rect width="390" height="844" rx="44" fill="#121211"/><g clip-path="url(#phone)"><g transform="translate(0 0)">
-<text x="16" y="102" font-size="28" fill="#F2F2EF" font-weight="700" text-anchor="start">Create workout</text>
-<text x="16" y="148" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Name</text>
-<rect x="16.5" y="159.5" width="357" height="51" rx="10" fill="#1E1E1C" stroke="#7A7A74" stroke-width="1"/>
-<text x="32" y="191" font-size="17" fill="#A8A8A2" font-weight="400" text-anchor="start">E.g. Push day</text>
-<text x="16" y="255" font-size="20" fill="#F2F2EF" font-weight="700" text-anchor="start">Exercises</text>
-<rect x="16.75" y="271.75" width="356.5" height="50.5" rx="10" fill="#1E1E1C" stroke="#F2F2EF" stroke-width="1.5"/>
-<text x="195" y="303" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="middle">+  Add exercises</text>
-<rect x="16" y="347" width="358" height="52" rx="10" fill="#30302D"/>
-<text x="195" y="379" font-size="17" fill="#A8A8A2" font-weight="600" text-anchor="middle">Save</text>
-<path d="M18 423l5 5 9-10" fill="none" stroke="#86EFAC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="40" y="428" font-size="15" fill="#86EFAC" font-weight="600" text-anchor="start">Saved Push day</text>
-</g>
-<rect x="0" y="0" width="390" height="54" rx="0" fill="#121211"/>
+<rect width="390" height="844" rx="44" fill="#121211"/><g clip-path="url(#phone)">
+<path d="M24 71l-7 7 7 7" fill="none" stroke="#F2F2EF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="84" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Train</text>
+<text x="16" y="122" font-size="28" fill="#F2F2EF" font-weight="700" text-anchor="start">Start a single workout</text>
+<path d="M17 146l5 5 9-10" fill="none" stroke="#86EFAC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="151" font-size="15" fill="#86EFAC" font-weight="600" text-anchor="start">Saved Push day</text>
+<text x="16" y="184" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">3 workouts</text>
+<text x="374" y="184" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="end">New workout</text>
+<rect x="16.5" y="198.5" width="357" height="69" rx="14" fill="#1E1E1C" stroke="#343431" stroke-width="1"/>
+<text x="31" y="228" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Push day</text>
+<text x="31" y="250" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Bench press, Overhead press, Push-up</text>
+<rect x="16.5" y="280.5" width="357" height="69" rx="14" fill="#1E1E1C" stroke="#343431" stroke-width="1"/>
+<text x="31" y="310" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Pull day</text>
+<text x="31" y="332" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Lat pulldown, Seated row, Biceps curl</text>
+<rect x="16.5" y="362.5" width="357" height="69" rx="14" fill="#1E1E1C" stroke="#343431" stroke-width="1"/>
+<text x="31" y="392" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Leg day</text>
+<text x="31" y="414" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Squat, Leg curl, Calf raise</text>
 </g>
 <text x="52" y="37" font-size="16" fill="#F2F2EF" font-weight="600" text-anchor="start">9:41</text>
 <rect x="132" y="12" width="126" height="35" rx="18" fill="#000000"/>

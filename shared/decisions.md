@@ -29,6 +29,7 @@ They are simple, and enough until we need queries across features. The
 traits make it possible to swap in SQLite or another backend then.
 
 ## Navigation: Train and Plan
+How the tabs look and work is in `shared/design-system/feature.md`.
 The app has two tabs, Train and Plan, and opens on Train, or on the open
 workout if there is one. That is only when it starts: coming back to the app
 while it still runs shows what the user left. Switching between the tabs loses

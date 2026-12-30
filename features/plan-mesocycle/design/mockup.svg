@@ -12,10 +12,16 @@
 <text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
 <g clip-path="url(#screen)">
 <rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
-<text x="16" y="98" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Plan</text>
+<g transform="translate(0 -40)">
 <text x="16" y="132" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">You have no mesocycles yet.</text>
 <rect x="16" y="150" width="358" height="52" rx="10" fill="#FBA94C" stroke="#FBA94C" stroke-width="1.5"/>
 <text x="195.0" y="182.0" font-size="17" fill="#1A1A19" font-weight="600" text-anchor="middle">New mesocycle</text>
+</g>
+<rect y="757" width="390" height="87" fill="#F5F5F3"/>
+<rect y="757" width="390" height="1" fill="#DEDEDA"/>
+<rect x="244.5" y="756" width="96" height="3" rx="1.5" fill="#C86F00"/>
+<text x="97.5" y="797" font-size="17" fill="#5C5C57" font-weight="600" text-anchor="middle">Train</text>
+<text x="292.5" y="797" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="middle">Plan</text>
 </g>
 <path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
 <g transform="translate(470 170)">
@@ -326,7 +332,7 @@
 <text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
 <g clip-path="url(#screen)">
 <rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
-<text x="16" y="98" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Plan</text>
+<g transform="translate(0 -38)">
 <path d="M16 125l5 5 9-10" fill="none" stroke="#166534" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="40" y="130" font-size="15" fill="#166534" font-weight="600" text-anchor="start">Saved Strength block</text>
 <rect x="16" y="148" width="358" height="66" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
@@ -339,6 +345,12 @@
 <path d="M348 253l6 6-6 6" fill="none" stroke="#5C5C57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="16" y="304" width="358" height="52" rx="10" fill="#FFFFFF" stroke="#1A1A18" stroke-width="1.5"/>
 <text x="195.0" y="336.0" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">New mesocycle</text>
+</g>
+<rect y="757" width="390" height="87" fill="#F5F5F3"/>
+<rect y="757" width="390" height="1" fill="#DEDEDA"/>
+<rect x="244.5" y="756" width="96" height="3" rx="1.5" fill="#C86F00"/>
+<text x="97.5" y="797" font-size="17" fill="#5C5C57" font-weight="600" text-anchor="middle">Train</text>
+<text x="292.5" y="797" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="middle">Plan</text>
 </g>
 <path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
 <g transform="translate(40 2198)">
@@ -829,7 +841,7 @@
 <text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
 <g clip-path="url(#screen)">
 <rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
-<text x="16" y="98" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Plan</text>
+<g transform="translate(0 -48)">
 <rect x="16" y="124" width="358" height="146" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
 <text x="32" y="154" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Not saved yet</text>
 <text x="32" y="182" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Strength block</text>
@@ -839,6 +851,12 @@
 <text x="32" y="316" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Upper / lower</text>
 <text x="32" y="338" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">8 microcycles · 4 workouts</text>
 <path d="M348 315l6 6-6 6" fill="none" stroke="#5C5C57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect y="757" width="390" height="87" fill="#F5F5F3"/>
+<rect y="757" width="390" height="1" fill="#DEDEDA"/>
+<rect x="244.5" y="756" width="96" height="3" rx="1.5" fill="#C86F00"/>
+<text x="97.5" y="797" font-size="17" fill="#5C5C57" font-weight="600" text-anchor="middle">Train</text>
+<text x="292.5" y="797" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="middle">Plan</text>
 </g>
 <path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
 <g transform="translate(470 4226)">
@@ -958,7 +976,7 @@
 <text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
 <g clip-path="url(#screen)">
 <rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
-<text x="16" y="98" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Plan</text>
+<g transform="translate(0 -48)">
 <rect x="16" y="124" width="358" height="52" rx="14" fill="#F5F5F3" stroke="#DEDEDA" stroke-width="1"/>
 <text x="32" y="156" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Removed Strength block</text>
 <text x="358" y="156" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="end">Undo</text>
@@ -968,6 +986,12 @@
 <path d="M348 215l6 6-6 6" fill="none" stroke="#5C5C57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="16" y="266" width="358" height="52" rx="10" fill="#FFFFFF" stroke="#1A1A18" stroke-width="1.5"/>
 <text x="195.0" y="298.0" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">New mesocycle</text>
+</g>
+<rect y="757" width="390" height="87" fill="#F5F5F3"/>
+<rect y="757" width="390" height="1" fill="#DEDEDA"/>
+<rect x="244.5" y="756" width="96" height="3" rx="1.5" fill="#C86F00"/>
+<text x="97.5" y="797" font-size="17" fill="#5C5C57" font-weight="600" text-anchor="middle">Train</text>
+<text x="292.5" y="797" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="middle">Plan</text>
 </g>
 <path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
 <g transform="translate(40 6254)">
@@ -1478,12 +1502,18 @@
 <text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
 <g clip-path="url(#screen)">
 <rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
-<text x="16" y="98" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Plan</text>
+<g transform="translate(0 -38)">
 <circle cx="24" cy="125" r="7" fill="none" stroke="#B91C1C" stroke-width="2"/>
 <path d="M24 122v3M24 128v.1" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="40" y="130" font-size="15" fill="#B91C1C" font-weight="600" text-anchor="start">Couldn’t load your saved mesocycles.</text>
 <rect x="16" y="150" width="358" height="52" rx="10" fill="#FBA94C" stroke="#FBA94C" stroke-width="1.5"/>
 <text x="195.0" y="182.0" font-size="17" fill="#1A1A19" font-weight="600" text-anchor="middle">New mesocycle</text>
+</g>
+<rect y="757" width="390" height="87" fill="#F5F5F3"/>
+<rect y="757" width="390" height="1" fill="#DEDEDA"/>
+<rect x="244.5" y="756" width="96" height="3" rx="1.5" fill="#C86F00"/>
+<text x="97.5" y="797" font-size="17" fill="#5C5C57" font-weight="600" text-anchor="middle">Train</text>
+<text x="292.5" y="797" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="middle">Plan</text>
 </g>
 <path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
 <g transform="translate(40 9206)">
@@ -1492,7 +1522,7 @@
 <text x="52" y="37" font-size="16" fill="#F2F2EF" font-weight="600" text-anchor="start">9:41</text>
 <g clip-path="url(#screen)">
 <rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
-<text x="16" y="98" font-size="28" fill="#F2F2EF" font-weight="700" text-anchor="start">Plan</text>
+<g transform="translate(0 -48)">
 <rect x="16" y="124" width="358" height="146" rx="14" fill="#1E1E1C" stroke="#343431" stroke-width="1"/>
 <text x="32" y="154" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Not saved yet</text>
 <text x="32" y="182" font-size="20" fill="#F2F2EF" font-weight="700" text-anchor="start">Strength block</text>
@@ -1502,6 +1532,12 @@
 <text x="32" y="316" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Upper / lower</text>
 <text x="32" y="338" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">8 microcycles · 4 workouts</text>
 <path d="M348 315l6 6-6 6" fill="none" stroke="#A8A8A2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect y="757" width="390" height="87" fill="#121211"/>
+<rect y="757" width="390" height="1" fill="#343431"/>
+<rect x="244.5" y="756" width="96" height="3" rx="1.5" fill="#FBA94C"/>
+<text x="97.5" y="797" font-size="17" fill="#A8A8A2" font-weight="600" text-anchor="middle">Train</text>
+<text x="292.5" y="797" font-size="17" fill="#F2F2EF" font-weight="700" text-anchor="middle">Plan</text>
 </g>
 <path d="M130 832h130" stroke="#F2F2EF" stroke-width="5" stroke-linecap="round"/></g>
 <g transform="translate(470 9206)">

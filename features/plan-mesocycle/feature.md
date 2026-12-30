@@ -172,9 +172,9 @@ system in `shared/`.
   is no unfinished mesocycle, it goes to Plan without asking.
 
 ### A workout
-- What isn't said here works as in Create workouts. There is no Save or
-  Cancel: "‹ New mesocycle" and Back return to the overview at the place it was
-  left, with everything kept.
+- What isn't said here works as in Create workouts. There is no Save or "Discard
+  workout": "‹ New mesocycle" and Back return to the overview at the place it
+  was left, with everything kept.
 - The title is "Workout 1" and so on, also when it has a name.
 - Below "Exercises" is the number of exercises and sets, "3 exercises · 9
   sets", as soon as there is an exercise.

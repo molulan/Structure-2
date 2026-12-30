@@ -59,28 +59,15 @@ duplicate-name checks.
 `design/mockup.svg`. Colors, shared parts and what goes for every screen are
 in `shared/design-system/feature.md`.
 
-### Form
-- One scrolling screen: the form, then the list of exercises.
+- A full-screen page, "New exercise", opened while adding exercises in Create
+  workouts or Plan a mesocycle. How it opens and closes is described in Create
+  workouts.
 - Save is disabled until all fields are filled in. Only tapping it saves.
 - The muscle group and equipment type use the phone's own picker.
 - The keyboard does not open by itself. Its Done key only closes it.
-
-### After Save
-- The keyboard closes and "Saved <name>" appears below the button until
-  any field is changed.
-- If storing fails, "Couldn’t save. Try again." appears there instead, and
-  Save stays enabled. The message goes when a field is changed or a save
-  succeeds.
-- One line is always reserved for that message, so the list only
-  moves when a long name makes it wrap.
-- The new exercise is light amber in the list for about 2 seconds.
-
-### List
-- "Your exercises". Long names wrap. Rows are not tappable.
-- When empty: "Exercises you save appear here."
-- If saved exercises can't be loaded: "Couldn’t load your saved
-  exercises. New exercises you save will be kept." It replaces the empty
-  text and stays above the list until the app closes.
+- Tapping Save closes the keyboard. If storing fails, "Couldn’t save. Try
+  again." appears below Save until a field is changed or it is saved. Save stays
+  enabled.
 
 ## Decisions
 - Muscle group and equipment type are fixed lists, not free text,
