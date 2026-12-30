@@ -15,14 +15,13 @@ use crate::{
     shared::{
         data_model::{Mesocycle, SetGroup},
         list::Row,
-        ui::{ErrorMessage, RemovedRow, SuccessMessage, scroll_into_view},
+        ui::{ContinueCard, ErrorMessage, RemovedRow, SuccessMessage, scroll_into_view},
     },
 };
 
 const NOT_SAVED: &str = "Couldn’t save. Try again.";
 
-/// Call once in the root component, so that messages stay when leaving the
-/// screen. `load` runs when the app starts.
+/// Call once in the root component. `load` runs when the app starts.
 pub fn use_planner_provider(load: impl FnOnce() -> Planner) {
     use_context_provider(|| Signal::new(load()));
 }
@@ -36,8 +35,9 @@ enum Page {
     Saved(Uuid),
 }
 
+/// `is_current` is whether its tab shows.
 #[component]
-pub fn PlanScreen() -> Element {
+pub fn PlanScreen(is_current: bool) -> Element {
     let mut planner = use_context::<Signal<Planner>>();
     let mut page = use_signal(|| None);
     let open = move |new_page| {
@@ -48,13 +48,17 @@ pub fn PlanScreen() -> Element {
         planner.write().forget_failure();
         page.set(None);
     };
-    use_drop(move || planner.write().forget_failure());
+    use_effect(use_reactive!(|(is_current,)| {
+        if !is_current {
+            planner.write().forget_failure();
+        }
+    }));
 
     rsx! {
         style { {include_str!("style.css")} }
         div { class: "screen plan",
             main { class: "content", inert: if page.read().is_some() { "true" },
-                h1 { "Plan" }
+                h1 { class: "visually-hidden", "Plan" }
                 Library { on_open: open }
             }
             match page() {
@@ -92,20 +96,13 @@ fn Library(on_open: EventHandler<Page>) -> Element {
             }
         }
         if is_unfinished {
-            div { class: "card unfinished",
-                p { class: "detail", "Not saved yet" }
-                h2 {
-                    match draft.name().trim() {
-                        "" => "New mesocycle",
-                        name => name,
-                    }
-                }
-                button {
-                    r#type: "button",
-                    class: "button go",
-                    onclick: move |_| on_open.call(Page::Draft),
-                    "Continue"
-                }
+            ContinueCard {
+                state: "Not saved yet",
+                name: match draft.name().trim() {
+                    "" => "New mesocycle",
+                    name => name,
+                },
+                on_continue: move |_| on_open.call(Page::Draft),
             }
         }
         if state.is_empty() {

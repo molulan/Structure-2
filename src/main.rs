@@ -13,15 +13,15 @@ mod plan_mesocycle;
 #[path = "../shared/mod.rs"]
 mod shared;
 
-use create_exercises::{CreateExerciseScreen, core::Exercises, use_exercises_provider};
-use create_workouts::{CreateWorkoutScreen, core::Workouts, use_workouts_provider};
-use log_workout::{LogWorkoutScreen, core::WorkoutLog, use_workout_log_provider};
+use create_exercises::{core::Exercises, use_exercises_provider};
+use create_workouts::{core::Workouts, use_workouts_provider};
+use log_workout::{TrainScreen, core::WorkoutLog, use_workout_log_provider};
 use plan_mesocycle::{MesocycleFiles, PlanScreen, core::Planner, use_planner_provider};
 use shared::{
     app_data::app_data_dir,
     back::use_back_provider,
     json_file::JsonFile,
-    tab_bar::{Tab, TabBar},
+    tab_bar::{Tab, TabBar, TabScreen},
     ui::SharedStyle,
 };
 
@@ -55,24 +55,16 @@ fn App() -> Element {
     use_workouts_provider(|| Workouts::load(workouts_file(&app_data_dir())));
     use_workout_log_provider(|| WorkoutLog::load(logged_workouts_file(&app_data_dir())));
     use_planner_provider(|| Planner::load(mesocycle_files(&app_data_dir())));
-    let mut tab = use_signal(|| Tab::Log);
+    let tab = use_signal(|| Tab::Train);
 
     rsx! {
         SharedStyle {}
         TabBar { tab,
-            match tab() {
-                Tab::Log => rsx! {
-                    LogWorkoutScreen { on_create_workout: move |_| tab.set(Tab::Workouts) }
-                },
-                Tab::Plan => rsx! {
-                    PlanScreen {}
-                },
-                Tab::Workouts => rsx! {
-                    CreateWorkoutScreen {}
-                },
-                Tab::Exercises => rsx! {
-                    CreateExerciseScreen {}
-                },
+            TabScreen { is_current: tab() == Tab::Train,
+                TrainScreen {}
+            }
+            TabScreen { is_current: tab() == Tab::Plan,
+                PlanScreen { is_current: tab() == Tab::Plan }
             }
         }
     }

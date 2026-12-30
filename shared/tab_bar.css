@@ -1,76 +1,83 @@
-/* Keeps what is scrolled to above the bar. */
-html {
-    scroll-padding-bottom: calc(58px + env(safe-area-inset-bottom));
-}
-
 .tabs {
+    position: fixed;
+    inset: 0;
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
-    min-height: 100dvh;
 }
 
-.tab-screen {
+.tab-screens {
+    position: relative;
     flex: 1;
 }
 
+/* Each scrolls on its own, and keeps its place while it is hidden. */
+.tab-screen {
+    position: absolute;
+    inset: 0;
+    overflow-y: auto;
+}
+
+.tab-screen:not(.current) {
+    visibility: hidden;
+}
+
 .tab-bar {
-    position: sticky;
-    bottom: 0;
+    position: relative;
     display: flex;
-    padding-bottom: env(safe-area-inset-bottom);
+    /* The names can be a little lower than the safe area, not its whole height
+       above the edge. */
+    padding-bottom: max(0px, env(safe-area-inset-bottom) - 12px);
     border-top: 1px solid var(--divider);
     background: var(--background);
 }
 
 /* Screens that cover everything hide it, also from screen readers. */
-body:has([aria-modal="true"]) .tab-bar {
+.tabs:has(.current [aria-modal="true"]) .tab-bar {
     visibility: hidden;
 }
 
+/* The line above the current tab. */
+.tab-bar::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 25%;
+    width: 96px;
+    height: 3px;
+    margin-left: -48px;
+    border-radius: 1.5px;
+    background: var(--amber-line);
+    transition: left 0.25s;
+}
+
+.tab-bar:has(:last-child[aria-current])::before {
+    left: 75%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tab-bar::before {
+        transition: none;
+    }
+}
+
 .tab-bar button {
-    display: flex;
     flex: 1;
-    flex-direction: column;
-    align-items: center;
-    min-height: 56px;
+    min-height: 64px;
     margin: 0;
-    padding: 6px 0 4px;
+    padding: 0;
     border: 0;
     background: none;
     color: var(--text-secondary);
     font-family: system-ui, sans-serif;
-    font-size: calc(12 * var(--pt));
+    font-size: calc(17 * var(--pt));
     font-weight: 600;
-    line-height: 1.3;
 }
 
 .tab-bar button[aria-current] {
     color: var(--text);
-}
-
-.tab-bar .icon {
-    display: grid;
-    place-items: center;
-    width: 56px;
-    height: 30px;
-    border-radius: 15px;
-}
-
-.tab-bar [aria-current] .icon {
-    background: var(--current-tab);
+    font-weight: 700;
 }
 
 .tab-bar button:focus-visible {
-    outline-offset: -2px;
-}
-
-.tab-bar svg {
-    width: 25px;
-    height: 24px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    outline-offset: -4px;
 }

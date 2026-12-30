@@ -11,28 +11,24 @@
 <text x="108" y="193" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">#FBA94C</text>
 <rect x="272.5" y="140.5" width="55" height="55" rx="14" fill="#C86F00" stroke="#85857F" stroke-width="1"/>
 <text x="340" y="157" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Amber line</text>
-<text x="340" y="175" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">The field in use</text>
+<text x="340" y="175" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">In use, current tab</text>
 <text x="340" y="193" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">#C86F00</text>
-<rect x="504.5" y="140.5" width="55" height="55" rx="14" fill="#FFDDAE" stroke="#85857F" stroke-width="1"/>
+<rect x="504.5" y="140.5" width="55" height="55" rx="14" fill="#FFEBD0" stroke="#85857F" stroke-width="1"/>
 <text x="572" y="157" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Light amber</text>
-<text x="572" y="175" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">Current tab</text>
-<text x="572" y="193" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">#FFDDAE</text>
-<rect x="736.5" y="140.5" width="55" height="55" rx="14" fill="#FFEBD0" stroke="#85857F" stroke-width="1"/>
-<text x="804" y="157" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Light amber row</text>
-<text x="804" y="175" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">Picked or just changed</text>
-<text x="804" y="193" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">#FFEBD0</text>
-<rect x="968.5" y="140.5" width="55" height="55" rx="14" fill="#1A1A18" stroke="#85857F" stroke-width="1"/>
-<text x="1036" y="157" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Black</text>
-<text x="1036" y="175" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">Text, other buttons</text>
-<text x="1036" y="193" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">#1A1A18</text>
-<rect x="1200.5" y="140.5" width="55" height="55" rx="14" fill="#5C5C57" stroke="#85857F" stroke-width="1"/>
-<text x="1268" y="157" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Grey text</text>
-<text x="1268" y="175" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">Details, hints</text>
-<text x="1268" y="193" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">#5C5C57</text>
-<rect x="1432.5" y="140.5" width="55" height="55" rx="14" fill="#E2E2DE" stroke="#85857F" stroke-width="1"/>
-<text x="1500" y="157" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Grey</text>
-<text x="1500" y="175" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">Disabled</text>
-<text x="1500" y="193" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">#E2E2DE</text>
+<text x="572" y="175" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">Picked or just changed</text>
+<text x="572" y="193" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">#FFEBD0</text>
+<rect x="736.5" y="140.5" width="55" height="55" rx="14" fill="#1A1A18" stroke="#85857F" stroke-width="1"/>
+<text x="804" y="157" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Black</text>
+<text x="804" y="175" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">Text, other buttons</text>
+<text x="804" y="193" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">#1A1A18</text>
+<rect x="968.5" y="140.5" width="55" height="55" rx="14" fill="#5C5C57" stroke="#85857F" stroke-width="1"/>
+<text x="1036" y="157" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Grey text</text>
+<text x="1036" y="175" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">Details, hints</text>
+<text x="1036" y="193" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">#5C5C57</text>
+<rect x="1200.5" y="140.5" width="55" height="55" rx="14" fill="#E2E2DE" stroke="#85857F" stroke-width="1"/>
+<text x="1268" y="157" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Grey</text>
+<text x="1268" y="175" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">Disabled</text>
+<text x="1268" y="193" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">#E2E2DE</text>
 <rect x="40.5" y="232.5" width="55" height="55" rx="14" fill="#166534" stroke="#85857F" stroke-width="1"/>
 <text x="108" y="249" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Green</text>
 <text x="108" y="267" font-size="13" fill="#5C5C57" font-weight="400" text-anchor="start">Saved, done</text>
@@ -202,28 +198,24 @@
 <text x="108" y="193" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">#FBA94C</text>
 <rect x="272.5" y="140.5" width="55" height="55" rx="14" fill="#FBA94C" stroke="#7A7A74" stroke-width="1"/>
 <text x="340" y="157" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Amber line</text>
-<text x="340" y="175" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">The field in use</text>
+<text x="340" y="175" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">In use, current tab</text>
 <text x="340" y="193" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">#FBA94C</text>
-<rect x="504.5" y="140.5" width="55" height="55" rx="14" fill="#553B17" stroke="#7A7A74" stroke-width="1"/>
+<rect x="504.5" y="140.5" width="55" height="55" rx="14" fill="#33271A" stroke="#7A7A74" stroke-width="1"/>
 <text x="572" y="157" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Light amber</text>
-<text x="572" y="175" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">Current tab</text>
-<text x="572" y="193" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">#553B17</text>
-<rect x="736.5" y="140.5" width="55" height="55" rx="14" fill="#33271A" stroke="#7A7A74" stroke-width="1"/>
-<text x="804" y="157" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Light amber row</text>
-<text x="804" y="175" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">Picked or just changed</text>
-<text x="804" y="193" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">#33271A</text>
-<rect x="968.5" y="140.5" width="55" height="55" rx="14" fill="#F2F2EF" stroke="#7A7A74" stroke-width="1"/>
-<text x="1036" y="157" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">White</text>
-<text x="1036" y="175" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">Text, other buttons</text>
-<text x="1036" y="193" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">#F2F2EF</text>
-<rect x="1200.5" y="140.5" width="55" height="55" rx="14" fill="#A8A8A2" stroke="#7A7A74" stroke-width="1"/>
-<text x="1268" y="157" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Grey text</text>
-<text x="1268" y="175" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">Details, hints</text>
-<text x="1268" y="193" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">#A8A8A2</text>
-<rect x="1432.5" y="140.5" width="55" height="55" rx="14" fill="#30302D" stroke="#7A7A74" stroke-width="1"/>
-<text x="1500" y="157" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Grey</text>
-<text x="1500" y="175" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">Disabled</text>
-<text x="1500" y="193" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">#30302D</text>
+<text x="572" y="175" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">Picked or just changed</text>
+<text x="572" y="193" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">#33271A</text>
+<rect x="736.5" y="140.5" width="55" height="55" rx="14" fill="#F2F2EF" stroke="#7A7A74" stroke-width="1"/>
+<text x="804" y="157" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">White</text>
+<text x="804" y="175" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">Text, other buttons</text>
+<text x="804" y="193" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">#F2F2EF</text>
+<rect x="968.5" y="140.5" width="55" height="55" rx="14" fill="#A8A8A2" stroke="#7A7A74" stroke-width="1"/>
+<text x="1036" y="157" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Grey text</text>
+<text x="1036" y="175" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">Details, hints</text>
+<text x="1036" y="193" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">#A8A8A2</text>
+<rect x="1200.5" y="140.5" width="55" height="55" rx="14" fill="#30302D" stroke="#7A7A74" stroke-width="1"/>
+<text x="1268" y="157" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Grey</text>
+<text x="1268" y="175" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">Disabled</text>
+<text x="1268" y="193" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">#30302D</text>
 <rect x="40.5" y="232.5" width="55" height="55" rx="14" fill="#86EFAC" stroke="#7A7A74" stroke-width="1"/>
 <text x="108" y="249" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Green</text>
 <text x="108" y="267" font-size="13" fill="#A8A8A2" font-weight="400" text-anchor="start">Saved, done</text>

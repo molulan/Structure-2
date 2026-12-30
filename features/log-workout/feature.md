@@ -11,13 +11,16 @@ User does a saved workout and logs weight, reps and reps in reserve
 
 ### Choosing a workout
 - Any saved workout can be started. It then is the open workout.
-- Without saved workouts, the user is told that one is needed first and
-  can go to Create workouts.
+- If the one the user looks for doesn't exist, it can be created here, as in
+  Create workouts, and then started.
+- Without saved workouts, the user is told that one is needed first.
 - If the saved workouts couldn't be loaded, the user is told so. Workouts
-  saved since then can be started. Without any, the user can go to Create
-  workouts.
-- Only one workout can be open. Another can't be started until it is
-  finished or discarded.
+  saved since then can be started.
+- If the saved exercises couldn't be loaded, the user is told so here too,
+  until the app closes, because the exercises of saved workouts are then
+  unknown.
+- Only one workout can be open. Another can't be started or created until it
+  is finished or discarded.
 
 ### The open workout
 - Has the exercises of the workout in the planned order, with one entry
@@ -137,18 +140,21 @@ User does a saved workout and logs weight, reps and reps in reserve
   typed and what is open on the screen. It stores through the
   `LoggedWorkoutStorage` trait. No Dioxus, like everything in `core/`.
   - `core/typed.rs`: the values of sets, with what is typed or filled in.
+  - `core/start.rs`: how to create a workout from the list to start one.
   - `core/view.rs`: what the screen of the open workout shows.
   - `core/text.rs`: how values, exercises and questions read on screen and
     to screen readers.
   - `core/test_utils.rs`: what the tests of these files share.
 - `storage.rs`: stores everything in a `JsonFile` from `shared/`.
   `src/main.rs` picks it, so that is the place to swap it.
-- `ui.rs`, `ui/` and `style.css`: the Dioxus screens. `shared/back.rs`
-  makes Back on Android close what is open.
+- `ui.rs`, `ui/` and `style.css`: the Dioxus screens, which are Train and the
+  pages over it. The page of the open workout stays rendered while Train shows,
+  so it is where it was left. `shared/back.rs` makes Back on Android close what
+  is open.
 - `LoggedWorkouts` itself is in `shared/data_model.rs`, for Progression
   and Statistics.
-- The screen gets `on_create_workout` from `src/main.rs`, so it doesn't
-  know how the app moves between screens.
+- Creating a workout is `CreateWorkoutPage` of Create workouts. The list also
+  reads its `WorkoutForm` from the context, to show what isn't saved yet.
 
 Not included: swapping, adding or reordering exercises during a
 workout, supersets as a special type of set, seeing or changing finished
@@ -159,22 +165,47 @@ Adjusting targets belongs to Progression, choosing the workout for the day
 to Log a mesocycle.
 
 ## Design
-`design/mockup.svg`. The tab bar is in `shared/design/tab-bar.svg`.
-A set that goes to plan takes one tap.
+`design/mockup.svg`. A set that goes to plan takes one tap.
 
 ### Choosing a workout
-- The app always starts on this screen: the open workout, or else the list
-  of workouts. While a workout is open, it shows instead of the list.
-- "Start a workout" with a list of all saved workouts, newest first. Each
-  shows its name and its exercises. Tapping one starts it.
-- Without saved workouts: "You need a workout first." and "Create a
-  workout", which opens Create workouts.
+- Without an open workout, Train shows "Start a single workout", which opens a
+  page with that title. "‹ Train", or Back on Android, goes back to Train.
+- The page always opens at the top, also when coming back from Create workouts.
+- The page lists all saved workouts, newest first. Each shows its name and its
+  exercises. Tapping one starts it and opens it.
+- Above the list is how many workouts there are, "3 workouts" or "1 workout",
+  and on the right "New workout", which opens Create workouts.
+- Without saved workouts: "You need a workout first." and "New workout" as a
+  button.
 - If the saved workouts couldn't be loaded, "Couldn’t load your saved
   workouts." shows until the app closes. Workouts saved since then are
-  listed below it. Without any, "Create a workout" shows there.
+  listed below it. Without any, "New workout" shows there as a button.
+- If the saved exercises couldn't be loaded, "Couldn’t load your saved
+  exercises." shows until the app closes, also without saved workouts.
+- A workout that is being created has a card with "Not saved yet", its name and
+  "Continue", in the place of the number of workouts and "New workout". Without
+  a name it is called "New workout". Without saved workouts, the card replaces
+  "You need a workout first." and the button.
+- The card only shows once the workout has a name or an exercise. If the only
+  exercise of a workout without a name was removed, there is no card, but "New
+  workout" still opens it with Undo.
+- After saving a workout, "Saved <name>" shows until the page is left, or "New
+  workout" or "Continue" is tapped.
+- Below the title come, in this order: "Couldn’t load your saved workouts.",
+  "Couldn’t load your saved exercises.", "Saved <name>", and then the card or the
+  number of workouts.
 
 ### The open workout
-- Shows the workout's name and its exercises.
+- A page of its own, without the tabs. It shows the workout's name and its
+  exercises.
+- "‹ Train", and Back on Android, go to Train without asking. Train then has a
+  card with "Workout in progress", the workout's name, "4 of 11 sets done" and
+  "Continue", in the place of "Start a single workout". The sets are counted as
+  they are there now, all exercises together. One is "0 of 1 set done", and
+  none "No sets".
+- "Continue" opens the workout where it was left.
+- When the app starts while a workout is open, it shows the workout, not Train.
+  Coming back to the app while it still runs shows what the user left.
 - Values are always in the order reps, weight, RIR. One rep is "1 rep".
 - Each set shows its values and has its own Done, which shows whether the
   set is logged. An empty weight or RIR shows as "–", and so do the reps
@@ -272,18 +303,19 @@ A set that goes to plan takes one tap.
 - Otherwise it asks "Finish workout?" and "3 sets aren’t logged and will
   be left out." (or "1 set isn’t logged and will be left out.") with "Back
   to workout" and "Finish workout".
-- Then the list of workouts shows, with "Finished <name>" until a workout
-  is started or the app closes.
+- Then Train shows from the top, with "Finished <name>" above "Start a single
+  workout" until a workout is started or the app closes.
 
 ### Discarding
 - With logged sets it asks "Discard this workout? The 2 sets you logged
   will be lost." (or "The set you logged") with "Keep workout" and
   "Discard workout". Without logged sets it doesn't ask.
+- Then Train shows from the top, without a message.
 
 ### Back on Android
 - Back closes a question without finishing, discarding or deleting. It
   also closes the RIR choices or hides "Delete". Only when none of these
-  is open does it leave the screen.
+  is open does it go to Train.
 
 ### When storing fails
 - "Couldn’t save. Try again." appears directly below what was tapped or
@@ -291,7 +323,7 @@ A set that goes to plan takes one tap.
   workout. Try again." and "Couldn’t discard this workout. Try again."
   If it was after a question, the question closes first and the
   message is below what opened it.
-- The message goes when something is typed or stored.
+- The message goes when something is typed or stored, or the page is left.
 
 ### Appearance
 - Colors, shared parts and what goes for every screen are in
@@ -309,6 +341,12 @@ A set that goes to plan takes one tap.
   the value, and the "–" above already shows that.
 
 ## Decisions
+- "Start a single workout" opens a page instead of showing the workouts on
+  Train, because the next workout of a mesocycle comes first there. Single
+  workouts would compete with it.
+- The open workout has no tabs, so nothing distracts from training.
+- "New workout" is above the list, as "New exercise" is in Create workouts, so
+  that it isn't out of sight below a long list.
 - Sets are only logged within a workout, so there is no separate feature
   for logging a set. Many rules for a set need the workout around it, such
   as weights filled in from other sets.
@@ -321,6 +359,8 @@ A set that goes to plan takes one tap.
   which values the user entered.
 - Sets are deleted, not marked skipped: nothing uses that a set was
   skipped. The copy of the plan still allows comparing planned with done.
+- No workout can be created while one is open, because Train is for what the
+  user does now.
 - The plan is copied when a workout starts, so later changes to the
   workout don't change what was planned that day. Exercise names are
   copied too, so results keep them if the saved exercises can't be read.

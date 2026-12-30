@@ -1,15 +1,6 @@
 /* Text sizes use --pt, and parts such as buttons, fields and cards come from
    shared/style.css. */
 
-/* Keeps what pops up below the tab bar. */
-.plan main {
-    isolation: isolate;
-}
-
-.plan main h1 {
-    margin-bottom: 18px;
-}
-
 .plan .building header:has(h1) {
     margin-bottom: 14px;
 }
@@ -21,25 +12,13 @@
 
 /* The list */
 
-.plan .messages > * {
-    margin: -7px 0 13px;
-}
-
-.plan .messages > * + * {
-    margin-top: 0;
-}
-
+.plan .messages > *,
 .plan main > .detail {
-    margin: -7px 0 13px;
+    margin-bottom: 13px;
 }
 
-.plan .unfinished {
+.plan .continue {
     margin-bottom: 18px;
-    padding: 13px 15px 17px;
-}
-
-.plan .unfinished h2 {
-    margin: 2px 0 12px;
 }
 
 .plan .library > li {

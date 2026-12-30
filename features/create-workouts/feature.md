@@ -12,6 +12,9 @@ sets for each, with targets for reps, weight and reps in reserve
 separate and belong to Plan a mesocycle.
 
 ### Creating a workout
+- A workout is created from where a single workout is started, in Log a
+  workout. It can't be created while a workout is open. What was filled in
+  before that is still there afterwards, unless the app closed in between.
 - A workout can be saved once it has a name and at least one exercise, and
   every exercise has sets. Spaces around the name are removed.
 - What is filled in stays when leaving the screen, until it is saved or
@@ -39,6 +42,11 @@ separate and belong to Plan a mesocycle.
 - An exercise that is already in the workout can be added again. Each time
   is separate, with its own sets.
 - Cancelling adds nothing.
+- If the saved exercises couldn't be loaded, the user is told so where
+  exercises are added, and that new ones will be kept, also when there are
+  none to select. This is told until the app closes. The next start doesn't
+  tell, because the unreadable file has been set aside. That they couldn't be
+  loaded is also told where a single workout is started, in Log a workout.
 
 ### Creating an exercise while adding
 - An exercise that is missing can be created while selecting exercises, also
@@ -93,7 +101,8 @@ separate and belong to Plan a mesocycle.
 
 ### Saving
 - A workout is only saved when the user confirms it.
-- The user is told that it was saved, and the form is emptied.
+- The user is told that it was saved, and the form is emptied. The workout
+  can then be started, but doesn't start by itself.
 - If storing fails, the user is told. The form stays filled in and can be
   saved again.
 
@@ -118,7 +127,9 @@ separate and belong to Plan a mesocycle.
   - `core/set_text.rs`: how sets read on a card and to screen readers.
 - `storage.rs`: stores workouts in a `JsonFile` from `shared/`.
   `src/main.rs` picks it, so that is the place to swap it.
-- `ui.rs`, `ui/` and `style.css`: the Dioxus screens. The pages in `ui/` don't
+- `ui.rs`, `ui/` and `style.css`: the Dioxus screens. `CreateWorkoutPage` is
+  opened by Log a workout, and says when it closes or saved one. What is filled
+  in is in the `Signal<WorkoutForm>` context, so it stays. The pages in `ui/` don't
   know the form and have their own styles, so that other features can use them.
 - `Workout` itself is in `shared/data_model.rs`.
 - Creating an exercise while adding is `NewExercisePage` of Create exercises.
@@ -130,18 +141,24 @@ Not included: seeing, editing or deleting workouts, supersets, pounds.
 in `shared/design-system/feature.md`.
 
 ### Form
-- One scrolling screen: name, exercises, then Save.
+- One scrolling page, "New workout", with name, exercises, then Save. It opens
+  from the page to start a single workout, which is in Log a workout.
+- "‹ Start a single workout", and Back on Android, go back there without asking
+  and keep everything. Once there is a name or an exercise, that page shows the
+  workout as "Not saved yet", with "Continue".
+- The page always opens at the top, also with "Continue".
 - Save is disabled until the workout can be saved. Only tapping it saves.
 - The keyboard does not open by itself. Its Done key only closes it.
 - If no exercises have been created, "You need at least one exercise
   first." and "New exercise", which opens the page to create one, replace
   "Add exercises".
 
-### Cancel
-- Shows at the top once a name or an exercise has been added.
-- Asks "Discard this workout? What you have filled in will be lost." with
-  "Keep editing" and "Discard". Back on Android keeps editing.
-- "Discard" empties the form and scrolls to the top.
+### Discarding
+- "Discard workout" shows below Save once a name or an exercise has been added,
+  also while reordering.
+- It asks "Discard this workout?" and "What you have filled in will be lost."
+  with "Keep editing" and "Discard". Back on Android keeps editing.
+- "Discard" goes back to the page to start a single workout, without a message.
 
 ### Adding exercises
 - "Add exercises" opens a full-screen list.
@@ -159,18 +176,19 @@ in `shared/design-system/feature.md`.
   It is disabled at zero.
 - Exercises already in the workout show "In workout".
 - Cancel, or Back on Android, returns without adding anything.
+- If saved exercises couldn't be loaded, "Couldn’t load your saved exercises."
+  and "New exercises you save will be kept." show above the search. If there are
+  none to select, they show on the form instead, in the place of "You need at
+  least one exercise first." The same goes for a workout in Plan a mesocycle.
 
 ### Creating an exercise while adding
 - "New exercise" is above the list, on the right. Without matches it is a
   button below "No exercises found.", or "Create “<search>”" if that is
   filled in as the name.
-- It opens a full screen with the fields of Create exercises. The keyboard
-  does not open by itself. Save is disabled until all fields are filled in.
+- It opens the page of Create exercises.
 - Once saved, the list shows again, scrolled to the new exercise if needed.
   The same goes for the first exercise, created from the form.
 - Cancel, or Back on Android, returns to where it was opened, without asking.
-- If storing fails, "Couldn’t save. Try again." appears below Save until a
-  field is changed or it is saved.
 
 ### Exercise cards
 - Each card shows the exercise and one line per group of sets, such as
@@ -214,10 +232,10 @@ in `shared/design-system/feature.md`.
   its place for as long as Undo is possible. It stays when saving fails.
 
 ### After Save
-- The keyboard closes and the screen scrolls to the top. "Saved <name>"
-  appears below the button until the form is changed.
-- If storing fails, "Couldn’t save. Try again." appears there instead, and
-  Save stays enabled.
+- The keyboard closes and the page to start a single workout shows from the top,
+  with "Saved <name>" and the workout as the first in its list.
+- If storing fails, "Couldn’t save. Try again." appears below Save until the
+  form is changed or the page is left. Save stays enabled.
 
 ### Large text and screen readers
 - With large text, the fields of a group wrap instead of being cut off.
@@ -249,7 +267,7 @@ in `shared/design-system/feature.md`.
   may not know their weight for a new exercise.
 - Weights are stored in whole grams, because decimals such as 22.35 can't
   be stored exactly otherwise.
-- Saved workouts are not listed here: they don't help while creating one.
-- Cancel empties the form instead of going back, because there is
-  no page to go back to yet. Reconsider with #12.
-- Cancel asks first, because a workout takes long to fill in.
+- Saving a workout doesn't start it, so that one can also be prepared
+  beforehand.
+- Going back keeps what is filled in, and only "Discard workout" removes it, as
+  in Plan a mesocycle: a workout takes long to fill in, so leaving must be safe.

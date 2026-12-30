@@ -29,27 +29,20 @@ They are simple, and enough until we need queries across features. The
 traits make it possible to swap in SQLite or another backend then.
 
 ## Navigation: Train and Plan
-The app gets two tabs, Train and Plan, and opens on Train. They replace the
-temporary tab bar with #16.
-- Train is for what the user does now: the next workout of the active
-  mesocycle, and "Start a single workout".
+How the tabs look and work is in `shared/design-system/feature.md`.
+The app has two tabs, Train and Plan, and opens on Train, or on the open
+workout if there is one. That is only when it starts: coming back to the app
+while it still runs shows what the user left. Switching between the tabs loses
+nothing that is filled in.
+- Train is for what the user does now: the open workout, and "Start a single
+  workout". The next workout of the active mesocycle belongs here too, with
+  Log a mesocycle.
 - Plan has only mesocycles, the main feature of the app.
 - Single workouts, those outside a mesocycle, are behind "Start a single
   workout". They are created there too, when the one the user looks for
   doesn't exist. They have no place in Plan, because they aren't a plan.
 - Exercises have no place of their own. They are created from the list to
   pick exercises from, because that is where one turns out to be missing.
-
-## Navigation: temporary tab bar
-A tab bar at the bottom switches between Log, Plan, Workouts and Exercises,
-in that order, so that all can be reached. The app always starts on Log. It
-is a shared component and only exists until Train and Plan replace it with
-#16. It is hidden while a mesocycle is built or viewed. Mockup:
-`shared/design/tab-bar.svg`.
-It is built in `shared/tab_bar.rs` and used only by `src/main.rs`.
-
-It belongs to no feature. Feature specs and mockups leave it out, and
-screens must work without it, so it can be removed without changing them.
 
 ## Weights: kg only
 All weights are entered and shown in kg, because the only user so far

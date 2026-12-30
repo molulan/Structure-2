@@ -4,7 +4,7 @@ use dioxus::prelude::*;
 use uuid::Uuid;
 
 use crate::{
-    create_exercises::{NewExercisePage, core::Exercises},
+    create_exercises::{ExercisesNotLoaded, NewExercisePage, core::Exercises},
     create_workouts::core::ExercisePicker,
     shared::{
         data_model::{EquipmentType, Exercise, MuscleGroup},
@@ -69,6 +69,9 @@ pub fn ExercisePickerPage(
             on_close,
             footer: button,
             is_covered: creating.read().is_some(),
+            if exercises.read().load_failed() {
+                ExercisesNotLoaded {}
+            }
             div { class: "card",
                 div { class: "search",
                     svg { view_box: "0 0 18 18", "aria-hidden": "true",

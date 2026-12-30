@@ -1,7 +1,7 @@
 //! What the values, exercises and questions of a workout are called, on screen
 //! and by screen readers.
 
-use super::{ExerciseView, Question, RirChoices, SetView};
+use super::{ExerciseView, Question, RirChoices, SetView, WorkoutView};
 use crate::{
     create_workouts::core::{describe, describe_aloud},
     shared::data_model::RepTarget,
@@ -127,6 +127,17 @@ impl ExerciseView {
             (logged, total) => format!("{logged} of {total} sets done"),
         };
         vec![SummaryLine { shown, aloud: None }]
+    }
+}
+
+impl WorkoutView {
+    /// How many sets are done.
+    pub fn progress(&self) -> String {
+        match (self.logged, self.total) {
+            (_, 0) => "No sets".into(),
+            (logged, 1) => format!("{logged} of 1 set done"),
+            (logged, total) => format!("{logged} of {total} sets done"),
+        }
     }
 }
 
@@ -300,6 +311,27 @@ mod tests {
             let shown: Vec<_> = lines.iter().map(|line| line.shown.as_str()).collect();
             assert_eq!(shown, ["3 × 8–12", "1 × AMRAP"]);
             assert_eq!(lines[0].aloud.as_deref(), Some("3 sets of 8 to 12 reps"));
+        }
+    }
+
+    #[test]
+    fn a_workout_tells_how_many_sets_are_done() {
+        for (logged, total, progress) in [
+            (0, 0, "No sets"),
+            (0, 1, "0 of 1 set done"),
+            (1, 1, "1 of 1 set done"),
+            (0, 3, "0 of 3 sets done"),
+            (4, 11, "4 of 11 sets done"),
+        ] {
+            let workout = WorkoutView {
+                name: "Push day".into(),
+                exercises: Vec::new(),
+                logged,
+                total,
+                can_finish: false,
+                all_logged: false,
+            };
+            assert_eq!(workout.progress(), progress);
         }
     }
 
