@@ -157,6 +157,157 @@ which belongs to Progression; swapping exercises; seeing ended mesocycles;
 reminders and dates.
 
 ## Design
+`design/mockup.svg`. Opening the app shows the next workout, and one tap starts
+it. The mesocycle is the title of Train, and the card below it is only about the
+current microcycle, so the two are easy to tell apart. Colors, buttons,
+messages and questions follow the design system in `shared/`. What isn't said
+here works as in Log a workout and Plan a mesocycle.
+
+### Without an active mesocycle
+- Train lists the mesocycles of the library, newest first, as in Plan. Tapping
+  one opens the same page as in Plan, but with "‹ Train" and without "Delete
+  mesocycle".
+- With an empty library, "Plan a mesocycle" opens a new mesocycle in Plan, or
+  the unfinished one.
+- "Ended <name>", or "Finished <name>" after "Finish mesocycle", shows until a
+  mesocycle or workout is started or the app closes. It replaces "Finished
+  <workout>".
+
+### Starting a mesocycle
+- "Start mesocycle" stays at the bottom of the page of a saved mesocycle, in
+  Plan too, while the workouts scroll behind it.
+- Then Train shows from the top, with the first workout as the next one, and
+  Plan is back at its list. "Finished <workout>", "Couldn’t load your active
+  mesocycle." and "Couldn’t load your logged workouts." are gone.
+- It only asks first if the active mesocycle still has workouts to do in its
+  microcycles or its deload. When it is complete, starting ends it without a
+  question.
+- If the active mesocycle was started from the same one, it asks "Restart
+  <name>?" instead, with "Stay in microcycle 3" and "Restart".
+- In the deload these questions say "It’s in the deload and can’t be continued
+  ...", "... can’t return to the deload" and "Stay in the deload".
+- In microcycle 1, "Restart <name>?" says "You start again with the first
+  microcycle. What you logged is kept.", with "Don’t restart" and "Restart".
+
+### Train
+- The name opens the page of the mesocycle, "This microcycle" unfolds or folds
+  the card. The whole line and the bar can be tapped.
+- The bar has a piece for each workout, in order, without rest days. A done one
+  is green, the next one amber, and a skipped one is only a thin line. The
+  others are grey. With many workouts the pieces and the space between them get
+  smaller, but the bar always fits.
+- When the mesocycle is complete, the bar has a green piece for each
+  microcycle and one for the deload, also if workouts were skipped.
+- Next to it is "1 of 4 workouts", or "0 of 1 workout" if there is only one. As
+  soon as one is skipped it is "1 done · 1 skipped", also with 0 done.
+- The card is folded after starting a mesocycle, when a microcycle begins and
+  after the app was closed. Otherwise it stays as it was left.
+- Unfolded, it shows every workout and rest day in order, with the next workout
+  in its place among them.
+- Tapping a workout unfolds its exercises with their targets and "Start
+  workout", which is black: only the button of the next workout is amber.
+  Several can be unfolded at once. Tapping a done workout, a rest day or the
+  next workout does nothing.
+- Sets next to each other with the same targets are one line. After the first
+  microcycle there are often several lines for an exercise.
+- Unfolding scrolls so that "Start workout" is visible, if there is room.
+- A skipped workout says "Skipped" in place of its exercises. Tapping it
+  unfolds it like the others.
+
+### While a workout is open
+- If it is the next workout, started in the current microcycle or deload,
+  "Workout in progress", "4 of 9 sets done" and "Continue" take the place of
+  "Next workout", its exercises and "Start workout".
+- Any other open workout has that card at the top of Train, above the name of
+  the mesocycle or "No active mesocycle". That includes one that was started in
+  a microcycle that is over. The next workout then has no button, but can still
+  be skipped.
+- Other workouts can be unfolded, but have no "Start workout". "Start a single
+  workout" isn't there.
+
+### After a workout
+- "Finished <name>" shows below the name of the mesocycle until a workout or
+  mesocycle is started, the mesocycle is ended or the app closes.
+- If it completed a microcycle or the deload, "Microcycle 2 is complete" or "The
+  deload is complete" is below it, unless the mesocycle is complete now.
+
+### Skipping
+- "Skip" doesn't ask, and there is no message or Undo. The card shows the next
+  workout, and the skipped one says "Skipped" in the list.
+- Only skipping the last workout to do asks "Skip <name>?", with "Don’t skip"
+  and "Skip workout". The text is:
+  - "Microcycle 3 begins, and you can’t go back to microcycle 2.";
+  - "The deload begins, and you can’t go back to microcycle 6.";
+  - "The mesocycle is then complete, and you can’t go back to microcycle 8.", or
+    "... to the deload.";
+  - in the deload, if a microcycle was added: "Microcycle 7 begins, and you can’t
+    go back to the deload."
+
+### The page of the mesocycle
+- Shows each microcycle and the deload in the order they come, so a microcycle
+  added in the deload is below "Deload". Those that have begun show how many
+  workouts are done and skipped: "1 of 4 workouts" in the current one as on
+  Train, and "3 workouts done · 1 skipped", "1 workout done" or "4 workouts
+  skipped" in one that is over. Tapping them does nothing.
+- The deload shows the same as a microcycle.
+- It opens with the current microcycle in view.
+- "Add microcycle" doesn't ask. Once the page is longer than the screen, it
+  scrolls so that the row stays where it was. At 52 microcycles the row isn't
+  there, also not on Train.
+- "End mesocycle" asks first, except when the mesocycle is complete.
+  Then Train shows from the top.
+
+### The deload and the end
+- The deload looks and works like a microcycle, also while a workout is open.
+  Only the texts differ: "Deload · Go easy" and "This deload".
+- When the mesocycle is complete it says "You finished 6 microcycles and the
+  deload.", or without a deload "You finished 8 microcycles." One is "1
+  microcycle". It says "finished" also if workouts were skipped.
+- When the mesocycle is complete, "Add microcycle" is on Train too, and Train
+  then shows the new microcycle. If one is added in the deload, Train stays in
+  the deload.
+
+### Changing a workout
+- If only the RIR is missing, Done logs nothing, makes the set current and shows
+  "Pick a RIR." below it. It doesn't open the choices. The message goes when a
+  RIR is picked, or the set is logged or deleted.
+- If the reps or a valid weight are missing too, Done only goes to those, as in
+  Log a workout. "Pick a RIR." doesn't show then, because the user would be sent
+  to another field than the one it is about.
+- The circle of the current set is grey as long as the RIR is missing.
+- The RIR choices have no "None".
+- Deleting an exercise asks "Delete it next time too?", after the question about
+  its logged sets if it has any. Back cancels deleting in both. The second has no
+  button for that, because Undo is there right after.
+- The line with Undo says "For the rest of the mesocycle" if that was chosen.
+- "Delete it next time too?" isn't asked in the deload, nor if the
+  mesocycle has ended or couldn't be read.
+
+### Back on Android
+- Goes where "‹ Train" or "‹ Plan" goes, and closes a question without doing
+  anything. It doesn't fold anything.
+
+### When storing or loading fails
+- "Couldn’t start this mesocycle. Try again." shows below "Start mesocycle",
+  and "Couldn’t save. Try again." directly below what was tapped: Skip,
+  "Add microcycle", "End mesocycle" or "Finish mesocycle". A question closes
+  first. The message goes when something is stored or the page is left.
+- Below the name of the mesocycle, or "No active mesocycle", come in this order,
+  until the app closes or as said above: "Couldn’t load your active
+  mesocycle.", "Couldn’t load your saved mesocycles.", which only shows without
+  an active one, and "Couldn’t load your logged workouts.". "Finished <name>"
+  comes after them.
+
+### Large text and screen readers
+- Everything wraps and nothing is cut off. "Skip" goes below "Next workout" if
+  there is no room next to it.
+- The bar isn't read. "This microcycle" is, with "1 of 4 workouts done, 1
+  skipped" and whether it is unfolded.
+- "Skip" is read as "Skip <name>", and "Start workout" and "Continue" with the
+  name of the workout too.
+- After Skip, the focus goes to the name of the next workout, which is read as
+  "Skipped <name>. Next workout: <next name>". If the microcycle was completed,
+  it goes to the name of the mesocycle, and what is below it is read too.
 
 ## Decisions
 - Every logged set of a mesocycle needs a RIR, unlike in other workouts,
@@ -183,3 +334,16 @@ reminders and dates.
   do now. Reconsider with #29, which plans the targets of each microcycle.
 - Ending or starting another mesocycle never deletes anything logged, so
   Progression and Statistics can use it.
+- The current microcycle is folded, because a list of all its workouts took too
+  much space and was confusing. The bar shows the same at a glance.
+- Tapping another workout unfolds it instead of starting it, so the user sees
+  what they are about to do and can't start it by accident.
+- Skipping only asks for the last workout to do. Any other skipped workout can
+  still be started, but then the microcycle is over.
+- Adding a microcycle and ending are on the page of the mesocycle, not with the
+  microcycle, because they change the mesocycle. They are on Train only when
+  the mesocycle is complete and one of them is the next step.
+- "End mesocycle" is black, not red like deleting, because nothing logged is
+  lost: the user only finishes early.
+- Deleting an exercise asks two questions in a row instead of one with three
+  answers, which was too much at once.

@@ -191,7 +191,8 @@ system in `shared/`.
 ### A saved mesocycle
 - One page with every day in order, and every exercise with its sets.
   Nothing on it can be changed.
-- "Delete mesocycle" is at the bottom. It asks "Delete <name>?" and "Its 6
+- "Start mesocycle" stays below what scrolls: see Log a mesocycle.
+- "Delete mesocycle" is at the end of the page. It asks "Delete <name>?" and "Its 6
   workouts will be deleted too." (or "Its 1 workout") with "Keep mesocycle" and
   "Delete mesocycle". Then Plan shows, with "Removed <name>" and Undo in its
   place in the list.

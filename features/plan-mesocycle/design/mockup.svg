@@ -895,6 +895,10 @@
 <text x="32" y="765" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">2 × 12–15 × 45 kg @ RIR 1</text>
 <text x="32" y="794" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Calf raise</text>
 <text x="32" y="815" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">4 × 10–12 × 60 kg @ RIR 1</text>
+<rect y="744" width="390" height="100" fill="#F5F5F3"/>
+<rect y="744" width="390" height="1" fill="#DEDEDA"/>
+<rect x="16" y="760" width="358" height="52" rx="10" fill="#FBA94C"/>
+<text x="195" y="792" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start mesocycle</text>
 </g>
 <path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
 <g transform="translate(900 4226)">
@@ -903,8 +907,7 @@
 <text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
 <g clip-path="url(#screen)">
 <rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
-<rect x="16" y="60" width="358" height="44" rx="14" fill="#F5F5F3" stroke="#DEDEDA" stroke-width="1"/>
-<text x="32" y="88" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Rest day</text>
+<g transform="translate(0 -48)">
 <rect x="16" y="116" width="358" height="198" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
 <text x="32" y="146" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="start">Friday: Chest, Triceps</text>
 <text x="32" y="174" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Incline press</text>
@@ -929,6 +932,11 @@
 <text x="32" y="665" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 × 10 × 30 kg @ RIR 1</text>
 <text x="195" y="732" font-size="17" fill="#B91C1C" font-weight="600" text-anchor="middle">Delete mesocycle</text>
 </g>
+<rect y="744" width="390" height="100" fill="#F5F5F3"/>
+<rect y="744" width="390" height="1" fill="#DEDEDA"/>
+<rect x="16" y="760" width="358" height="52" rx="10" fill="#FBA94C"/>
+<text x="195" y="792" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start mesocycle</text>
+</g>
 <path d="M130 832h130" stroke="#1A1A18" stroke-width="5" stroke-linecap="round"/></g>
 <g transform="translate(1330 4226)">
 <text x="195" y="-24" font-size="17" font-weight="600" text-anchor="middle" fill="#1A1A18">19. Deleting a mesocycle</text>
@@ -936,8 +944,7 @@
 <text x="52" y="37" font-size="16" fill="#1A1A18" font-weight="600" text-anchor="start">9:41</text>
 <g clip-path="url(#screen)">
 <rect x="132" y="13" width="126" height="35" rx="17.5" fill="#000"/>
-<rect x="16" y="60" width="358" height="44" rx="14" fill="#F5F5F3" stroke="#DEDEDA" stroke-width="1"/>
-<text x="32" y="88" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Rest day</text>
+<g transform="translate(0 -48)">
 <rect x="16" y="116" width="358" height="198" rx="14" fill="#FFFFFF" stroke="#DEDEDA" stroke-width="1"/>
 <text x="32" y="146" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="start">Friday: Chest, Triceps</text>
 <text x="32" y="174" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Incline press</text>
@@ -961,6 +968,11 @@
 <text x="32" y="644" font-size="17" fill="#1A1A18" font-weight="400" text-anchor="start">Barbell curl</text>
 <text x="32" y="665" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 × 10 × 30 kg @ RIR 1</text>
 <text x="195" y="732" font-size="17" fill="#B91C1C" font-weight="600" text-anchor="middle">Delete mesocycle</text>
+</g>
+<rect y="744" width="390" height="100" fill="#F5F5F3"/>
+<rect y="744" width="390" height="1" fill="#DEDEDA"/>
+<rect x="16" y="760" width="358" height="52" rx="10" fill="#FBA94C"/>
+<text x="195" y="792" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start mesocycle</text>
 <rect width="390" height="844" rx="44" fill="#000" opacity=".5"/>
 <rect x="35" y="310" width="320" height="216" rx="16" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
 <text x="55" y="350" font-size="20" fill="#1A1A18" font-weight="700" text-anchor="start">Delete Strength block?</text>

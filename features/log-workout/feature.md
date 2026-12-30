@@ -171,7 +171,8 @@ to Log a mesocycle.
 `design/mockup.svg`. A set that goes to plan takes one tap.
 
 ### Choosing a workout
-- Without an open workout, Train shows "Start a single workout", which opens a
+- What else Train shows is in the design of Log a mesocycle.
+- Without an open workout, Train has "Start a single workout", which opens a
   page with that title. "‹ Train", or Back on Android, goes back to Train.
 - The page always opens at the top, also when coming back from Create workouts.
 - The page lists all saved workouts, newest first. Each shows its name and its
@@ -203,17 +204,17 @@ to Log a mesocycle.
   exercises.
 - "‹ Train", and Back on Android, go to Train without asking. Train then has a
   card with "Workout in progress", the workout's name, "4 of 11 sets done" and
-  "Continue", in the place of "Start a single workout". The sets are counted as
-  they are there now, all exercises together. One is "0 of 1 set done", and
-  none "No sets".
+  "Continue", and no "Start a single workout". The sets are counted as they
+  are there now, all exercises together. One is "0 of 1 set done", and none
+  "No sets".
 - "Continue" opens the workout where it was left.
 - When the app starts while a workout is open, it shows the workout, not Train.
   Coming back to the app while it still runs shows what the user left.
 - Values are always in the order reps, weight, RIR. One rep is "1 rep".
 - Each set shows its values and has its own Done, which shows whether the
   set is logged. An empty weight or RIR shows as "–", and so do the reps
-  of an added set. Other empty reps show the target muted: "10", "8–12" or
-  "AMRAP".
+  of a set without a target. Other empty reps show the target muted: "10",
+  "8–12" or "AMRAP".
 - In the current set, every value the app filled in is muted too: weight
   and RIR as planned, and a weight taken over from a set above. A value is
   no longer muted once it is typed or picked, also if it stays the same.
@@ -306,8 +307,8 @@ to Log a mesocycle.
 - Otherwise it asks "Finish workout?" and "3 sets aren’t logged and will
   be left out." (or "1 set isn’t logged and will be left out.") with "Back
   to workout" and "Finish workout".
-- Then Train shows from the top, with "Finished <name>" above "Start a single
-  workout" until a workout is started or the app closes.
+- Then Train shows from the top, with "Finished <name>" until a workout
+  is started or the app closes. Log a mesocycle says what else ends it.
 
 ### Discarding
 - With logged sets it asks "Discard this workout? The 2 sets you logged
@@ -386,8 +387,9 @@ to Log a mesocycle.
   end up in the finished workout.
 - Deleting is behind a swipe, not a visible button, because it is rarely
   needed and would take space from logging.
-- The user isn't told when the logged workouts can't be read, because
-  nothing here shows which ones are missing. That message belongs on the
-  page with finished workouts. Reconsider with #13.
+- The user is only told that the logged workouts can't be read while a
+  mesocycle is active, because nothing else shows which ones are missing.
+  Otherwise that message belongs on the page with finished workouts.
+  Reconsider with #13.
 - Previous results aren't shown: they take space from today's goal, and
   Progression will build them into the targets.
