@@ -355,8 +355,10 @@ fn replace_text(id: &str, text: &str) {
     let _ = document::eval(&script).send(text);
 }
 
+/// Keeps the focus where it is if that isn't a text field, so that screen
+/// readers stay there.
 pub fn close_keyboard() {
-    document::eval("document.activeElement?.blur()");
+    document::eval("if (document.activeElement?.matches('input')) document.activeElement.blur();");
 }
 
 pub fn scroll_to_top() {

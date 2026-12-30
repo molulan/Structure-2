@@ -322,7 +322,7 @@
     background: var(--field);
 }
 
-.log-workout .current .value:not(.invalid):focus-within:not(:focus-visible),
+.log-workout .current .value:not(.invalid):has(input:focus),
 .log-workout .current .value.open {
     border-color: var(--amber-line);
     box-shadow: inset 0 0 0 1px var(--amber-line);
