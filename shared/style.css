@@ -640,8 +640,9 @@ button.row:focus-visible {
 }
 
 /* The way back to the page below this one. The negative margins keep it as high
-   as its text and icon. */
+   as its text and icon. It lies above the title, so all of it can be tapped. */
 .page .back {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 9px;
