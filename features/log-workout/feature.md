@@ -43,9 +43,7 @@ User does a saved workout and logs weight, reps and reps in reserve
     logging set 1 with 95 kg, sets 2 and 3 have 95 and set 4 has 80.
   - After logging a set without a weight, the next sets with the same
     planned weight are empty too.
-- The weight of an added set is that of the set directly above it, logged
-  or not, also when that changes. It is empty if there is no set above it,
-  or if the weight there has an error.
+- Added sets follow the same rules as planned ones.
 - A weight the user typed is never replaced this way. Emptying the weight
   counts as typing: it stays empty.
 
@@ -53,7 +51,7 @@ User does a saved workout and logs weight, reps and reps in reserve
 - A set is only logged when the user confirms it, with the values it has
   then, including any that were typed but not logged.
 - With an exact target, confirming logs the target if no reps are typed.
-- With a range, with AMRAP and for added sets, reps must be typed. Until
+- With a range, with AMRAP and without a target, reps must be typed. Until
   then the set can't be logged.
 - After emptying the reps, the target counts again.
 - Weight and RIR are optional.
@@ -79,8 +77,12 @@ User does a saved workout and logs weight, reps and reps in reserve
   was never logged.
 
 ### Adding and deleting sets
-- A set can be added at the end of an exercise. It has no targets, and its
-  reps and RIR are empty.
+- A set can be added at the end of an exercise. It gets the same targets as
+  the set directly above it, planned or added, and keeps them. Without a set
+  above it, it has no targets, and everything is empty.
+  - Example: three sets are planned as 8 × 100 kg @ RIR 2, and set 3 is
+    logged as 7 × 95 kg @ RIR 1. An added set 4 has the target 8, 95 kg and
+    RIR 2.
 - Any set can be deleted, logged or not, until the workout is finished.
   An exercise can also be deleted, with all its sets.
 - Deleting can be undone. That restores everything, including logged
@@ -129,7 +131,8 @@ User does a saved workout and logs weight, reps and reps in reserve
   grams, as in Create workouts.
 - Each logged set has its weight, reps and RIR, and refers to the
   exercise entry and the planned set it belongs to. An added set has no
-  planned set. Which set was logged last is stored too.
+  planned set, but the targets it got are stored. Which set was logged last
+  is stored too.
 - If the file can't be read, it is set aside under a name starting with
   `logged-workouts.unreadable`, as in Create workouts, and never replaced.
   New workouts are kept. The user isn't told, also not when a workout was
@@ -355,6 +358,10 @@ to Log a mesocycle.
   mislead Progression, which later sets exact targets itself.
 - RIR is filled in but reps are not: RIR is the goal to aim for and easy to
   hit, while reps vary from day to day.
+- A weight is taken over between sets with the same planned weight, even if
+  their reps or RIR differ. In a mesocycle the targets are what was logged
+  last time, so reps and RIR often differ from set to set, and the weight
+  would have to be changed on each one.
 - What the app filled in is muted, also weight and RIR, so it is clear
   which values the user entered.
 - Sets are deleted, not marked skipped: nothing uses that a set was
@@ -367,7 +374,8 @@ to Log a mesocycle.
 - Each set is stored when it is logged, not at the end, so a dead phone
   or closed app loses no logged sets.
 - A logged set can go back to not logged, because Done is easily tapped on
-  the wrong set, and deleting and adding it again would lose its targets.
+  the wrong set. Deleting it and adding another would put that one at the
+  end, with the targets of the set above it.
 - Several exercises can be open at once, so supersets can be logged
   without a special type of set.
 - The keyboard opens by itself only within the same exercise, where the

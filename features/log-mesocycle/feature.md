@@ -58,6 +58,10 @@ mesocycle.
     as 11 × 60 kg @ RIR 1. In the next microcycle its target is
     11 × 60 kg @ RIR 1, and confirming it without typing logs that.
   - A set logged without a weight has no planned weight next time.
+  - A weight is taken over from a set above if these targets have the same
+    weight, even if reps or RIR differ. Example: the targets are
+    11 × 60 kg @ RIR 2, 10 × 60 kg @ RIR 1 and 9 × 55 kg @ RIR 1. After
+    logging set 1 with 62.5 kg, set 2 has 62.5 and set 3 still has 55.
 - Sets that weren't logged are gone, and added sets that were logged are
   there: after logging 2 of 3 sets, the next time has 2 sets. After adding a
   fourth and logging all, it has 4.
