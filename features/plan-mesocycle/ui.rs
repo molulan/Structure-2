@@ -58,7 +58,7 @@ pub fn PlanScreen(is_current: bool) -> Element {
         style { {include_str!("style.css")} }
         div { class: "screen plan",
             main { class: "content", inert: if page.read().is_some() { "true" },
-                h1 { "Plan" }
+                h1 { class: "visually-hidden", "Plan" }
                 Library { on_open: open }
             }
             match page() {

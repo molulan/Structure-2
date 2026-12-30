@@ -30,7 +30,6 @@ body {
     --on-go: #1a1a18;
     --button: #1a1a18;
     --on-button: #ffffff;
-    --current-tab: #ffddae;
     --disabled: #e2e2de;
     --success: #166534;
     --error: #b91c1c;
@@ -53,7 +52,6 @@ body {
         --amber-line: #fba94c;
         --button: #f2f2ef;
         --on-button: #1a1a18;
-        --current-tab: #553b17;
         --disabled: #30302d;
         --success: #86efac;
         --error: #fca5a5;
