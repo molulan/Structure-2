@@ -11,6 +11,9 @@ and equipment type. Exercises are reusable across workouts
 and mesocycles.
 
 ### Creating an exercise
+- An exercise is created while adding exercises to a workout, in Create
+  workouts or Plan a mesocycle. What happens around it, such as after saving
+  or going back, is in "Creating an exercise while adding" of Create workouts.
 - All fields are required. The exercise can't be saved until they are
   filled in. Spaces around the name are removed.
 - Muscle group and equipment type are picked from fixed lists,
@@ -18,29 +21,22 @@ and mesocycles.
 
 ### Saving
 - An exercise is only saved when the user confirms it.
-- The user is told that it was saved, and the form is emptied.
 - If storing fails, the user is told. The form stays filled in and can be
   saved again.
-
-### List
-- Shows all saved exercises, newest first, with their number. Each has its
-  name, muscle group and equipment type.
-- If saved exercises can't be loaded, the user is told so, and that new
-  ones will be kept, until the app closes. The next start doesn't tell,
-  because the unreadable file has been set aside.
 
 ### Data
 - Exercises are stored on the phone in `exercises.json`, in the app's
   private folder, and loaded when the app starts.
-- An exercise is added to the list only once it is stored.
-- If the file cannot be read, the list starts empty and the file is set
-  aside under a name starting with `exercises.unreadable`. Every
-  unreadable file is kept; a later one never replaces an earlier one.
+- An exercise only counts as saved once it is stored.
+- If the file cannot be read, there are no exercises at first and the file is
+  set aside under a name starting with `exercises.unreadable`. Every
+  unreadable file is kept; a later one never replaces an earlier one. The
+  user is told as in "Adding exercises" of Create workouts and "Choosing a
+  workout" of Log a workout.
 - Each exercise has a permanent `id`. Other features store that id to
   refer to an exercise.
 - Other features read exercises from the `Signal<Exercises>` context.
-  Only creating an exercise adds to it, here or while adding exercises in
-  Create workouts or Plan a mesocycle.
+  Only creating an exercise adds to it.
 
 ### Code
 - `core.rs`: the `Exercises` list and `ExerciseForm`, which holds the
@@ -56,7 +52,8 @@ and mesocycles.
   are handled here. Colors, text sizes and messages come from `shared/`.
 - `Exercise` itself is in `shared/data_model.rs`.
 
-Not included: editing, deleting, duplicate-name checks.
+Not included: a page of their own with all exercises, editing, deleting,
+duplicate-name checks.
 
 ## Design
 `design/mockup.svg`. Colors, shared parts and what goes for every screen are

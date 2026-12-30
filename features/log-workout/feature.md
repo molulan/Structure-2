@@ -11,13 +11,16 @@ User does a saved workout and logs weight, reps and reps in reserve
 
 ### Choosing a workout
 - Any saved workout can be started. It then is the open workout.
-- Without saved workouts, the user is told that one is needed first and
-  can go to Create workouts.
+- If the one the user looks for doesn't exist, it can be created here, as in
+  Create workouts, and then started.
+- Without saved workouts, the user is told that one is needed first.
 - If the saved workouts couldn't be loaded, the user is told so. Workouts
-  saved since then can be started. Without any, the user can go to Create
-  workouts.
-- Only one workout can be open. Another can't be started until it is
-  finished or discarded.
+  saved since then can be started.
+- If the saved exercises couldn't be loaded, the user is told so here too,
+  until the app closes, because the exercises of saved workouts are then
+  unknown.
+- Only one workout can be open. Another can't be started or created until it
+  is finished or discarded.
 
 ### The open workout
 - Has the exercises of the workout in the planned order, with one entry
@@ -321,6 +324,8 @@ A set that goes to plan takes one tap.
   which values the user entered.
 - Sets are deleted, not marked skipped: nothing uses that a set was
   skipped. The copy of the plan still allows comparing planned with done.
+- No workout can be created while one is open, because Train is for what the
+  user does now.
 - The plan is copied when a workout starts, so later changes to the
   workout don't change what was planned that day. Exercise names are
   copied too, so results keep them if the saved exercises can't be read.

@@ -12,6 +12,9 @@ sets for each, with targets for reps, weight and reps in reserve
 separate and belong to Plan a mesocycle.
 
 ### Creating a workout
+- A workout is created from where a single workout is started, in Log a
+  workout. It can't be created while a workout is open. What was filled in
+  before that is still there afterwards, unless the app closed in between.
 - A workout can be saved once it has a name and at least one exercise, and
   every exercise has sets. Spaces around the name are removed.
 - What is filled in stays when leaving the screen, until it is saved or
@@ -39,6 +42,11 @@ separate and belong to Plan a mesocycle.
 - An exercise that is already in the workout can be added again. Each time
   is separate, with its own sets.
 - Cancelling adds nothing.
+- If the saved exercises couldn't be loaded, the user is told so where
+  exercises are added, and that new ones will be kept, also when there are
+  none to select. This is told until the app closes. The next start doesn't
+  tell, because the unreadable file has been set aside. That they couldn't be
+  loaded is also told where a single workout is started, in Log a workout.
 
 ### Creating an exercise while adding
 - An exercise that is missing can be created while selecting exercises, also
@@ -93,7 +101,8 @@ separate and belong to Plan a mesocycle.
 
 ### Saving
 - A workout is only saved when the user confirms it.
-- The user is told that it was saved, and the form is emptied.
+- The user is told that it was saved, and the form is emptied. The workout
+  can then be started, but doesn't start by itself.
 - If storing fails, the user is told. The form stays filled in and can be
   saved again.
 
@@ -249,6 +258,8 @@ in `shared/design-system/feature.md`.
   may not know their weight for a new exercise.
 - Weights are stored in whole grams, because decimals such as 22.35 can't
   be stored exactly otherwise.
+- Saving a workout doesn't start it, so that one can also be prepared
+  beforehand.
 - Saved workouts are not listed here: they don't help while creating one.
 - Cancel empties the form instead of going back, because there is
   no page to go back to yet. Reconsider with #12.
