@@ -5,8 +5,8 @@ use uuid::Uuid;
 
 use super::core::{ExerciseForm, Exercises, SaveResult};
 use crate::shared::{
-    data_model::{EquipmentType, MuscleGroup},
-    ui::{ErrorMessage, PickerField, SuccessMessage, TextField, close_keyboard},
+    data_model::{EquipmentType, Exercise, MuscleGroup},
+    ui::{ErrorMessage, FullScreenPage, PickerField, SuccessMessage, TextField, close_keyboard},
 };
 
 /// Call once in the root component. `load` runs when the app starts.
@@ -32,34 +32,13 @@ pub fn CreateExerciseScreen() -> Element {
             h1 { "Create exercise" }
             // Not a <form>: the keyboard's Done key would submit it.
             label { class: "label", r#for: "exercise-name", "Name" }
-            TextField {
-                id: "exercise-name",
-                class: "field",
-                placeholder: "For example, Bench press",
-                autocapitalize: "sentences",
-                text: form.read().name(),
-                on_text: move |name| form.write().set_name(name),
-            }
+            NameField { form }
 
             label { class: "label", r#for: "exercise-muscle-group", "Primary muscle group" }
-            PickerField {
-                id: "exercise-muscle-group",
-                labels: MuscleGroup::ALL.iter().map(|group| group.label()).collect::<Vec<_>>(),
-                picked: form.read().muscle_group().map_or("", MuscleGroup::label),
-                on_pick: move |label: String| {
-                    form.write().set_muscle_group(MuscleGroup::from_label(&label));
-                },
-            }
+            MuscleGroupField { form }
 
             label { class: "label", r#for: "exercise-equipment", "Equipment type" }
-            PickerField {
-                id: "exercise-equipment",
-                labels: EquipmentType::ALL.iter().map(|equipment| equipment.label()).collect::<Vec<_>>(),
-                picked: form.read().equipment().map_or("", EquipmentType::label),
-                on_pick: move |label: String| {
-                    form.write().set_equipment(EquipmentType::from_label(&label));
-                },
-            }
+            EquipmentField { form }
 
             button {
                 r#type: "button",
@@ -81,6 +60,106 @@ pub fn CreateExerciseScreen() -> Element {
                 }
             }
             ExerciseList { new_exercise: form.read().new_exercise() }
+        }
+    }
+}
+
+/// Covers the screen to create one exercise, for another feature. `name` is
+/// filled in. `on_saved` gets the exercise once it is stored.
+#[component]
+pub fn NewExercisePage(
+    name: String,
+    on_saved: EventHandler<Exercise>,
+    on_close: EventHandler,
+) -> Element {
+    let mut exercises = use_context::<Signal<Exercises>>();
+    let mut form = use_signal(|| {
+        let mut form = ExerciseForm::default();
+        form.set_name(name);
+        form
+    });
+
+    let save = move |_| {
+        form.write().save(&mut exercises.write());
+        close_keyboard();
+        let new_exercise = form.peek().new_exercise();
+        let new_exercise = new_exercise.and_then(|id| exercises.peek().get(id).cloned());
+        if let Some(exercise) = new_exercise {
+            on_saved.call(exercise);
+        }
+    };
+
+    rsx! {
+        style { {include_str!("style.css")} }
+        FullScreenPage { class: "new-exercise", title: "New exercise", on_close,
+            div { class: "card card-rows",
+                div { class: "field-row",
+                    label { r#for: "exercise-name", "Name" }
+                    NameField { form }
+                }
+                div { class: "field-row",
+                    label { r#for: "exercise-muscle-group", "Primary muscle group" }
+                    MuscleGroupField { form }
+                }
+                div { class: "field-row",
+                    label { r#for: "exercise-equipment", "Equipment type" }
+                    EquipmentField { form }
+                }
+            }
+            button {
+                r#type: "button",
+                class: "button go save",
+                disabled: !form.read().can_save(),
+                onclick: save,
+                "Save"
+            }
+            div { role: "status",
+                if form.read().save_result() == Some(&SaveResult::Failed) {
+                    ErrorMessage { text: "Couldn’t save. Try again." }
+                }
+            }
+        }
+    }
+}
+
+#[component]
+fn NameField(form: Signal<ExerciseForm>) -> Element {
+    rsx! {
+        TextField {
+            id: "exercise-name",
+            class: "field",
+            placeholder: "E.g. Bench press",
+            autocapitalize: "sentences",
+            text: form.read().name(),
+            on_text: move |name| form.write().set_name(name),
+        }
+    }
+}
+
+#[component]
+fn MuscleGroupField(form: Signal<ExerciseForm>) -> Element {
+    rsx! {
+        PickerField {
+            id: "exercise-muscle-group",
+            labels: MuscleGroup::ALL.iter().map(|group| group.label()).collect::<Vec<_>>(),
+            picked: form.read().muscle_group().map_or("", MuscleGroup::label),
+            on_pick: move |label: String| {
+                form.write().set_muscle_group(MuscleGroup::from_label(&label));
+            },
+        }
+    }
+}
+
+#[component]
+fn EquipmentField(form: Signal<ExerciseForm>) -> Element {
+    rsx! {
+        PickerField {
+            id: "exercise-equipment",
+            labels: EquipmentType::ALL.iter().map(|equipment| equipment.label()).collect::<Vec<_>>(),
+            picked: form.read().equipment().map_or("", EquipmentType::label),
+            on_pick: move |label: String| {
+                form.write().set_equipment(EquipmentType::from_label(&label));
+            },
         }
     }
 }

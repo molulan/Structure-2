@@ -39,7 +39,8 @@ and mesocycles.
 - Each exercise has a permanent `id`. Other features store that id to
   refer to an exercise.
 - Other features read exercises from the `Signal<Exercises>` context.
-  Only saving the form adds to it.
+  Only creating an exercise adds to it, here or while adding exercises in
+  Create workouts or Plan a mesocycle.
 
 ### Code
 - `core.rs`: the `Exercises` list and `ExerciseForm`, which holds the
@@ -49,8 +50,9 @@ and mesocycles.
   No Dioxus. Unit tests are here.
 - `storage.rs`: stores exercises in a `JsonFile` from `shared/`.
   `src/main.rs` picks it, so that is the place to swap it.
-- `ui.rs` and `style.css`: the Dioxus screen. It shows core state and
-  passes input to core. Closing the keyboard and how long the tint lasts
+- `ui.rs` and `style.css`: the Dioxus screen, and `NewExercisePage` to create
+  an exercise from another feature. They show core state and
+  pass input to core. Closing the keyboard and how long the tint lasts
   are handled here. Colors, text sizes and messages come from `shared/`.
 - `Exercise` itself is in `shared/data_model.rs`.
 

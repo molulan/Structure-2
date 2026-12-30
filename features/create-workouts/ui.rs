@@ -1,21 +1,20 @@
 //! Renders the create workout screen. State and rules are in `core`.
 
-mod exercise_picker;
-mod set_editor;
+pub mod exercise_picker;
+pub mod set_editor;
 
 use dioxus::prelude::*;
+use uuid::Uuid;
 
 use self::{exercise_picker::ExercisePickerPage, set_editor::SetEditorPage};
-use super::core::{
-    Direction, Entry, Row, SaveResult, WorkoutForm, Workouts, describe, describe_aloud,
-};
+use super::core::{Entry, SaveResult, WorkoutForm, Workouts, describe, describe_aloud};
 use crate::{
     create_exercises::core::Exercises,
     shared::{
-        back::use_back,
+        list::{Direction, Row},
         ui::{
             ErrorMessage, QuestionDialog, RemovedRow, SuccessMessage, TextField, close_keyboard,
-            focus,
+            scroll_to_top,
         },
     },
 };
@@ -35,15 +34,13 @@ enum Page {
     Discard,
 }
 
-/// `on_create_exercise` should open the screen to create exercises.
 #[component]
-pub fn CreateWorkoutScreen(on_create_exercise: EventHandler) -> Element {
+pub fn CreateWorkoutScreen() -> Element {
     let mut workouts = use_context::<Signal<Workouts>>();
     let mut form = use_context::<Signal<WorkoutForm>>();
     let exercises = use_context::<Signal<Exercises>>();
     let mut page = use_signal(|| None);
     let close = move |_| page.set(None);
-    use_back(move || page.read().is_some(), move || page.set(None));
 
     let save = move |_| {
         form.write().save(&mut workouts.write());
@@ -79,7 +76,7 @@ pub fn CreateWorkoutScreen(on_create_exercise: EventHandler) -> Element {
                 TextField {
                     id: "workout-name",
                     class: "field",
-                    placeholder: "For example, Push day",
+                    placeholder: "E.g. Push day",
                     autocapitalize: "sentences",
                     text: form.read().name(),
                     on_text: move |name| form.write().set_name(name),
@@ -108,8 +105,8 @@ pub fn CreateWorkoutScreen(on_create_exercise: EventHandler) -> Element {
                         button {
                             r#type: "button",
                             class: "button outlined",
-                            onclick: move |_| on_create_exercise.call(()),
-                            "Create an exercise"
+                            onclick: move |_| page.set(Some(Page::AddExercises)),
+                            "New exercise"
                         }
                     } else {
                         button {
@@ -143,10 +140,20 @@ pub fn CreateWorkoutScreen(on_create_exercise: EventHandler) -> Element {
 
             match page() {
                 Some(Page::AddExercises) => rsx! {
-                    ExercisePickerPage { on_close: close }
+                    ExercisePickerPage {
+                        in_workout: exercise_ids(form.read().entries()),
+                        on_add: move |exercises| form.write().add_exercises(exercises),
+                        on_close: close,
+                    }
                 },
-                Some(Page::EditSets(entry)) => rsx! {
-                    SetEditorPage { entry, on_close: close }
+                Some(Page::EditSets(Entry { id, exercise, sets })) => rsx! {
+                    SetEditorPage {
+                        name: exercise.name.clone(),
+                        details: exercise.details(),
+                        sets,
+                        on_done: move |sets| form.write().set_sets(id, sets),
+                        on_close: close,
+                    }
                 },
                 Some(Page::Discard) => rsx! {
                     QuestionDialog {
@@ -163,6 +170,10 @@ pub fn CreateWorkoutScreen(on_create_exercise: EventHandler) -> Element {
             }
         }
     }
+}
+
+fn exercise_ids(entries: &[Entry]) -> Vec<Uuid> {
+    entries.iter().map(|entry| entry.exercise.id).collect()
 }
 
 #[component]
@@ -279,43 +290,4 @@ fn ReorderList() -> Element {
             }
         }
     }
-}
-
-/// A screen that covers the form, with a title, Cancel and a fixed `footer`.
-#[component]
-fn FullScreenPage(
-    title: String,
-    on_cancel: EventHandler,
-    footer: Element,
-    children: Element,
-) -> Element {
-    rsx! {
-        div {
-            class: "page",
-            role: "dialog",
-            "aria-modal": "true",
-            "aria-labelledby": "page-title",
-            div { class: "scroll",
-                div { class: "content",
-                    header {
-                        h1 { id: "page-title", tabindex: -1, onmounted: focus, {title} }
-                        button {
-                            r#type: "button",
-                            class: "link",
-                            onclick: move |_| on_cancel.call(()),
-                            "Cancel"
-                        }
-                    }
-                    {children}
-                }
-            }
-            footer {
-                div { class: "content", {footer} }
-            }
-        }
-    }
-}
-
-fn scroll_to_top() {
-    document::eval("scrollTo(0, 0)");
 }

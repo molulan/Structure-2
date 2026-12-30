@@ -204,6 +204,10 @@ body:has(.screen [aria-modal="true"]) {
     color: var(--error);
 }
 
+.button.add::before {
+    content: "+\2002" / "";
+}
+
 .button:disabled {
     border-color: var(--disabled);
     background: var(--disabled);
@@ -371,7 +375,7 @@ button.row:focus-visible {
     box-sizing: border-box;
     display: grid;
     flex: none;
-    place-items: center;
+    place-content: center;
     min-width: calc(28 * var(--pt));
     height: calc(28 * var(--pt));
     padding: 0 3px;
@@ -388,6 +392,236 @@ button.row:focus-visible {
     color: var(--on-go);
 }
 
+/* Next to each other with a line between them, or below each other when large
+   text leaves too little room. In ch, because on Android --pt only scales
+   text. */
+.halves {
+    display: flex;
+    flex-wrap: wrap;
+    overflow: hidden;
+}
+
+.halves > * {
+    flex: 1 1 calc(12ch + 40px);
+    /* Hides the line of the first one on each row. */
+    margin-left: -1px;
+    border-left: 1px solid transparent;
+    border-image: linear-gradient(
+            transparent 10px,
+            var(--divider) 10px calc(100% - 10px),
+            transparent 0
+        )
+        1;
+}
+
+/* Rows in one card, with a line between them. */
+.card-rows > * {
+    position: relative;
+}
+
+.card-rows > :not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset: auto 15px 0;
+    height: 1px;
+    background: var(--divider);
+}
+
+.card-rows .row {
+    min-height: 62px;
+    padding: 9px 15px;
+}
+
+.card-rows .name {
+    font-weight: 600;
+}
+
+/* A row can be tinted up to the edges of the card, and has no line then. */
+.card-rows > :first-child > .row {
+    border-top-left-radius: 13px;
+    border-top-right-radius: 13px;
+}
+
+.card-rows > :last-child > .row {
+    border-bottom-right-radius: 13px;
+    border-bottom-left-radius: 13px;
+}
+
+.card-rows > :has(> [aria-pressed="true"])::after,
+.card-rows > :has(+ * > [aria-pressed="true"])::after,
+.card-rows > .tinted::after,
+.card-rows > :has(+ .tinted)::after,
+.card-rows > :has(> .removed)::after,
+.card-rows > :has(+ * > .removed)::after {
+    content: none;
+}
+
+.card-rows > .tinted {
+    background: var(--tint);
+}
+
+.card-rows > .tinted:first-child,
+.card-rows > :first-child > .removed {
+    border-top-left-radius: 13px;
+    border-top-right-radius: 13px;
+}
+
+.card-rows > .tinted:last-child,
+.card-rows > :last-child > .removed {
+    border-bottom-right-radius: 13px;
+    border-bottom-left-radius: 13px;
+}
+
+.card-rows .removed {
+    min-height: 52px;
+    padding-inline: 15px;
+    background: var(--background);
+}
+
+/* Adds a row to the card. */
+.add-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 15px;
+    font-weight: 600;
+    text-align: left;
+}
+
+.add-row svg {
+    width: 12px;
+    height: 12px;
+    stroke-width: 2.2;
+}
+
+.add-row:disabled {
+    color: var(--text-secondary);
+}
+
+.add-row:focus-visible {
+    outline-offset: -4px;
+}
+
+/* A row with a menu behind "···", or other buttons on the right. */
+.menu-row {
+    display: flex;
+    align-items: center;
+    padding-right: 2px;
+}
+
+.menu-row > .row {
+    flex: 1;
+    min-width: 0;
+    padding-right: 4px;
+}
+
+.more {
+    display: grid;
+    flex: none;
+    place-items: center;
+}
+
+.more svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 4;
+}
+
+.menu-cover {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+}
+
+.menu {
+    position: absolute;
+    top: calc(50% + 18px);
+    right: 7px;
+    z-index: 2;
+    min-width: 192px;
+    max-width: calc(100% - 14px);
+    box-shadow: 0 4px 24px rgb(0 0 0 / 25%);
+    scroll-margin: 8px;
+}
+
+.menu.above {
+    top: auto;
+    bottom: calc(50% + 18px);
+}
+
+.menu:not(.placed) {
+    visibility: hidden;
+}
+
+.menu > button {
+    display: block;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 15px;
+    font-weight: 600;
+    text-align: left;
+}
+
+.menu > button:focus-visible {
+    outline-offset: -4px;
+}
+
+.menu > .destructive {
+    color: var(--error);
+}
+
+.menu > :disabled {
+    color: var(--text-secondary);
+}
+
+/* A field with its name on the left. The field wraps when large text leaves too
+   little room. */
+.field-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 8px;
+    padding: 8px 15px;
+}
+
+.field-row .field {
+    width: auto;
+    min-height: 44px;
+    padding-block: 9px;
+}
+
+.field-row .field-error {
+    flex-basis: 100%;
+    margin-bottom: 4px;
+}
+
+.field-row .segments {
+    min-height: 44px;
+}
+
+.field-row .segments button {
+    position: relative;
+    min-width: 58px;
+    min-height: 38px;
+}
+
+/* As high to tap as other buttons. */
+.field-row .segments button::after {
+    content: "";
+    position: absolute;
+    inset: -3px 0;
+}
+
+.field-row input.field {
+    /* Room for the longest placeholder. */
+    flex: 1 1 calc(16ch + 28px);
+    min-width: 0;
+    padding-inline: 13px;
+}
+
 /* In the place of what was removed, with "Undo". */
 .removed {
     box-sizing: border-box;
@@ -402,6 +636,68 @@ button.row:focus-visible {
 
 .card:has(> .removed) {
     background: var(--background);
+}
+
+/* Covers the screen. Its footer stays below what scrolls. */
+.page {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--background);
+}
+
+.page > .scroll {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.page > .scroll:not(:last-child) > .content {
+    padding-bottom: 16px;
+}
+
+.page > .scroll header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+/* The negative margin keeps the line as high as its text. */
+.page > .scroll header .link {
+    margin: -11px 0;
+}
+
+/* The way back to the page below this one. The negative margins keep it as high
+   as its text and icon. */
+.page .back {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: -16px 0 -4px -8px;
+    padding: 0 12px 0 8px;
+}
+
+/* There is no room above it. */
+.page .back:focus-visible {
+    outline-offset: -2px;
+}
+
+.page .back svg {
+    width: 10px;
+    height: 16px;
+    stroke-width: 2.2;
+}
+
+.page > footer {
+    border-top: 1px solid var(--divider);
+    padding: 15px 0 calc(env(safe-area-inset-bottom) + 16px);
+}
+
+.page > footer > .content {
+    padding-block: 0;
 }
 
 .backdrop {

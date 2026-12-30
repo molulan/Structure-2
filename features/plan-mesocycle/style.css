@@ -1,0 +1,189 @@
+/* Text sizes use --pt, and parts such as buttons, fields and cards come from
+   shared/style.css. */
+
+/* Keeps what pops up below the tab bar. */
+.plan main {
+    isolation: isolate;
+}
+
+.plan main h1 {
+    margin-bottom: 18px;
+}
+
+.plan .building header:has(h1) {
+    margin-bottom: 14px;
+}
+
+.plan .message-below {
+    margin-top: 15px;
+    scroll-margin: 16px;
+}
+
+/* The list */
+
+.plan .messages > * {
+    margin: -7px 0 13px;
+}
+
+.plan .messages > * + * {
+    margin-top: 0;
+}
+
+.plan main > .detail {
+    margin: -7px 0 13px;
+}
+
+.plan .unfinished {
+    margin-bottom: 18px;
+    padding: 13px 15px 17px;
+}
+
+.plan .unfinished h2 {
+    margin: 2px 0 12px;
+}
+
+.plan .library > li {
+    margin-bottom: 12px;
+}
+
+.plan .library .removed {
+    padding-inline: 15px;
+}
+
+.plan button.mesocycle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 66px;
+    padding: 11px 19px 11px 15px;
+    text-align: left;
+}
+
+.plan .mesocycle .text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.plan .mesocycle .name {
+    font-weight: 600;
+}
+
+.plan .mesocycle svg {
+    width: 8px;
+    height: 14px;
+    stroke: var(--text-secondary);
+    stroke-width: 2.2;
+}
+
+/* Building a mesocycle */
+
+.plan input.field.number {
+    /* Room for two digits. */
+    flex: none;
+    width: calc(2ch + 45px);
+}
+
+.plan header.section {
+    /* "Reorder" wraps when large text leaves too little room. */
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+.plan .section + p {
+    margin-top: 2px;
+}
+
+.plan .section ~ .card,
+.plan .building .first-exercise {
+    margin-top: 8px;
+}
+
+/* What is marked after tapping Save too early. */
+.plan .missing {
+    color: var(--error);
+    font-size: calc(15 * var(--pt));
+    font-weight: 600;
+}
+
+.plan .rest {
+    color: var(--text-secondary);
+}
+
+.plan .row:has(> .rest) {
+    min-height: 44px;
+}
+
+.plan .move {
+    display: grid;
+    flex: none;
+    place-items: center;
+    min-height: 56px;
+}
+
+.plan .move svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 2.5;
+}
+
+.plan .move:disabled {
+    color: var(--divider);
+}
+
+.plan .move:focus-visible {
+    outline-offset: -2px;
+}
+
+.plan .save {
+    margin-top: 28px;
+}
+
+.plan .discard {
+    min-height: 44px;
+    margin-top: 14px;
+    padding-block: 10px;
+}
+
+.plan footer:has(.not-kept) {
+    padding: 5px 0 calc(env(safe-area-inset-bottom) + 8px);
+}
+
+/* A saved mesocycle */
+
+.plan .saved ol {
+    margin-top: 12px;
+}
+
+.plan .saved .card {
+    margin-bottom: 12px;
+    padding: 12px 15px 11px;
+}
+
+.plan .saved .card.rest {
+    padding-block: 10px;
+    background: none;
+}
+
+.plan .saved .card h2 {
+    font-size: inherit;
+}
+
+.plan .saved .card h3 {
+    margin-top: 6px;
+    font-size: inherit;
+    font-weight: 400;
+}
+
+.plan .saved .sets {
+    display: block;
+}
+
+.plan .delete {
+    min-height: 44px;
+    margin-top: 20px;
+    padding-block: 10px;
+}

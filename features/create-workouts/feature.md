@@ -8,8 +8,8 @@ depends_on: [create-exercises, shared/data-model, shared/design-system]
 ## Behavior
 User creates workouts by selecting exercises and defining
 sets for each, with targets for reps, weight and reps in reserve
-(RIR). A workout is a reusable template assigned to training
-days in a mesocycle.
+(RIR). A workout is a reusable template. Workouts in a mesocycle are
+separate and belong to Plan a mesocycle.
 
 ### Creating a workout
 - A workout can be saved once it has a name and at least one exercise, and
@@ -17,7 +17,7 @@ days in a mesocycle.
 - What is filled in stays when leaving the screen, until it is saved or
   discarded, or the app closes.
 - If no exercises have been created, the user is told that one is needed
-  first and can go to Create exercises.
+  first and can create it, as in "Creating an exercise while adding".
 
 ### Discarding
 - What is filled in can be discarded once there is a name or an exercise.
@@ -26,14 +26,37 @@ days in a mesocycle.
 ### Adding exercises
 - Several exercises can be selected at once from all created ones. They
   are added to the end of the workout, in the order they were selected.
-- Exercises are grouped by muscle group and sorted by name within each
-  group. Groups without exercises are left out.
+- Exercises are in one list, sorted by name and not grouped. Each has its
+  name, muscle group and equipment type.
 - Search matches name, muscle group and equipment type. With several
   words, such as "chest barbell", every word must match one of these.
-  Selected exercises stay selected while hidden by a search.
+- The list can be filtered by one muscle group, one equipment type or both.
+  Only those that a created exercise has can be chosen. Together with a
+  search, an exercise must match everything.
+- Selected exercises stay selected while hidden by a search or filter.
+- The search and filters are cleared when the list closes, also when it is
+  cancelled.
 - An exercise that is already in the workout can be added again. Each time
   is separate, with its own sets.
 - Cancelling adds nothing.
+
+### Creating an exercise while adding
+- An exercise that is missing can be created while selecting exercises, also
+  when there are none at all. What it needs and how it is saved is as in
+  Create exercises.
+- If a search finds nothing, also without the filters, the text searched for
+  is filled in as the name and can be changed. Otherwise the name starts
+  empty.
+- Once saved, it is selected, after the exercises that already were. It can
+  be deselected like any other. The search and filters are cleared, so that
+  it isn't hidden.
+- It is an exercise like all others at once. It stays when adding is
+  cancelled or the workout is discarded.
+- Going back without saving loses what was filled in for it. The selected
+  exercises stay selected.
+- If storing fails, the user is told. What was filled in and selected stays,
+  and saving can be tried again.
+- When the app closes, what was filled in for it and selected is lost.
 
 ### Sets
 - A new exercise has no sets.
@@ -95,11 +118,10 @@ days in a mesocycle.
   - `core/set_text.rs`: how sets read on a card and to screen readers.
 - `storage.rs`: stores workouts in a `JsonFile` from `shared/`.
   `src/main.rs` picks it, so that is the place to swap it.
-- `ui.rs`, `ui/` and `style.css`: the Dioxus screens. `shared/back.rs`
-  makes Back on Android close what is open.
+- `ui.rs`, `ui/` and `style.css`: the Dioxus screens. The pages in `ui/` don't
+  know the form and have their own styles, so that other features can use them.
 - `Workout` itself is in `shared/data_model.rs`.
-- The screen gets `on_create_exercise` from `src/main.rs`, so it doesn't
-  know how the app moves between screens.
+- Creating an exercise while adding is `NewExercisePage` of Create exercises.
 
 Not included: seeing, editing or deleting workouts, supersets, pounds.
 
@@ -112,8 +134,8 @@ in `shared/design-system/feature.md`.
 - Save is disabled until the workout can be saved. Only tapping it saves.
 - The keyboard does not open by itself. Its Done key only closes it.
 - If no exercises have been created, "You need at least one exercise
-  first." and "Create an exercise", which opens Create exercises,
-  replace "Add exercises".
+  first." and "New exercise", which opens the page to create one, replace
+  "Add exercises".
 
 ### Cancel
 - Shows at the top once a name or an exercise has been added.
@@ -126,11 +148,29 @@ in `shared/design-system/feature.md`.
 - Tapping a row selects it, tapping again deselects it. Selected rows
   show their number in the order they were tapped. Deselecting one
   renumbers the rest.
-- Without matches for a search: "No exercises found."
+- The search and the filters are in one card. A filter uses the phone's own
+  picker, with "All" first. Once chosen, it is bold and has a × that sets it
+  back to "All".
+- Above the list is how many exercises it shows, "7 exercises" or "1
+  exercise".
+- Without matches, "No exercises found." replaces the list and what is above
+  it.
 - The button at the bottom adds the selected exercises and shows how many.
   It is disabled at zero.
 - Exercises already in the workout show "In workout".
 - Cancel, or Back on Android, returns without adding anything.
+
+### Creating an exercise while adding
+- "New exercise" is above the list, on the right. Without matches it is a
+  button below "No exercises found.", or "Create “<search>”" if that is
+  filled in as the name.
+- It opens a full screen with the fields of Create exercises. The keyboard
+  does not open by itself. Save is disabled until all fields are filled in.
+- Once saved, the list shows again, scrolled to the new exercise if needed.
+  The same goes for the first exercise, created from the form.
+- Cancel, or Back on Android, returns to where it was opened, without asking.
+- If storing fails, "Couldn’t save. Try again." appears below Save until a
+  field is changed or it is saved.
 
 ### Exercise cards
 - Each card shows the exercise and one line per group of sets, such as
@@ -187,6 +227,10 @@ in `shared/design-system/feature.md`.
   reps as possible".
 
 ## Decisions
+- "New exercise" is above the list, not its last row like other buttons that
+  add something: the list is long, so it would be out of sight.
+- The exercises aren't grouped by muscle group: the user finds one by name,
+  or uses a filter.
 - Exercises are picked in a full-screen list, not the phone's own picker
   as in Create exercises: several are added at once, and the list gets
   long enough to need search.

@@ -1,0 +1,94 @@
+/* Text sizes use --pt, and parts such as buttons, fields and cards come from
+   shared/style.css. */
+
+.add-exercises header {
+    margin-bottom: 14px;
+}
+
+.add-exercises .search {
+    position: relative;
+    padding: 7px 7px 0;
+}
+
+.add-exercises .search svg {
+    position: absolute;
+    top: calc(50% - 5px);
+    left: 19px;
+    width: 18px;
+    height: 18px;
+    stroke: var(--text-secondary);
+    stroke-width: 2;
+}
+
+.add-exercises .search .field {
+    min-height: 44px;
+    padding: 9px 14px 9px 39px;
+}
+
+.add-exercises .filters {
+    padding: 7px 0;
+}
+
+.add-exercises .filter {
+    position: relative;
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    padding: 0 20px 0 16px;
+}
+
+.add-exercises .filter.picked {
+    padding-right: 6px;
+    font-weight: 600;
+}
+
+.add-exercises .filter svg {
+    width: 16px;
+    height: 16px;
+    stroke: var(--text-secondary);
+    stroke-width: 2;
+}
+
+.add-exercises .filter select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+}
+
+/* The filter shows that it is pressed or focused, not the picker that covers
+   it. */
+.add-exercises .filter:has(select:active) > :not(select) {
+    opacity: 0.6;
+}
+
+.add-exercises .filter:has(.by-keyboard:focus-visible) {
+    outline: 2px solid var(--amber-line);
+    outline-offset: -2px;
+}
+
+.add-exercises .filter button {
+    position: relative;
+    display: grid;
+    place-items: center;
+}
+
+.add-exercises .summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 12px;
+    min-height: 44px;
+    margin: 2px 0;
+}
+
+.add-exercises .summary.nothing {
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 50px;
+    overflow-wrap: anywhere;
+}

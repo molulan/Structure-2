@@ -1,6 +1,9 @@
 //! Interface pieces used by more than one screen.
 
 use dioxus::prelude::*;
+use uuid::Uuid;
+
+use super::back::use_back;
 
 /// Render once, before the screens.
 #[component]
@@ -25,7 +28,7 @@ pub fn SuccessMessage(text: String) -> Element {
 }
 
 #[component]
-pub fn ErrorMessage(text: &'static str) -> Element {
+pub fn ErrorMessage(#[props(into)] text: String) -> Element {
     rsx! {
         p { class: "message error",
             span { class: "icon", "aria-hidden": "true",
@@ -56,8 +59,71 @@ pub fn RemovedRow(name: String, on_undo: EventHandler) -> Element {
     }
 }
 
+/// Covers the screen until `on_close`, also with Back, with "Cancel" at the
+/// top. `footer` stays below what scrolls. `class` is for the styles of the
+/// feature.
+///
+/// With `back_to`, the name of the page below it, the top has a way back there
+/// instead of "Cancel".
+#[component]
+pub fn FullScreenPage(
+    class: &'static str,
+    title: String,
+    on_close: EventHandler,
+    #[props(default)] back_to: Option<&'static str>,
+    #[props(default)] footer: Option<Element>,
+    /// Whether another page is open on top of it.
+    #[props(default)]
+    is_covered: bool,
+    children: Element,
+) -> Element {
+    use_back(|| true, move || on_close.call(()));
+
+    rsx! {
+        div {
+            class: "page {class}",
+            role: "dialog",
+            "aria-modal": "true",
+            "aria-label": title.clone(),
+            inert: if is_covered { "true" },
+            div { class: "scroll",
+                div { class: "content",
+                    if let Some(back_to) = back_to {
+                        button {
+                            r#type: "button",
+                            class: "link back",
+                            onclick: move |_| on_close.call(()),
+                            svg { view_box: "0 0 10 16", "aria-hidden": "true",
+                                path { d: "M8 1l-7 7 7 7" }
+                            }
+                            {back_to}
+                        }
+                    }
+                    header {
+                        h1 { tabindex: -1, onmounted: focus, {title.clone()} }
+                        if back_to.is_none() {
+                            button {
+                                r#type: "button",
+                                class: "link",
+                                onclick: move |_| on_close.call(()),
+                                "Cancel"
+                            }
+                        }
+                    }
+                    {children}
+                }
+            }
+            if let Some(footer) = footer {
+                footer {
+                    div { class: "content", {footer} }
+                }
+            }
+        }
+    }
+}
+
 /// Covers the screen to ask before something that can't be undone. The first
-/// button is the safe answer.
+/// button is the safe answer, and the same as Back.
 #[component]
 pub fn QuestionDialog(
     title: String,
@@ -69,6 +135,8 @@ pub fn QuestionDialog(
     on_cancel: EventHandler,
     on_confirm: EventHandler,
 ) -> Element {
+    use_back(|| true, move || on_cancel.call(()));
+
     rsx! {
         div { class: "backdrop",
             div {
@@ -94,6 +162,77 @@ pub fn QuestionDialog(
                     {confirm}
                 }
             }
+        }
+    }
+}
+
+/// "···" on a row, which opens a menu with `children`, a `MenuItem` for each
+/// thing that can be done with it. The row needs `position: relative`. `name`
+/// is what the row is about.
+#[component]
+pub fn RowMenu(name: String, children: Element) -> Element {
+    let mut is_open = use_signal(|| false);
+    use_back(move || *is_open.read(), move || is_open.set(false));
+    let id = use_hook(|| format!("menu-{}", Uuid::new_v4()));
+
+    rsx! {
+        button {
+            r#type: "button",
+            class: "more",
+            "aria-label": "More for {name}",
+            "aria-expanded": if is_open() { "true" } else { "false" },
+            onclick: move |_| is_open.set(true),
+            svg { view_box: "0 0 16 16", "aria-hidden": "true",
+                path { d: "M2 8h.01M8 8h.01M14 8h.01" }
+            }
+        }
+        if is_open() {
+            // Catches taps next to the menu.
+            div { class: "menu-cover", onclick: move |_| is_open.set(false) }
+            div {
+                id: "{id}",
+                class: "card card-rows menu",
+                role: "group",
+                "aria-label": "More for {name}",
+                tabindex: -1,
+                onmounted: {
+                    let id = id.clone();
+                    move |_| place_menu(&id)
+                },
+                onclick: move |_| is_open.set(false),
+                {children}
+            }
+        }
+    }
+}
+
+/// Opens the menu above "···" if there is no room below it. It can't be seen
+/// before that.
+fn place_menu(id: &str) {
+    document::eval(&format!(
+        "const menu = document.getElementById({id:?});
+        const page = menu.closest('.scroll').getBoundingClientRect();
+        if (menu.getBoundingClientRect().bottom > page.bottom - 8) menu.classList.add('above');
+        menu.classList.add('placed');
+        menu.scrollIntoView({{ block: 'nearest' }});
+        menu.focus({{ preventScroll: true }});"
+    ));
+}
+
+#[component]
+pub fn MenuItem(
+    text: &'static str,
+    #[props(default)] is_destructive: bool,
+    #[props(default)] disabled: bool,
+    onclick: EventHandler,
+) -> Element {
+    rsx! {
+        button {
+            r#type: "button",
+            class: if is_destructive { "destructive" },
+            disabled,
+            onclick: move |_| onclick.call(()),
+            {text}
         }
     }
 }
@@ -163,13 +302,19 @@ pub fn TextField(
 }
 
 /// A field that opens the phone's own picker to choose one of `labels`.
-/// `picked` and what `on_pick` gets are empty if nothing is picked.
+/// `picked` and what `on_pick` gets are empty if nothing is picked. `none` is
+/// how the picker calls that.
 #[component]
 pub fn PickerField(
     id: &'static str,
     labels: Vec<&'static str>,
     picked: &'static str,
     on_pick: EventHandler<String>,
+    #[props(default = "Select")] none: &'static str,
+    #[props(default = "field")] class: &'static str,
+    /// For a field without a label of its own.
+    #[props(default)]
+    aria_label: Option<&'static str>,
 ) -> Element {
     // Android also gives a select `:focus-visible` after a tap on it or its
     // label. After Tab, the field that gets the focus gets the key up.
@@ -178,15 +323,16 @@ pub fn PickerField(
     rsx! {
         select {
             id,
-            class: "field",
+            class: "{class}",
             class: if picked.is_empty() { "empty" },
             class: if by_keyboard() { "by-keyboard" },
+            "aria-label": aria_label,
             value: picked,
             onchange: move |event| on_pick.call(event.value()),
             onkeyup: move |_| by_keyboard.set(true),
             onmousedown: move |_| by_keyboard.set(false),
             onblur: move |_| by_keyboard.set(false),
-            option { value: "", "Select" }
+            option { value: "", {none} }
             for label in labels {
                 option { value: label, {label} }
             }
@@ -209,6 +355,19 @@ fn replace_text(id: &str, text: &str) {
     let _ = document::eval(&script).send(text);
 }
 
+/// Keeps the focus where it is if that isn't a text field, so that screen
+/// readers stay there.
 pub fn close_keyboard() {
-    document::eval("document.activeElement?.blur()");
+    document::eval("if (document.activeElement?.matches('input')) document.activeElement.blur();");
+}
+
+pub fn scroll_to_top() {
+    document::eval("scrollTo(0, 0)");
+}
+
+/// Scrolls no further than needed.
+pub fn scroll_into_view(id: &str) {
+    document::eval(&format!(
+        "document.getElementById({id:?})?.scrollIntoView({{ block: 'nearest', behavior: 'smooth' }});"
+    ));
 }

@@ -11,7 +11,7 @@ use self::{exercise::ExerciseCard, start::StartPage};
 use super::core::{ExerciseRow, Failure, Field, Question, WorkoutLog, WorkoutView, exercise_name};
 use crate::shared::{
     back::use_back,
-    ui::{ErrorMessage, QuestionDialog, RemovedRow},
+    ui::{ErrorMessage, QuestionDialog, RemovedRow, scroll_into_view, scroll_to_top},
 };
 
 const NOT_SAVED: &str = "Couldn’t save. Try again.";
@@ -55,18 +55,12 @@ impl Screen {
 /// `on_create_workout` should open the screen to create workouts.
 #[component]
 pub fn LogWorkoutScreen(on_create_workout: EventHandler) -> Element {
-    let mut log = use_context::<Signal<WorkoutLog>>();
+    let log = use_context::<Signal<WorkoutLog>>();
     let swiped = use_signal(|| None);
     let focus = use_signal(|| None);
     let screen = use_context_provider(|| Screen { log, swiped, focus });
 
-    use_back(
-        move || log.read().question().is_some() || screen.has_popup(),
-        move || {
-            log.write().cancel();
-            screen.close_popups();
-        },
-    );
+    use_back(move || screen.has_popup(), move || screen.close_popups());
     use_closing_taps(screen);
     use_effect(move || {
         let swiped = swiped().map(row_id).unwrap_or_default();
@@ -295,22 +289,11 @@ fn use_scroll_to_current() {
     });
 }
 
-/// Scrolls no further than needed.
-fn scroll_into_view(id: &str) {
-    document::eval(&format!(
-        "document.getElementById({id:?})?.scrollIntoView({{ block: 'nearest', behavior: 'smooth' }});"
-    ));
-}
-
 /// Finishing and discarding close the workout, unless they ask or fail.
 fn scroll_to_top_when_closed(log: Signal<WorkoutLog>) {
     if log.peek().workout().is_none() {
         scroll_to_top();
     }
-}
-
-fn scroll_to_top() {
-    document::eval("scrollTo(0, 0)");
 }
 
 fn row_id(id: Uuid) -> String {

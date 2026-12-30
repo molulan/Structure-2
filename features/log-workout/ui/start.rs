@@ -62,8 +62,7 @@ fn WorkoutCard(workout: Workout) -> Element {
     let exercises = use_context::<Signal<Exercises>>();
     let find_name = move |id: Uuid| {
         let exercises = exercises.read();
-        let exercise = exercises.all().iter().find(|exercise| exercise.id == id);
-        exercise.map(|exercise| exercise.name.clone())
+        exercises.get(id).map(|exercise| exercise.name.clone())
     };
     let names = workout.exercises.iter();
     let names: Vec<_> = names

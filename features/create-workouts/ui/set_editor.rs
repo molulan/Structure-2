@@ -3,37 +3,55 @@
 use dioxus::prelude::*;
 use uuid::Uuid;
 
-use super::{FullScreenPage, RemoveButton};
+use super::RemoveButton;
 use crate::{
-    create_workouts::core::{Entry, Field, GroupDraft, RepTargetKind, Row, SetEditor, WorkoutForm},
-    shared::ui::{ErrorMessage, RemovedRow, TextField},
+    create_workouts::core::{Field, GroupDraft, RepTargetKind, SetEditor},
+    shared::{
+        data_model::SetGroup,
+        list::Row,
+        ui::{ErrorMessage, FullScreenPage, RemovedRow, TextField},
+    },
 };
 
+/// `name` and `details` are of the exercise, which has no details if it is
+/// unknown. `on_done` gets the changed sets.
 #[component]
-pub fn SetEditorPage(entry: Entry, on_close: EventHandler) -> Element {
-    let mut form = use_context::<Signal<WorkoutForm>>();
-    let mut editor = use_signal(|| SetEditor::new(&entry.sets));
+pub fn SetEditorPage(
+    name: String,
+    details: Option<String>,
+    sets: Vec<SetGroup>,
+    #[props(default)] rir_required: bool,
+    on_done: EventHandler<Vec<SetGroup>>,
+    on_close: EventHandler,
+) -> Element {
+    let mut editor = use_signal(|| SetEditor::new(&sets, rir_required));
 
     let done = move |_| {
         if let Some(sets) = editor.read().to_sets() {
-            form.write().set_sets(entry.id, sets);
+            on_done.call(sets);
             on_close.call(());
         }
     };
 
     let state = editor.read();
     let can_finish = state.can_finish();
-    let exercise = &entry.exercise;
     let footer = rsx! {
         if !can_finish {
-            p { class: "detail hint", "Fill in sets and reps to continue." }
+            p { class: "detail hint",
+                if rir_required {
+                    "Fill in sets, reps and RIR to continue."
+                } else {
+                    "Fill in sets and reps to continue."
+                }
+            }
         }
         button { r#type: "button", class: "button go", disabled: !can_finish, onclick: done, "Done" }
     };
 
     rsx! {
-        FullScreenPage { title: "{exercise.name}", on_cancel: on_close, footer,
-            p { class: "detail subtitle", {exercise.details()} }
+        style { {include_str!("set_editor.css")} }
+        FullScreenPage { class: "edit-sets", title: name, on_close, footer,
+            p { class: "detail subtitle", {details.unwrap_or_default()} }
             ul { role: "list",
                 for Row { item: group, removed } in state.rows() {
                     li { key: "{group.id}",
@@ -45,7 +63,7 @@ pub fn SetEditorPage(entry: Entry, on_close: EventHandler) -> Element {
                                 }
                             }
                         } else {
-                            GroupCard { group: group.clone(), editor }
+                            GroupCard { group: group.clone(), rir_required, editor }
                         }
                     }
                 }
@@ -61,7 +79,7 @@ pub fn SetEditorPage(entry: Entry, on_close: EventHandler) -> Element {
 }
 
 #[component]
-fn GroupCard(group: GroupDraft, editor: Signal<SetEditor>) -> Element {
+fn GroupCard(group: GroupDraft, rir_required: bool, editor: Signal<SetEditor>) -> Element {
     let id = group.id;
     let heading = editor.read().heading(id);
     let errors = |fields: &[Field]| {
@@ -84,7 +102,7 @@ fn GroupCard(group: GroupDraft, editor: Signal<SetEditor>) -> Element {
     };
 
     rsx! {
-        div { class: "card editable", role: "group", "aria-label": heading.clone(),
+        div { class: "card", role: "group", "aria-label": heading.clone(),
             h2 { {heading.clone()} }
             if editor.read().can_remove() {
                 RemoveButton {
@@ -130,10 +148,10 @@ fn GroupCard(group: GroupDraft, editor: Signal<SetEditor>) -> Element {
                 div { class: "rir",
                     // The field itself is read as "Reps in reserve".
                     label { class: "label", r#for: field_id(id, Field::Rir), "aria-hidden": "true", "RIR" }
-                    {field(Field::Rir, "Reps in reserve", "None")}
+                    {field(Field::Rir, "Reps in reserve", if rir_required { "" } else { "None" })}
                 }
             }
-            {errors(&[Field::Reps, Field::HighestReps, Field::Weight])}
+            {errors(&[Field::Reps, Field::HighestReps, Field::Weight, Field::Rir])}
         }
     }
 }

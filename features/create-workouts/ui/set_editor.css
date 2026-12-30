@@ -1,0 +1,85 @@
+/* Text sizes use --pt, and parts such as buttons, fields and cards come from
+   shared/style.css. */
+
+.edit-sets .hint {
+    margin: -3px 0 12px;
+    text-align: center;
+}
+
+.edit-sets .subtitle {
+    margin: 4px 0 16px;
+}
+
+.edit-sets .card {
+    margin-bottom: 12px;
+    padding: 11px 15px 14px;
+}
+
+.edit-sets .card:has(> .removed) {
+    padding: 0;
+}
+
+.edit-sets .removed {
+    padding-inline: 15px;
+}
+
+.edit-sets .card h2 {
+    /* Room for the remove button. */
+    margin-right: 28px;
+    font-size: inherit;
+    font-weight: 600;
+}
+
+.edit-sets .remove {
+    position: absolute;
+    top: 1px;
+    right: 2px;
+    display: grid;
+    place-items: center;
+    color: var(--text-secondary);
+}
+
+.edit-sets .remove svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 2;
+}
+
+/* Fields wrap when large text leaves too little room. Their widths are in ch,
+   because on Android --pt only scales text. */
+
+.edit-sets .fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 10px;
+    margin-top: 14px;
+}
+
+.edit-sets .count { flex: 72 1 calc(3ch + 26px); }
+.edit-sets .rep-target { flex: 244 1 22ch; }
+.edit-sets .reps { flex: 140 1 calc(7ch + 50px); }
+.edit-sets .weight { flex: 92 1 9ch; }
+.edit-sets .rir { flex: 74 1 calc(4.6ch + 24px); }
+
+.edit-sets .fields .field {
+    min-width: 0;
+    min-height: 50px;
+    padding: 11px;
+}
+
+.edit-sets .reps .detail {
+    display: flex;
+    align-items: center;
+    min-height: 50px;
+}
+
+.edit-sets .range {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--text-secondary);
+}
+
+.edit-sets .field-error {
+    margin-top: 8px;
+}

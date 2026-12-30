@@ -55,3 +55,18 @@
 @keyframes new-exercise-still {
     from, to { background: var(--tint); }
 }
+
+/* The page for other features */
+
+.new-exercise header {
+    margin-bottom: 14px;
+}
+
+.new-exercise select {
+    /* As wide as the longest name and the arrow. */
+    min-width: calc(10ch + 48px);
+}
+
+.new-exercise .save {
+    margin: 28px 0 14px;
+}
