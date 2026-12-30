@@ -133,7 +133,7 @@ User does a saved workout and logs weight, reps and reps in reserve
 - If the file can't be read, it is set aside under a name starting with
   `logged-workouts.unreadable`, as in Create workouts, and never replaced.
   New workouts are kept. The user isn't told, also not when a workout was
-  open.
+  open, unless a mesocycle is active: see Log a mesocycle.
 
 ### Code
 - `core.rs`: `WorkoutLog`, with the open and finished workouts, what is
@@ -158,9 +158,9 @@ User does a saved workout and logs weight, reps and reps in reserve
 
 Not included: swapping, adding or reordering exercises during a
 workout, supersets as a special type of set, seeing or changing finished
-workouts, telling that logged workouts couldn't be read, showing previous
-results, rest timer, notes, warm-up sets, logging for an earlier date,
-pounds.
+workouts, telling that logged workouts couldn't be read when no mesocycle is
+active, showing previous results, rest timer, notes, warm-up sets, logging
+for an earlier date, pounds.
 Adjusting targets belongs to Progression, choosing the workout for the day
 to Log a mesocycle.
 

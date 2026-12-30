@@ -134,7 +134,10 @@ mesocycle.
   replaced, as in Create workouts, and the user is told. Mesocycles started
   since then are kept.
 - If the logged workouts can't be read, the workouts of the active
-  mesocycle count as to do again.
+  mesocycle count as to do again, except that skipped ones stay skipped. The
+  user is told so until the app closes or another mesocycle is started,
+  because their progress seems gone. Without an active mesocycle they aren't
+  told, as in Log a workout.
 
 Not included: raising or lowering targets from microcycle to microcycle,
 which belongs to Progression; swapping exercises; seeing ended mesocycles;
