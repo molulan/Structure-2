@@ -95,11 +95,6 @@ select:active {
     outline: none;
 }
 
-/* Keeps what is under a question or page in place. */
-body:has(.screen [aria-modal="true"]) {
-    overflow: hidden;
-}
-
 .screen {
     color: var(--text);
     font-family: system-ui, sans-serif;

@@ -371,8 +371,9 @@ pub fn close_keyboard() {
     document::eval("if (document.activeElement?.matches('input')) document.activeElement.blur();");
 }
 
+/// Scrolls the current tab.
 pub fn scroll_to_top() {
-    document::eval("scrollTo(0, 0)");
+    document::eval("document.querySelector('.tab-screen.current').scrollTo(0, 0)");
 }
 
 /// Scrolls no further than needed.

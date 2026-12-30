@@ -1,22 +1,27 @@
-/* Keeps what is scrolled to above the bar. */
-html {
-    scroll-padding-bottom: calc(58px + env(safe-area-inset-bottom));
-}
-
 .tabs {
+    position: fixed;
+    inset: 0;
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
-    min-height: 100dvh;
 }
 
-.tab-screen {
+.tab-screens {
+    position: relative;
     flex: 1;
 }
 
+/* Each scrolls on its own, and keeps its place while it is hidden. */
+.tab-screen {
+    position: absolute;
+    inset: 0;
+    overflow-y: auto;
+}
+
+.tab-screen:not(.current) {
+    visibility: hidden;
+}
+
 .tab-bar {
-    position: sticky;
-    bottom: 0;
     display: flex;
     padding-bottom: env(safe-area-inset-bottom);
     border-top: 1px solid var(--divider);
@@ -24,7 +29,7 @@ html {
 }
 
 /* Screens that cover everything hide it, also from screen readers. */
-body:has([aria-modal="true"]) .tab-bar {
+.tabs:has(.current [aria-modal="true"]) .tab-bar {
     visibility: hidden;
 }
 

@@ -21,7 +21,7 @@ use shared::{
     app_data::app_data_dir,
     back::use_back_provider,
     json_file::JsonFile,
-    tab_bar::{Tab, TabBar},
+    tab_bar::{Tab, TabBar, TabScreen},
     ui::SharedStyle,
 };
 
@@ -60,17 +60,13 @@ fn App() -> Element {
     rsx! {
         SharedStyle {}
         TabBar { tab,
-            match tab() {
-                Tab::Log => rsx! {
-                    LogWorkoutScreen { on_create_workout: move |_| tab.set(Tab::Workouts) }
-                },
-                Tab::Plan => rsx! {
-                    PlanScreen {}
-                },
-                Tab::Workouts => rsx! {
-                    CreateWorkoutScreen {}
-                },
+            TabScreen { is_current: tab() == Tab::Log,
+                LogWorkoutScreen { on_create_workout: move |_| tab.set(Tab::Workouts) }
             }
+            TabScreen { is_current: tab() == Tab::Plan,
+                PlanScreen { is_current: tab() == Tab::Plan }
+            }
+            TabScreen { is_current: tab() == Tab::Workouts, CreateWorkoutScreen {} }
         }
     }
 }

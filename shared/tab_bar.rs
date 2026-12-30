@@ -3,6 +3,8 @@
 
 use dioxus::prelude::*;
 
+use super::ui::scroll_to_top;
+
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Tab {
     Log,
@@ -32,18 +34,21 @@ impl Tab {
     }
 }
 
-/// Shows the screen of `tab` in `children`, with the tab bar below it.
+/// `children` are a `TabScreen` for each tab.
 #[component]
 pub fn TabBar(tab: Signal<Tab>, children: Element) -> Element {
     let mut select = move |new_tab| {
-        tab.set(new_tab);
-        document::eval("scrollTo(0, 0)");
+        if new_tab == *tab.peek() {
+            scroll_to_top();
+        } else {
+            tab.set(new_tab);
+        }
     };
 
     rsx! {
         style { {include_str!("tab_bar.css")} }
         div { class: "tabs",
-            div { class: "tab-screen", {children} }
+            div { class: "tab-screens", {children} }
             nav { class: "tab-bar", "aria-label": "Screens",
                 for item in Tab::ALL {
                     button {
@@ -61,5 +66,14 @@ pub fn TabBar(tab: Signal<Tab>, children: Element) -> Element {
                 }
             }
         }
+    }
+}
+
+/// Stays rendered while another tab is current, so that it keeps its place and
+/// what is open.
+#[component]
+pub fn TabScreen(is_current: bool, children: Element) -> Element {
+    rsx! {
+        div { class: "tab-screen", class: if is_current { "current" }, {children} }
     }
 }

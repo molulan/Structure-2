@@ -19,8 +19,7 @@ const NOT_SAVED: &str = "Couldn’t save. Try again.";
 /// The key of the row with "Undo". There is one at most.
 const REMOVED: &str = "removed";
 
-/// Call once in the root component, so what is typed stays when leaving the
-/// screen. `load` runs when the app starts.
+/// Call once in the root component. `load` runs when the app starts.
 pub fn use_workout_log_provider(load: impl FnOnce() -> WorkoutLog) {
     use_context_provider(|| Signal::new(load()));
 }
@@ -102,10 +101,7 @@ pub fn LogWorkoutScreen(on_create_workout: EventHandler) -> Element {
 fn use_closing_taps(screen: Screen) {
     use_future(move || async move {
         let mut taps = document::eval(
-            "window.closingTaps?.abort();
-            window.closingTaps = new AbortController();
-            const options = { capture: true, signal: window.closingTaps.signal };
-            const intercept = event => {
+            "const intercept = event => {
                 if (!document.querySelector('.log-workout.popup')
                     || event.target.closest('.delete, .rir-choices')) return;
                 event.preventDefault();
@@ -113,8 +109,8 @@ fn use_closing_taps(screen: Screen) {
                 if (event.type === 'click') dioxus.send(true);
             };
             // Without mousedown, a field would still open the keyboard.
-            document.addEventListener('mousedown', intercept, options);
-            document.addEventListener('click', intercept, options);
+            document.addEventListener('mousedown', intercept, true);
+            document.addEventListener('click', intercept, true);
             await new Promise(() => {});",
         );
         while taps.recv::<bool>().await.is_ok() {
