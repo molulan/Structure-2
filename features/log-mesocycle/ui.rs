@@ -10,12 +10,17 @@ use uuid::Uuid;
 
 pub use self::start::StartMesocyclePage;
 use self::{card::ActiveCard, page::MesocyclePage};
-use super::core::MesocycleLog;
+use super::core::{MesocycleLog, Question};
 use crate::{
     log_workout::{START, WorkoutPages, core::WorkoutLog, use_workout_pages},
     plan_mesocycle::{MesocycleCard, core::Planner, use_open_draft},
-    shared::ui::{QuestionDialog, SuccessMessage, scroll_to_top},
+    shared::ui::{QuestionDialog, SuccessMessage, focus_in_place, scroll_to_top},
 };
+
+/// The id of the button with the name of the active mesocycle.
+const NAME: &str = "active-mesocycle";
+/// The id of the name of the next workout.
+const NEXT: &str = "next-workout";
 
 /// Call once in the root component. `load` runs when the app starts.
 pub fn use_mesocycle_log_provider(load: impl FnOnce() -> MesocycleLog) {
@@ -31,12 +36,22 @@ enum Page {
     Active,
 }
 
+/// What to tell screen readers after skipping a workout, by moving the focus.
+#[derive(Clone, PartialEq)]
+enum AfterSkip {
+    /// Holds the name of the skipped workout.
+    Next(String),
+    /// Another microcycle or the deload began, or the mesocycle is complete.
+    Completed,
+}
+
 /// `is_current` is whether its tab shows. `on_plan` goes to the other tab.
 #[component]
 pub fn TrainScreen(is_current: bool, on_plan: EventHandler) -> Element {
     let mut log = use_context::<Signal<WorkoutLog>>();
     let mut mesocycles = use_context::<Signal<MesocycleLog>>();
     let mut page = use_signal(|| None);
+    let mut after_skip = use_signal(|| None);
     let workout_pages =
         use_workout_pages(move |()| mesocycles.peek().workout_finished(&mut log.write()));
     let has_page = move || page.read().is_some() || workout_pages.has_page();
@@ -46,18 +61,30 @@ pub fn TrainScreen(is_current: bool, on_plan: EventHandler) -> Element {
         mesocycles.write().forget_failure();
         log.write().forget_failure();
     }));
+    use_effect(move || match &*after_skip.read() {
+        Some(AfterSkip::Next(_)) => focus_in_place(NEXT),
+        Some(AfterSkip::Completed) => focus_in_place(NAME),
+        None => {}
+    });
     let show_train = move |()| {
         page.set(None);
         scroll_to_top();
+    };
+    let confirm = move |_| {
+        if !mesocycles.write().confirm(&mut log.write()) {
+            return;
+        }
+        after_skip.set(Some(AfterSkip::Completed));
     };
 
     let state = mesocycles.read();
     let workouts = log.read();
     let active = state.active_view(&workouts);
+    let is_asking = matches!(state.question(), Some(Question::Skip));
     rsx! {
         style { {include_str!("style.css")} }
         div { class: "screen train",
-            main { class: "content", inert: if has_page() { "true" },
+            main { class: "content", inert: if has_page() || is_asking { "true" },
                 h1 { class: "visually-hidden", "Train" }
                 if state.shows_open_workout_apart(&workouts) && let Some(workout) = workouts.workout() {
                     div { class: "card apart",
@@ -67,6 +94,7 @@ pub fn TrainScreen(is_current: bool, on_plan: EventHandler) -> Element {
                 if let Some(active) = &active {
                     h2 {
                         button {
+                            id: NAME,
                             r#type: "button",
                             class: "title",
                             onclick: move |_| page.set(Some(Page::Active)),
@@ -82,7 +110,7 @@ pub fn TrainScreen(is_current: bool, on_plan: EventHandler) -> Element {
                 }
                 Notes {}
                 if let Some(active) = active {
-                    ActiveCard { card: active.card }
+                    ActiveCard { card: active.card, after_skip }
                 } else {
                     Library { on_open: move |id| page.set(Some(Page::Saved(id))), on_plan }
                 }
@@ -112,6 +140,9 @@ pub fn TrainScreen(is_current: bool, on_plan: EventHandler) -> Element {
                     MesocyclePage { on_close: move |_| page.set(None) }
                 },
                 None => rsx! {},
+            }
+            if is_asking {
+                AskQuestion { on_confirm: confirm }
             }
         }
         WorkoutPages {}

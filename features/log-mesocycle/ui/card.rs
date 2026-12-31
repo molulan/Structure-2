@@ -3,12 +3,13 @@
 use dioxus::prelude::*;
 use uuid::Uuid;
 
+use super::{AfterSkip, NEXT};
 use crate::{
     log_mesocycle::core::{
-        Card, DayView, ListedWorkout, MesocycleLog, NextWorkout, PeriodCard, Piece,
+        Card, DayView, Failure, ListedWorkout, MesocycleLog, NextWorkout, PeriodCard, Piece,
     },
     log_workout::{
-        FailureMessage, WorkoutScreen,
+        FailureMessage, NOT_SAVED, WorkoutScreen,
         core::{Failure as WorkoutFailure, WorkoutLog, exercise_name},
     },
     plan_mesocycle::Sets,
@@ -16,10 +17,10 @@ use crate::{
 };
 
 #[component]
-pub fn ActiveCard(card: Card) -> Element {
+pub fn ActiveCard(card: Card, after_skip: Signal<Option<AfterSkip>>) -> Element {
     match card {
         Card::Period(card) => rsx! {
-            Period { card }
+            Period { card, after_skip }
         },
         Card::Complete { bar, detail } => rsx! {
             Complete { bar, detail }
@@ -29,7 +30,7 @@ pub fn ActiveCard(card: Card) -> Element {
 
 /// The current microcycle or deload.
 #[component]
-fn Period(card: PeriodCard) -> Element {
+fn Period(card: PeriodCard, after_skip: Signal<Option<AfterSkip>>) -> Element {
     let log = use_context::<Signal<WorkoutLog>>();
     let mut mesocycles = use_context::<Signal<MesocycleLog>>();
 
@@ -54,7 +55,7 @@ fn Period(card: PeriodCard) -> Element {
                         },
                         DayView::Next(workout) => rsx! {
                             li { key: "{workout.id}",
-                                Next { workout }
+                                Next { workout, after_skip }
                             }
                         },
                         DayView::Workout(workout) => rsx! {
@@ -79,6 +80,7 @@ fn Bar(pieces: Vec<Piece>) -> Element {
                 span {
                     class: match piece {
                         Piece::Done => "done",
+                        Piece::Skipped => "skipped",
                         Piece::Next => "next",
                         Piece::ToDo => "",
                     },
@@ -98,21 +100,68 @@ fn Chevron(is_up: bool) -> Element {
 }
 
 #[component]
-fn Next(workout: NextWorkout) -> Element {
+fn Next(workout: NextWorkout, after_skip: Signal<Option<AfterSkip>>) -> Element {
+    let mut log = use_context::<Signal<WorkoutLog>>();
+    let mut mesocycles = use_context::<Signal<MesocycleLog>>();
     if workout.is_open {
         return rsx! {
-            OpenWorkout { name: workout.name, progress: workout.detail }
+            OpenWorkout { name: workout.name, progress: workout.detail, after_skip }
         };
     }
+    let name = workout.name.clone();
+    let failure = mesocycles.read().failure();
 
     rsx! {
         div { class: "workout",
-            p { class: "detail", "Next workout" }
-            h3 { {workout.name.clone()} }
+            div { class: "state",
+                span { class: "detail", "Next workout" }
+                button {
+                    r#type: "button",
+                    class: "link",
+                    "aria-label": "Skip {workout.name}",
+                    onclick: move |_| {
+                        if mesocycles.write().skip(&mut log.write()) {
+                            after_skip.set(Some(AfterSkip::Next(name.clone())));
+                        }
+                    },
+                    "Skip"
+                }
+            }
+            FailureMessage { shows: failure == Some(Failure::Skip), text: NOT_SAVED }
+            WorkoutName { name: workout.name.clone(), state: "Next workout", after_skip }
             p { class: "detail", {workout.detail.clone()} }
             if workout.can_start {
                 StartButton { id: workout.id, name: workout.name.clone(), class: "button go" }
             }
+        }
+    }
+}
+
+/// With `after_skip`, screen readers go here after skipping a workout, and read
+/// that first.
+#[component]
+fn WorkoutName(
+    name: String,
+    state: &'static str,
+    after_skip: Option<Signal<Option<AfterSkip>>>,
+) -> Element {
+    let skipped = after_skip.and_then(|after_skip| match &*after_skip.read() {
+        Some(AfterSkip::Next(name)) => Some(name.clone()),
+        _ => None,
+    });
+    rsx! {
+        h3 {
+            id: if after_skip.is_some() { NEXT },
+            tabindex: -1,
+            onblur: move |_| {
+                if let Some(mut after_skip) = after_skip {
+                    after_skip.set(None);
+                }
+            },
+            if let Some(skipped) = skipped {
+                span { class: "visually-hidden", "Skipped {skipped}. {state}: " }
+            }
+            {name}
         }
     }
 }
@@ -123,13 +172,15 @@ pub fn OpenWorkout(
     name: String,
     /// How many sets are done.
     progress: String,
+    #[props(default)] after_skip: Option<Signal<Option<AfterSkip>>>,
 ) -> Element {
     let pages = use_context::<WorkoutScreen>();
+    const STATE: &str = "Workout in progress";
 
     rsx! {
         div { class: "workout",
-            p { class: "detail", "Workout in progress" }
-            h3 { {name.clone()} }
+            p { class: "detail", {STATE} }
+            WorkoutName { name: name.clone(), state: STATE, after_skip }
             p { class: "detail", {progress} }
             button {
                 r#type: "button",

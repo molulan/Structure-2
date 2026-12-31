@@ -168,6 +168,7 @@ pub struct StartedMesocycle {
     pub deload: bool,
     /// The microcycle when it was started. Never changes.
     pub days: Vec<StartedDay>,
+    pub skipped: Vec<SkippedWorkout>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -192,6 +193,13 @@ pub enum Period {
     /// Holds its number, from 1.
     Microcycle(u8),
     Deload,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SkippedWorkout {
+    pub period: Period,
+    /// The `Workout.id`.
+    pub workout_id: Uuid,
 }
 
 /// Everything the user logged.

@@ -1,11 +1,14 @@
 //! How a started mesocycle and the questions about it read, on screen and by
 //! screen readers.
 
-use super::{MesocycleLog, Question, progress::Counts};
+use super::{
+    MesocycleLog, Question,
+    progress::{Counts, Progress},
+};
 use crate::{
     log_workout::core::WorkoutLog,
     plan_mesocycle::core::count,
-    shared::data_model::{Period, StartedMesocycle},
+    shared::data_model::{Period, SkippedWorkout, StartedMesocycle},
 };
 
 /// At the start of a line.
@@ -54,17 +57,28 @@ pub fn what_was_finished(mesocycle: &StartedMesocycle) -> String {
 impl Counts {
     /// In the current microcycle or deload.
     pub fn shown(self) -> String {
-        format!("{} of {}", self.done, count(self.total, "workout"))
+        match self.skipped {
+            0 => format!("{} of {}", self.done, count(self.total, "workout")),
+            skipped => format!("{} done · {skipped} skipped", self.done),
+        }
     }
 
     /// The same for screen readers.
     pub fn aloud(self) -> String {
-        format!("{} of {} done", self.done, count(self.total, "workout"))
+        let done = format!("{} of {} done", self.done, count(self.total, "workout"));
+        match self.skipped {
+            0 => done,
+            skipped => format!("{done}, {skipped} skipped"),
+        }
     }
 
     /// In a microcycle or deload that is over.
     pub fn at_the_end(self) -> String {
-        format!("{} done", count(self.done, "workout"))
+        match (self.done, self.skipped) {
+            (0, skipped) => format!("{} skipped", count(skipped, "workout")),
+            (done, 0) => format!("{} done", count(done, "workout")),
+            (done, skipped) => format!("{} done · {skipped} skipped", count(done, "workout")),
+        }
     }
 }
 
@@ -87,6 +101,7 @@ impl MesocycleLog {
                 restart_text(&new.name, period)
             }
             Question::Start(new) => start_text(&new.name, progress.mesocycle, period),
+            Question::Skip => skip_text(progress, period)?,
         })
     }
 }
@@ -127,4 +142,31 @@ fn restart_text(name: &str, period: Period) -> QuestionText {
         cancel,
         confirm: "Restart".into(),
     }
+}
+
+/// `None` if there is nothing to skip.
+fn skip_text(progress: Progress, period: Period) -> Option<QuestionText> {
+    let next = progress.next()?;
+    let mut mesocycle = progress.mesocycle.clone();
+    mesocycle.skipped.push(SkippedWorkout {
+        period,
+        workout_id: next.id,
+    });
+    let after = Progress {
+        mesocycle: &mesocycle,
+        ..progress
+    };
+    let what_happens = match after.current() {
+        Some(period) => format!("{} begins", the_period(period)),
+        None => "The mesocycle is then complete".into(),
+    };
+    Some(QuestionText {
+        title: format!("Skip {}?", next.name),
+        detail: format!(
+            "{what_happens}, and you can’t go back to {}.",
+            the_period_within(period)
+        ),
+        cancel: "Don’t skip".into(),
+        confirm: "Skip workout".into(),
+    })
 }

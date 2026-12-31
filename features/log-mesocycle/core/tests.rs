@@ -188,6 +188,11 @@ impl Test {
         }
     }
 
+    /// Skips the next workout, also if it is the last one to do.
+    fn skip(&mut self) -> bool {
+        self.mesocycles.skip(&mut self.log) || self.confirm()
+    }
+
     fn confirm(&mut self) -> bool {
         self.mesocycles.confirm(&mut self.log)
     }
@@ -496,6 +501,28 @@ fn single_workouts_never_affect_the_mesocycle() {
 }
 
 #[test]
+fn a_workout_belongs_to_the_microcycle_it_was_started_in() {
+    let mut test = Test::start(3, false);
+    test.skip();
+    test.open("A");
+    test.skip();
+    test.skip();
+    assert_eq!((test.current(), test.next()), (MICROCYCLE_2, Some("A")));
+    // It isn't the A that is next.
+    assert!(test.mesocycles.shows_open_workout_apart(&test.log));
+    test.reopen();
+    test.log_set(0, 0, "8", "", 2);
+    test.finish();
+    assert_eq!((test.current(), test.next()), (MICROCYCLE_2, Some("A")));
+    // Nothing was completed by it.
+    assert_eq!(test.message(), Some(("Finished A", None)));
+    let a = test.workout("A").id;
+    let state = |period| test.progress().state(period, a);
+    assert_eq!(state(Period::Microcycle(1)), WorkoutState::Done);
+    assert_eq!(state(Period::Microcycle(2)), WorkoutState::ToDo);
+}
+
+#[test]
 fn finishing_tells_what_it_completed() {
     let mut test = Test::start(1, true);
     test.do_workout("A");
@@ -624,6 +651,26 @@ fn only_different_values_split_the_targets() {
 }
 
 #[test]
+fn microcycles_in_which_a_workout_was_skipped_are_passed_over() {
+    let mut test = Test::start(4, false);
+    test.skip();
+    test.do_workout("B");
+    test.do_workout("C");
+    // Never done, so the entered ones.
+    assert_eq!(test.targets("A"), [entered(), entered()]);
+    test.open("A");
+    test.log_set(0, 0, "10", "60", 2);
+    test.finish();
+    test.do_workout("B");
+    test.do_workout("C");
+    test.skip();
+    test.do_workout("B");
+    test.do_workout("C");
+    assert_eq!(test.current(), Some(Period::Microcycle(4)));
+    assert_eq!(test.targets("A")[0], [target(1, 10, 60, 2)]);
+}
+
+#[test]
 fn an_exercise_without_logged_sets_keeps_the_targets_it_had() {
     let mut test = Test::start(4, false);
     test.open("A");
@@ -673,6 +720,148 @@ fn the_deload_uses_targets_but_never_sets_them() {
     test.log_set(0, 0, "5", "30", 5);
     test.finish();
     assert_eq!(test.targets("A")[0], [target(1, 10, 60, 2)]);
+}
+
+// Skipping
+
+#[test]
+fn only_the_next_workout_is_skipped() {
+    let mut test = Test::start(2, false);
+    test.do_workout("B");
+    assert!(test.mesocycles.skip(&mut test.log));
+    assert_eq!(test.next(), Some("C"));
+    // Nothing is stored about B, which is done, or about microcycle 2.
+    let a = test.workout("A").id;
+    let skipped = SkippedWorkout {
+        period: Period::Microcycle(1),
+        workout_id: a,
+    };
+    assert_eq!(test.active().skipped, [skipped]);
+    test.reopen();
+    assert_eq!(test.next(), Some("C"));
+
+    // It stays skipped until it is finished.
+    let state = |test: &Test| test.progress().state(Period::Microcycle(1), a);
+    test.open("A");
+    assert_eq!(state(&test), WorkoutState::Skipped);
+    test.log.discard();
+    assert_eq!(state(&test), WorkoutState::Skipped);
+    test.do_workout("A");
+    assert_eq!(state(&test), WorkoutState::Done);
+    assert_eq!(test.next(), Some("C"));
+}
+
+#[test]
+fn a_workout_that_has_begun_is_not_skipped() {
+    let mut test = Test::start(2, false);
+    test.open("A");
+    assert!(!test.skip());
+    assert_eq!(test.next(), Some("A"));
+    test.log.discard();
+    assert!(test.skip());
+
+    // Another one being open doesn't matter.
+    test.open("C");
+    assert!(test.skip());
+    assert_eq!(test.next(), Some("C"));
+    assert!(!test.skip());
+}
+
+#[test]
+fn skipping_only_asks_for_the_last_workout_to_do() {
+    let mut test = Test::start(2, true);
+    let [title, detail, cancel, confirm] = ask_to_skip_the_last(&mut test);
+    assert_eq!(title, "Skip C?");
+    let expected = "Microcycle 2 begins, and you can’t go back to microcycle 1.";
+    assert_eq!(detail, expected);
+    assert_eq!(
+        (cancel, confirm),
+        ("Don’t skip".into(), "Skip workout".into())
+    );
+    test.mesocycles.cancel();
+    assert_eq!((test.current(), test.next()), (MICROCYCLE_1, Some("C")));
+    test.mesocycles.skip(&mut test.log);
+    assert!(test.confirm());
+    assert_eq!((test.current(), test.next()), (MICROCYCLE_2, Some("A")));
+
+    let expected = "The deload begins, and you can’t go back to microcycle 2.";
+    assert_eq!(ask_to_skip_the_last(&mut test)[1], expected);
+    test.confirm();
+    let expected = "The mesocycle is then complete, and you can’t go back to the deload.";
+    assert_eq!(ask_to_skip_the_last(&mut test)[1], expected);
+    assert!(test.confirm());
+    assert_eq!(test.current(), None);
+    assert!(!test.skip());
+}
+
+fn ask_to_skip_the_last(test: &mut Test) -> QuestionTexts {
+    while test.next() != Some("C") {
+        assert!(test.mesocycles.skip(&mut test.log));
+    }
+    assert!(!test.mesocycles.skip(&mut test.log));
+    test.question()
+}
+
+#[test]
+fn skipping_that_cannot_be_stored_changes_nothing() {
+    let mut test = Test::start(2, false);
+    test.storage.fails.set(true);
+    for _ in 0..2 {
+        assert!(!test.mesocycles.skip(&mut test.log));
+        assert_eq!(test.next(), Some("A"));
+        assert_eq!(test.mesocycles.failure(), Some(Failure::Skip));
+    }
+    test.mesocycles.forget_failure();
+    assert_eq!(test.mesocycles.failure(), None);
+}
+
+#[test]
+fn only_one_failure_shows() {
+    let mut test = Test::start(2, false);
+    test.workouts.fails.set(true);
+    test.storage.fails.set(true);
+    test.open("A");
+    test.mesocycles.skip(&mut test.log);
+    assert_eq!(test.log.failure(), None);
+    assert_eq!(test.mesocycles.failure(), Some(Failure::Skip));
+    test.open("A");
+    assert!(test.log.failure().is_some());
+    assert_eq!(test.mesocycles.failure(), None);
+}
+
+#[test]
+fn skipped_workouts_show_as_that() {
+    let mut test = Test::start(2, false);
+    test.mesocycles.toggle_card(&test.log);
+    test.skip();
+    let card = test.card();
+    assert_eq!(card.count, "0 done · 1 skipped");
+    assert_eq!(card.count_aloud, "0 of 3 workouts done, 1 skipped");
+    assert_eq!(card.bar, [Piece::Skipped, Piece::Next, Piece::ToDo]);
+    // Also when it is unfolded.
+    for is_unfolded in [false, true] {
+        let skipped = listed(&test, "A");
+        assert_eq!(skipped.detail.as_deref(), Some("Skipped"));
+        assert_eq!(skipped.exercises.is_some(), is_unfolded);
+        assert!(!skipped.is_done && skipped.can_start);
+        test.mesocycles.toggle_workout(skipped.id);
+    }
+
+    test.do_workout("B");
+    assert_eq!(test.card().count, "1 done · 1 skipped");
+    test.do_workout("C");
+    while test.current().is_some() {
+        test.skip();
+    }
+    let page = test.mesocycles.page_view(&test.log).unwrap();
+    let over = |text: &str| PeriodState::Over(text.into());
+    assert_eq!(page.periods[0].state, over("2 workouts done · 1 skipped"));
+    assert_eq!(page.periods[1].state, over("3 workouts skipped"));
+    // Skipping doesn't show in the bar of a complete mesocycle.
+    let Card::Complete { bar, .. } = test.view().card else {
+        panic!("the mesocycle isn't complete");
+    };
+    assert_eq!(bar, [Piece::Done; 2]);
 }
 
 // Going on

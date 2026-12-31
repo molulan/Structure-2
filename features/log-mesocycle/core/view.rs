@@ -50,6 +50,7 @@ pub struct PeriodCard {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Piece {
     Done,
+    Skipped,
     Next,
     ToDo,
 }
@@ -68,7 +69,7 @@ pub struct NextWorkout {
     pub name: String,
     /// The names of its exercises, or how many sets are done if it is open.
     pub detail: String,
-    /// Then it can be continued.
+    /// Then it can be continued, and not skipped.
     pub is_open: bool,
     /// Not while any workout is open.
     pub can_start: bool,
@@ -79,7 +80,8 @@ pub struct NextWorkout {
 pub struct ListedWorkout {
     pub id: Uuid,
     pub name: String,
-    /// The names of its exercises. `None` if its exercises show below it instead.
+    /// The names of its exercises, or that it was skipped. `None` if its
+    /// exercises show below it instead.
     pub detail: Option<String>,
     pub is_done: bool,
     /// With their targets. `None` while it is folded.
@@ -95,7 +97,7 @@ pub struct PeriodRow {
     pub state: PeriodState,
 }
 
-/// The first two hold how many workouts are done.
+/// The first two hold how many workouts are done and skipped.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum PeriodState {
     Over(String),
@@ -141,6 +143,7 @@ impl MesocycleLog {
         let next = progress.next().map(|workout| workout.id);
         let piece = |workout: &PlannedWorkout| match progress.state(period, workout.id) {
             WorkoutState::Done => Piece::Done,
+            WorkoutState::Skipped => Piece::Skipped,
             WorkoutState::ToDo if next == Some(workout.id) => Piece::Next,
             WorkoutState::ToDo => Piece::ToDo,
         };
@@ -229,7 +232,10 @@ fn listed_workout(
 ) -> ListedWorkout {
     let is_done = state == WorkoutState::Done;
     let is_unfolded = is_unfolded && !is_done;
-    let detail = (!is_unfolded).then(|| exercise_names(&workout));
+    let detail = match state {
+        WorkoutState::Skipped => Some("Skipped".into()),
+        _ => (!is_unfolded).then(|| exercise_names(&workout)),
+    };
     ListedWorkout {
         id: workout.id,
         name: workout.name,

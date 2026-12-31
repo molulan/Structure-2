@@ -20,7 +20,7 @@ use crate::{
     },
 };
 
-const NOT_SAVED: &str = "Couldn’t save. Try again.";
+pub const NOT_SAVED: &str = "Couldn’t save. Try again.";
 
 /// The title of the list to choose a workout from.
 pub const START: &str = "Start a single workout";

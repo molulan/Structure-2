@@ -18,8 +18,8 @@ use crate::{
     plan_mesocycle::core::day_names,
     shared::{
         data_model::{
-            Day, Mesocycle, MesocycleWorkout, Period, PlannedExercise, PlannedWorkout, StartedDay,
-            StartedMesocycle, StartedWorkout,
+            Day, Mesocycle, MesocycleWorkout, Period, PlannedExercise, PlannedWorkout,
+            SkippedWorkout, StartedDay, StartedMesocycle, StartedWorkout,
         },
         time::now,
     },
@@ -41,12 +41,15 @@ pub trait StartedMesocycleStorage {
 pub enum Question {
     /// Holds the mesocycle to start instead of the active one.
     Start(Box<StartedMesocycle>),
+    /// Skipping the last workout to do.
+    Skip,
 }
 
 /// What could not be stored, to show it there.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Failure {
     Start,
+    Skip,
 }
 
 /// What is unfolded on Train. Everything is folded again when another
@@ -189,6 +192,39 @@ impl MesocycleLog {
         }
     }
 
+    /// Skips the next workout and returns whether that worked. Asks first if it
+    /// is the last one to do.
+    pub fn skip(&mut self, log: &mut WorkoutLog) -> bool {
+        let Some(progress) = self.progress(log) else {
+            return false;
+        };
+        let Some(period) = progress.current() else {
+            return false;
+        };
+        if log.open().is_some_and(|open| self.is_next(open, log)) {
+            return false;
+        }
+        let states = progress.workouts().map(|w| progress.state(period, w.id));
+        if states.filter(|state| *state == WorkoutState::ToDo).count() == 1 {
+            self.question = Some(Question::Skip);
+            return false;
+        }
+        self.skip_now(log)
+    }
+
+    fn skip_now(&mut self, log: &mut WorkoutLog) -> bool {
+        let next = self.progress(log).and_then(|progress| {
+            let next = progress.next()?;
+            Some((progress.current()?, next.id))
+        });
+        let Some((period, workout_id)) = next else {
+            return false;
+        };
+        self.change_active(Failure::Skip, log, |active| {
+            active.skipped.push(SkippedWorkout { period, workout_id });
+        })
+    }
+
     /// Whether this open workout is the next one, and not from a microcycle
     /// that is over.
     fn is_next(&self, open: &StartedWorkout, log: &WorkoutLog) -> bool {
@@ -204,6 +240,7 @@ impl MesocycleLog {
     pub fn confirm(&mut self, log: &mut WorkoutLog) -> bool {
         match self.question.take() {
             Some(Question::Start(started)) => self.start_now(*started, log),
+            Some(Question::Skip) => self.skip_now(log),
             None => false,
         }
     }
@@ -243,6 +280,19 @@ impl MesocycleLog {
         let is_current = unfolded.mesocycle == progress.mesocycle.id
             && progress.current() == Some(unfolded.period);
         is_current.then_some(&unfolded.workouts)
+    }
+
+    fn change_active(
+        &mut self,
+        failure: Failure,
+        log: &mut WorkoutLog,
+        change: impl FnOnce(&mut StartedMesocycle),
+    ) -> bool {
+        self.store(failure, log, |saved| {
+            if let Some(active) = saved.last_mut() {
+                change(active);
+            }
+        })
     }
 
     /// Applies the change only if it could be stored.
@@ -306,5 +356,6 @@ fn copy(mesocycle: &Mesocycle, exercise_name: impl Fn(Uuid) -> Option<String>) -
         microcycles: mesocycle.microcycles,
         deload: mesocycle.deload,
         days: mesocycle.days.iter().zip(names).map(copy_day).collect(),
+        skipped: Vec::new(),
     }
 }

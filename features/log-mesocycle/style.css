@@ -110,6 +110,12 @@
     background: var(--go);
 }
 
+.train .bar > .skipped {
+    height: 3px;
+    border: 0;
+    background: var(--border);
+}
+
 .train .period:focus-visible,
 .train .listed:focus-visible {
     outline-offset: -2px;
@@ -154,7 +160,7 @@
     font-weight: 600;
 }
 
-/* Only its name is left above the exercises. */
+/* Only its name and "Skipped" are left above the exercises. */
 .train .listed[aria-expanded="true"] {
     align-items: flex-start;
     min-height: 44px;
@@ -168,6 +174,10 @@
 .train .exercises {
     margin-top: -14px;
     padding-bottom: 15px;
+}
+
+.train .listed:has(.detail) + .exercises {
+    margin-top: 2px;
 }
 
 .train .exercises h4 {
@@ -193,6 +203,21 @@
 
 .train .apart .workout {
     padding-inline: 15px;
+}
+
+/* "Skip" wraps when large text leaves too little room. The negative margin keeps
+   the line as high as its text. */
+.train .state {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 12px;
+}
+
+.train .state .link {
+    margin: -11px -8px;
+    padding: 0 8px;
 }
 
 .train .workout h3,

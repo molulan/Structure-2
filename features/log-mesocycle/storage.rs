@@ -44,6 +44,10 @@ mod tests {
                     }]
                 }},
                 {"Rest": "0d1c5c39-2f0a-4b7e-9f64-3a4b6b1f6c13"}
+            ],
+            "skipped": [
+                {"period": {"Microcycle": 2}, "workout_id": "0d1c5c39-2f0a-4b7e-9f64-3a4b6b1f6c12"},
+                {"period": "Deload", "workout_id": "0d1c5c39-2f0a-4b7e-9f64-3a4b6b1f6c12"}
             ]
         }]"#;
         let storage = dir.file("started-mesocycles.json", json);

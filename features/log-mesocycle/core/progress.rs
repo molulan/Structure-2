@@ -1,16 +1,17 @@
-//! How far a started mesocycle is. All of it follows from what was
-//! finished, so it can't disagree with that.
+//! How far a started mesocycle is. All of it follows from what was finished and
+//! skipped, so it can't disagree with that.
 
 use uuid::Uuid;
 
 use crate::shared::data_model::{
     FinishedWorkout, LoggedSet, MesocycleWorkout, Period, PlannedExercise, PlannedWorkout,
-    RepTarget, SetGroup, StartedDay, StartedMesocycle,
+    RepTarget, SetGroup, SkippedWorkout, StartedDay, StartedMesocycle,
 };
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum WorkoutState {
     Done,
+    Skipped,
     ToDo,
 }
 
@@ -18,6 +19,7 @@ pub enum WorkoutState {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Counts {
     pub done: usize,
+    pub skipped: usize,
     pub total: usize,
 }
 
@@ -64,8 +66,14 @@ impl<'a> Progress<'a> {
 
     pub fn state(self, period: Period, workout: Uuid) -> WorkoutState {
         let is_done = self.done(workout).any(|(_, m)| m.period == period);
+        let skipped = SkippedWorkout {
+            period,
+            workout_id: workout,
+        };
         if is_done {
             WorkoutState::Done
+        } else if self.mesocycle.skipped.contains(&skipped) {
+            WorkoutState::Skipped
         } else {
             WorkoutState::ToDo
         }
@@ -76,6 +84,7 @@ impl<'a> Progress<'a> {
         let count = |state| states.iter().filter(|other| **other == state).count();
         Counts {
             done: count(WorkoutState::Done),
+            skipped: count(WorkoutState::Skipped),
             total: states.len(),
         }
     }
