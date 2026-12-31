@@ -102,6 +102,12 @@ impl MesocycleLog {
             }
             Question::Start(new) => start_text(&new.name, progress.mesocycle, period),
             Question::Skip => skip_text(progress, period)?,
+            Question::End => QuestionText {
+                title: format!("End {}?", progress.mesocycle.name),
+                detail: "It can’t be continued after this. What you logged is kept.".into(),
+                cancel: "Continue mesocycle".into(),
+                confirm: "End mesocycle".into(),
+            },
         })
     }
 }

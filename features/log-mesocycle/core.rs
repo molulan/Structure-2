@@ -43,6 +43,7 @@ pub enum Question {
     Start(Box<StartedMesocycle>),
     /// Skipping the last workout to do.
     Skip,
+    End,
 }
 
 /// What could not be stored, to show it there.
@@ -51,6 +52,7 @@ pub enum Failure {
     Start,
     Skip,
     AddMicrocycle,
+    End,
 }
 
 /// What is unfolded on Train. Everything is folded again when another
@@ -267,11 +269,41 @@ impl MesocycleLog {
         })
     }
 
+    /// Ends the active mesocycle and returns whether that worked. Asks first
+    /// unless it is complete.
+    pub fn end(&mut self, log: &mut WorkoutLog) -> bool {
+        if self.progress(log).and_then(Progress::current).is_some() {
+            self.question = Some(Question::End);
+            return false;
+        }
+        self.end_now("Ended", log)
+    }
+
+    /// The same for a complete mesocycle, which is called finished then.
+    pub fn finish(&mut self, log: &mut WorkoutLog) -> bool {
+        self.end_now("Finished", log)
+    }
+
+    fn end_now(&mut self, what: &str, log: &mut WorkoutLog) -> bool {
+        let Some(name) = self.active().map(|active| active.name.clone()) else {
+            return false;
+        };
+        let is_stored = self.store(Failure::End, log, |saved| end_active(saved, now()));
+        if is_stored {
+            log.set_message(Some(Message {
+                text: format!("{what} {name}"),
+                detail: None,
+            }));
+        }
+        is_stored
+    }
+
     /// Does what the question was about, and returns whether that worked.
     pub fn confirm(&mut self, log: &mut WorkoutLog) -> bool {
         match self.question.take() {
             Some(Question::Start(started)) => self.start_now(*started, log),
             Some(Question::Skip) => self.skip_now(log),
+            Some(Question::End) => self.end_now("Ended", log),
             None => false,
         }
     }

@@ -226,7 +226,8 @@
     font-size: calc(20 * var(--pt));
 }
 
-.train .workout .button {
+.train .workout .button,
+.train .complete .button {
     margin-top: 13px;
 }
 
@@ -274,6 +275,10 @@
 
 .train .active .card {
     margin: 12px 0;
+}
+
+.train .active .end {
+    margin-top: 20px;
 }
 
 .train .active .row.later {

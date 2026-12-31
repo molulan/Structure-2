@@ -4,7 +4,7 @@ use dioxus::prelude::*;
 
 use super::card::AddMicrocycle;
 use crate::{
-    log_mesocycle::core::{Failure, MesocycleLog, PeriodState},
+    log_mesocycle::core::{Failure, MesocycleLog, PeriodState, Question},
     log_workout::{FailureMessage, NOT_SAVED, core::WorkoutLog},
     shared::ui::{Check, FullScreenPage, keep_in_place},
 };
@@ -15,7 +15,7 @@ const ADD: &str = "add-microcycle";
 const CURRENT: &str = "current-period";
 
 #[component]
-pub fn MesocyclePage(on_close: EventHandler) -> Element {
+pub fn MesocyclePage(on_close: EventHandler, on_ended: EventHandler) -> Element {
     let mut log = use_context::<Signal<WorkoutLog>>();
     let mut mesocycles = use_context::<Signal<MesocycleLog>>();
     let state = mesocycles.read();
@@ -30,6 +30,7 @@ pub fn MesocyclePage(on_close: EventHandler) -> Element {
             title: page.name,
             back_to: "Train",
             on_close,
+            is_covered: state.question() == Some(&Question::End),
             p { class: "detail", {page.length} }
             ul { class: "card card-rows", role: "list", onmounted: |_| show_current(),
                 for period in page.periods {
@@ -66,6 +67,17 @@ pub fn MesocyclePage(on_close: EventHandler) -> Element {
                     }
                 }
             }
+            button {
+                r#type: "button",
+                class: "button end",
+                onclick: move |_| {
+                    if mesocycles.write().end(&mut log.write()) {
+                        on_ended.call(());
+                    }
+                },
+                "End mesocycle"
+            }
+            FailureMessage { shows: failure == Some(Failure::End), text: NOT_SAVED }
         }
     }
 }

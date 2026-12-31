@@ -103,6 +103,10 @@ impl Test {
         self.log = WorkoutLog::load(self.workouts.clone());
     }
 
+    fn has_active(&self) -> bool {
+        self.mesocycles.active().is_some()
+    }
+
     fn active(&self) -> &StartedMesocycle {
         self.mesocycles.active().unwrap()
     }
@@ -1089,6 +1093,80 @@ fn adding_that_cannot_be_stored_changes_nothing() {
     test.storage.fails.set(false);
     assert!(test.add_microcycle());
     assert_eq!(test.mesocycles.failure(), None);
+}
+
+// Ending
+
+#[test]
+fn ending_keeps_what_was_logged_and_the_open_workout() {
+    let mut test = Test::start(2, false);
+    test.do_workout("A");
+    test.open("B");
+    assert!(!test.mesocycles.end(&mut test.log));
+    let expected = [
+        "End Strength?",
+        "It can’t be continued after this. What you logged is kept.",
+        "Continue mesocycle",
+        "End mesocycle",
+    ];
+    assert_eq!(test.question(), expected);
+    test.mesocycles.cancel();
+    assert!(test.has_active());
+
+    test.mesocycles.end(&mut test.log);
+    let before = now();
+    assert!(test.confirm());
+    test.reopen();
+    assert!(!test.has_active());
+    let ended_at = test.storage.saved.borrow()[0].ended_at.unwrap();
+    assert!((before..=now()).contains(&ended_at));
+    assert_eq!(test.log.finished().len(), 1);
+
+    assert_eq!(test.open_name(), Some("B"));
+    assert!(test.mesocycles.shows_open_workout_apart(&test.log));
+    assert!(!test.mesocycles.open_workout_repeats(&test.log));
+    test.log_set(0, 0, "8", "", 2);
+    test.finish();
+    assert_eq!(test.message(), Some(("Finished B", None)));
+}
+
+#[test]
+fn ending_tells_that_until_something_is_started() {
+    let mut test = Test::start(1, false);
+    test.do_workout("A");
+    test.mesocycles.end(&mut test.log);
+    test.confirm();
+    // Instead of the workout.
+    assert_eq!(test.message(), Some(("Ended Strength", None)));
+    test.log.start(&plan(vec![entered()]), |_| None);
+    assert_eq!(test.message(), None);
+
+    // A complete one is ended without asking.
+    for finish in [true, false] {
+        let mut test = Test::start(1, false);
+        test.do_microcycle();
+        let (is_ended, message) = if finish {
+            (test.mesocycles.finish(&mut test.log), "Finished Strength")
+        } else {
+            (test.mesocycles.end(&mut test.log), "Ended Strength")
+        };
+        assert!(is_ended && !test.has_active());
+        assert_eq!(test.message(), Some((message, None)));
+        test.start_mesocycle(&mesocycle("Other", 1, false, &[("A", 1)]));
+        assert_eq!(test.message(), None);
+    }
+}
+
+#[test]
+fn ending_that_cannot_be_stored_changes_nothing() {
+    let mut test = Test::start(1, false);
+    test.do_microcycle();
+    let before = test.view();
+    test.storage.fails.set(true);
+    assert!(!test.mesocycles.finish(&mut test.log));
+    assert_eq!(test.mesocycles.failure(), Some(Failure::End));
+    assert_eq!(test.view(), before);
+    assert_eq!(test.message(), completed_nothing());
 }
 
 // What shows

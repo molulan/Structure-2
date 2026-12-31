@@ -68,12 +68,17 @@ pub fn TrainScreen(is_current: bool, on_plan: EventHandler) -> Element {
         Some(AfterSkip::Completed) => focus_in_place(NAME),
         None => {}
     });
-    let show_train = move |()| {
+    let mut show_train = move |()| {
         page.set(None);
         scroll_to_top();
     };
     let confirm = move |_| {
+        let ends = mesocycles.peek().question() == Some(&Question::End);
         if !mesocycles.write().confirm(&mut log.write()) {
+            return;
+        }
+        if ends {
+            show_train(());
             return;
         }
         after_skip.set(Some(AfterSkip::Completed));
@@ -82,7 +87,7 @@ pub fn TrainScreen(is_current: bool, on_plan: EventHandler) -> Element {
     let state = mesocycles.read();
     let workouts = log.read();
     let active = state.active_view(&workouts);
-    let is_asking = matches!(state.question(), Some(Question::Skip));
+    let is_asking = matches!(state.question(), Some(Question::Skip | Question::End));
     rsx! {
         style { {include_str!("style.css")} }
         div { class: "screen train",
@@ -139,7 +144,7 @@ pub fn TrainScreen(is_current: bool, on_plan: EventHandler) -> Element {
                     }
                 },
                 Some(Page::Active) => rsx! {
-                    MesocyclePage { on_close: move |_| page.set(None) }
+                    MesocyclePage { on_close: move |_| page.set(None), on_ended: show_train }
                 },
                 None => rsx! {},
             }

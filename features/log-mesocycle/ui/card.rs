@@ -301,6 +301,17 @@ fn Complete(bar: Vec<Piece>, detail: String, can_add_microcycle: bool) -> Elemen
             Bar { pieces: bar }
             h3 { "Mesocycle complete" }
             p { class: "detail", {detail} }
+            button {
+                r#type: "button",
+                class: "button go",
+                onclick: move |_| {
+                    if mesocycles.write().finish(&mut log.write()) {
+                        scroll_to_top();
+                    }
+                },
+                "Finish mesocycle"
+            }
+            FailureMessage { shows: failure == Some(Failure::End), text: NOT_SAVED }
             if can_add_microcycle {
                 AddMicrocycle {
                     onclick: move |_| {
