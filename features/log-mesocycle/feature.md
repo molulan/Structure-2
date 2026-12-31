@@ -44,6 +44,9 @@ mesocycle.
   open, whether it is from the mesocycle or not.
 - It is done once it is finished, however many sets are logged. After
   discarding it, it is still to do.
+- What a workout belongs to is decided when it is started: the microcycle or
+  the deload that was current then. That stays so if another begins or a
+  microcycle is added while it is open.
 - Saved workouts can still be done at any time. They never affect the
   mesocycle.
 
@@ -62,6 +65,8 @@ mesocycle.
     weight, even if reps or RIR differ. Example: the targets are
     11 × 60 kg @ RIR 2, 10 × 60 kg @ RIR 1 and 9 × 55 kg @ RIR 1. After
     logging set 1 with 62.5 kg, set 2 has 62.5 and set 3 still has 55.
+- An exercise that is in a workout twice has its own sets and targets each
+  time. Deleting one of the two leaves the other.
 - Sets that weren't logged are gone, and added sets that were logged are
   there: after logging 2 of 3 sets, the next time has 2 sets. After adding a
   fourth and logging all, it has 4.
@@ -125,7 +130,9 @@ mesocycle.
 - The mesocycle stays active until the user ends it or starts another.
   It can be ended at any time and can't be continued after that.
 - Ending keeps everything that was logged. A workout that is open then
-  stays open and can still be finished.
+  stays open and can still be finished. Its sets still need a RIR, and an
+  exercise can then only be deleted for that time. The same goes for an open
+  workout whose started mesocycle can't be read.
 
 ### Saving
 - Starting, skipping, adding a microcycle and ending are each stored on the
@@ -138,11 +145,17 @@ mesocycle.
 - All started mesocycles are stored on the phone, in the app's private folder.
   Ended ones are kept for Progression and Statistics.
 - A started mesocycle has a permanent `id`, the `id` of the one in the
-  library, the times it was started and ended, its copy, its number of
-  microcycles, and what was skipped.
+  library, the times it was started and ended, its copy with the names of its
+  exercises, its number of microcycles, after which microcycle the deload
+  began, and which workouts were skipped in which microcycle or in the
+  deload. With the names, it is still readable if the saved exercises can't
+  be read.
 - A logged workout from a mesocycle also stores which started mesocycle,
   microcycle and workout it belongs to. One done in the deload is marked as
   such. Workouts logged before this feature stay readable.
+- It also stores which exercises were deleted in it for the rest of the
+  mesocycle, already while it is open. So finishing and deleting can't come
+  apart, and it is still known after the app closes.
 - If the started mesocycles can't be read, the file is set aside and never
   replaced, as in Create workouts, and the user is told. Mesocycles started
   since then are kept.
@@ -313,8 +326,9 @@ here works as in Log a workout and Plan a mesocycle.
 - Every logged set of a mesocycle needs a RIR, unlike in other workouts,
   because Progression needs to know the effort of every set. The weight is
   optional, because it doesn't apply to every exercise.
-- The microcycle of a started mesocycle can't be changed. For other
-  workouts, the user starts a new mesocycle.
+- The microcycle of a started mesocycle can't be changed, except by deleting
+  an exercise during a workout. For other workouts, the user starts a new
+  mesocycle.
 - Only the next workout can be skipped, because skipping a later one ahead
   of time has no use: a later one can be started without skipping anything.
 - A microcycle doesn't go on by itself while a workout is still to do: the
