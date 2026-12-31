@@ -145,7 +145,7 @@ impl WorkoutView {
 pub struct QuestionText {
     pub title: String,
     pub detail: String,
-    /// The button that changes nothing.
+    /// The safe answer.
     pub cancel: &'static str,
     pub confirm: &'static str,
 }
@@ -173,6 +173,15 @@ impl Question {
                 detail: format!("{} will be deleted too.", logged_sets(*logged)),
                 cancel: "Keep exercise",
                 confirm: "Delete exercise",
+            },
+            Self::DeleteNextTime { name, .. } => QuestionText {
+                title: "Delete it next time too?".into(),
+                detail: format!(
+                    "{} is in this workout in every microcycle.",
+                    exercise_name(name.as_deref())
+                ),
+                cancel: "Only this time",
+                confirm: "For the rest of the mesocycle",
             },
         }
     }
@@ -343,6 +352,7 @@ mod tests {
             id: Uuid::new_v4(),
             name: name.map(Into::into),
             logged,
+            repeats: false,
         };
         let cases = [
             (
@@ -380,6 +390,15 @@ mod tests {
                 "Delete Unknown exercise?",
                 "The 2 sets you logged will be deleted too.",
                 ["Keep exercise", "Delete exercise"],
+            ),
+            (
+                Question::DeleteNextTime {
+                    id: Uuid::new_v4(),
+                    name: Some("Dip".into()),
+                },
+                "Delete it next time too?",
+                "Dip is in this workout in every microcycle.",
+                ["Only this time", "For the rest of the mesocycle"],
             ),
         ];
         for (question, title, detail, buttons) in cases {

@@ -625,6 +625,14 @@ button.row:focus-visible {
     overflow-wrap: anywhere;
 }
 
+.removed:has(.detail) {
+    padding-block: 11px;
+}
+
+.removed .detail {
+    display: block;
+}
+
 .card:has(> .removed) {
     background: var(--background);
 }

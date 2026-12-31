@@ -76,10 +76,21 @@ pub fn ErrorMessage(
 
 /// Takes the place of what was removed. `name` is what that was.
 #[component]
-pub fn RemovedRow(name: String, on_undo: EventHandler) -> Element {
+pub fn RemovedRow(
+    name: String,
+    /// On a line of its own.
+    #[props(default)]
+    detail: Option<&'static str>,
+    on_undo: EventHandler,
+) -> Element {
     rsx! {
         div { class: "removed",
-            span { role: "status", "Removed {name}" }
+            span { role: "status",
+                "Removed {name}"
+                if let Some(detail) = detail {
+                    span { class: "detail", {detail} }
+                }
+            }
             button {
                 r#type: "button",
                 class: "link",
@@ -170,7 +181,7 @@ pub fn FullScreenPage(
 }
 
 /// Covers the screen to ask before something that can't be undone. The first
-/// button is the safe answer, and the same as Back.
+/// button is the safe answer, and the same as Back unless there is `on_back`.
 #[component]
 pub fn QuestionDialog(
     title: String,
@@ -181,19 +192,26 @@ pub fn QuestionDialog(
     is_destructive: bool,
     on_cancel: EventHandler,
     on_confirm: EventHandler,
+    #[props(default)] on_back: Option<EventHandler>,
 ) -> Element {
-    use_back(|| true, move || on_cancel.call(()));
+    use_back(|| true, move || on_back.unwrap_or(on_cancel).call(()));
+    // Also when another question takes its place.
+    let shown = title.clone();
+    use_effect(use_reactive!(|(shown,)| {
+        let _ = shown;
+        focus_in_place("question");
+    }));
 
     rsx! {
         div { class: "backdrop",
             div {
+                id: "question",
                 class: "dialog",
                 role: "alertdialog",
                 tabindex: -1,
                 "aria-modal": "true",
                 "aria-labelledby": "question-title",
                 "aria-describedby": "question-detail",
-                onmounted: focus,
                 h2 { id: "question-title", {title} }
                 p { id: "question-detail", class: "detail", {detail} }
                 button {
@@ -306,12 +324,7 @@ pub fn ContinueCard(
     }
 }
 
-/// Moves screen readers to what just opened, and closes the keyboard.
-pub async fn focus(event: MountedEvent) {
-    let _ = event.set_focus(true).await;
-}
-
-/// The same, without scrolling to it.
+/// Moves screen readers there and closes the keyboard, without scrolling.
 pub fn focus_in_place(id: &str) {
     document::eval(&format!(
         "document.getElementById({id:?})?.focus({{ preventScroll: true }});"

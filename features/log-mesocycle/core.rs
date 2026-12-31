@@ -162,10 +162,22 @@ impl MesocycleLog {
         let mesocycle = MesocycleWorkout {
             id: progress.mesocycle.id,
             period,
+            deleted: Vec::new(),
         };
         let workout = progress.with_targets(workout);
         self.failure = None;
         log.start_planned(workout, Some(mesocycle));
+    }
+
+    /// Whether the open workout comes again in the active mesocycle, so an
+    /// exercise can be deleted for the rest of it.
+    pub fn open_workout_repeats(&self, log: &WorkoutLog) -> bool {
+        let open = log.open().and_then(|open| open.mesocycle.as_ref());
+        open.is_some_and(|open| self.is_active(open.id) && open.period != Period::Deload)
+    }
+
+    fn is_active(&self, id: Uuid) -> bool {
+        self.active().is_some_and(|active| active.id == id)
     }
 
     /// Call after a workout was finished. Tells what that completed, unless the

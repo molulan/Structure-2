@@ -52,8 +52,10 @@ pub fn TrainScreen(is_current: bool, on_plan: EventHandler) -> Element {
     let mut mesocycles = use_context::<Signal<MesocycleLog>>();
     let mut page = use_signal(|| None);
     let mut after_skip = use_signal(|| None);
-    let workout_pages =
-        use_workout_pages(move |()| mesocycles.peek().workout_finished(&mut log.write()));
+    let workout_pages = use_workout_pages(
+        move |()| mesocycles.peek().open_workout_repeats(&log.peek()),
+        move |()| mesocycles.peek().workout_finished(&mut log.write()),
+    );
     let has_page = move || page.read().is_some() || workout_pages.has_page();
     use_effect(use_reactive!(|(is_current,)| {
         // Also when a page or the other tab closes.

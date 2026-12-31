@@ -150,7 +150,7 @@ impl MesocycleLog {
         let unfolded = self.unfolded_workouts(log);
         let days = progress.mesocycle.days.iter().filter_map(|day| match day {
             StartedDay::Workout(workout) if next == Some(workout.id) => {
-                Some(DayView::Next(self.next_workout(workout, log)))
+                Some(DayView::Next(self.next_workout(progress, workout, log)))
             }
             StartedDay::Workout(workout) => {
                 let is_unfolded = unfolded?.contains(&workout.id);
@@ -179,13 +179,18 @@ impl MesocycleLog {
         }
     }
 
-    fn next_workout(&self, workout: &PlannedWorkout, log: &WorkoutLog) -> NextWorkout {
+    fn next_workout(
+        &self,
+        progress: Progress,
+        workout: &PlannedWorkout,
+        log: &WorkoutLog,
+    ) -> NextWorkout {
         let open = log.open().filter(|open| self.is_next(open, log));
         let sets_done = open.and_then(|_| log.workout()).map(|open| open.progress());
         NextWorkout {
             id: workout.id,
             name: workout.name.clone(),
-            detail: sets_done.unwrap_or_else(|| exercise_names(workout)),
+            detail: sets_done.unwrap_or_else(|| exercise_names(&progress.with_targets(workout))),
             is_open: open.is_some(),
             can_start: log.open().is_none(),
         }

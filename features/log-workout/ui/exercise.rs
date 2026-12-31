@@ -13,6 +13,7 @@ pub fn ExerciseCard(exercise: ExerciseView) -> Element {
     let Screen {
         mut log,
         mut swiped,
+        repeats,
         ..
     } = use_context();
     let id = exercise.id;
@@ -25,7 +26,8 @@ pub fn ExerciseCard(exercise: ExerciseView) -> Element {
             name: name.clone(),
             on_delete: move |_| {
                 swiped.set(None);
-                log.write().delete_exercise(id);
+                let repeats = repeats.call(());
+                log.write().delete_exercise(id, repeats);
             },
             h2 {
                 button {

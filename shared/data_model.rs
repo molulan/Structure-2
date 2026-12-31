@@ -255,6 +255,9 @@ pub struct MesocycleWorkout {
     /// The `StartedMesocycle.id`.
     pub id: Uuid,
     pub period: Period,
+    /// The `PlannedExercise.id` of those the user deleted for the rest of the
+    /// mesocycle.
+    pub deleted: Vec<Uuid>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]

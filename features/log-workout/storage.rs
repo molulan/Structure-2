@@ -115,7 +115,8 @@ mod tests {
                 "last_logged": null,
                 "mesocycle": {
                     "id": "a3bb189e-8bf9-4888-9912-ace4e6543002",
-                    "period": "Deload"
+                    "period": "Deload",
+                    "deleted": ["8abf140f-538e-4d56-8439-f9abc79739ec"]
                 }
             },
             "finished": [{
@@ -128,7 +129,8 @@ mod tests {
                 "last_logged": null,
                 "mesocycle": {
                     "id": "a3bb189e-8bf9-4888-9912-ace4e6543002",
-                    "period": {"Microcycle": 3}
+                    "period": {"Microcycle": 3},
+                    "deleted": ["8abf140f-538e-4d56-8439-f9abc79739eb"]
                 },
                 "finished_at": 1767003600
             }]

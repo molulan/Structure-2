@@ -102,13 +102,15 @@ impl<'a> Progress<'a> {
         })
     }
 
-    /// The workout with the sets logged last time as targets. What was logged in
-    /// the deload doesn't count.
+    /// The workout with the sets logged last time as targets, without the
+    /// exercises deleted for the rest of the mesocycle. What was logged in the
+    /// deload doesn't count.
     pub fn with_targets(self, workout: &PlannedWorkout) -> PlannedWorkout {
         let done: Vec<_> = self
             .done(workout.id)
             .filter(|(_, mesocycle)| mesocycle.period != Period::Deload)
             .collect();
+        let is_deleted = |exercise: Uuid| done.iter().any(|(_, m)| m.deleted.contains(&exercise));
         // Finished workouts only have exercises with logged sets.
         let logged_last = |exercise: Uuid| {
             let mut exercises = done.iter().flat_map(|(f, _)| &f.workout.exercises);
@@ -118,6 +120,7 @@ impl<'a> Progress<'a> {
         let exercises = workout.exercises.iter();
         PlannedWorkout {
             exercises: exercises
+                .filter(|exercise| !is_deleted(exercise.id))
                 .map(|exercise| PlannedExercise {
                     sets: logged_last(exercise.id).unwrap_or_else(|| exercise.sets.clone()),
                     ..exercise.clone()

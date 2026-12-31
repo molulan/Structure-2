@@ -55,6 +55,7 @@ pub struct Screen {
     swiped: Signal<Option<Uuid>>,
     /// The field to type in next.
     focus: Signal<Option<(Uuid, Field)>>,
+    repeats: Callback<(), bool>,
     on_closed: Callback,
 }
 
@@ -107,19 +108,25 @@ impl Screen {
     }
 }
 
-/// Call in the screen that has the `WorkoutPages`. `on_closed` is called after
-/// the open workout was finished or discarded.
-pub fn use_workout_pages(on_closed: impl FnMut(()) + 'static) -> Screen {
+/// Call in the screen that has the `WorkoutPages`. `repeats` tells whether the
+/// open workout comes again in an active mesocycle, and `on_closed` is called
+/// after it was finished or discarded.
+pub fn use_workout_pages(
+    repeats: impl FnMut(()) -> bool + 'static,
+    on_closed: impl FnMut(()) + 'static,
+) -> Screen {
     let log = use_context::<Signal<WorkoutLog>>();
     let swiped = use_signal(|| None);
     let focus = use_signal(|| None);
     let page = use_signal(|| log.peek().workout().map(|_| Page::Workout));
+    let repeats = use_callback(repeats);
     let on_closed = use_callback(on_closed);
     use_context_provider(|| Screen {
         log,
         page,
         swiped,
         focus,
+        repeats,
         on_closed,
     })
 }
@@ -227,9 +234,9 @@ fn OpenWorkout(workout: WorkoutView) -> Element {
                                 ExerciseCard { exercise }
                             }
                         },
-                        ExerciseRow::Removed(name) => rsx! {
+                        ExerciseRow::Removed { name, for_the_rest } => rsx! {
                             li { key: "{REMOVED}", class: "card",
-                                DeletedRow { name: exercise_name(name.as_deref()) }
+                                DeletedRow { name: exercise_name(name.as_deref()), for_the_rest }
                             }
                         },
                     }
@@ -265,12 +272,21 @@ fn OpenWorkout(workout: WorkoutView) -> Element {
 
 /// `name` is what was deleted.
 #[component]
-fn DeletedRow(name: String) -> Element {
+fn DeletedRow(
+    name: String,
+    /// Whether it is gone for the rest of the mesocycle.
+    #[props(default)]
+    for_the_rest: bool,
+) -> Element {
     let Screen { mut log, .. } = use_context();
     let failure = log.read().failure();
 
     rsx! {
-        RemovedRow { name, on_undo: move |_| log.write().undo_delete() }
+        RemovedRow {
+            name,
+            detail: for_the_rest.then_some("For the rest of the mesocycle"),
+            on_undo: move |_| log.write().undo_delete(),
+        }
         FailureMessage { shows: failure == Some(Failure::Undo), text: NOT_SAVED }
     }
 }
@@ -289,7 +305,8 @@ fn AskQuestion(question: Question) -> Element {
             cancel: text.cancel,
             confirm: text.confirm,
             is_destructive: !matches!(question, Question::Finish { .. }),
-            on_cancel: move |_| log.write().cancel(),
+            on_cancel: move |_| log.write().decline(),
+            on_back: move |_| log.write().cancel(),
             on_confirm: move |_| {
                 log.write().confirm();
                 screen.leave_when_closed();

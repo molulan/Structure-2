@@ -23,8 +23,13 @@ pub struct WorkoutView {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum ExerciseRow {
     Exercise(ExerciseView),
-    /// The exercise deleted last, in its place. Has no name if it is unknown.
-    Removed(Option<String>),
+    /// The exercise deleted last, in its place.
+    Removed {
+        /// `None` if the exercise could not be found.
+        name: Option<String>,
+        /// Whether it is gone for the rest of the mesocycle.
+        for_the_rest: bool,
+    },
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -87,9 +92,17 @@ pub fn view(workout: &StartedWorkout, session: &Session) -> WorkoutView {
         .iter()
         .map(|e| ExerciseRow::Exercise(exercise_view(workout, e, session)))
         .collect();
-    if let Some(Removed::Exercise { index, exercise }) = &session.removed {
-        let name = workout.planned(exercise).and_then(|p| p.name.clone());
-        rows.insert(*index, ExerciseRow::Removed(name));
+    if let Some(Removed::Exercise {
+        index,
+        exercise,
+        for_the_rest,
+    }) = &session.removed
+    {
+        let removed = ExerciseRow::Removed {
+            name: workout.planned(exercise).and_then(|p| p.name.clone()),
+            for_the_rest: *for_the_rest,
+        };
+        rows.insert(*index, removed);
     }
     WorkoutView {
         name: workout.name.clone(),

@@ -315,6 +315,7 @@ fn a_workout_stays_open_when_another_mesocycle_is_started() {
     // The same workout is next, but that one isn't open.
     assert_eq!(test.next(), Some("A"));
     assert!(test.mesocycles.shows_open_workout_apart(&test.log));
+    assert!(!test.mesocycles.open_workout_repeats(&test.log));
     test.log_set(0, 0, "8", "", 2);
     test.finish();
     assert_eq!((test.current(), test.next()), (MICROCYCLE_1, Some("A")));
@@ -491,6 +492,7 @@ fn single_workouts_never_affect_the_mesocycle() {
     let before = test.view();
     test.log.start(&single, |_| None);
     assert!(test.mesocycles.shows_open_workout_apart(&test.log));
+    assert!(!test.mesocycles.open_workout_repeats(&test.log));
     // Only one workout can be open.
     test.open("B");
     assert_eq!(test.open_name(), Some("Push day"));
@@ -683,7 +685,8 @@ fn an_exercise_without_logged_sets_keeps_the_targets_it_had() {
     test.open("A");
     test.log_set(1, 0, "12", "20", 1);
     let first = test.exercise(0);
-    test.log.delete_exercise(first);
+    test.log.delete_exercise(first, true);
+    test.log.decline();
     test.finish();
     let expected = [vec![target(1, 10, 60, 2)], vec![target(1, 12, 20, 1)]];
     assert_eq!(test.targets("A"), expected);
@@ -704,6 +707,13 @@ fn an_exercise_that_is_there_twice_has_its_own_targets() {
     test.finish();
     let expected = [vec![target(1, 10, 60, 2)], vec![target(1, 12, 40, 1)]];
     assert_eq!(test.targets("A"), expected);
+    test.open("A");
+    test.log_set(1, 0, "12", "40", 1);
+    let first = test.exercise(0);
+    test.log.delete_exercise(first, true);
+    test.log.confirm();
+    test.finish();
+    assert_eq!(test.targets("A"), [vec![target(1, 12, 40, 1)]]);
 }
 
 #[test]
@@ -717,9 +727,68 @@ fn the_deload_uses_targets_but_never_sets_them() {
     assert_eq!(test.current(), DELOAD);
     assert_eq!(test.targets("A")[0], [target(1, 10, 60, 2)]);
     test.open("A");
+    assert!(!test.mesocycles.open_workout_repeats(&test.log));
     test.log_set(0, 0, "5", "30", 5);
     test.finish();
     assert_eq!(test.targets("A")[0], [target(1, 10, 60, 2)]);
+}
+
+// Deleting an exercise
+
+#[test]
+fn an_exercise_deleted_for_the_rest_is_gone_once_the_workout_is_finished() {
+    let mut test = Test::start(3, true);
+    let library = test.active().days.clone();
+    test.open("A");
+    assert!(test.mesocycles.open_workout_repeats(&test.log));
+    test.log_set(0, 0, "10", "60", 2);
+    let second = test.exercise(1);
+    let delete = |test: &mut Test| {
+        test.log.delete_exercise(second, true);
+        test.log.confirm();
+        assert_eq!(test.log.open().unwrap().exercises.len(), 1);
+        assert_eq!(test.targets("A").len(), 2);
+    };
+    delete(&mut test);
+    test.log.undo_delete();
+    test.finish();
+    assert_eq!(test.targets("A").len(), 2);
+
+    test.do_workout("B");
+    test.do_workout("C");
+    test.open("A");
+    delete(&mut test);
+    test.log.discard();
+    assert_eq!(test.log.open(), None);
+    assert_eq!(test.targets("A").len(), 2);
+
+    test.open("A");
+    delete(&mut test);
+    // Still known after the app was closed.
+    test.reopen();
+    test.log_set(0, 0, "10", "60", 2);
+    test.finish();
+    assert_eq!(test.targets("A").len(), 1);
+    test.do_workout("B");
+    test.do_workout("C");
+    test.do_microcycle();
+    assert_eq!(test.current(), DELOAD);
+    assert_eq!(test.targets("A").len(), 1);
+    assert_eq!(test.active().days, library);
+}
+
+#[test]
+fn train_does_not_show_exercises_deleted_for_the_rest() {
+    let mut test = Test::start(3, false);
+    test.open("A");
+    test.log_set(0, 0, "10", "60", 2);
+    let second = test.exercise(1);
+    test.log.delete_exercise(second, true);
+    test.log.confirm();
+    test.finish();
+    test.do_workout("B");
+    test.do_workout("C");
+    assert_eq!(days(&test), [("Next A".into(), Some("Dip".into()))]);
 }
 
 // Skipping

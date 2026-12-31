@@ -94,6 +94,13 @@ pub enum Question {
         id: Uuid,
         name: Option<String>,
         logged: usize,
+        /// Whether the workout comes again.
+        repeats: bool,
+    },
+    /// Whether to also delete it for the rest of the mesocycle.
+    DeleteNextTime {
+        id: Uuid,
+        name: Option<String>,
     },
 }
 
@@ -131,6 +138,8 @@ enum Removed {
     Exercise {
         index: usize,
         exercise: StartedExercise,
+        /// Whether it is gone for the rest of the mesocycle.
+        for_the_rest: bool,
     },
 }
 
@@ -437,8 +446,9 @@ impl WorkoutLog {
         }
     }
 
-    /// Asks first if the exercise has logged sets.
-    pub fn delete_exercise(&mut self, id: Uuid) {
+    /// Asks first if the exercise has logged sets, and then if the workout
+    /// `repeats` whether to delete it for the rest of the mesocycle.
+    pub fn delete_exercise(&mut self, id: Uuid, repeats: bool) {
         let Some(workout) = &self.saved.open else {
             return;
         };
@@ -446,22 +456,42 @@ impl WorkoutLog {
             return;
         };
         let logged = count_logged(exercise);
+        let name = workout.planned(exercise).and_then(|p| p.name.clone());
         if logged == 0 {
-            self.delete_exercise_now(id);
+            self.delete_unlogged(id, name, repeats);
             return;
         }
-        let name = workout.planned(exercise).and_then(|p| p.name.clone());
-        self.session.question = Some(Question::DeleteExercise { id, name, logged });
+        self.session.question = Some(Question::DeleteExercise {
+            id,
+            name,
+            logged,
+            repeats,
+        });
     }
 
-    fn delete_exercise_now(&mut self, id: Uuid) {
+    fn delete_unlogged(&mut self, id: Uuid, name: Option<String>, repeats: bool) {
+        if repeats {
+            self.session.question = Some(Question::DeleteNextTime { id, name });
+        } else {
+            self.delete_exercise_now(id, false);
+        }
+    }
+
+    fn delete_exercise_now(&mut self, id: Uuid, for_the_rest: bool) {
         let Some(index) = self.saved.open.as_ref().and_then(|w| position(w, id)) else {
             return;
         };
         let mut removed = None;
         let deleted = self.store_change(Failure::DeleteExercise(id), |workout| {
             let exercise = workout.exercises.remove(index);
-            removed = Some(Removed::Exercise { index, exercise });
+            if let Some(mesocycle) = workout.mesocycle.as_mut().filter(|_| for_the_rest) {
+                mesocycle.deleted.push(id);
+            }
+            removed = Some(Removed::Exercise {
+                index,
+                exercise,
+                for_the_rest,
+            });
         });
         if deleted {
             if let Some(Removed::Exercise { exercise, .. }) = &removed {
@@ -493,7 +523,14 @@ impl WorkoutLog {
                     workout.exercises[exercise].sets.insert(index, set);
                 }
             }
-            Removed::Exercise { index, exercise } => workout.exercises.insert(index, exercise),
+            Removed::Exercise {
+                index, exercise, ..
+            } => {
+                if let Some(mesocycle) = &mut workout.mesocycle {
+                    mesocycle.deleted.retain(|id| *id != exercise.planned_id);
+                }
+                workout.exercises.insert(index, exercise);
+            }
         });
         if stored && let Some(set) = restored.iter().find(|set| set.logged.is_none()) {
             self.make_current_if_idle(set.id);
@@ -561,8 +598,20 @@ impl WorkoutLog {
         match self.session.question.take() {
             Some(Question::Finish { .. }) => self.finish_now(),
             Some(Question::Discard { .. }) => self.discard_now(),
-            Some(Question::DeleteExercise { id, .. }) => self.delete_exercise_now(id),
+            Some(Question::DeleteExercise {
+                id, name, repeats, ..
+            }) => self.delete_unlogged(id, name, repeats),
+            Some(Question::DeleteNextTime { id, .. }) => self.delete_exercise_now(id, true),
             None => {}
+        }
+    }
+
+    /// Does what the safe answer says. That is nothing, except when asking
+    /// whether to delete an exercise next time too: then it is deleted this
+    /// time.
+    pub fn decline(&mut self) {
+        if let Some(Question::DeleteNextTime { id, .. }) = self.session.question.take() {
+            self.delete_exercise_now(id, false);
         }
     }
 
@@ -1347,7 +1396,7 @@ mod tests {
         test.log.select(test.id(1, 0));
         test.log.toggle_fold(first);
         test.delete_exercise(0);
-        let Some(ExerciseRow::Removed(name)) =
+        let Some(ExerciseRow::Removed { name, .. }) =
             test.log.workout().unwrap().exercises.into_iter().next()
         else {
             panic!("the deleted exercise does not show");
@@ -1370,13 +1419,13 @@ mod tests {
         assert_eq!(test.current(), Some((1, 1)));
         let before = test.exercise(1);
 
-        test.log.delete_exercise(id);
+        test.log.delete_exercise(id, false);
         test.log.confirm();
         assert_eq!(test.current(), None);
         let rows = test.log.workout().unwrap().exercises;
         let removed = rows
             .iter()
-            .position(|row| matches!(row, ExerciseRow::Removed(_)));
+            .position(|row| matches!(row, ExerciseRow::Removed { .. }));
         assert_eq!((removed, rows.len()), (Some(1), 3));
 
         // Open as it was, with the first set that is not logged as current.
@@ -1434,14 +1483,15 @@ mod tests {
             id,
             name: Some("Bench press".into()),
             logged: 2,
+            repeats: false,
         };
-        test.log.delete_exercise(id);
+        test.log.delete_exercise(id, false);
         assert_eq!(test.log.question(), Some(&question));
         test.log.cancel();
         assert_eq!(test.log.question(), None);
         assert_eq!(test.count(), 2);
 
-        test.log.delete_exercise(id);
+        test.log.delete_exercise(id, false);
         test.log.confirm();
         assert_eq!(test.log.question(), None);
         assert_eq!(test.count(), 1);
@@ -1468,7 +1518,7 @@ mod tests {
         assert_eq!(test.log.failure(), Some(Failure::AddSet(exercise)));
         test.log.delete_set(set);
         assert_eq!(test.log.failure(), Some(Failure::Set(set)));
-        test.log.delete_exercise(exercise);
+        test.log.delete_exercise(exercise, false);
         assert_eq!(test.log.failure(), Some(Failure::DeleteExercise(exercise)));
         assert_eq!(test.log.workout(), before);
 
@@ -1720,6 +1770,83 @@ mod tests {
             // What was typed is back.
             assert_eq!(test.set(0, 0).reps, "9");
         }
+    }
+
+    #[test]
+    fn deleting_an_exercise_asks_whether_to_delete_it_next_time_too() {
+        let mut test = Test::start_in_mesocycle(vec![exact(1), exact(1), exact(1)]);
+        let deleted = |test: &Test| test.saved_open().mesocycle.unwrap().deleted;
+        let removed = |test: &Test| {
+            let rows = test.log.workout().unwrap().exercises.into_iter();
+            let mut removed = rows.filter_map(|row| match row {
+                ExerciseRow::Removed { for_the_rest, .. } => Some(for_the_rest),
+                ExerciseRow::Exercise(_) => None,
+            });
+            removed.next()
+        };
+        test.done(0, 0);
+        let id = test.exercise(0).id;
+        let name = Some("Bench press".into());
+        let next_time = Question::DeleteNextTime { id, name };
+
+        // Back closes either question without deleting.
+        test.log.delete_exercise(id, true);
+        test.log.cancel();
+        test.log.delete_exercise(id, true);
+        test.log.confirm();
+        assert_eq!(test.log.question(), Some(&next_time));
+        test.log.cancel();
+        assert_eq!((test.log.question(), test.count()), (None, 3));
+        // So does the safe answer to the first one.
+        test.log.delete_exercise(id, true);
+        test.log.decline();
+        assert_eq!((test.log.question(), test.count()), (None, 3));
+
+        test.log.delete_exercise(id, true);
+        test.log.confirm();
+        test.log.decline();
+        assert_eq!((test.log.question(), test.count()), (None, 2));
+        assert_eq!((deleted(&test), removed(&test)), (vec![], Some(false)));
+        test.log.undo_delete();
+
+        test.log.delete_exercise(id, true);
+        test.log.confirm();
+        test.log.confirm();
+        assert_eq!(test.count(), 2);
+        assert_eq!((deleted(&test), removed(&test)), (vec![id], Some(true)));
+        test.log.undo_delete();
+        assert_eq!((deleted(&test), test.count()), (vec![], 3));
+
+        // Without logged sets, only the second question.
+        let second = test.exercise(1).id;
+        test.log.delete_exercise(second, true);
+        assert!(matches!(
+            test.log.question(),
+            Some(Question::DeleteNextTime { .. })
+        ));
+        test.storage.fails.set(true);
+        test.log.confirm();
+        assert_eq!(test.log.failure(), Some(Failure::DeleteExercise(second)));
+        assert_eq!((deleted(&test), test.count()), (vec![], 3));
+        // Neither if it doesn't come again.
+        test.storage.fails.set(false);
+        test.log.delete_exercise(second, false);
+        assert_eq!((test.log.question(), test.count()), (None, 2));
+        assert!(deleted(&test).is_empty());
+    }
+
+    #[test]
+    fn undo_only_takes_back_the_exercise_deleted_last() {
+        let mut test = Test::start_in_mesocycle(vec![exact(1), exact(1), exact(1)]);
+        let ids = [test.exercise(1).id, test.exercise(2).id];
+        for id in ids {
+            test.log.delete_exercise(id, true);
+            test.log.confirm();
+        }
+        let deleted = |test: &Test| test.saved_open().mesocycle.unwrap().deleted;
+        assert_eq!(deleted(&test), ids);
+        test.log.undo_delete();
+        assert_eq!(deleted(&test), [ids[0]]);
     }
 
     // Coming back after the app was closed
