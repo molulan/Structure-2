@@ -183,6 +183,17 @@ impl StartedWorkout {
     pub fn planned(&self, exercise: &StartedExercise) -> Option<&PlannedExercise> {
         self.plan.iter().find(|p| p.id == exercise.planned_id)
     }
+
+    pub fn target<'a>(
+        &'a self,
+        exercise: &StartedExercise,
+        set: &'a StartedSet,
+    ) -> Option<&'a SetGroup> {
+        match set.planned_set {
+            Some(planned_set) => self.planned(exercise)?.target(planned_set),
+            None => set.added_target.as_ref(),
+        }
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -228,6 +239,9 @@ pub struct StartedSet {
     /// Its place among all planned sets of the exercise, counted from 0.
     /// `None` if the user added the set.
     pub planned_set: Option<u16>,
+    /// What an added set got from the one above it. `None` for a planned set,
+    /// if there was none above it, and if the app didn't store this yet.
+    pub added_target: Option<SetGroup>,
     /// `None` while it is not logged.
     pub logged: Option<LoggedSet>,
 }

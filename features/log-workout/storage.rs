@@ -74,7 +74,8 @@ mod tests {
         assert_eq!(open.plan[0].sets[0].reps, RepTarget::Amrap);
         let sets = &open.exercises[0].sets;
         assert_eq!((sets[0].planned_set, sets[0].logged), (Some(0), None));
-        assert_eq!(sets[1].planned_set, None);
+        // Added before the targets of added sets were stored.
+        assert_eq!((sets[1].planned_set, &sets[1].added_target), (None, &None));
         let logged = LoggedSet {
             reps: 12,
             weight_grams: Some(22_500),

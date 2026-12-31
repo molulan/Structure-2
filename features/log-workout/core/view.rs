@@ -63,7 +63,7 @@ pub struct SetView {
     pub is_logged: bool,
     /// Whether confirming would log the set with these values.
     pub can_log: bool,
-    /// `None` for an added set.
+    /// `None` for a set that was added without one above it.
     pub target: Option<RepTarget>,
     /// Empty if not typed, also when the target would be logged.
     pub reps: String,
@@ -108,7 +108,7 @@ fn exercise_view(
     let mut sets: Vec<_> = exercise
         .sets
         .iter()
-        .zip(values(exercise, plan, &session.typed))
+        .zip(values(workout, exercise, &session.typed))
         .enumerate()
         .map(|(index, (set, values))| {
             let is_current = session.current == Some(set.id);

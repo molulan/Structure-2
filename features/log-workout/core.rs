@@ -23,7 +23,7 @@ pub use self::{
 };
 use crate::shared::{
     data_model::{
-        FinishedWorkout, LoggedWorkouts, PlannedExercise, StartedExercise, StartedSet,
+        FinishedWorkout, LoggedWorkouts, PlannedExercise, SetGroup, StartedExercise, StartedSet,
         StartedWorkout, Workout,
     },
     weight::accepts_weight,
@@ -349,18 +349,26 @@ impl WorkoutLog {
         (same_exercise && needs_reps).then_some(Field::Reps)
     }
 
-    /// Adds a set at the end, without targets.
+    /// Adds a set at the end, with the targets of the one above it.
     pub fn add_set(&mut self, exercise: Uuid) {
-        let set = StartedSet {
-            id: Uuid::new_v4(),
-            planned_set: None,
-            logged: None,
-        };
-        let id = set.id;
+        let id = Uuid::new_v4();
         let added = self.store_change(Failure::AddSet(exercise), |workout| {
-            if let Some(exercise) = position(workout, exercise) {
-                workout.exercises[exercise].sets.push(set);
-            }
+            let Some(index) = position(workout, exercise) else {
+                return;
+            };
+            let exercise = &workout.exercises[index];
+            let above = exercise.sets.last();
+            let target = above.and_then(|above| workout.target(exercise, above));
+            let added_target = target.map(|target| SetGroup {
+                count: 1,
+                ..target.clone()
+            });
+            workout.exercises[index].sets.push(StartedSet {
+                id,
+                planned_set: None,
+                added_target,
+                logged: None,
+            });
         });
         if added {
             self.make_current_if_idle(id);
@@ -629,9 +637,7 @@ impl WorkoutLog {
     fn values_of(&self, set: Uuid) -> Option<Values> {
         let workout = self.saved.open.as_ref()?;
         let (exercise, index) = find_set(workout, set)?;
-        let exercise = &workout.exercises[exercise];
-        let plan = workout.planned(exercise);
-        values(exercise, plan, &self.session.typed)
+        values(workout, &workout.exercises[exercise], &self.session.typed)
             .into_iter()
             .nth(index)
     }
@@ -656,6 +662,7 @@ fn start_exercise(planned: &PlannedExercise) -> StartedExercise {
             .map(|index| StartedSet {
                 id: Uuid::new_v4(),
                 planned_set: Some(index),
+                added_target: None,
                 logged: None,
             })
             .collect(),
@@ -831,8 +838,9 @@ mod tests {
     }
 
     #[test]
-    fn reps_must_be_typed_for_a_range_amrap_and_added_sets() {
+    fn reps_must_be_typed_for_a_range_amrap_and_without_a_target() {
         let amrap = vec![group(1, RepTarget::Amrap, None, None)];
+        // Without a set above it, an added one has no target.
         let mut test = Test::start(vec![range(1), amrap, exact(0)]);
         test.add_set(2);
         for exercise in 0..3 {
