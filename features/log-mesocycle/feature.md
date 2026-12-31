@@ -106,13 +106,22 @@ mesocycle.
   microcycle begins.
 - After the last microcycle, the deload begins, or without a deload the
   mesocycle is complete. The user is told which.
-- In the deload nothing is planned, and it has no length. The user can do
-  any saved workout, make a new one, or do the workouts of the mesocycle.
-  None of these count towards the mesocycle.
+- The deload works like one more microcycle, with the same workouts and rest
+  days: they are next, done or skipped by the same rules. The user is told to
+  go easy, but how is up to them. When every workout in it is done or
+  skipped, the mesocycle is complete, or goes on with microcycles added
+  since the deload began.
 - Microcycles can be added at the end of the active mesocycle, up to 52 in
-  total, also in the deload or when it is complete. It then goes on with
-  the added microcycle, and a deload comes after that. An added microcycle
-  can't be removed.
+  total without the deload, also in the deload or when it is complete. An
+  added microcycle can't be removed.
+  - Before the deload has begun, the added microcycle comes before it.
+  - During the deload, the deload goes on as it was, and the added microcycle
+    begins after it. When the mesocycle is complete, it begins at once.
+  - A mesocycle has one deload at most: none comes after microcycles that
+    were added during or after it.
+  - Example: a mesocycle of 8 microcycles is in its deload, and the user adds
+    one. After the deload comes microcycle 9, with the targets from
+    microcycle 8. Then the mesocycle is complete.
 - The mesocycle stays active until the user ends it or starts another.
   It can be ended at any time and can't be continued after that.
 - Ending keeps everything that was logged. A workout that is open then
@@ -161,8 +170,11 @@ reminders and dates.
   app can't know whether it was left out on purpose or only moved.
 - Skipping can't be undone, because it isn't needed: after a wrong tap, the
   skipped workout can simply be started.
-- The deload plans nothing: it only has to be easy, and the user chooses
+- The deload has the same workouts and targets as a microcycle, because the
+  user knows how that works. It only has to be easy, and the user chooses
   how. Reconsider with #29, which can plan a lighter microcycle.
+- No second deload follows microcycles added during or after the deload,
+  because it would often come right after a single microcycle.
 - An exercise that was left out completely comes back, although left out sets
   don't: exercises can't be added during a workout, so it would be gone for
   the rest of the mesocycle.
