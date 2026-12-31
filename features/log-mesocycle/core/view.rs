@@ -152,8 +152,9 @@ impl MesocycleLog {
             StartedDay::Workout(workout) => {
                 let is_unfolded = unfolded?.contains(&workout.id);
                 let state = progress.state(period, workout.id);
+                let workout = progress.with_targets(workout);
                 Some(DayView::Workout(listed_workout(
-                    workout.clone(),
+                    workout,
                     state,
                     is_unfolded,
                     log.open().is_none(),

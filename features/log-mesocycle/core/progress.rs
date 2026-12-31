@@ -4,7 +4,8 @@
 use uuid::Uuid;
 
 use crate::shared::data_model::{
-    FinishedWorkout, MesocycleWorkout, Period, PlannedWorkout, StartedDay, StartedMesocycle,
+    FinishedWorkout, LoggedSet, MesocycleWorkout, Period, PlannedExercise, PlannedWorkout,
+    RepTarget, SetGroup, StartedDay, StartedMesocycle,
 };
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -62,7 +63,7 @@ impl<'a> Progress<'a> {
     }
 
     pub fn state(self, period: Period, workout: Uuid) -> WorkoutState {
-        let is_done = self.done(workout).any(|m| m.period == period);
+        let is_done = self.done(workout).any(|(_, m)| m.period == period);
         if is_done {
             WorkoutState::Done
         } else {
@@ -80,12 +81,60 @@ impl<'a> Progress<'a> {
     }
 
     /// Each time this workout was finished in this mesocycle, latest first.
-    fn done(self, workout: Uuid) -> impl Iterator<Item = &'a MesocycleWorkout> {
+    fn done(
+        self,
+        workout: Uuid,
+    ) -> impl Iterator<Item = (&'a FinishedWorkout, &'a MesocycleWorkout)> {
         self.finished.iter().rev().filter_map(move |finished| {
             let mesocycle = finished.workout.mesocycle.as_ref()?;
             let is_same =
                 mesocycle.id == self.mesocycle.id && finished.workout.workout_id == workout;
-            is_same.then_some(mesocycle)
+            is_same.then_some((finished, mesocycle))
         })
     }
+
+    /// The workout with the sets logged last time as targets. What was logged in
+    /// the deload doesn't count.
+    pub fn with_targets(self, workout: &PlannedWorkout) -> PlannedWorkout {
+        let done: Vec<_> = self
+            .done(workout.id)
+            .filter(|(_, mesocycle)| mesocycle.period != Period::Deload)
+            .collect();
+        // Finished workouts only have exercises with logged sets.
+        let logged_last = |exercise: Uuid| {
+            let mut exercises = done.iter().flat_map(|(f, _)| &f.workout.exercises);
+            let logged = exercises.find(|e| e.planned_id == exercise)?;
+            Some(to_targets(logged.sets.iter().filter_map(|set| set.logged)))
+        };
+        let exercises = workout.exercises.iter();
+        PlannedWorkout {
+            exercises: exercises
+                .map(|exercise| PlannedExercise {
+                    sets: logged_last(exercise.id).unwrap_or_else(|| exercise.sets.clone()),
+                    ..exercise.clone()
+                })
+                .collect(),
+            ..workout.clone()
+        }
+    }
+}
+
+/// Sets next to each other with the same values are one group.
+fn to_targets(sets: impl Iterator<Item = LoggedSet>) -> Vec<SetGroup> {
+    let mut groups: Vec<SetGroup> = Vec::new();
+    for set in sets {
+        let group = SetGroup {
+            count: 1,
+            reps: RepTarget::Exact(set.reps),
+            weight_grams: set.weight_grams,
+            rir: set.rir,
+        };
+        let last = groups.last_mut().filter(|last| last.count < u8::MAX);
+        let values = |group: &SetGroup| (group.reps, group.weight_grams, group.rir);
+        match last.filter(|last| values(last) == values(&group)) {
+            Some(last) => last.count += 1,
+            None => groups.push(group),
+        }
+    }
+    groups
 }

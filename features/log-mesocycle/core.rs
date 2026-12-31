@@ -160,7 +160,7 @@ impl MesocycleLog {
             id: progress.mesocycle.id,
             period,
         };
-        let workout = workout.clone();
+        let workout = progress.with_targets(workout);
         self.failure = None;
         log.start_planned(workout, Some(mesocycle));
     }

@@ -9,7 +9,7 @@ use crate::{
         Failure as WorkoutFailure, Field,
         test_utils::{FakeStorage as FakeWorkouts, RANGE, group, plan},
     },
-    shared::data_model::{SetGroup, Workout},
+    shared::data_model::{RepTarget, SetGroup, Workout},
 };
 
 #[derive(Clone, Default)]
@@ -43,6 +43,10 @@ impl StartedMesocycleStorage for FakeStorage {
 /// 2 sets of 8 to 12 reps @ RIR 2, without a weight.
 fn entered() -> Vec<SetGroup> {
     vec![group(2, RANGE, None, Some(2))]
+}
+
+fn target(count: u8, reps: u8, kg: u32, rir: u8) -> SetGroup {
+    group(count, RepTarget::Exact(reps), Some(kg * 1000), Some(rir))
 }
 
 /// Each workout has this many exercises.
@@ -145,6 +149,11 @@ impl Test {
         self.log.open().map(|open| open.name.as_str())
     }
 
+    /// The `PlannedExercise.id` in the open workout.
+    fn exercise(&self, exercise: usize) -> Uuid {
+        self.log.open().unwrap().exercises[exercise].planned_id
+    }
+
     fn set(&self, exercise: usize, set: usize) -> Uuid {
         self.log.open().unwrap().exercises[exercise].sets[set].id
     }
@@ -181,6 +190,12 @@ impl Test {
 
     fn confirm(&mut self) -> bool {
         self.mesocycles.confirm(&mut self.log)
+    }
+
+    /// The targets of each exercise that a workout would have now.
+    fn targets(&self, name: &str) -> Vec<Vec<SetGroup>> {
+        let workout = self.progress().with_targets(self.workout(name));
+        workout.exercises.into_iter().map(|e| e.sets).collect()
     }
 
     fn question(&self) -> QuestionTexts {
@@ -517,6 +532,147 @@ fn starting_a_workout_that_cannot_be_stored_shows_that() {
     test.workouts.fails.set(false);
     test.open("A");
     assert_eq!(test.log.failure(), None);
+}
+
+// Targets
+
+#[test]
+fn the_first_microcycle_has_the_entered_targets_and_then_what_was_logged() {
+    let mut test = Test::start(3, false);
+    assert_eq!(test.targets("A"), [entered(), entered()]);
+    test.open("A");
+    let exercise = test.exercise(0);
+    test.log.add_set(exercise);
+    test.log.add_set(exercise);
+    test.log_set(0, 0, "11", "60", 1);
+    test.log_set(0, 1, "11", "60", 1);
+    test.log_set(0, 2, "10", "", 0);
+    test.log_set(0, 3, "11", "60", 1);
+    // Only one of the two sets.
+    test.log_set(1, 1, "9", "20", 3);
+    test.finish();
+    let logged = [
+        vec![
+            target(2, 11, 60, 1),
+            group(1, RepTarget::Exact(10), None, Some(0)),
+            target(1, 11, 60, 1),
+        ],
+        vec![target(1, 9, 20, 3)],
+    ];
+    assert_eq!(test.targets("A"), logged);
+    test.do_workout("B");
+    test.do_workout("C");
+    test.open("A");
+    let plan: Vec<_> = test.log.open().unwrap().plan.iter().collect();
+    assert_eq!([&plan[0].sets, &plan[1].sets], [&logged[0], &logged[1]]);
+    // Confirming logs exactly that.
+    let first = test.set(0, 0);
+    assert_eq!(test.log.done(first), None);
+    test.finish();
+    assert_eq!(test.targets("A")[0], [target(1, 11, 60, 1)]);
+}
+
+#[test]
+fn train_shows_the_targets_from_last_time() {
+    let mut test = Test::start(3, false);
+    test.do_workout("A");
+    test.do_workout("B");
+    test.open("C");
+    test.log_set(0, 0, "9", "50", 1);
+    test.finish();
+    assert_eq!(test.current(), MICROCYCLE_2);
+    test.mesocycles.toggle_card(&test.log);
+    let id = test.workout("C").id;
+    test.mesocycles.toggle_workout(id);
+    let exercises = listed(&test, "C").exercises.unwrap();
+    assert_eq!(exercises[0].sets, [target(1, 9, 50, 1)]);
+}
+
+#[test]
+fn a_mesocycle_that_is_started_again_has_the_entered_targets() {
+    let mut test = Test::new();
+    let planned = mesocycle("Strength", 2, false, &[("A", 1)]);
+    test.start_mesocycle(&planned);
+    test.open("A");
+    test.log_set(0, 0, "10", "50", 1);
+    test.finish();
+    test.start_mesocycle(&planned);
+    test.confirm();
+    assert_eq!(test.targets("A"), [entered()]);
+}
+
+#[test]
+fn only_different_values_split_the_targets() {
+    let mut test = Test::start(3, false);
+    test.open("A");
+    let exercise = test.exercise(0);
+    for _ in 0..2 {
+        test.log.add_set(exercise);
+    }
+    test.log_set(0, 0, "10", "60", 2);
+    test.log_set(0, 1, "9", "60", 2);
+    test.log_set(0, 2, "9", "55", 2);
+    test.log_set(0, 3, "9", "55", 1);
+    test.finish();
+    let expected = [
+        target(1, 10, 60, 2),
+        target(1, 9, 60, 2),
+        target(1, 9, 55, 2),
+        target(1, 9, 55, 1),
+    ];
+    assert_eq!(test.targets("A")[0], expected);
+}
+
+#[test]
+fn an_exercise_without_logged_sets_keeps_the_targets_it_had() {
+    let mut test = Test::start(4, false);
+    test.open("A");
+    test.log_set(0, 0, "10", "60", 2);
+    test.finish();
+    // Never logged, so the entered ones.
+    assert_eq!(test.targets("A")[1], entered());
+    test.do_workout("B");
+    test.do_workout("C");
+    test.open("A");
+    test.log_set(1, 0, "12", "20", 1);
+    let first = test.exercise(0);
+    test.log.delete_exercise(first);
+    test.finish();
+    let expected = [vec![target(1, 10, 60, 2)], vec![target(1, 12, 20, 1)]];
+    assert_eq!(test.targets("A"), expected);
+}
+
+#[test]
+fn an_exercise_that_is_there_twice_has_its_own_targets() {
+    let mut test = Test::new();
+    let mut planned = mesocycle("Strength", 3, false, &[("A", 2)]);
+    let Day::Workout(workout) = &mut planned.days[0] else {
+        panic!("the first day is a workout");
+    };
+    workout.exercises[1].exercise_id = workout.exercises[0].exercise_id;
+    test.start_mesocycle(&planned);
+    test.open("A");
+    test.log_set(0, 0, "10", "60", 2);
+    test.log_set(1, 0, "12", "40", 1);
+    test.finish();
+    let expected = [vec![target(1, 10, 60, 2)], vec![target(1, 12, 40, 1)]];
+    assert_eq!(test.targets("A"), expected);
+}
+
+#[test]
+fn the_deload_uses_targets_but_never_sets_them() {
+    let mut test = Test::start(1, true);
+    test.open("A");
+    test.log_set(0, 0, "10", "60", 2);
+    test.finish();
+    test.do_workout("B");
+    test.do_workout("C");
+    assert_eq!(test.current(), DELOAD);
+    assert_eq!(test.targets("A")[0], [target(1, 10, 60, 2)]);
+    test.open("A");
+    test.log_set(0, 0, "5", "30", 5);
+    test.finish();
+    assert_eq!(test.targets("A")[0], [target(1, 10, 60, 2)]);
 }
 
 // Going on
