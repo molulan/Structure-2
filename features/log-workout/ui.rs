@@ -15,7 +15,7 @@ use crate::{
         back::use_back,
         ui::{
             ErrorMessage, FullScreenPage, QuestionDialog, RemovedRow, close_keyboard,
-            scroll_into_view, scroll_to_top,
+            focus_in_place, scroll_into_view, scroll_to_top,
         },
     },
 };
@@ -149,8 +149,8 @@ pub fn WorkoutPages() -> Element {
     });
     use_effect(move || {
         if let Some((set, field)) = focus() {
-            let id = field_id(set, field);
-            document::eval(&format!("document.getElementById({id:?})?.focus();"));
+            // Scrolling to the field would stop the scrolling to its set.
+            focus_in_place(&field_id(set, field));
         }
     });
 
@@ -353,8 +353,8 @@ pub fn FailureMessage(shows: bool, text: &'static str) -> Element {
     }
 }
 
-/// Scrolls to the current set each time there is another one, and when the
-/// keyboard leaves less room while the user types in it.
+/// Scrolls to the current set and its messages each time there is another one,
+/// and when the keyboard leaves less room while the user types in it.
 fn use_scroll_to_current() {
     let Screen { log, .. } = use_context();
     let current = use_memo(move || log.read().current());
@@ -364,7 +364,7 @@ fn use_scroll_to_current() {
         if current != *previous.peek() {
             previous.set(current);
             if let Some(set) = current {
-                scroll_into_view(&row_id(set));
+                scroll_into_view(&set_id(set));
             }
         }
     });
@@ -375,7 +375,7 @@ fn use_scroll_to_current() {
                 // Hiding the keyboard keeps the field focused, and leaves more room.
                 if (innerHeight < height) {
                     document.querySelector('.log-workout .current:focus-within')
-                        ?.scrollIntoView({ block: 'nearest' });
+                        ?.closest('li').scrollIntoView({ block: 'nearest' });
                 }
                 height = innerHeight;
             };",
@@ -385,6 +385,11 @@ fn use_scroll_to_current() {
 
 fn row_id(id: Uuid) -> String {
     format!("row-{id}")
+}
+
+/// The set with the messages below it.
+fn set_id(id: Uuid) -> String {
+    format!("set-{id}")
 }
 
 fn field_id(set: Uuid, field: Field) -> String {

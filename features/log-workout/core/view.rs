@@ -74,6 +74,9 @@ pub struct SetView {
     pub weight_is_filled_in: bool,
     pub rir_is_filled_in: bool,
     pub shows_weight_error: bool,
+    /// Whether it can't be logged without reps in reserve.
+    pub needs_rir: bool,
+    pub shows_rir_error: bool,
 }
 
 pub fn view(workout: &StartedWorkout, session: &Session) -> WorkoutView {
@@ -157,6 +160,8 @@ fn set_view(id: Uuid, number: usize, is_current: bool, values: Values) -> SetVie
         weight_is_filled_in: values.weight_is_filled_in,
         rir_is_filled_in: values.rir_is_filled_in,
         shows_weight_error: values.shows_weight_error,
+        needs_rir: values.needs_rir,
+        shows_rir_error: values.shows_rir_error,
     }
 }
 

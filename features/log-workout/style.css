@@ -421,6 +421,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    /* Also without "None". */
+    min-height: 44px;
     padding-left: 5px;
     font-size: calc(15 * var(--pt));
     font-weight: 600;

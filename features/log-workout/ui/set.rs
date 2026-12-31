@@ -2,7 +2,7 @@
 
 use dioxus::prelude::*;
 
-use super::{FailureMessage, NOT_SAVED, Screen, Swipe, field_id, scroll_into_view};
+use super::{FailureMessage, NOT_SAVED, Screen, Swipe, field_id, scroll_into_view, set_id};
 use crate::{
     log_workout::core::{EMPTY, Failure, Field, NumberText, RirChoices, SetView},
     shared::{
@@ -23,8 +23,18 @@ pub fn SetItem(set: SetView) -> Element {
     let failure = log.read().failure();
     let choices = log.read().rir_choices().filter(|_| set.is_current);
 
+    // With its messages, which can be out of sight. Not if the user went on to
+    // another set.
+    let show = move || {
+        let log = log.peek();
+        if log.current() == Some(id) || log.failure() == Some(Failure::Set(id)) {
+            scroll_into_view(&set_id(id));
+        }
+    };
     let done = move |_| {
         let next = log.write().done(id);
+        // Nothing else scrolls if the message already showed.
+        show();
         let Some(field) = next else {
             close_keyboard();
             return;
@@ -83,7 +93,18 @@ pub fn SetItem(set: SetView) -> Element {
         }
         div { id: "error-{id}", role: "status",
             if set.shows_weight_error {
-                div { class: "error-message", ErrorMessage { text: WEIGHT_ERROR } }
+                div {
+                    class: "error-message",
+                    onmounted: move |_| show(),
+                    ErrorMessage { text: WEIGHT_ERROR }
+                }
+            }
+            if set.shows_rir_error {
+                div {
+                    class: "error-message",
+                    onmounted: move |_| show(),
+                    ErrorMessage { text: "Pick a RIR." }
+                }
             }
         }
         FailureMessage { shows: failure == Some(Failure::Set(id)), text: NOT_SAVED }
@@ -176,7 +197,13 @@ fn Rir(set: SetView, is_open: bool) -> Element {
     rsx! {
         button {
             r#type: "button",
-            class: if is_open { "value rir open" } else { "value rir" },
+            class: "value rir",
+            class: if is_open {
+                "open"
+            } else if set.shows_rir_error {
+                "invalid"
+            },
+            "aria-describedby": if set.shows_rir_error { "error-{id}" },
             "aria-label": set.rir_aloud(),
             "aria-expanded": if is_open { "true" } else { "false" },
             onclick: move |_| {
@@ -221,11 +248,13 @@ fn RirPicker(set: SetView, choices: RirChoices) -> Element {
                 onmounted: |_| scroll_into_view("rir-choices"),
                 div { class: "question",
                     span { id: "rir-question", "How many reps did you have left?" }
-                    button {
-                        r#type: "button",
-                        "aria-pressed": if set.rir.is_none() { "true" } else { "false" },
-                        onclick: move |_| log.write().set_rir(id, None),
-                        "None"
+                    if !set.needs_rir {
+                        button {
+                            r#type: "button",
+                            "aria-pressed": if set.rir.is_none() { "true" } else { "false" },
+                            onclick: move |_| log.write().set_rir(id, None),
+                            "None"
+                        }
                     }
                 }
                 div { class: "choices",

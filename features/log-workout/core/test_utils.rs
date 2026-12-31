@@ -6,7 +6,7 @@ use std::{
 };
 
 use super::*;
-use crate::shared::data_model::{LoggedSet, RepTarget, SetGroup, WorkoutExercise};
+use crate::shared::data_model::{LoggedSet, Period, RepTarget, SetGroup, WorkoutExercise};
 
 pub const RANGE: RepTarget = RepTarget::Range {
     lowest: 8,
@@ -85,6 +85,17 @@ impl Test {
         let mut log = WorkoutLog::load(storage.clone());
         log.start(&plan(exercises), |_| Some("Bench press".into()));
         Self { log, storage }
+    }
+
+    /// The same, but the workout belongs to a mesocycle.
+    pub fn start_in_mesocycle(exercises: Vec<Vec<SetGroup>>) -> Self {
+        let mut test = Self::start(exercises);
+        let open = test.log.saved.open.as_mut().unwrap();
+        open.mesocycle = Some(MesocycleWorkout {
+            id: Uuid::new_v4(),
+            period: Period::Microcycle(1),
+        });
+        test
     }
 
     /// As after the app was closed.

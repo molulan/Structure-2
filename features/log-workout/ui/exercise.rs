@@ -2,7 +2,7 @@
 
 use dioxus::prelude::*;
 
-use super::{DeletedRow, FailureMessage, NOT_SAVED, REMOVED, Screen, Swipe, set::SetItem};
+use super::{DeletedRow, FailureMessage, NOT_SAVED, REMOVED, Screen, Swipe, set::SetItem, set_id};
 use crate::{
     log_workout::core::{ExerciseView, Failure, SetRow, exercise_name},
     shared::ui::{Check, close_keyboard},
@@ -68,8 +68,8 @@ pub fn ExerciseCard(exercise: ExerciseView) -> Element {
                 for row in exercise.sets {
                     match row {
                         SetRow::Set(set) => rsx! {
-                            li { key: "{set.id}",
-                                SetItem { set }
+                            li { key: "{set.id}", id: set_id(set.id),
+                                SetItem { set: set.clone() }
                             }
                         },
                         SetRow::Removed(number) => rsx! {

@@ -211,6 +211,8 @@ mod tests {
             weight_is_filled_in: false,
             rir_is_filled_in: false,
             shows_weight_error: false,
+            needs_rir: false,
+            shows_rir_error: false,
         }
     }
 

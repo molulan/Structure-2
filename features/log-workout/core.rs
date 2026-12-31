@@ -55,7 +55,8 @@ pub enum RirChoices {
 }
 
 impl RirChoices {
-    /// The choices, in the order to show them. "None" can always be chosen.
+    /// The choices, in the order to show them. "None" can be chosen too, except
+    /// for a set that needs reps in reserve.
     pub fn values(self) -> &'static [u8] {
         match self {
             Self::From0To5 => &[5, 4, 3, 2, 1, 0],
@@ -347,11 +348,10 @@ impl WorkoutLog {
         let Some(logged) = values.to_logged() else {
             self.make_current(Some(set));
             self.leave_weight(set);
-            let field = match values.reps_to_log() {
-                None => Field::Reps,
-                Some(_) => Field::Weight,
-            };
-            return Some(field);
+            let field = values.field_to_fix();
+            // The user is only sent to one thing at a time.
+            self.session.typed.entry(set).or_default().shows_rir_error = field.is_none();
+            return field;
         };
 
         let stored = self.store_change(Failure::Set(set), |workout| {
@@ -425,7 +425,15 @@ impl WorkoutLog {
         });
         if deleted {
             self.session.removed = removed;
+            self.forget_rir_error(set);
             self.replace_deleted_current(exercise);
+        }
+    }
+
+    /// So it doesn't come back with Undo.
+    fn forget_rir_error(&mut self, set: Uuid) {
+        if let Some(typed) = self.session.typed.get_mut(&set) {
+            typed.shows_rir_error = false;
         }
     }
 
@@ -456,6 +464,11 @@ impl WorkoutLog {
             removed = Some(Removed::Exercise { index, exercise });
         });
         if deleted {
+            if let Some(Removed::Exercise { exercise, .. }) = &removed {
+                for set in &exercise.sets {
+                    self.forget_rir_error(set.id);
+                }
+            }
             self.session.removed = removed;
             self.replace_deleted_current(index);
         }
@@ -736,7 +749,7 @@ mod tests {
         test_utils::{FakeStorage, RANGE, Test, exact, group, logged, plan, range},
         *,
     };
-    use crate::shared::data_model::RepTarget;
+    use crate::shared::data_model::{Period, RepTarget};
 
     fn finished(test: &Test) -> Option<&str> {
         test.log.message().map(|message| message.text.as_str())
@@ -1635,6 +1648,78 @@ mod tests {
         test.log.confirm();
         assert_eq!(*test.storage.saved.borrow(), LoggedWorkouts::default());
         assert_eq!(finished(&test), None);
+    }
+
+    // In a mesocycle
+
+    #[test]
+    fn a_set_of_a_mesocycle_needs_a_rir() {
+        let mut test = Test::start_in_mesocycle(vec![range(2), exact(1)]);
+        let set = test.set(0, 0);
+        assert!(set.needs_rir && !set.can_log && !set.shows_rir_error);
+        test.log.select(test.id(1, 0));
+        // Missing reps and a wrong weight come first, without that message.
+        assert_eq!(test.done(0, 0), Some(Field::Reps));
+        assert!(!test.set(0, 0).shows_rir_error);
+        test.type_text(0, 0, Field::Reps, "9");
+        test.type_text(0, 0, Field::Weight, ",");
+        assert_eq!(test.done(0, 0), Some(Field::Weight));
+        assert!(!test.set(0, 0).shows_rir_error);
+        test.type_text(0, 0, Field::Weight, "");
+        assert_eq!(test.done(0, 0), None);
+        assert_eq!(test.saved_set(0, 0), None);
+        assert_eq!(test.current(), Some((0, 0)));
+        assert_eq!(test.log.rir_choices(), None);
+        assert!(test.set(0, 0).shows_rir_error && !test.set(0, 1).shows_rir_error);
+        // It goes when something else is missing at the next Done.
+        test.type_text(0, 0, Field::Reps, "");
+        assert_eq!(test.done(0, 0), Some(Field::Reps));
+        assert!(!test.set(0, 0).shows_rir_error);
+        test.type_text(0, 0, Field::Reps, "9");
+        // The weight stays optional.
+        test.log.set_rir(test.id(0, 0), Some(0));
+        assert!(test.set(0, 0).can_log && !test.set(0, 0).shows_rir_error);
+        test.done(0, 0);
+        assert_eq!(test.saved_set(0, 0), logged(9, None, Some(0)));
+
+        // The planned one is filled in.
+        test.done(1, 0);
+        assert_eq!(test.saved_set(1, 0).unwrap().rir, Some(2));
+        // Also for an added set, unless there is none above it.
+        test.log.delete_set(test.id(1, 0));
+        test.add_set(1);
+        test.type_text(1, 0, Field::Reps, "9");
+        assert!(!test.set(1, 0).can_log);
+    }
+
+    #[test]
+    fn a_set_in_the_deload_needs_a_rir_too() {
+        let mut test = Test::start_in_mesocycle(vec![range(1)]);
+        let open = test.log.saved.open.as_mut().unwrap();
+        open.mesocycle.as_mut().unwrap().period = Period::Deload;
+        test.type_text(0, 0, Field::Reps, "9");
+        test.done(0, 0);
+        assert_eq!(test.saved_set(0, 0), None);
+        assert!(test.set(0, 0).shows_rir_error);
+    }
+
+    #[test]
+    fn a_missing_rir_is_forgotten_when_deleting() {
+        let mut test = Test::start_in_mesocycle(vec![range(2)]);
+        test.type_text(0, 0, Field::Reps, "9");
+        let deletions: [fn(&mut Test); 2] = [
+            |test| test.log.delete_set(test.id(0, 0)),
+            |test| test.delete_exercise(0),
+        ];
+        for delete in deletions {
+            test.done(0, 0);
+            assert!(test.set(0, 0).shows_rir_error);
+            delete(&mut test);
+            test.log.undo_delete();
+            assert!(!test.set(0, 0).shows_rir_error);
+            // What was typed is back.
+            assert_eq!(test.set(0, 0).reps, "9");
+        }
     }
 
     // Coming back after the app was closed

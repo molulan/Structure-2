@@ -4,6 +4,7 @@ use std::collections::HashMap;
 
 use uuid::Uuid;
 
+use super::Field;
 use crate::shared::{
     data_model::{LoggedSet, RepTarget, StartedExercise, StartedWorkout},
     weight::{has_weight_error, is_digits, kg, parse_grams},
@@ -25,6 +26,8 @@ pub struct Typed {
     pub rir: Option<Option<u8>>,
     /// Whether the weight was left with an error that is not fixed yet.
     shows_weight_error: bool,
+    /// Whether the user tried to log it without the reps in reserve it needs.
+    pub shows_rir_error: bool,
 }
 
 impl Typed {
@@ -34,6 +37,7 @@ impl Typed {
             weight: Some(values.weight),
             rir: Some(values.rir),
             shows_weight_error: false,
+            shows_rir_error: false,
         }
     }
 
@@ -61,6 +65,9 @@ pub struct Values {
     pub weight_is_filled_in: bool,
     pub rir_is_filled_in: bool,
     pub shows_weight_error: bool,
+    /// Whether it can't be logged without reps in reserve.
+    pub needs_rir: bool,
+    pub shows_rir_error: bool,
 }
 
 impl Values {
@@ -72,9 +79,24 @@ impl Values {
         }
     }
 
+    pub fn lacks_rir(&self) -> bool {
+        self.needs_rir && self.rir.is_none()
+    }
+
+    /// The field to type in before the set can be logged, if any.
+    pub fn field_to_fix(&self) -> Option<Field> {
+        if self.reps_to_log().is_none() {
+            Some(Field::Reps)
+        } else if has_weight_error(&self.weight) {
+            Some(Field::Weight)
+        } else {
+            None
+        }
+    }
+
     /// `None` while the set cannot be logged.
     pub fn to_logged(&self) -> Option<LoggedSet> {
-        if has_weight_error(&self.weight) {
+        if has_weight_error(&self.weight) || self.lacks_rir() {
             return None;
         }
         Some(LoggedSet {
@@ -92,6 +114,7 @@ pub fn values(
     typed: &HashMap<Uuid, Typed>,
 ) -> Vec<Values> {
     let not_typed = Typed::default();
+    let needs_rir = workout.mesocycle.is_some();
     let mut all: Vec<Values> = Vec::new();
     // The planned and logged weight of the logged sets so far.
     let mut logged_weights: Vec<(Option<u32>, Option<u32>)> = Vec::new();
@@ -111,6 +134,8 @@ pub fn values(
                 weight_is_filled_in: false,
                 rir_is_filled_in: false,
                 shows_weight_error: false,
+                needs_rir,
+                shows_rir_error: false,
             });
             continue;
         }
@@ -124,15 +149,18 @@ pub fn values(
                 .map_or(planned_weight, |&(_, logged)| logged)
         };
         let weight = typed.weight.clone();
+        let rir = typed.rir.unwrap_or(target.and_then(|target| target.rir));
         all.push(Values {
             is_logged: false,
             target: reps_target,
             reps: typed.reps.clone(),
             weight: weight.unwrap_or_else(|| weight_text(filled_in_weight())),
-            rir: typed.rir.unwrap_or(target.and_then(|target| target.rir)),
+            rir,
             weight_is_filled_in: typed.weight.is_none(),
             rir_is_filled_in: typed.rir.is_none(),
             shows_weight_error: typed.shows_weight_error,
+            needs_rir,
+            shows_rir_error: typed.shows_rir_error && needs_rir && rir.is_none(),
         });
     }
     all
@@ -145,10 +173,7 @@ fn weight_text(grams: Option<u32>) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::log_workout::core::{
-        Field,
-        test_utils::{RANGE, Test, exact, group, logged},
-    };
+    use crate::log_workout::core::test_utils::{RANGE, Test, exact, group, logged};
 
     #[test]
     fn only_weight_and_rir_are_filled_in() {
