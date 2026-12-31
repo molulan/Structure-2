@@ -18,8 +18,7 @@ mesocycle.
 - A started mesocycle is a copy. Microcycles added to it aren't added to the
   one in the library.
 - Deleting a mesocycle from the library doesn't affect one that was started
-  from it, nor what was logged. Starting another mesocycle also ends the
-  chance to undo a deletion.
+  from it, nor what was logged.
 
 ### The next workout
 - The user can see the current microcycle, how many there are, and which
