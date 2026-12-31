@@ -2,13 +2,11 @@
 
 use dioxus::prelude::*;
 
-use super::{
-    FailureMessage, NOT_SAVED, Screen, Swipe, exercise::Check, field_id, scroll_into_view,
-};
+use super::{FailureMessage, NOT_SAVED, Screen, Swipe, field_id, scroll_into_view};
 use crate::{
     log_workout::core::{EMPTY, Failure, Field, NumberText, RirChoices, SetView},
     shared::{
-        ui::{ErrorMessage, TextField, close_keyboard},
+        ui::{Check, ErrorMessage, TextField, close_keyboard},
         weight::WEIGHT_ERROR,
     },
 };

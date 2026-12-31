@@ -2,7 +2,7 @@
 
 mod start;
 #[cfg(test)]
-mod test_utils;
+pub mod test_utils;
 mod text;
 mod typed;
 mod view;
@@ -10,7 +10,6 @@ mod view;
 use std::{
     collections::{HashMap, HashSet},
     io,
-    time::{SystemTime, UNIX_EPOCH},
 };
 
 use uuid::Uuid;
@@ -23,9 +22,10 @@ pub use self::{
 };
 use crate::shared::{
     data_model::{
-        FinishedWorkout, LoggedWorkouts, PlannedExercise, SetGroup, StartedExercise, StartedSet,
-        StartedWorkout, Workout,
+        FinishedWorkout, LoggedWorkouts, MesocycleWorkout, PlannedExercise, PlannedWorkout,
+        SetGroup, StartedExercise, StartedSet, StartedWorkout, Workout,
     },
+    time::now,
     weight::accepts_weight,
 };
 
@@ -96,6 +96,14 @@ pub enum Question {
     },
 }
 
+/// What the user did last, to tell them.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Message {
+    pub text: String,
+    /// What it completed.
+    pub detail: Option<String>,
+}
+
 /// What could not be stored, to show it there.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Failure {
@@ -144,8 +152,7 @@ pub struct WorkoutLog {
     saved: LoggedWorkouts,
     storage: Box<dyn LoggedWorkoutStorage>,
     session: Session,
-    /// The name of the workout finished last, until another is started.
-    finished: Option<String>,
+    message: Option<Message>,
     failure: Option<Failure>,
 }
 
@@ -160,7 +167,7 @@ impl WorkoutLog {
             saved,
             storage: Box::new(storage),
             session: Session::default(),
-            finished: None,
+            message: None,
             failure: None,
         };
         log.make_current(log.current_after_opening());
@@ -173,8 +180,24 @@ impl WorkoutLog {
         Some(view::view(workout, &self.session))
     }
 
-    pub fn finished(&self) -> Option<&str> {
-        self.finished.as_deref()
+    /// The open workout as it is stored.
+    pub fn open(&self) -> Option<&StartedWorkout> {
+        self.saved.open.as_ref()
+    }
+
+    /// Oldest first.
+    pub fn finished(&self) -> &[FinishedWorkout] {
+        &self.saved.finished
+    }
+
+    /// What was finished last, until another workout is started.
+    pub fn message(&self) -> Option<&Message> {
+        self.message.as_ref()
+    }
+
+    /// Shows this instead of what was finished last.
+    pub fn set_message(&mut self, message: Option<Message>) {
+        self.message = message;
     }
 
     pub fn failure(&self) -> Option<Failure> {
@@ -203,10 +226,7 @@ impl WorkoutLog {
     /// Does nothing while a workout is open. `exercise_name` finds a name by
     /// `Exercise.id`.
     pub fn start(&mut self, workout: &Workout, exercise_name: impl Fn(Uuid) -> Option<String>) {
-        if self.saved.open.is_some() {
-            return;
-        }
-        let plan: Vec<_> = workout
+        let plan = workout
             .exercises
             .iter()
             .map(|exercise| PlannedExercise {
@@ -216,18 +236,32 @@ impl WorkoutLog {
                 sets: exercise.sets.clone(),
             })
             .collect();
+        let workout = PlannedWorkout {
+            id: workout.id,
+            name: workout.name.clone(),
+            exercises: plan,
+        };
+        self.start_planned(workout, None);
+    }
+
+    /// The same for a workout that may belong to a mesocycle.
+    pub fn start_planned(&mut self, workout: PlannedWorkout, mesocycle: Option<MesocycleWorkout>) {
+        if self.saved.open.is_some() {
+            return;
+        }
         let started = StartedWorkout {
             id: Uuid::new_v4(),
             workout_id: workout.id,
-            name: workout.name.clone(),
+            name: workout.name,
             started_at: now(),
-            exercises: plan.iter().map(start_exercise).collect(),
-            plan,
+            exercises: workout.exercises.iter().map(start_exercise).collect(),
+            plan: workout.exercises,
             last_logged: None,
+            mesocycle,
         };
         if self.store_open(Some(started), Failure::Start(workout.id)) {
             self.session = Session::default();
-            self.finished = None;
+            self.message = None;
             self.make_current(self.current_after_opening());
         }
     }
@@ -485,7 +519,10 @@ impl WorkoutLog {
         });
         if self.save(Failure::Finish) {
             self.session = Session::default();
-            self.finished = Some(name);
+            self.message = Some(Message {
+                text: format!("Finished {name}"),
+                detail: None,
+            });
         } else {
             self.saved.finished.pop();
             self.saved.open = Some(open);
@@ -643,13 +680,6 @@ impl WorkoutLog {
     }
 }
 
-/// In whole seconds since 1970, in UTC.
-fn now() -> u64 {
-    SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map_or(0, |time| time.as_secs())
-}
-
 fn start_exercise(planned: &PlannedExercise) -> StartedExercise {
     let count: u16 = planned
         .sets
@@ -707,6 +737,10 @@ mod tests {
         *,
     };
     use crate::shared::data_model::RepTarget;
+
+    fn finished(test: &Test) -> Option<&str> {
+        test.log.message().map(|message| message.text.as_str())
+    }
 
     // Starting
 
@@ -805,7 +839,7 @@ mod tests {
         test.done(0, 0);
         test.log.finish();
         test.log.forget_failure();
-        assert_eq!(test.log.finished(), Some("Push day"));
+        assert_eq!(finished(&test), Some("Finished Push day"));
     }
 
     #[test]
@@ -1444,10 +1478,7 @@ mod tests {
     // Finishing and discarding
 
     #[test]
-    fn times_are_whole_seconds_since_1970() {
-        // Between 2020 and 2100.
-        assert!((1_577_836_800..4_102_444_800).contains(&now()));
-
+    fn a_finished_workout_has_the_times_it_started_and_finished() {
         let mut test = Test::start(vec![exact(1)]);
         test.log.saved.open.as_mut().unwrap().started_at = 1_700_000_000;
         test.done(0, 0);
@@ -1511,7 +1542,7 @@ mod tests {
         let before = now();
         test.log.confirm();
         assert_eq!(test.log.workout(), None);
-        assert_eq!(test.log.finished(), Some("Push day"));
+        assert_eq!(finished(&test), Some("Finished Push day"));
         assert!(test.is_stored());
 
         let saved = test.storage.saved.borrow();
@@ -1542,7 +1573,7 @@ mod tests {
 
         // Finished workouts are kept, and the message goes with the next start.
         test.log.start(&plan(vec![exact(1)]), |_| None);
-        assert_eq!(test.log.finished(), None);
+        assert_eq!(finished(&test), None);
         test.done(0, 0);
         test.log.finish();
         assert_eq!(test.storage.saved.borrow().finished.len(), 2);
@@ -1560,7 +1591,7 @@ mod tests {
         assert_eq!(test.log.question(), None);
         assert_eq!(test.log.failure(), Some(Failure::Finish));
         assert_eq!(test.log.workout(), before);
-        assert_eq!(test.log.finished(), None);
+        assert_eq!(finished(&test), None);
 
         test.storage.fails.set(false);
         test.log.finish();
@@ -1603,7 +1634,7 @@ mod tests {
         test.log.discard();
         test.log.confirm();
         assert_eq!(*test.storage.saved.borrow(), LoggedWorkouts::default());
-        assert_eq!(test.log.finished(), None);
+        assert_eq!(finished(&test), None);
     }
 
     // Coming back after the app was closed

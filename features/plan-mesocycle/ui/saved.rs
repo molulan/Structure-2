@@ -12,8 +12,18 @@ use crate::{
     shared::ui::{FullScreenPage, QuestionDialog},
 };
 
+/// `back_to` is the name of the page below it.
 #[component]
-pub fn SavedPage(id: Uuid, on_close: EventHandler) -> Element {
+pub fn SavedPage(
+    id: Uuid,
+    back_to: &'static str,
+    can_delete: bool,
+    on_close: EventHandler,
+    /// Stays below what scrolls.
+    footer: Element,
+    /// Whether a question about it is open.
+    is_covered: bool,
+) -> Element {
     let mut planner = use_context::<Signal<Planner>>();
     let exercises = use_context::<Signal<Exercises>>();
     let mut is_asking = use_signal(|| false);
@@ -30,10 +40,11 @@ pub fn SavedPage(id: Uuid, on_close: EventHandler) -> Element {
         FullScreenPage {
             class: "saved",
             title: mesocycle.name.clone(),
-            back_to: "Plan",
+            back_to,
             on_close,
-            is_covered: is_asking(),
-            p { class: "detail", {length(mesocycle)} }
+            is_covered: is_covered || is_asking(),
+            footer,
+            p { class: "detail", {length(mesocycle.microcycles, mesocycle.deload)} }
             ol { role: "list",
                 for (day, name) in mesocycle.days.iter().zip(names) {
                     if let Some(workout) = day.workout() {
@@ -49,18 +60,20 @@ pub fn SavedPage(id: Uuid, on_close: EventHandler) -> Element {
                     }
                 }
             }
-            button {
-                r#type: "button",
-                class: "button destructive delete",
-                onclick: move |_| {
-                    planner.write().forget_failure_of(Failure::Delete);
-                    is_asking.set(true);
-                },
-                "Delete mesocycle"
-            }
-            Message {
-                id: "delete-message",
-                text: (state.failure() == Some(Failure::Delete)).then(|| NOT_SAVED.into()),
+            if can_delete {
+                button {
+                    r#type: "button",
+                    class: "button destructive delete",
+                    onclick: move |_| {
+                        planner.write().forget_failure_of(Failure::Delete);
+                        is_asking.set(true);
+                    },
+                    "Delete mesocycle"
+                }
+                Message {
+                    id: "delete-message",
+                    text: (state.failure() == Some(Failure::Delete)).then(|| NOT_SAVED.into()),
+                }
             }
         }
         if is_asking() {

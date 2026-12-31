@@ -110,6 +110,11 @@ impl Planner {
         rows
     }
 
+    /// The saved mesocycles.
+    pub fn newest_first(&self) -> impl Iterator<Item = &Mesocycle> {
+        self.library.iter().rev()
+    }
+
     /// A saved mesocycle.
     pub fn get(&self, id: Uuid) -> Option<&Mesocycle> {
         self.library.iter().find(|mesocycle| mesocycle.id == id)

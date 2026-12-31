@@ -5,7 +5,7 @@ use dioxus::prelude::*;
 use super::{DeletedRow, FailureMessage, NOT_SAVED, REMOVED, Screen, Swipe, set::SetItem};
 use crate::{
     log_workout::core::{ExerciseView, Failure, SetRow, exercise_name},
-    shared::ui::close_keyboard,
+    shared::ui::{Check, close_keyboard},
 };
 
 #[component]
@@ -93,17 +93,6 @@ pub fn ExerciseCard(exercise: ExerciseView) -> Element {
                 "Add set"
             }
             FailureMessage { shows: failure == Some(Failure::AddSet(id)), text: NOT_SAVED }
-        }
-    }
-}
-
-/// The green mark for what is done.
-#[component]
-pub fn Check() -> Element {
-    rsx! {
-        svg { class: "check", view_box: "0 0 28 28", "aria-hidden": "true",
-            circle { cx: "14", cy: "14", r: "14" }
-            path { d: "M9 14.5l3.5 3.5 7-8" }
         }
     }
 }

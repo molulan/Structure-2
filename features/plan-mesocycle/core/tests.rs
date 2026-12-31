@@ -1059,14 +1059,29 @@ fn a_failed_deletion_or_undo_changes_nothing() {
 }
 
 #[test]
+fn saved_mesocycles_are_listed_newest_first_without_deleted_ones() {
+    let mut planner = Planner::load(FakeStorage::default());
+    let ids = ["A", "B", "C"].map(|name| save(&mut planner, name));
+    planner.delete(ids[1]);
+    let names: Vec<_> = planner.newest_first().map(|m| m.name.as_str()).collect();
+    assert_eq!(names, ["C", "A"]);
+}
+
+#[test]
 fn describes_the_length() {
     let mut planner = Planner::load(FakeStorage::default());
     let id = save(&mut planner, "Strength block");
     let mut mesocycle = planner.get(id).unwrap().clone();
-    assert_eq!(length(&mesocycle), "6 microcycles and a deload");
+    assert_eq!(
+        length(mesocycle.microcycles, mesocycle.deload),
+        "6 microcycles and a deload"
+    );
     mesocycle.microcycles = 1;
     mesocycle.deload = false;
-    assert_eq!(length(&mesocycle), "1 microcycle");
+    assert_eq!(
+        length(mesocycle.microcycles, mesocycle.deload),
+        "1 microcycle"
+    );
 }
 
 #[test]

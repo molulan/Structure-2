@@ -1,0 +1,775 @@
+use std::{
+    cell::{Cell, RefCell},
+    rc::Rc,
+};
+
+use super::{view::ActiveMesocycle, *};
+use crate::{
+    log_workout::core::{
+        Failure as WorkoutFailure, Field,
+        test_utils::{FakeStorage as FakeWorkouts, RANGE, group, plan},
+    },
+    shared::data_model::{SetGroup, Workout},
+};
+
+#[derive(Clone, Default)]
+struct FakeStorage {
+    saved: Rc<RefCell<Vec<StartedMesocycle>>>,
+    fails: Rc<Cell<bool>>,
+}
+
+impl FakeStorage {
+    fn check(&self) -> io::Result<()> {
+        if self.fails.get() {
+            return Err(io::Error::other("storage failed"));
+        }
+        Ok(())
+    }
+}
+
+impl StartedMesocycleStorage for FakeStorage {
+    fn load(&self) -> io::Result<Vec<StartedMesocycle>> {
+        self.check()?;
+        Ok(self.saved.borrow().clone())
+    }
+
+    fn save(&self, mesocycles: &[StartedMesocycle]) -> io::Result<()> {
+        self.check()?;
+        *self.saved.borrow_mut() = mesocycles.to_vec();
+        Ok(())
+    }
+}
+
+/// 2 sets of 8 to 12 reps @ RIR 2, without a weight.
+fn entered() -> Vec<SetGroup> {
+    vec![group(2, RANGE, None, Some(2))]
+}
+
+/// Each workout has this many exercises.
+fn mesocycle(name: &str, microcycles: u8, deload: bool, workouts: &[(&str, usize)]) -> Mesocycle {
+    let workouts = workouts.iter().map(|&(name, exercises)| {
+        Day::Workout(Workout {
+            name: name.into(),
+            ..plan(vec![entered(); exercises])
+        })
+    });
+    Mesocycle {
+        id: Uuid::new_v4(),
+        name: name.into(),
+        microcycles,
+        deload,
+        days: workouts.chain([Day::Rest(Uuid::new_v4())]).collect(),
+    }
+}
+
+struct Test {
+    mesocycles: MesocycleLog,
+    log: WorkoutLog,
+    storage: FakeStorage,
+    workouts: FakeWorkouts,
+}
+
+impl Test {
+    fn new() -> Self {
+        let (storage, workouts) = (FakeStorage::default(), FakeWorkouts::default());
+        Self {
+            mesocycles: MesocycleLog::load(storage.clone()),
+            log: WorkoutLog::load(workouts.clone()),
+            storage,
+            workouts,
+        }
+    }
+
+    /// With an active mesocycle of the workouts A, B and C, and a rest day.
+    fn start(microcycles: u8, deload: bool) -> Self {
+        let mut test = Self::new();
+        let workouts = [("A", 2), ("B", 1), ("C", 1)];
+        assert!(test.start_mesocycle(&mesocycle("Strength", microcycles, deload, &workouts)));
+        test
+    }
+
+    fn start_mesocycle(&mut self, mesocycle: &Mesocycle) -> bool {
+        let name = |_| Some("Dip".into());
+        self.mesocycles.start(mesocycle, name, &mut self.log)
+    }
+
+    /// As after the app was closed.
+    fn reopen(&mut self) {
+        self.mesocycles = MesocycleLog::load(self.storage.clone());
+        self.log = WorkoutLog::load(self.workouts.clone());
+    }
+
+    fn active(&self) -> &StartedMesocycle {
+        self.mesocycles.active().unwrap()
+    }
+
+    fn progress(&self) -> Progress<'_> {
+        self.mesocycles.progress(&self.log).unwrap()
+    }
+
+    fn current(&self) -> Option<Period> {
+        self.progress().current()
+    }
+
+    fn next(&self) -> Option<&str> {
+        self.progress().next().map(|workout| workout.name.as_str())
+    }
+
+    fn view(&self) -> ActiveMesocycle {
+        self.mesocycles.active_view(&self.log).unwrap()
+    }
+
+    fn card(&self) -> PeriodCard {
+        match self.view().card {
+            Card::Period(card) => card,
+            Card::Complete { .. } => panic!("the mesocycle is complete"),
+        }
+    }
+
+    fn message(&self) -> Option<(&str, Option<&str>)> {
+        let message = self.log.message()?;
+        Some((&message.text, message.detail.as_deref()))
+    }
+
+    fn workout(&self, name: &str) -> &PlannedWorkout {
+        let mut workouts = self.progress().workouts();
+        workouts.find(|workout| workout.name == name).unwrap()
+    }
+
+    fn open(&mut self, name: &str) {
+        let id = self.workout(name).id;
+        self.mesocycles.start_workout(id, &mut self.log);
+    }
+
+    fn open_name(&self) -> Option<&str> {
+        self.log.open().map(|open| open.name.as_str())
+    }
+
+    fn set(&self, exercise: usize, set: usize) -> Uuid {
+        self.log.open().unwrap().exercises[exercise].sets[set].id
+    }
+
+    /// Logs a set of the open workout.
+    fn log_set(&mut self, exercise: usize, set: usize, reps: &str, kg: &str, rir: u8) {
+        let set = self.set(exercise, set);
+        self.log.set_text(set, Field::Reps, reps);
+        self.log.set_text(set, Field::Weight, kg);
+        self.log.set_rir(set, Some(rir));
+        self.log.done(set);
+    }
+
+    fn finish(&mut self) {
+        self.log.finish();
+        self.log.confirm();
+        assert_eq!(self.log.open(), None);
+        self.mesocycles.workout_finished(&mut self.log);
+    }
+
+    /// Finishes a workout with one set logged.
+    fn do_workout(&mut self, name: &str) {
+        self.open(name);
+        assert_eq!(self.open_name(), Some(name));
+        self.log_set(0, 0, "8", "", 2);
+        self.finish();
+    }
+
+    fn do_microcycle(&mut self) {
+        for name in ["A", "B", "C"] {
+            self.do_workout(name);
+        }
+    }
+
+    fn confirm(&mut self) -> bool {
+        self.mesocycles.confirm(&mut self.log)
+    }
+
+    fn question(&self) -> QuestionTexts {
+        let text = self.mesocycles.question_text(&self.log).unwrap();
+        [text.title, text.detail, text.cancel, text.confirm]
+    }
+}
+
+type QuestionTexts = [String; 4];
+
+const MICROCYCLE_1: Option<Period> = Some(Period::Microcycle(1));
+const MICROCYCLE_2: Option<Period> = Some(Period::Microcycle(2));
+const DELOAD: Option<Period> = Some(Period::Deload);
+
+// Starting
+
+#[test]
+fn starting_copies_the_mesocycle_with_the_names_of_its_exercises() {
+    let mut test = Test::new();
+    // Without a name, a workout is called by its place.
+    let planned = mesocycle("Strength", 6, true, &[("", 2), ("B", 1)]);
+    let before = now();
+    test.start_mesocycle(&planned);
+    let started = test.active().clone();
+    assert_ne!(started.id, planned.id);
+    assert_eq!(started.mesocycle_id, planned.id);
+    assert_eq!(started.name, "Strength");
+    assert!((before..=now()).contains(&started.started_at));
+    assert_eq!(started.ended_at, None);
+    assert_eq!((started.microcycles, started.deload), (6, true));
+    let StartedDay::Workout(workout) = &started.days[0] else {
+        panic!("the first day is a workout");
+    };
+    assert_eq!(workout.name, "Workout 1");
+    assert_eq!(workout.exercises[0].name.as_deref(), Some("Dip"));
+    assert_eq!(workout.exercises[0].sets, entered());
+    assert_eq!(started.days[2], StartedDay::Rest(planned.days[2].id()));
+    assert_eq!(test.current(), MICROCYCLE_1);
+
+    test.reopen();
+    assert_eq!(*test.active(), started);
+}
+
+#[test]
+fn everything_in_the_copy_keeps_its_id() {
+    let mut test = Test::new();
+    let planned = mesocycle("Strength", 2, true, &[("A", 2), ("B", 1)]);
+    let name = |id: Uuid| Some(format!("Exercise {id}"));
+    test.mesocycles.start(&planned, name, &mut test.log);
+    let copied = planned.days.iter().map(|day| match day {
+        Day::Workout(workout) => StartedDay::Workout(PlannedWorkout {
+            id: workout.id,
+            name: workout.name.clone(),
+            exercises: workout
+                .exercises
+                .iter()
+                .map(|exercise| PlannedExercise {
+                    id: exercise.id,
+                    exercise_id: exercise.exercise_id,
+                    name: Some(format!("Exercise {}", exercise.exercise_id)),
+                    sets: entered(),
+                })
+                .collect(),
+        }),
+        Day::Rest(id) => StartedDay::Rest(*id),
+    });
+    assert_eq!(test.active().days, copied.collect::<Vec<_>>());
+}
+
+#[test]
+fn a_mesocycle_starts_when_the_question_is_confirmed() {
+    let mut test = Test::start(2, false);
+    test.start_mesocycle(&mesocycle("Other", 3, false, &[("D", 1)]));
+    let Some(Question::Start(asked)) = &mut test.mesocycles.question else {
+        panic!("it should ask first");
+    };
+    // As if the question was open for long.
+    asked.started_at = 0;
+    let before = now();
+    test.confirm();
+    assert!((before..=now()).contains(&test.active().started_at));
+}
+
+#[test]
+fn mesocycles_that_ended_before_stay_as_they_are() {
+    let mut test = Test::start(1, false);
+    test.do_microcycle();
+    test.start_mesocycle(&mesocycle("Second", 1, false, &[("D", 1)]));
+    for mesocycle in test.storage.saved.borrow_mut().iter_mut() {
+        mesocycle.ended_at = Some(1_700_000_000);
+    }
+    test.reopen();
+    let ended = test.storage.saved.borrow().clone();
+    test.start_mesocycle(&mesocycle("Third", 1, false, &[("E", 1)]));
+    let saved = test.storage.saved.borrow();
+    let names: Vec<_> = saved.iter().map(|m| m.name.as_str()).collect();
+    assert_eq!(names, ["Strength", "Second", "Third"]);
+    assert_eq!(saved[..2], ended);
+    assert_eq!(saved[2].ended_at, None);
+}
+
+#[test]
+fn a_workout_stays_open_when_another_mesocycle_is_started() {
+    let mut test = Test::new();
+    let planned = mesocycle("Strength", 2, false, &[("A", 1)]);
+    test.start_mesocycle(&planned);
+    test.open("A");
+    let open = test.log.open().cloned();
+    test.start_mesocycle(&planned);
+    test.confirm();
+    assert_eq!(test.log.open().cloned(), open);
+    // The same workout is next, but that one isn't open.
+    assert_eq!(test.next(), Some("A"));
+    assert!(test.mesocycles.shows_open_workout_apart(&test.log));
+    test.log_set(0, 0, "8", "", 2);
+    test.finish();
+    assert_eq!((test.current(), test.next()), (MICROCYCLE_1, Some("A")));
+}
+
+#[test]
+fn starting_another_ends_the_active_one() {
+    let mut test = Test::start(2, false);
+    let first = test.active().id;
+    test.do_workout("A");
+    let other = mesocycle("Other", 3, false, &[("D", 1)]);
+    assert!(!test.start_mesocycle(&other));
+    assert_eq!(test.active().id, first);
+    test.mesocycles.cancel();
+    assert_eq!(test.mesocycles.question(), None);
+    assert_eq!(test.active().id, first);
+
+    test.start_mesocycle(&other);
+    assert!(test.confirm());
+    assert_eq!(test.active().name, "Other");
+    assert_eq!(test.message(), None);
+    let saved = test.storage.saved.borrow();
+    assert_eq!(saved.len(), 2);
+    assert_eq!(saved[0].id, first);
+    assert_eq!(saved[0].ended_at, Some(saved[1].started_at));
+    assert_eq!(test.log.finished().len(), 1);
+}
+
+#[test]
+fn the_same_one_can_be_started_again_from_the_beginning() {
+    let mut test = Test::start(2, false);
+    let planned = mesocycle("Strength", 2, false, &[("A", 1)]);
+    test.start_mesocycle(&planned);
+    test.confirm();
+    let first = test.active().id;
+    test.open("A");
+    test.log_set(0, 0, "10", "50", 1);
+    test.finish();
+    test.start_mesocycle(&planned);
+    test.confirm();
+    assert_ne!(test.active().id, first);
+    let saved = test.storage.saved.borrow().clone();
+    assert_eq!(saved.len(), 3);
+    assert_eq!(saved[1].id, first);
+    assert!(saved[1].ended_at.is_some());
+    // What was logged in the first one has the same workout id.
+    assert_eq!((test.current(), test.next()), (MICROCYCLE_1, Some("A")));
+}
+
+#[test]
+fn starting_only_asks_while_there_are_workouts_to_do() {
+    let mut test = Test::start(1, false);
+    let other = mesocycle("Other", 3, false, &[("D", 1)]);
+    test.do_microcycle();
+    assert_eq!(test.current(), None);
+    assert!(test.start_mesocycle(&other));
+    assert_eq!(test.mesocycles.question(), None);
+    assert_eq!(test.active().name, "Other");
+    assert!(test.storage.saved.borrow()[0].ended_at.is_some());
+}
+
+#[test]
+fn starting_that_cannot_be_stored_changes_nothing() {
+    let mut test = Test::start(2, false);
+    test.do_workout("A");
+    let before = test.view();
+    let other = mesocycle("Other", 3, false, &[("D", 1)]);
+    test.storage.fails.set(true);
+    test.start_mesocycle(&other);
+    assert!(!test.confirm());
+    assert_eq!(test.mesocycles.question(), None);
+    assert_eq!(test.mesocycles.failure(), Some(Failure::Start));
+    assert_eq!(test.view(), before);
+    assert_eq!(test.message(), Some(("Finished A", None)));
+
+    test.storage.fails.set(false);
+    test.start_mesocycle(&other);
+    assert!(test.confirm());
+    assert_eq!(test.mesocycles.failure(), None);
+}
+
+#[test]
+fn asks_before_starting_another_one() {
+    let mut test = Test::start(8, true);
+    let other = mesocycle("Other", 3, false, &[("D", 1)]);
+    let same = Mesocycle {
+        id: test.active().mesocycle_id,
+        ..mesocycle("Strength", 8, true, &[("A", 1)])
+    };
+    test.start_mesocycle(&same);
+    let expected = [
+        "Restart Strength?",
+        "You start again with the first microcycle. What you logged is kept.",
+        "Don’t restart",
+        "Restart",
+    ];
+    assert_eq!(test.question(), expected);
+
+    test.do_microcycle();
+    test.do_microcycle();
+    test.start_mesocycle(&other);
+    let expected = [
+        "End Strength?",
+        "It’s at microcycle 3 of 8 and can’t be continued once you start Other. What you logged \
+         is kept.",
+        "Continue Strength",
+        "Start Other",
+    ];
+    assert_eq!(test.question(), expected);
+    test.start_mesocycle(&same);
+    let expected = [
+        "Restart Strength?",
+        "You go back to microcycle 1 with the targets you planned, and can’t return to microcycle \
+         3. What you logged is kept.",
+        "Stay in microcycle 3",
+        "Restart",
+    ];
+    assert_eq!(test.question(), expected);
+
+    for _ in 3..=8 {
+        test.do_microcycle();
+    }
+    test.start_mesocycle(&other);
+    let expected = "It’s in the deload and can’t be continued once you start Other. What you \
+                    logged is kept.";
+    assert_eq!(test.question()[1], expected);
+    test.start_mesocycle(&same);
+    let expected = [
+        "Restart Strength?",
+        "You go back to microcycle 1 with the targets you planned, and can’t return to the \
+         deload. What you logged is kept.",
+        "Stay in the deload",
+        "Restart",
+    ];
+    assert_eq!(test.question(), expected);
+}
+
+// The next workout
+
+#[test]
+fn the_next_workout_is_the_first_one_to_do() {
+    let mut test = Test::start(2, false);
+    assert_eq!(test.next(), Some("A"));
+    test.do_workout("C");
+    assert_eq!(test.next(), Some("A"));
+    test.do_workout("A");
+    assert_eq!(test.next(), Some("B"));
+    // A done one can't be done again in the same microcycle.
+    test.open("A");
+    assert_eq!(test.log.open(), None);
+    test.do_workout("B");
+    assert_eq!((test.current(), test.next()), (MICROCYCLE_2, Some("A")));
+    test.reopen();
+    assert_eq!((test.current(), test.next()), (MICROCYCLE_2, Some("A")));
+}
+
+#[test]
+fn a_discarded_workout_is_still_to_do() {
+    let mut test = Test::start(2, false);
+    test.open("A");
+    test.log_set(0, 0, "8", "", 2);
+    test.log.discard();
+    test.log.confirm();
+    test.mesocycles.workout_finished(&mut test.log);
+    assert_eq!((test.next(), test.message()), (Some("A"), None));
+}
+
+#[test]
+fn single_workouts_never_affect_the_mesocycle() {
+    let mut test = Test::start(1, false);
+    let mut single = plan(vec![entered()]);
+    // Even one with the same id.
+    single.id = test.workout("A").id;
+    let before = test.view();
+    test.log.start(&single, |_| None);
+    assert!(test.mesocycles.shows_open_workout_apart(&test.log));
+    // Only one workout can be open.
+    test.open("B");
+    assert_eq!(test.open_name(), Some("Push day"));
+    test.log_set(0, 0, "8", "", 2);
+    test.finish();
+    assert_eq!(test.view(), before);
+    assert_eq!(test.message(), Some(("Finished Push day", None)));
+}
+
+#[test]
+fn finishing_tells_what_it_completed() {
+    let mut test = Test::start(1, true);
+    test.do_workout("A");
+    assert_eq!(test.message(), Some(("Finished A", None)));
+    test.do_workout("B");
+    test.do_workout("C");
+    let completed = |what| Some(("Finished C", Some(what)));
+    assert_eq!(test.message(), completed("Microcycle 1 is complete"));
+    // Not anymore once another is started.
+    test.open("A");
+    assert_eq!(test.message(), None);
+    test.log.discard();
+
+    test.do_microcycle();
+    // The card says that the mesocycle is complete.
+    assert_eq!(test.current(), None);
+    assert_eq!(test.message(), completed_nothing());
+}
+
+fn completed_nothing() -> Option<(&'static str, Option<&'static str>)> {
+    Some(("Finished C", None))
+}
+
+#[test]
+fn starting_a_workout_that_cannot_be_stored_shows_that() {
+    let mut test = Test::start(2, false);
+    test.do_workout("B");
+    let a = test.workout("A").id;
+    test.workouts.fails.set(true);
+    test.open("A");
+    assert_eq!(test.log.open(), None);
+    assert_eq!(test.log.failure(), Some(WorkoutFailure::Start(a)));
+    assert_eq!(test.message(), Some(("Finished B", None)));
+    test.workouts.fails.set(false);
+    test.open("A");
+    assert_eq!(test.log.failure(), None);
+}
+
+// Going on
+
+#[test]
+fn a_mesocycle_goes_on_to_the_deload_and_is_then_complete() {
+    let mut test = Test::start(2, true);
+    let mut order = Vec::new();
+    while let Some(period) = test.current() {
+        order.push(period);
+        test.do_microcycle();
+    }
+    let expected = [MICROCYCLE_1, MICROCYCLE_2, DELOAD].map(Option::unwrap);
+    assert_eq!(order, expected);
+    // It stays active.
+    test.reopen();
+    assert_eq!(test.active().ended_at, None);
+
+    let mut test = Test::start(1, false);
+    test.do_microcycle();
+    assert_eq!(test.current(), None);
+}
+
+// What shows
+
+#[test]
+fn train_shows_where_the_mesocycle_is() {
+    let mut test = Test::start(1, true);
+    let shown = |test: &Test| {
+        let view = test.view();
+        let title = match view.card {
+            Card::Period(card) => card.title.into(),
+            Card::Complete { detail, .. } => detail,
+        };
+        (view.detail, title)
+    };
+    let expected = |detail: &str, title: &str| (detail.into(), title.into());
+    assert_eq!(test.view().name, "Strength");
+    assert_eq!(
+        shown(&test),
+        expected("Microcycle 1 of 1", "This microcycle")
+    );
+    test.do_microcycle();
+    assert_eq!(shown(&test), expected("Deload · Go easy", "This deload"));
+    test.do_microcycle();
+    let finished = "You finished 1 microcycle and the deload.";
+    assert_eq!(
+        shown(&test),
+        expected("1 microcycle and a deload", finished)
+    );
+
+    let mut test = Test::start(2, false);
+    test.do_microcycle();
+    assert_eq!(
+        shown(&test),
+        expected("Microcycle 2 of 2", "This microcycle")
+    );
+    test.do_microcycle();
+    assert_eq!(
+        shown(&test),
+        expected("2 microcycles", "You finished 2 microcycles.")
+    );
+}
+
+#[test]
+fn the_bar_has_a_piece_for_each_workout_or_microcycle() {
+    use Piece::*;
+    let mut test = Test::start(2, true);
+    assert_eq!(test.card().bar, [Next, ToDo, ToDo]);
+    test.do_workout("B");
+    assert_eq!(test.card().bar, [Next, Done, ToDo]);
+    test.do_workout("A");
+    test.do_workout("C");
+    test.do_microcycle();
+    test.do_microcycle();
+    let Card::Complete { bar, .. } = test.view().card else {
+        panic!("the mesocycle isn't complete");
+    };
+    assert_eq!(bar, [Done; 3]);
+}
+
+#[test]
+fn the_card_counts_the_workouts() {
+    let mut test = Test::start(2, false);
+    let count = |test: &Test| {
+        let card = test.card();
+        (card.count, card.count_aloud)
+    };
+    let expected = |shown: &str, aloud: &str| (shown.into(), aloud.into());
+    let none = expected("0 of 3 workouts", "0 of 3 workouts done");
+    assert_eq!(count(&test), none);
+    test.do_workout("B");
+    let done = expected("1 of 3 workouts", "1 of 3 workouts done");
+    assert_eq!(count(&test), done);
+
+    let mut test = Test::new();
+    test.start_mesocycle(&mesocycle("Short", 1, false, &[("A", 1)]));
+    let one = expected("0 of 1 workout", "0 of 1 workout done");
+    assert_eq!(count(&test), one);
+}
+
+/// The names of the days, and what is below them.
+fn days(test: &Test) -> Vec<(String, Option<String>)> {
+    let days = test.card().days.into_iter();
+    days.map(|day| match day {
+        DayView::Rest(_) => ("Rest".into(), None),
+        DayView::Next(next) => (format!("Next {}", next.name), Some(next.detail)),
+        DayView::Workout(workout) => (workout.name, workout.detail),
+    })
+    .collect()
+}
+
+fn listed(test: &Test, name: &str) -> ListedWorkout {
+    let mut days = test.card().days.into_iter();
+    days.find_map(|day| match day {
+        DayView::Workout(workout) if workout.name == name => Some(workout),
+        _ => None,
+    })
+    .unwrap()
+}
+
+#[test]
+fn unfolding_shows_all_days_with_the_next_workout_in_its_place() {
+    let mut test = Test::start(2, false);
+    test.do_workout("A");
+    let day = |name: &str, detail: &str| (name.into(), Some(detail.into()));
+    let next = day("Next B", "Dip");
+    assert_eq!(days(&test), std::slice::from_ref(&next));
+    test.mesocycles.toggle_card(&test.log);
+    assert!(test.card().is_unfolded);
+    let rest = ("Rest".into(), None);
+    let all = [day("A", "Dip, Dip"), next, day("C", "Dip"), rest];
+    assert_eq!(days(&test), all);
+    assert!(listed(&test, "A").is_done);
+    test.mesocycles.toggle_card(&test.log);
+    assert!(!test.card().is_unfolded);
+}
+
+#[test]
+fn a_workout_unfolds_to_its_targets() {
+    let mut test = Test::start(2, false);
+    test.mesocycles.toggle_card(&test.log);
+    for name in ["B", "C"] {
+        assert_eq!(listed(&test, name).exercises, None);
+        let id = test.workout(name).id;
+        test.mesocycles.toggle_workout(id);
+    }
+    // Several at once.
+    for name in ["B", "C"] {
+        let workout = listed(&test, name);
+        assert_eq!(workout.detail, None);
+        assert_eq!(workout.exercises.unwrap()[0].sets, entered());
+        assert!(workout.can_start);
+    }
+
+    // Without "Start workout" while one is open, and folded once it is done.
+    test.open("C");
+    assert!(!listed(&test, "B").can_start);
+    test.log_set(0, 0, "8", "", 2);
+    test.finish();
+    let c = listed(&test, "C");
+    assert!(c.is_done && c.exercises.is_none());
+    test.mesocycles.toggle_workout(c.id);
+    assert_eq!(listed(&test, "C").exercises, None);
+    test.mesocycles.toggle_workout(test.workout("B").id);
+    assert_eq!(listed(&test, "B").exercises, None);
+}
+
+#[test]
+fn the_card_is_folded_when_a_microcycle_or_mesocycle_begins() {
+    let mut test = Test::start(2, false);
+    test.mesocycles.toggle_card(&test.log);
+    test.do_workout("A");
+    assert!(test.card().is_unfolded);
+    test.do_workout("B");
+    test.do_workout("C");
+    assert!(!test.card().is_unfolded);
+    test.mesocycles.toggle_card(&test.log);
+    assert!(test.card().is_unfolded);
+    test.reopen();
+    assert!(!test.card().is_unfolded);
+
+    test.mesocycles.toggle_card(&test.log);
+    test.start_mesocycle(&mesocycle("Other", 2, false, &[("A", 1)]));
+    test.confirm();
+    assert!(!test.card().is_unfolded);
+
+    // Also in the same microcycle as before.
+    test.mesocycles.toggle_card(&test.log);
+    test.start_mesocycle(&mesocycle("Third", 2, false, &[("A", 1)]));
+    test.confirm();
+    assert!(!test.card().is_unfolded);
+}
+
+#[test]
+fn the_open_workout_shows_in_the_card_only_if_it_is_next() {
+    let next = |test: &Test| {
+        let mut days = test.card().days.into_iter();
+        let next = days.find_map(|day| match day {
+            DayView::Next(next) => Some(next),
+            _ => None,
+        });
+        next.unwrap()
+    };
+    let mut test = Test::start(2, false);
+    assert!(next(&test).can_start && !next(&test).is_open);
+    test.open("A");
+    test.log_set(0, 0, "8", "", 2);
+    assert!(next(&test).is_open);
+    assert_eq!(next(&test).detail, "1 of 4 sets done");
+    assert!(!test.mesocycles.shows_open_workout_apart(&test.log));
+    test.finish();
+    assert!(!test.mesocycles.shows_open_workout_apart(&test.log));
+
+    test.open("C");
+    let shown = next(&test);
+    assert_eq!((shown.name.as_str(), shown.detail.as_str()), ("B", "Dip"));
+    assert!(!shown.is_open && !shown.can_start);
+    assert!(test.mesocycles.shows_open_workout_apart(&test.log));
+}
+
+#[test]
+fn the_page_shows_what_was_done_in_each_microcycle() {
+    let mut test = Test::start(3, true);
+    test.do_microcycle();
+    test.do_workout("A");
+    let page = test.mesocycles.page_view(&test.log).unwrap();
+    assert_eq!(page.name, "Strength");
+    assert_eq!(page.length, "3 microcycles and a deload");
+    let periods: Vec<_> = page
+        .periods
+        .into_iter()
+        .map(|p| (p.name, p.state))
+        .collect();
+    let over = |text: &str| PeriodState::Over(text.into());
+    let expected = [
+        ("Microcycle 1", over("3 workouts done")),
+        (
+            "Microcycle 2",
+            PeriodState::Current("1 of 3 workouts".into()),
+        ),
+        ("Microcycle 3", PeriodState::Later),
+        ("Deload", PeriodState::Later),
+    ];
+    assert_eq!(periods, expected.map(|(name, state)| (name.into(), state)));
+
+    let mut test = Test::new();
+    test.start_mesocycle(&mesocycle("Short", 2, false, &[("A", 1)]));
+    test.do_workout("A");
+    let page = test.mesocycles.page_view(&test.log).unwrap();
+    assert_eq!(page.periods[0].state, over("1 workout done"));
+    assert_eq!(
+        page.periods[1].state,
+        PeriodState::Current("0 of 1 workout".into())
+    );
+}

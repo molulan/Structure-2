@@ -8,7 +8,8 @@ mod workout;
 use dioxus::prelude::*;
 use uuid::Uuid;
 
-use self::{draft::DraftPage, saved::SavedPage};
+use self::draft::DraftPage;
+pub use self::saved::SavedPage;
 use super::core::{Failure, Planner, count, length, workout_count};
 use crate::{
     create_workouts::core::{describe, describe_aloud},
@@ -24,6 +25,17 @@ const NOT_SAVED: &str = "Couldn’t save. Try again.";
 /// Call once in the root component. `load` runs when the app starts.
 pub fn use_planner_provider(load: impl FnOnce() -> Planner) {
     use_context_provider(|| Signal::new(load()));
+    use_context_provider(|| Signal::new(None::<Page>));
+}
+
+/// Gives what to call to open the mesocycle being built, or a new one, on Plan.
+pub fn use_open_draft() -> Callback {
+    let mut planner = use_context::<Signal<Planner>>();
+    let mut page = use_context::<Signal<Option<Page>>>();
+    use_callback(move |()| {
+        planner.write().open();
+        page.set(Some(Page::Draft));
+    })
 }
 
 /// What covers the list.
@@ -35,11 +47,15 @@ enum Page {
     Saved(Uuid),
 }
 
-/// `is_current` is whether its tab shows.
+/// `is_current` is whether its tab shows. `saved_page` renders the `SavedPage`
+/// of the mesocycle with this id, and gets what closes it.
 #[component]
-pub fn PlanScreen(is_current: bool) -> Element {
+pub fn PlanScreen(
+    is_current: bool,
+    saved_page: Callback<(Uuid, EventHandler), Element>,
+) -> Element {
     let mut planner = use_context::<Signal<Planner>>();
-    let mut page = use_signal(|| None);
+    let mut page = use_context::<Signal<Option<Page>>>();
     let open = move |new_page| {
         planner.write().open();
         page.set(Some(new_page));
@@ -65,9 +81,7 @@ pub fn PlanScreen(is_current: bool) -> Element {
                 Some(Page::Draft) => rsx! {
                     DraftPage { on_close: close }
                 },
-                Some(Page::Saved(id)) => rsx! {
-                    SavedPage { id, on_close: close }
-                },
+                Some(Page::Saved(id)) => saved_page.call((id, EventHandler::new(close))),
                 None => rsx! {},
             }
         }
@@ -126,7 +140,10 @@ fn Library(on_open: EventHandler<Page>) -> Element {
                             text: (state.failure() == Some(Failure::Undo)).then(|| NOT_SAVED.into()),
                         }
                     } else {
-                        MesocycleCard { mesocycle: Mesocycle::clone(mesocycle), on_open }
+                        MesocycleCard {
+                            mesocycle: Mesocycle::clone(mesocycle),
+                            on_open: move |id| on_open.call(Page::Saved(id)),
+                        }
                     }
                 }
             }
@@ -142,19 +159,20 @@ fn Library(on_open: EventHandler<Page>) -> Element {
     }
 }
 
+/// `on_open` gets its id. The styles need the class `plan` around it.
 #[component]
-fn MesocycleCard(mesocycle: Mesocycle, on_open: EventHandler<Page>) -> Element {
+pub fn MesocycleCard(mesocycle: Mesocycle, on_open: EventHandler<Uuid>) -> Element {
     let id = mesocycle.id;
 
     rsx! {
         button {
             r#type: "button",
             class: "card mesocycle",
-            onclick: move |_| on_open.call(Page::Saved(id)),
+            onclick: move |_| on_open.call(id),
             span { class: "text",
                 span { class: "name", "{mesocycle.name}" }
                 span { class: "detail",
-                    {length(&mesocycle)}
+                    {length(mesocycle.microcycles, mesocycle.deload)}
                     " · "
                     {count(workout_count(&mesocycle.days), "workout")}
                 }
@@ -194,9 +212,9 @@ fn use_scroll_to_message(id: &'static str) -> Callback {
     use_callback(move |()| taps += 1)
 }
 
-/// A line for each group of sets.
+/// A line for each group of sets. The styles need the class `plan` around it.
 #[component]
-fn Sets(sets: Vec<SetGroup>) -> Element {
+pub fn Sets(sets: Vec<SetGroup>) -> Element {
     rsx! {
         for group in sets {
             span { class: "detail sets",

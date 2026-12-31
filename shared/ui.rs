@@ -14,7 +14,12 @@ pub fn SharedStyle() -> Element {
 }
 
 #[component]
-pub fn SuccessMessage(text: String) -> Element {
+pub fn SuccessMessage(
+    text: String,
+    /// On a line of its own.
+    #[props(default)]
+    more: Option<String>,
+) -> Element {
     rsx! {
         p { class: "message",
             span { class: "icon", "aria-hidden": "true",
@@ -22,7 +27,24 @@ pub fn SuccessMessage(text: String) -> Element {
                     path { d: "M1 8l5 5 9-10" }
                 }
             }
-            span { {text} }
+            span {
+                {text}
+                if let Some(more) = more {
+                    br {}
+                    {more}
+                }
+            }
+        }
+    }
+}
+
+/// The green mark for what is done.
+#[component]
+pub fn Check() -> Element {
+    rsx! {
+        svg { class: "check", view_box: "0 0 28 28", "aria-hidden": "true",
+            circle { cx: "14", cy: "14", r: "14" }
+            path { d: "M9 14.5l3.5 3.5 7-8" }
         }
     }
 }
@@ -153,8 +175,8 @@ pub fn FullScreenPage(
 pub fn QuestionDialog(
     title: String,
     detail: String,
-    cancel: &'static str,
-    confirm: &'static str,
+    cancel: String,
+    confirm: String,
     /// Whether confirming deletes or discards something.
     is_destructive: bool,
     on_cancel: EventHandler,
@@ -268,18 +290,12 @@ pub fn ContinueCard(
     /// Above the name, such as "Not saved yet".
     state: &'static str,
     name: String,
-    /// Below the name.
-    #[props(default)]
-    detail: Option<String>,
     on_continue: EventHandler,
 ) -> Element {
     rsx! {
         div { class: "card continue",
             p { class: "detail", {state} }
             h2 { {name} }
-            if let Some(detail) = detail {
-                p { class: "detail", {detail} }
-            }
             button {
                 r#type: "button",
                 class: "button go",
@@ -296,7 +312,7 @@ pub async fn focus(event: MountedEvent) {
 }
 
 /// The same, without scrolling to it.
-fn focus_in_place(id: &str) {
+pub fn focus_in_place(id: &str) {
     document::eval(&format!(
         "document.getElementById({id:?})?.focus({{ preventScroll: true }});"
     ));

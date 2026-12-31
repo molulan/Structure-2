@@ -1,4 +1,4 @@
-//! Renders Train. State and rules are in `core`.
+//! Renders the pages to start and log a workout. State and rules are in `core`.
 
 mod exercise;
 mod set;
@@ -14,8 +14,8 @@ use crate::{
     shared::{
         back::use_back,
         ui::{
-            ContinueCard, ErrorMessage, FullScreenPage, QuestionDialog, RemovedRow, SuccessMessage,
-            close_keyboard, scroll_into_view, scroll_to_top,
+            ErrorMessage, FullScreenPage, QuestionDialog, RemovedRow, close_keyboard,
+            scroll_into_view, scroll_to_top,
         },
     },
 };
@@ -23,7 +23,7 @@ use crate::{
 const NOT_SAVED: &str = "Couldn’t save. Try again.";
 
 /// The title of the list to choose a workout from.
-const START: &str = "Start a single workout";
+pub const START: &str = "Start a single workout";
 
 /// The key of the row with "Undo". There is one at most.
 const REMOVED: &str = "removed";
@@ -33,7 +33,7 @@ pub fn use_workout_log_provider(load: impl FnOnce() -> WorkoutLog) {
     use_context_provider(|| Signal::new(load()));
 }
 
-/// What covers Train.
+/// What covers the screen.
 #[derive(Clone, PartialEq)]
 enum Page {
     /// The list of workouts to start one of.
@@ -47,17 +47,32 @@ enum Page {
 }
 
 /// What only matters to the interface.
-#[derive(Clone, Copy)]
-struct Screen {
+#[derive(Clone, Copy, PartialEq)]
+pub struct Screen {
     log: Signal<WorkoutLog>,
     page: Signal<Option<Page>>,
     /// The set or exercise that was swiped to show "Delete".
     swiped: Signal<Option<Uuid>>,
     /// The field to type in next.
     focus: Signal<Option<(Uuid, Field)>>,
+    on_closed: Callback,
 }
 
 impl Screen {
+    /// Shows the list of workouts to start one of.
+    pub fn open_list(self) {
+        self.open(Some(Page::Start { saved: None }));
+    }
+
+    pub fn open_workout(self) {
+        self.open(Some(Page::Workout));
+    }
+
+    /// Whether one of the pages shows.
+    pub fn has_page(self) -> bool {
+        self.page.read().is_some()
+    }
+
     /// Goes to the page, or to Train.
     fn open(mut self, page: Option<Page>) {
         close_keyboard();
@@ -71,6 +86,7 @@ impl Screen {
     fn leave_when_closed(self) {
         if self.log.peek().workout().is_none() {
             self.open(None);
+            self.on_closed.call(());
             scroll_to_top();
         }
     }
@@ -91,18 +107,34 @@ impl Screen {
     }
 }
 
-#[component]
-pub fn TrainScreen() -> Element {
+/// Call in the screen that has the `WorkoutPages`. `on_closed` is called after
+/// the open workout was finished or discarded.
+pub fn use_workout_pages(on_closed: impl FnMut(()) + 'static) -> Screen {
     let log = use_context::<Signal<WorkoutLog>>();
     let swiped = use_signal(|| None);
     let focus = use_signal(|| None);
     let page = use_signal(|| log.peek().workout().map(|_| Page::Workout));
-    let screen = use_context_provider(|| Screen {
+    let on_closed = use_callback(on_closed);
+    use_context_provider(|| Screen {
         log,
         page,
         swiped,
         focus,
-    });
+        on_closed,
+    })
+}
+
+/// The pages to start and log a workout, over the screen they are in.
+#[component]
+pub fn WorkoutPages() -> Element {
+    let screen: Screen = use_context();
+    let Screen {
+        log,
+        page,
+        swiped,
+        focus,
+        ..
+    } = screen;
 
     use_back(move || screen.has_popup(), move || screen.close_popups());
     use_closing_taps(screen);
@@ -123,37 +155,13 @@ pub fn TrainScreen() -> Element {
     });
 
     let state = log.read();
-    let workout = state.workout();
     rsx! {
         style { {include_str!("style.css")} }
         div { class: if screen.has_popup() { "screen log-workout popup" } else { "screen log-workout" },
-            main { class: "content", inert: if page.read().is_some() { "true" },
-                h1 { class: "visually-hidden", "Train" }
-                div { class: "notes", role: "status",
-                    if let Some(name) = state.finished() {
-                        SuccessMessage { text: "Finished {name}" }
-                    }
-                }
-                if let Some(workout) = &workout {
-                    ContinueCard {
-                        state: "Workout in progress",
-                        name: workout.name.clone(),
-                        detail: workout.progress(),
-                        on_continue: move |_| screen.open(Some(Page::Workout)),
-                    }
-                } else {
-                    button {
-                        r#type: "button",
-                        class: "button go",
-                        onclick: move |_| screen.open(Some(Page::Start { saved: None })),
-                        {START}
-                    }
-                }
-            }
             if let Some(Page::Start { saved }) = page() {
                 StartPage { saved }
             }
-            if let Some(workout) = workout {
+            if let Some(workout) = state.workout() {
                 OpenWorkout { workout }
             }
             if let Some(question) = state.question() {
@@ -330,7 +338,7 @@ fn Swipe(id: Uuid, name: String, on_delete: EventHandler, children: Element) -> 
 /// A message below what was tapped that could not be stored. Shows in one place
 /// at a time.
 #[component]
-fn FailureMessage(shows: bool, text: &'static str) -> Element {
+pub fn FailureMessage(shows: bool, text: &'static str) -> Element {
     rsx! {
         div { role: "status",
             if shows {

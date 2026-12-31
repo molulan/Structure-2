@@ -152,6 +152,48 @@ impl Day {
     }
 }
 
+/// A mesocycle that the user does or did. Times are as in `StartedWorkout`.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StartedMesocycle {
+    /// Never changes, and differs each time the same mesocycle is started.
+    pub id: Uuid,
+    /// The `Mesocycle.id`.
+    pub mesocycle_id: Uuid,
+    pub name: String,
+    pub started_at: u64,
+    /// `None` while it is active.
+    pub ended_at: Option<u64>,
+    /// How many there are without the deload.
+    pub microcycles: u8,
+    pub deload: bool,
+    /// The microcycle when it was started. Never changes.
+    pub days: Vec<StartedDay>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum StartedDay {
+    Workout(PlannedWorkout),
+    /// Holds an id, to tell rest days apart.
+    Rest(Uuid),
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct PlannedWorkout {
+    /// The `Workout.id`.
+    pub id: Uuid,
+    /// Never empty, also if the user didn't name it.
+    pub name: String,
+    pub exercises: Vec<PlannedExercise>,
+}
+
+/// A time that a started mesocycle goes through its workouts.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum Period {
+    /// Holds its number, from 1.
+    Microcycle(u8),
+    Deload,
+}
+
 /// Everything the user logged.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct LoggedWorkouts {
@@ -177,6 +219,8 @@ pub struct StartedWorkout {
     /// The `StartedSet.id`, also when that set is deleted or not logged
     /// anymore.
     pub last_logged: Option<Uuid>,
+    /// `None` for a single workout.
+    pub mesocycle: Option<MesocycleWorkout>,
 }
 
 impl StartedWorkout {
@@ -194,6 +238,15 @@ impl StartedWorkout {
             None => set.added_target.as_ref(),
         }
     }
+}
+
+/// What a workout of a started mesocycle belongs to. That is decided when the
+/// workout starts.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct MesocycleWorkout {
+    /// The `StartedMesocycle.id`.
+    pub id: Uuid,
+    pub period: Period,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
