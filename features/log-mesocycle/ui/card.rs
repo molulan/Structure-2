@@ -13,7 +13,7 @@ use crate::{
         core::{Failure as WorkoutFailure, WorkoutLog, exercise_name},
     },
     plan_mesocycle::Sets,
-    shared::ui::Check,
+    shared::ui::{Check, scroll_to_top},
 };
 
 #[component]
@@ -22,8 +22,12 @@ pub fn ActiveCard(card: Card, after_skip: Signal<Option<AfterSkip>>) -> Element 
         Card::Period(card) => rsx! {
             Period { card, after_skip }
         },
-        Card::Complete { bar, detail } => rsx! {
-            Complete { bar, detail }
+        Card::Complete {
+            bar,
+            detail,
+            can_add_microcycle,
+        } => rsx! {
+            Complete { bar, detail, can_add_microcycle }
         },
     }
 }
@@ -287,12 +291,39 @@ fn show_all_of(id: &str) {
 
 /// The mesocycle is complete.
 #[component]
-fn Complete(bar: Vec<Piece>, detail: String) -> Element {
+fn Complete(bar: Vec<Piece>, detail: String, can_add_microcycle: bool) -> Element {
+    let mut log = use_context::<Signal<WorkoutLog>>();
+    let mut mesocycles = use_context::<Signal<MesocycleLog>>();
+    let failure = mesocycles.read().failure();
+
     rsx! {
         div { class: "card complete",
             Bar { pieces: bar }
             h3 { "Mesocycle complete" }
             p { class: "detail", {detail} }
+            if can_add_microcycle {
+                AddMicrocycle {
+                    onclick: move |_| {
+                        if mesocycles.write().add_microcycle(&mut log.write()) {
+                            scroll_to_top();
+                        }
+                    },
+                }
+                FailureMessage { shows: failure == Some(Failure::AddMicrocycle), text: NOT_SAVED }
+            }
+        }
+    }
+}
+
+/// Also the last row of the card on the page of the mesocycle.
+#[component]
+pub fn AddMicrocycle(onclick: EventHandler) -> Element {
+    rsx! {
+        button { r#type: "button", class: "add-row", onclick: move |_| onclick.call(()),
+            svg { view_box: "0 0 12 12", "aria-hidden": "true",
+                path { d: "M1 6h10M6 1v10" }
+            }
+            "Add microcycle"
         }
     }
 }

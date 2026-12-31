@@ -250,6 +250,26 @@
     margin: 0 0 15px;
 }
 
+.train .add-row {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.train .complete > .add-row {
+    margin-top: 15px;
+    padding: 0;
+    border-top: 1px solid var(--divider);
+    border-radius: 0;
+}
+
+.train .complete:has(.add-row) {
+    padding-bottom: 0;
+}
+
+.train .add-row + [role="status"]:has(> *) {
+    padding-bottom: 12px;
+}
+
 /* The page of the mesocycle */
 
 .train .active .card {
@@ -268,4 +288,8 @@
 .train .active .check {
     width: 24px;
     height: 24px;
+}
+
+.train .active li .error-message {
+    padding-inline: 15px;
 }

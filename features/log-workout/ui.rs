@@ -353,16 +353,17 @@ fn Swipe(id: Uuid, name: String, on_delete: EventHandler, children: Element) -> 
 }
 
 /// A message below what was tapped that could not be stored. Shows in one place
-/// at a time.
+/// at a time, and may also show on the page below that.
 #[component]
 pub fn FailureMessage(shows: bool, text: &'static str) -> Element {
+    let id = use_hook(|| format!("failure-{}", Uuid::new_v4()));
     rsx! {
         div { role: "status",
             if shows {
                 div {
-                    id: "failure",
+                    id: "{id}",
                     class: "error-message",
-                    onmounted: |_| scroll_into_view("failure"),
+                    onmounted: move |_| scroll_into_view(&id),
                     ErrorMessage { text }
                 }
             }

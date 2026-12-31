@@ -163,9 +163,12 @@ pub struct StartedMesocycle {
     pub started_at: u64,
     /// `None` while it is active.
     pub ended_at: Option<u64>,
-    /// How many there are without the deload.
+    /// How many there are without the deload, with those the user added.
     pub microcycles: u8,
     pub deload: bool,
+    /// The microcycle after which the deload began. Only stored once more are
+    /// added. Until then it is after the last one.
+    pub deload_after: Option<u8>,
     /// The microcycle when it was started. Never changes.
     pub days: Vec<StartedDay>,
     pub skipped: Vec<SkippedWorkout>,

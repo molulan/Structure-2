@@ -9,7 +9,7 @@ use super::{
 };
 use crate::{
     log_workout::core::{WorkoutLog, exercise_name},
-    plan_mesocycle::core::length,
+    plan_mesocycle::core::{MAX_MICROCYCLES, length},
     shared::data_model::{Period, PlannedExercise, PlannedWorkout, StartedDay},
 };
 
@@ -31,6 +31,7 @@ pub enum Card {
         bar: Vec<Piece>,
         /// What the user finished.
         detail: String,
+        can_add_microcycle: bool,
     },
 }
 
@@ -112,6 +113,7 @@ pub struct MesocyclePage {
     /// How long it is.
     pub length: String,
     pub periods: Vec<PeriodRow>,
+    pub can_add_microcycle: bool,
 }
 
 impl MesocycleLog {
@@ -129,6 +131,7 @@ impl MesocycleLog {
                 Card::Complete {
                     bar: vec![Piece::Done; progress.periods().len()],
                     detail: what_was_finished(mesocycle),
+                    can_add_microcycle: mesocycle.microcycles < MAX_MICROCYCLES,
                 },
             ),
         };
@@ -225,6 +228,7 @@ impl MesocycleLog {
             name: mesocycle.name.clone(),
             length: length(mesocycle.microcycles, mesocycle.deload),
             periods: periods.iter().enumerate().map(row).collect(),
+            can_add_microcycle: mesocycle.microcycles < MAX_MICROCYCLES,
         })
     }
 }

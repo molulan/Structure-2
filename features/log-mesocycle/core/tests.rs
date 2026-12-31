@@ -197,6 +197,10 @@ impl Test {
         self.mesocycles.confirm(&mut self.log)
     }
 
+    fn add_microcycle(&mut self) -> bool {
+        self.mesocycles.add_microcycle(&mut self.log)
+    }
+
     /// The targets of each exercise that a workout would have now.
     fn targets(&self, name: &str) -> Vec<Vec<SetGroup>> {
         let workout = self.progress().with_targets(self.workout(name));
@@ -213,6 +217,7 @@ type QuestionTexts = [String; 4];
 
 const MICROCYCLE_1: Option<Period> = Some(Period::Microcycle(1));
 const MICROCYCLE_2: Option<Period> = Some(Period::Microcycle(2));
+const MICROCYCLE_3: Option<Period> = Some(Period::Microcycle(3));
 const DELOAD: Option<Period> = Some(Period::Deload);
 
 // Starting
@@ -538,6 +543,10 @@ fn finishing_tells_what_it_completed() {
     assert_eq!(test.message(), None);
     test.log.discard();
 
+    test.add_microcycle();
+    assert_eq!(test.current(), DELOAD);
+    test.do_microcycle();
+    assert_eq!(test.message(), completed("The deload is complete"));
     test.do_microcycle();
     // The card says that the mesocycle is complete.
     assert_eq!(test.current(), None);
@@ -731,6 +740,11 @@ fn the_deload_uses_targets_but_never_sets_them() {
     test.log_set(0, 0, "5", "30", 5);
     test.finish();
     assert_eq!(test.targets("A")[0], [target(1, 10, 60, 2)]);
+    test.do_workout("B");
+    test.do_workout("C");
+    test.add_microcycle();
+    assert_eq!(test.current(), MICROCYCLE_2);
+    assert_eq!(test.targets("A")[0], [target(1, 10, 60, 2)]);
 }
 
 // Deleting an exercise
@@ -858,6 +872,13 @@ fn skipping_only_asks_for_the_last_workout_to_do() {
     test.confirm();
     let expected = "The mesocycle is then complete, and you can’t go back to the deload.";
     assert_eq!(ask_to_skip_the_last(&mut test)[1], expected);
+    test.mesocycles.cancel();
+    test.add_microcycle();
+    let expected = "Microcycle 3 begins, and you can’t go back to the deload.";
+    assert_eq!(ask_to_skip_the_last(&mut test)[1], expected);
+    test.confirm();
+    let expected = "The mesocycle is then complete, and you can’t go back to microcycle 3.";
+    assert_eq!(ask_to_skip_the_last(&mut test)[1], expected);
     assert!(test.confirm());
     assert_eq!(test.current(), None);
     assert!(!test.skip());
@@ -952,6 +973,122 @@ fn a_mesocycle_goes_on_to_the_deload_and_is_then_complete() {
     let mut test = Test::start(1, false);
     test.do_microcycle();
     assert_eq!(test.current(), None);
+}
+
+#[test]
+fn a_microcycle_added_before_the_deload_comes_before_it() {
+    let mut test = Test::start(1, true);
+    assert!(test.add_microcycle());
+    test.reopen();
+    test.do_microcycle();
+    assert_eq!(test.current(), MICROCYCLE_2);
+    test.do_microcycle();
+    assert_eq!(test.current(), DELOAD);
+}
+
+#[test]
+fn microcycles_added_in_the_deload_come_after_it_without_another_one() {
+    let mut test = Test::start(1, true);
+    test.do_microcycle();
+    test.do_workout("A");
+    test.add_microcycle();
+    let page = test.mesocycles.page_view(&test.log).unwrap();
+    let names: Vec<_> = page.periods.into_iter().map(|period| period.name).collect();
+    assert_eq!(names, ["Microcycle 1", "Deload", "Microcycle 2"]);
+    assert_eq!(page.length, "2 microcycles and a deload");
+    // The deload goes on.
+    assert_eq!((test.current(), test.next()), (DELOAD, Some("B")));
+    test.do_workout("B");
+    test.do_workout("C");
+    assert_eq!(test.current(), MICROCYCLE_2);
+    // Also one that is added after it.
+    test.add_microcycle();
+    test.do_microcycle();
+    assert_eq!(test.current(), MICROCYCLE_3);
+    test.do_microcycle();
+    assert_eq!(test.current(), None);
+    assert_eq!(test.active().deload_after, Some(1));
+}
+
+#[test]
+fn several_microcycles_added_in_the_deload_all_come_after_it() {
+    let mut test = Test::start(1, true);
+    test.do_microcycle();
+    test.add_microcycle();
+    test.add_microcycle();
+    let mut order = Vec::new();
+    while let Some(period) = test.current() {
+        order.push(period);
+        test.do_microcycle();
+    }
+    let expected = [DELOAD, MICROCYCLE_2, MICROCYCLE_3].map(Option::unwrap);
+    assert_eq!(order, expected);
+}
+
+#[test]
+fn a_microcycle_added_to_a_complete_mesocycle_begins_at_once() {
+    for deload in [true, false] {
+        let mut test = Test::start(1, deload);
+        while test.current().is_some() {
+            test.do_microcycle();
+        }
+        test.add_microcycle();
+        assert_eq!(test.current(), MICROCYCLE_2);
+        let last = test.progress().periods().pop();
+        assert_eq!(last, MICROCYCLE_2);
+        test.do_microcycle();
+        assert_eq!(test.current(), None);
+    }
+}
+
+#[test]
+fn a_mesocycle_has_52_microcycles_at_most() {
+    let mut test = Test::start(51, true);
+    assert!(
+        test.mesocycles
+            .page_view(&test.log)
+            .unwrap()
+            .can_add_microcycle
+    );
+    assert!(test.add_microcycle());
+    assert!(
+        !test
+            .mesocycles
+            .page_view(&test.log)
+            .unwrap()
+            .can_add_microcycle
+    );
+    assert!(!test.add_microcycle());
+    assert_eq!(test.active().microcycles, 52);
+
+    // Also not on Train when it is complete.
+    let can_add = |test: &mut Test| {
+        while test.current().is_some() {
+            test.skip();
+        }
+        let Card::Complete {
+            can_add_microcycle, ..
+        } = test.view().card
+        else {
+            panic!("the mesocycle isn't complete");
+        };
+        can_add_microcycle
+    };
+    assert!(!can_add(&mut test));
+    assert!(can_add(&mut Test::start(1, true)));
+}
+
+#[test]
+fn adding_that_cannot_be_stored_changes_nothing() {
+    let mut test = Test::start(2, true);
+    let before = test.active().clone();
+    test.storage.fails.set(true);
+    assert!(!test.add_microcycle());
+    assert_eq!(*test.active(), before);
+    assert_eq!(test.mesocycles.failure(), Some(Failure::AddMicrocycle));
+    test.storage.fails.set(false);
+    assert!(test.add_microcycle());
+    assert_eq!(test.mesocycles.failure(), None);
 }
 
 // What shows

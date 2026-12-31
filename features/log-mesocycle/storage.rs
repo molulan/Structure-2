@@ -32,6 +32,7 @@ mod tests {
             "ended_at": null,
             "microcycles": 7,
             "deload": true,
+            "deload_after": 6,
             "days": [
                 {"Workout": {
                     "id": "0d1c5c39-2f0a-4b7e-9f64-3a4b6b1f6c12",

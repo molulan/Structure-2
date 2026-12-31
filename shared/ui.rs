@@ -450,6 +450,31 @@ pub fn close_keyboard() {
     document::eval("if (document.activeElement?.matches('input')) document.activeElement.blur();");
 }
 
+/// Keeps this row in place while `change` adds one to its list, by scrolling, so
+/// that it can be tapped again. `change` returns whether it added one.
+pub fn keep_in_place(id: &'static str, change: impl FnOnce() -> bool + 'static) {
+    spawn(async move {
+        let mut script = document::eval(&format!(
+            "const row = document.getElementById({id:?});
+            const top = row.getBoundingClientRect().top;
+            const added = new Promise(resolve => {{
+                new MutationObserver((_, observer) => {{
+                    observer.disconnect();
+                    resolve();
+                }}).observe(row.parentElement, {{ childList: true }});
+            }});
+            dioxus.send(true);
+            if (!await dioxus.recv()) return;
+            await added;
+            if (row.isConnected) {{
+                row.closest('.scroll').scrollBy(0, row.getBoundingClientRect().top - top);
+            }}"
+        ));
+        let _ = script.recv::<bool>().await;
+        let _ = script.send(change());
+    });
+}
+
 /// Scrolls the current tab.
 pub fn scroll_to_top() {
     document::eval("document.querySelector('.tab-screen.current').scrollTo(0, 0)");

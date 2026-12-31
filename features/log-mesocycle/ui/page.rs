@@ -2,23 +2,27 @@
 
 use dioxus::prelude::*;
 
+use super::card::AddMicrocycle;
 use crate::{
-    log_mesocycle::core::{MesocycleLog, PeriodState},
-    log_workout::core::WorkoutLog,
-    shared::ui::{Check, FullScreenPage},
+    log_mesocycle::core::{Failure, MesocycleLog, PeriodState},
+    log_workout::{FailureMessage, NOT_SAVED, core::WorkoutLog},
+    shared::ui::{Check, FullScreenPage, keep_in_place},
 };
 
+/// The id of the row with "Add microcycle", and its key.
+const ADD: &str = "add-microcycle";
 /// The id of the current microcycle or deload.
 const CURRENT: &str = "current-period";
 
 #[component]
 pub fn MesocyclePage(on_close: EventHandler) -> Element {
-    let log = use_context::<Signal<WorkoutLog>>();
-    let mesocycles = use_context::<Signal<MesocycleLog>>();
+    let mut log = use_context::<Signal<WorkoutLog>>();
+    let mut mesocycles = use_context::<Signal<MesocycleLog>>();
     let state = mesocycles.read();
     let Some(page) = state.page_view(&log.read()) else {
         return rsx! {};
     };
+    let failure = state.failure();
 
     rsx! {
         FullScreenPage {
@@ -43,6 +47,21 @@ pub fn MesocyclePage(on_close: EventHandler) -> Element {
                         }
                         if matches!(period.state, PeriodState::Over(_)) {
                             Check {}
+                        }
+                    }
+                }
+                if page.can_add_microcycle {
+                    li { key: "{ADD}", id: ADD,
+                        AddMicrocycle {
+                            onclick: move |_| {
+                                keep_in_place(ADD, move || {
+                                    mesocycles.write().add_microcycle(&mut log.write())
+                                })
+                            },
+                        }
+                        FailureMessage {
+                            shows: failure == Some(Failure::AddMicrocycle),
+                            text: NOT_SAVED,
                         }
                     }
                 }

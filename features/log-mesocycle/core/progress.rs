@@ -43,7 +43,8 @@ impl<'a> Progress<'a> {
         let microcycles = self.mesocycle.microcycles;
         let mut periods: Vec<_> = (1..=microcycles).map(Period::Microcycle).collect();
         if self.mesocycle.deload {
-            periods.push(Period::Deload);
+            let after = self.mesocycle.deload_after.unwrap_or(microcycles);
+            periods.insert(after.into(), Period::Deload);
         }
         periods
     }

@@ -15,7 +15,7 @@ use self::progress::{Progress, WorkoutState};
 pub use self::view::{Card, DayView, ListedWorkout, NextWorkout, PeriodCard, PeriodState, Piece};
 use crate::{
     log_workout::core::{Message, WorkoutLog},
-    plan_mesocycle::core::day_names,
+    plan_mesocycle::core::{MAX_MICROCYCLES, day_names},
     shared::{
         data_model::{
             Day, Mesocycle, MesocycleWorkout, Period, PlannedExercise, PlannedWorkout,
@@ -50,6 +50,7 @@ pub enum Question {
 pub enum Failure {
     Start,
     Skip,
+    AddMicrocycle,
 }
 
 /// What is unfolded on Train. Everything is folded again when another
@@ -248,6 +249,24 @@ impl MesocycleLog {
             && progress.next().is_some_and(|w| w.id == open.workout_id)
     }
 
+    /// Adds one at the end and returns whether that worked. Does nothing if
+    /// there are 52.
+    pub fn add_microcycle(&mut self, log: &mut WorkoutLog) -> bool {
+        let Some(progress) = self.progress(log) else {
+            return false;
+        };
+        if progress.mesocycle.microcycles >= MAX_MICROCYCLES {
+            return false;
+        }
+        let deload_began = matches!(progress.current(), None | Some(Period::Deload));
+        self.change_active(Failure::AddMicrocycle, log, |active| {
+            if active.deload && deload_began && active.deload_after.is_none() {
+                active.deload_after = Some(active.microcycles);
+            }
+            active.microcycles += 1;
+        })
+    }
+
     /// Does what the question was about, and returns whether that worked.
     pub fn confirm(&mut self, log: &mut WorkoutLog) -> bool {
         match self.question.take() {
@@ -367,6 +386,7 @@ fn copy(mesocycle: &Mesocycle, exercise_name: impl Fn(Uuid) -> Option<String>) -
         ended_at: None,
         microcycles: mesocycle.microcycles,
         deload: mesocycle.deload,
+        deload_after: None,
         days: mesocycle.days.iter().zip(names).map(copy_day).collect(),
         skipped: Vec::new(),
     }
