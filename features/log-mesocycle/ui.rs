@@ -14,7 +14,7 @@ use super::core::{MesocycleLog, Question};
 use crate::{
     log_workout::{START, WorkoutPages, core::WorkoutLog, use_workout_pages},
     plan_mesocycle::{MesocycleCard, core::Planner, use_open_draft},
-    shared::ui::{QuestionDialog, SuccessMessage, focus_in_place, scroll_to_top},
+    shared::ui::{ErrorMessage, QuestionDialog, SuccessMessage, focus_in_place, scroll_to_top},
 };
 
 /// The id of the button with the name of the active mesocycle.
@@ -172,14 +172,26 @@ fn NoMesocycle() -> Element {
     }
 }
 
-/// What the user did last.
+/// What couldn't be loaded, and what the user did last.
 #[component]
 fn Notes() -> Element {
     let log = use_context::<Signal<WorkoutLog>>();
     let log = log.read();
+    let mesocycles = use_context::<Signal<MesocycleLog>>();
+    let mesocycles = mesocycles.read();
+    let planner = use_context::<Signal<Planner>>();
 
     rsx! {
         div { class: "notes", role: "status",
+            if mesocycles.load_failed() {
+                ErrorMessage { text: "Couldn’t load your active mesocycle." }
+            }
+            if !mesocycles.has_active() && planner.read().library_load_failed() {
+                ErrorMessage { text: "Couldn’t load your saved mesocycles." }
+            }
+            if mesocycles.is_missing_workouts(&log) {
+                ErrorMessage { text: "Couldn’t load your logged workouts." }
+            }
             if let Some(message) = log.message() {
                 SuccessMessage { text: message.text.clone(), more: message.detail.clone() }
             }

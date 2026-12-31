@@ -164,17 +164,19 @@ pub struct WorkoutLog {
     session: Session,
     message: Option<Message>,
     failure: Option<Failure>,
+    load_failed: bool,
 }
 
 impl WorkoutLog {
     /// Starts empty if the logged workouts cannot be read.
     pub fn load(storage: impl LoggedWorkoutStorage + 'static) -> Self {
-        let saved = storage.load().unwrap_or_else(|error| {
+        let saved = storage.load();
+        if let Err(error) = &saved {
             tracing::error!("Could not load logged workouts: {error}");
-            LoggedWorkouts::default()
-        });
+        }
         let mut log = Self {
-            saved,
+            load_failed: saved.is_err(),
+            saved: saved.unwrap_or_default(),
             storage: Box::new(storage),
             session: Session::default(),
             message: None,
@@ -208,6 +210,17 @@ impl WorkoutLog {
     /// Shows this instead of what was finished last.
     pub fn set_message(&mut self, message: Option<Message>) {
         self.message = message;
+    }
+
+    /// Whether workouts logged earlier are missing because they could not be
+    /// read.
+    pub fn load_failed(&self) -> bool {
+        self.load_failed
+    }
+
+    /// Call when the missing workouts don't matter anymore.
+    pub fn forget_load_failure(&mut self) {
+        self.load_failed = false;
     }
 
     pub fn failure(&self) -> Option<Failure> {

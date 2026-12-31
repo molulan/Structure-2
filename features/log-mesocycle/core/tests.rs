@@ -1169,6 +1169,56 @@ fn ending_that_cannot_be_stored_changes_nothing() {
     assert_eq!(test.message(), completed_nothing());
 }
 
+// What cannot be read
+
+#[test]
+fn missing_started_mesocycles_are_told_until_another_is_started() {
+    let mut test = Test::start(2, false);
+    test.open("A");
+    test.storage.fails.set(true);
+    test.reopen();
+    assert!(test.mesocycles.load_failed());
+    assert!(!test.has_active());
+    // The open workout can still be finished.
+    assert!(test.mesocycles.shows_open_workout_apart(&test.log));
+    assert!(!test.mesocycles.open_workout_repeats(&test.log));
+    test.log_set(0, 0, "8", "", 2);
+    test.finish();
+
+    let other = mesocycle("Other", 1, false, &[("A", 1)]);
+    assert!(!test.start_mesocycle(&other));
+    assert!(test.mesocycles.load_failed());
+    test.storage.fails.set(false);
+    test.start_mesocycle(&other);
+    assert!(!test.mesocycles.load_failed());
+}
+
+#[test]
+fn missing_workouts_count_as_to_do_except_skipped_ones() {
+    let mut test = Test::start(2, false);
+    test.skip();
+    test.do_workout("B");
+    test.workouts.fails.set(true);
+    test.reopen();
+    test.workouts.fails.set(false);
+    assert!(test.mesocycles.is_missing_workouts(&test.log));
+    let b = test.workout("B").id;
+    assert_eq!(test.next(), Some("B"));
+    assert_eq!(
+        test.progress().state(Period::Microcycle(1), b),
+        WorkoutState::ToDo
+    );
+    let counts = test.progress().counts(Period::Microcycle(1));
+    assert_eq!((counts.done, counts.skipped, counts.total), (0, 1, 3));
+
+    // Until another one is started. Without an active one, nothing is missing.
+    test.mesocycles.end(&mut test.log);
+    test.confirm();
+    assert!(!test.mesocycles.is_missing_workouts(&test.log));
+    test.start_mesocycle(&mesocycle("Other", 1, false, &[("A", 1)]));
+    assert!(!test.mesocycles.is_missing_workouts(&test.log));
+}
+
 // What shows
 
 #[test]

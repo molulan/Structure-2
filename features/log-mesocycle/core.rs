@@ -73,6 +73,7 @@ pub struct MesocycleLog {
     /// Oldest first. Only the last one can be active.
     saved: Vec<StartedMesocycle>,
     storage: Box<dyn StartedMesocycleStorage>,
+    load_failed: bool,
     unfolded: Option<Unfolded>,
     question: Option<Question>,
     failure: Option<Failure>,
@@ -86,12 +87,29 @@ impl MesocycleLog {
             tracing::error!("Could not load started mesocycles: {error}");
         }
         Self {
+            load_failed: saved.is_err(),
             saved: saved.unwrap_or_default(),
             storage: Box::new(storage),
             unfolded: None,
             question: None,
             failure: None,
         }
+    }
+
+    /// Whether to tell that the active mesocycle may be missing, because it
+    /// could not be read.
+    pub fn load_failed(&self) -> bool {
+        self.load_failed
+    }
+
+    pub fn has_active(&self) -> bool {
+        self.active().is_some()
+    }
+
+    /// Whether to tell that the logged workouts could not be read. Nothing is
+    /// missing without an active mesocycle.
+    pub fn is_missing_workouts(&self, log: &WorkoutLog) -> bool {
+        log.load_failed() && self.active().is_some()
     }
 
     pub fn question(&self) -> Option<&Question> {
@@ -144,6 +162,8 @@ impl MesocycleLog {
         });
         if is_stored {
             log.set_message(None);
+            log.forget_load_failure();
+            self.load_failed = false;
         }
         is_stored
     }

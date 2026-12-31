@@ -1,8 +1,8 @@
 ---
 name: Log a mesocycle
 area: Execute
-status: planned
-depends_on: [plan-mesocycle, create-workouts, log-workout, shared/data-model]
+status: built
+depends_on: [plan-mesocycle, create-exercises, create-workouts, log-workout, shared/data-model]
 ---
 
 ## Behavior
@@ -163,6 +163,30 @@ mesocycle.
   user is told so until the app closes or another mesocycle is started,
   because their progress seems gone. Without an active mesocycle they aren't
   told, as in Log a workout.
+
+### Code
+- `core.rs`: `MesocycleLog`, with all started mesocycles, what is unfolded and
+  what is asked. It stores through the `StartedMesocycleStorage` trait. No
+  Dioxus, like everything in `core/`.
+  - `core/progress.rs`: what is done, current and next, and the targets of a
+    workout. All of it is worked out from what is stored each time, so finishing
+    a workout is one write.
+  - `core/view.rs`: what Train and the page of the mesocycle show.
+  - `core/text.rs`: how counts and questions read. `core/tests.rs`: the unit
+    tests.
+- What a workout belongs to and what was deleted in it is in
+  `logged-workouts.json`, through `WorkoutLog` of Log a workout. That also logs
+  and finishes the workouts of a mesocycle.
+- After which microcycle the deload began is only stored once a microcycle is
+  added during or after it. Until then it is after the last one.
+- `storage.rs`: stores everything in `started-mesocycles.json`, one file, so
+  ending a mesocycle and starting another is one write. `src/main.rs` picks it.
+- `ui.rs`, `ui/` and `style.css`: Train and its pages. The pages to start and log
+  a workout are `WorkoutPages` of Log a workout. `StartMesocyclePage` is the
+  `SavedPage` of Plan a mesocycle with "Start mesocycle". `src/main.rs` gives it
+  to Plan, so that Plan doesn't depend on this feature.
+- `StartedMesocycle` itself is in `shared/data_model.rs`, for Progression and
+  Statistics.
 
 Not included: raising or lowering targets from microcycle to microcycle,
 which belongs to Progression; swapping exercises; seeing ended mesocycles;
