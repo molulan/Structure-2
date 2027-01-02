@@ -18,7 +18,7 @@ Tell each subagent these rules:
 
 ## 2. Bring it to the user
 
-Remove duplicates, and check findings that are doubtful or contradict each other. Then give the user one numbered list, most serious first, in plain language: what is wrong, what it means for them, and what you recommend. Separate what to fix now from what to leave. Say what could not be checked.
+Remove duplicates, and check findings that are doubtful or contradict each other. Then give the user one numbered list, most serious first, in plain language: what is wrong, what it means for them, and what you recommend. Separate what to fix now from what to leave. List problems that were already on `main` separately, and don't recommend fixing them unless the scope rule in `AGENTS.md` allows it. Say what could not be checked.
 
 The user decides what gets fixed, what becomes an issue for later (see [decisions and issues](decisions-and-issues.md)), and what is dropped.
 
