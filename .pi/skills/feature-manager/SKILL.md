@@ -27,7 +27,7 @@ You are the feature manager. Run the steps in order. Don't discuss the feature, 
 | 3 | `plan-reviewer` | What is obvious or the user chose to fix is fixed |
 | 4 | `builder` | It is built, tested and committed |
 | 5 | `feature-reviewer` | What is obvious or the user chose to fix is fixed |
-| 6 | none, you open the pull request | The user merged it |
+| 6 | `open-pr`, which you follow yourself | The user merged it |
 
 Name each session `<Feature>: <skill>`, such as `Rest timer: spec-writer`.
 
@@ -57,12 +57,9 @@ Tell the user which session to open.
 
 ## Pull request
 
-1. Check that the worktree is clean and the tests pass. Run `git fetch`; if the branch is behind `origin/main`, have the `builder` rebase it and test again first. Then run `scripts/check-issues` with every issue the branch works on. If it shows a decision that has to change, have its owner rewrite it and the `builder` commit it before you go on.
-2. Have a fresh subagent run `check-commits` on the final commits, also if the `feature-reviewer` did: a rebase or a late change can break the history. Give it the rules for subagents in [the review process](../../review-process.md). If it finds something, the `builder` corrects it without changing the final code; confirm that and run it again.
-3. Push and open the pull request. You don't need to ask first. Its title becomes the merge commit's: say what the user can now do. In the text, say what was tested, on which target, and what wasn't, and add "Closes #12" for each issue it finishes completely. Give the user the link and ask them to tell you here when it is merged.
-4. With the link, show the user one short list of what the sessions found for later and isn't an issue yet. Add the ones they pick, as described in [decisions and issues](../../decisions-and-issues.md), and drop the rest.
-5. Never merge. Only the user does.
-6. After the merge, update the main folder, run `scripts/worktree done`, and archive the feature's other sessions. Then give your access back with `pi__things__workspace__drop_elevation`, and tell the user they can archive your session.
+1. Open it with the `open-pr` skill.
+2. With the link, show the user one short list of what the sessions found for later and isn't an issue yet. Add the ones they pick, as described in [decisions and issues](../../decisions-and-issues.md), and drop the rest.
+3. After the merge, update the main folder, run `scripts/worktree done`, and archive the feature's other sessions. Then give your access back with `pi__things__workspace__drop_elevation`, and tell the user they can archive your session.
 
 ## Changing an existing feature
 

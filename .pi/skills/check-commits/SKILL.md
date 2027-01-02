@@ -1,6 +1,6 @@
 ---
 name: check-commits
-description: Check that a branch's commit history is atomic, accurate and ready for main. Used by feature-reviewer, and by feature-manager before a pull request.
+description: Check that a branch's commit history is atomic, accurate and ready for main. Used by feature-reviewer and open-pr.
 ---
 
 # Check the commits
