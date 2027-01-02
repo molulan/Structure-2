@@ -23,7 +23,7 @@ use crate::{
 pub const NOT_SAVED: &str = "Couldn’t save. Try again.";
 
 /// The title of the list to choose a workout from.
-pub const START: &str = "Start a single workout";
+pub const START: &str = "Off-plan workout";
 
 /// The key of the row with "Undo". There is one at most.
 const REMOVED: &str = "removed";
