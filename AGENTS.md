@@ -14,9 +14,13 @@ If you are in the main folder, create one before changing files.
 - Within a pull request, commits only add to each other. A commit may
   extend a line that an earlier one added if that adds functionality, such
   as another condition or import. It may not remove functionality from
-  such a line or only refactor, rename or fix it: fold that into the
-  commit that added it. Lines that are already on `main` may change.
+  such a line or only refactor, rename, move or fix it: fold that into
+  the commit that added it. Lines that are already on `main` may change.
   `scripts/check-additive` shows what to look at.
+
+## Changing these docs
+Before a pull request that changes `AGENTS.md` or `.pi/`, run the
+`check-docs` skill.
 
 ## Feature flow
 All work on features starts with the `feature-manager` skill. It starts
@@ -61,6 +65,8 @@ apart from the task.
   a new one.
 - What the user chose in a review is approved; the reviewer passes on
   their words. Ask again only about choices they didn't make.
+- An obvious review finding needs no approval: its fix changes nothing the
+  user approved. If you find that it does, tell the reviewer.
 
 ### Committing
 The sessions of a feature share one worktree. Only the one whose step is

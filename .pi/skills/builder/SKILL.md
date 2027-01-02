@@ -18,4 +18,4 @@ Then tell the `feature-manager`: what is built, what you tested and on which tar
 
 ## Review findings
 
-The `feature-reviewer` sends you what the user chose to fix. Fold each fix into the commit it belongs to, unless that commit is already on `main`. Test it again, and tell them what you fixed and what you did differently.
+The `feature-reviewer` sends you what to fix: what the user chose, and what is obvious. Fold each fix into the commit it belongs to, unless that commit is already on `main`. Test it again, and tell them what you fixed and what you did differently.
