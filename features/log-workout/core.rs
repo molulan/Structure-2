@@ -2,7 +2,7 @@
 
 mod start;
 #[cfg(test)]
-mod test_utils;
+pub mod test_utils;
 mod text;
 mod typed;
 mod view;
@@ -10,7 +10,6 @@ mod view;
 use std::{
     collections::{HashMap, HashSet},
     io,
-    time::{SystemTime, UNIX_EPOCH},
 };
 
 use uuid::Uuid;
@@ -23,9 +22,10 @@ pub use self::{
 };
 use crate::shared::{
     data_model::{
-        FinishedWorkout, LoggedWorkouts, PlannedExercise, StartedExercise, StartedSet,
-        StartedWorkout, Workout,
+        FinishedWorkout, LoggedWorkouts, MesocycleWorkout, PlannedExercise, PlannedWorkout,
+        SetGroup, StartedExercise, StartedSet, StartedWorkout, Workout,
     },
+    time::now,
     weight::accepts_weight,
 };
 
@@ -55,7 +55,8 @@ pub enum RirChoices {
 }
 
 impl RirChoices {
-    /// The choices, in the order to show them. "None" can always be chosen.
+    /// The choices, in the order to show them. "None" can be chosen too, except
+    /// for a set that needs reps in reserve.
     pub fn values(self) -> &'static [u8] {
         match self {
             Self::From0To5 => &[5, 4, 3, 2, 1, 0],
@@ -93,7 +94,22 @@ pub enum Question {
         id: Uuid,
         name: Option<String>,
         logged: usize,
+        /// Whether the workout comes again.
+        repeats: bool,
     },
+    /// Whether to also delete it for the rest of the mesocycle.
+    DeleteNextTime {
+        id: Uuid,
+        name: Option<String>,
+    },
+}
+
+/// What the user did last, to tell them.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Message {
+    pub text: String,
+    /// What it completed.
+    pub detail: Option<String>,
 }
 
 /// What could not be stored, to show it there.
@@ -122,6 +138,8 @@ enum Removed {
     Exercise {
         index: usize,
         exercise: StartedExercise,
+        /// Whether it is gone for the rest of the mesocycle.
+        for_the_rest: bool,
     },
 }
 
@@ -144,23 +162,24 @@ pub struct WorkoutLog {
     saved: LoggedWorkouts,
     storage: Box<dyn LoggedWorkoutStorage>,
     session: Session,
-    /// The name of the workout finished last, until another is started.
-    finished: Option<String>,
+    message: Option<Message>,
     failure: Option<Failure>,
+    load_failed: bool,
 }
 
 impl WorkoutLog {
     /// Starts empty if the logged workouts cannot be read.
     pub fn load(storage: impl LoggedWorkoutStorage + 'static) -> Self {
-        let saved = storage.load().unwrap_or_else(|error| {
+        let saved = storage.load();
+        if let Err(error) = &saved {
             tracing::error!("Could not load logged workouts: {error}");
-            LoggedWorkouts::default()
-        });
+        }
         let mut log = Self {
-            saved,
+            load_failed: saved.is_err(),
+            saved: saved.unwrap_or_default(),
             storage: Box::new(storage),
             session: Session::default(),
-            finished: None,
+            message: None,
             failure: None,
         };
         log.make_current(log.current_after_opening());
@@ -173,8 +192,35 @@ impl WorkoutLog {
         Some(view::view(workout, &self.session))
     }
 
-    pub fn finished(&self) -> Option<&str> {
-        self.finished.as_deref()
+    /// The open workout as it is stored.
+    pub fn open(&self) -> Option<&StartedWorkout> {
+        self.saved.open.as_ref()
+    }
+
+    /// Oldest first.
+    pub fn finished(&self) -> &[FinishedWorkout] {
+        &self.saved.finished
+    }
+
+    /// What was finished last, until another workout is started.
+    pub fn message(&self) -> Option<&Message> {
+        self.message.as_ref()
+    }
+
+    /// Shows this instead of what was finished last.
+    pub fn set_message(&mut self, message: Option<Message>) {
+        self.message = message;
+    }
+
+    /// Whether workouts logged earlier are missing because they could not be
+    /// read.
+    pub fn load_failed(&self) -> bool {
+        self.load_failed
+    }
+
+    /// Call when the missing workouts don't matter anymore.
+    pub fn forget_load_failure(&mut self) {
+        self.load_failed = false;
     }
 
     pub fn failure(&self) -> Option<Failure> {
@@ -203,10 +249,7 @@ impl WorkoutLog {
     /// Does nothing while a workout is open. `exercise_name` finds a name by
     /// `Exercise.id`.
     pub fn start(&mut self, workout: &Workout, exercise_name: impl Fn(Uuid) -> Option<String>) {
-        if self.saved.open.is_some() {
-            return;
-        }
-        let plan: Vec<_> = workout
+        let plan = workout
             .exercises
             .iter()
             .map(|exercise| PlannedExercise {
@@ -216,18 +259,32 @@ impl WorkoutLog {
                 sets: exercise.sets.clone(),
             })
             .collect();
+        let workout = PlannedWorkout {
+            id: workout.id,
+            name: workout.name.clone(),
+            exercises: plan,
+        };
+        self.start_planned(workout, None);
+    }
+
+    /// The same for a workout that may belong to a mesocycle.
+    pub fn start_planned(&mut self, workout: PlannedWorkout, mesocycle: Option<MesocycleWorkout>) {
+        if self.saved.open.is_some() {
+            return;
+        }
         let started = StartedWorkout {
             id: Uuid::new_v4(),
             workout_id: workout.id,
-            name: workout.name.clone(),
+            name: workout.name,
             started_at: now(),
-            exercises: plan.iter().map(start_exercise).collect(),
-            plan,
+            exercises: workout.exercises.iter().map(start_exercise).collect(),
+            plan: workout.exercises,
             last_logged: None,
+            mesocycle,
         };
         if self.store_open(Some(started), Failure::Start(workout.id)) {
             self.session = Session::default();
-            self.finished = None;
+            self.message = None;
             self.make_current(self.current_after_opening());
         }
     }
@@ -313,11 +370,10 @@ impl WorkoutLog {
         let Some(logged) = values.to_logged() else {
             self.make_current(Some(set));
             self.leave_weight(set);
-            let field = match values.reps_to_log() {
-                None => Field::Reps,
-                Some(_) => Field::Weight,
-            };
-            return Some(field);
+            let field = values.field_to_fix();
+            // The user is only sent to one thing at a time.
+            self.session.typed.entry(set).or_default().shows_rir_error = field.is_none();
+            return field;
         };
 
         let stored = self.store_change(Failure::Set(set), |workout| {
@@ -349,18 +405,26 @@ impl WorkoutLog {
         (same_exercise && needs_reps).then_some(Field::Reps)
     }
 
-    /// Adds a set at the end, without targets.
+    /// Adds a set at the end, with the targets of the one above it.
     pub fn add_set(&mut self, exercise: Uuid) {
-        let set = StartedSet {
-            id: Uuid::new_v4(),
-            planned_set: None,
-            logged: None,
-        };
-        let id = set.id;
+        let id = Uuid::new_v4();
         let added = self.store_change(Failure::AddSet(exercise), |workout| {
-            if let Some(exercise) = position(workout, exercise) {
-                workout.exercises[exercise].sets.push(set);
-            }
+            let Some(index) = position(workout, exercise) else {
+                return;
+            };
+            let exercise = &workout.exercises[index];
+            let above = exercise.sets.last();
+            let target = above.and_then(|above| workout.target(exercise, above));
+            let added_target = target.map(|target| SetGroup {
+                count: 1,
+                ..target.clone()
+            });
+            workout.exercises[index].sets.push(StartedSet {
+                id,
+                planned_set: None,
+                added_target,
+                logged: None,
+            });
         });
         if added {
             self.make_current_if_idle(id);
@@ -383,12 +447,21 @@ impl WorkoutLog {
         });
         if deleted {
             self.session.removed = removed;
+            self.forget_rir_error(set);
             self.replace_deleted_current(exercise);
         }
     }
 
-    /// Asks first if the exercise has logged sets.
-    pub fn delete_exercise(&mut self, id: Uuid) {
+    /// So it doesn't come back with Undo.
+    fn forget_rir_error(&mut self, set: Uuid) {
+        if let Some(typed) = self.session.typed.get_mut(&set) {
+            typed.shows_rir_error = false;
+        }
+    }
+
+    /// Asks first if the exercise has logged sets, and then if the workout
+    /// `repeats` whether to delete it for the rest of the mesocycle.
+    pub fn delete_exercise(&mut self, id: Uuid, repeats: bool) {
         let Some(workout) = &self.saved.open else {
             return;
         };
@@ -396,24 +469,49 @@ impl WorkoutLog {
             return;
         };
         let logged = count_logged(exercise);
+        let name = workout.planned(exercise).and_then(|p| p.name.clone());
         if logged == 0 {
-            self.delete_exercise_now(id);
+            self.delete_unlogged(id, name, repeats);
             return;
         }
-        let name = workout.planned(exercise).and_then(|p| p.name.clone());
-        self.session.question = Some(Question::DeleteExercise { id, name, logged });
+        self.session.question = Some(Question::DeleteExercise {
+            id,
+            name,
+            logged,
+            repeats,
+        });
     }
 
-    fn delete_exercise_now(&mut self, id: Uuid) {
+    fn delete_unlogged(&mut self, id: Uuid, name: Option<String>, repeats: bool) {
+        if repeats {
+            self.session.question = Some(Question::DeleteNextTime { id, name });
+        } else {
+            self.delete_exercise_now(id, false);
+        }
+    }
+
+    fn delete_exercise_now(&mut self, id: Uuid, for_the_rest: bool) {
         let Some(index) = self.saved.open.as_ref().and_then(|w| position(w, id)) else {
             return;
         };
         let mut removed = None;
         let deleted = self.store_change(Failure::DeleteExercise(id), |workout| {
             let exercise = workout.exercises.remove(index);
-            removed = Some(Removed::Exercise { index, exercise });
+            if let Some(mesocycle) = workout.mesocycle.as_mut().filter(|_| for_the_rest) {
+                mesocycle.deleted.push(id);
+            }
+            removed = Some(Removed::Exercise {
+                index,
+                exercise,
+                for_the_rest,
+            });
         });
         if deleted {
+            if let Some(Removed::Exercise { exercise, .. }) = &removed {
+                for set in &exercise.sets {
+                    self.forget_rir_error(set.id);
+                }
+            }
             self.session.removed = removed;
             self.replace_deleted_current(index);
         }
@@ -438,7 +536,14 @@ impl WorkoutLog {
                     workout.exercises[exercise].sets.insert(index, set);
                 }
             }
-            Removed::Exercise { index, exercise } => workout.exercises.insert(index, exercise),
+            Removed::Exercise {
+                index, exercise, ..
+            } => {
+                if let Some(mesocycle) = &mut workout.mesocycle {
+                    mesocycle.deleted.retain(|id| *id != exercise.planned_id);
+                }
+                workout.exercises.insert(index, exercise);
+            }
         });
         if stored && let Some(set) = restored.iter().find(|set| set.logged.is_none()) {
             self.make_current_if_idle(set.id);
@@ -477,7 +582,10 @@ impl WorkoutLog {
         });
         if self.save(Failure::Finish) {
             self.session = Session::default();
-            self.finished = Some(name);
+            self.message = Some(Message {
+                text: format!("Finished {name}"),
+                detail: None,
+            });
         } else {
             self.saved.finished.pop();
             self.saved.open = Some(open);
@@ -503,8 +611,20 @@ impl WorkoutLog {
         match self.session.question.take() {
             Some(Question::Finish { .. }) => self.finish_now(),
             Some(Question::Discard { .. }) => self.discard_now(),
-            Some(Question::DeleteExercise { id, .. }) => self.delete_exercise_now(id),
+            Some(Question::DeleteExercise {
+                id, name, repeats, ..
+            }) => self.delete_unlogged(id, name, repeats),
+            Some(Question::DeleteNextTime { id, .. }) => self.delete_exercise_now(id, true),
             None => {}
+        }
+    }
+
+    /// Does what the safe answer says. That is nothing, except when asking
+    /// whether to delete an exercise next time too: then it is deleted this
+    /// time.
+    pub fn decline(&mut self) {
+        if let Some(Question::DeleteNextTime { id, .. }) = self.session.question.take() {
+            self.delete_exercise_now(id, false);
         }
     }
 
@@ -629,19 +749,10 @@ impl WorkoutLog {
     fn values_of(&self, set: Uuid) -> Option<Values> {
         let workout = self.saved.open.as_ref()?;
         let (exercise, index) = find_set(workout, set)?;
-        let exercise = &workout.exercises[exercise];
-        let plan = workout.planned(exercise);
-        values(exercise, plan, &self.session.typed)
+        values(workout, &workout.exercises[exercise], &self.session.typed)
             .into_iter()
             .nth(index)
     }
-}
-
-/// In whole seconds since 1970, in UTC.
-fn now() -> u64 {
-    SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map_or(0, |time| time.as_secs())
 }
 
 fn start_exercise(planned: &PlannedExercise) -> StartedExercise {
@@ -656,6 +767,7 @@ fn start_exercise(planned: &PlannedExercise) -> StartedExercise {
             .map(|index| StartedSet {
                 id: Uuid::new_v4(),
                 planned_set: Some(index),
+                added_target: None,
                 logged: None,
             })
             .collect(),
@@ -699,7 +811,11 @@ mod tests {
         test_utils::{FakeStorage, RANGE, Test, exact, group, logged, plan, range},
         *,
     };
-    use crate::shared::data_model::RepTarget;
+    use crate::shared::data_model::{Period, RepTarget};
+
+    fn finished(test: &Test) -> Option<&str> {
+        test.log.message().map(|message| message.text.as_str())
+    }
 
     // Starting
 
@@ -798,7 +914,7 @@ mod tests {
         test.done(0, 0);
         test.log.finish();
         test.log.forget_failure();
-        assert_eq!(test.log.finished(), Some("Push day"));
+        assert_eq!(finished(&test), Some("Finished Push day"));
     }
 
     #[test]
@@ -831,8 +947,9 @@ mod tests {
     }
 
     #[test]
-    fn reps_must_be_typed_for_a_range_amrap_and_added_sets() {
+    fn reps_must_be_typed_for_a_range_amrap_and_without_a_target() {
         let amrap = vec![group(1, RepTarget::Amrap, None, None)];
+        // Without a set above it, an added one has no target.
         let mut test = Test::start(vec![range(1), amrap, exact(0)]);
         test.add_set(2);
         for exercise in 0..3 {
@@ -1292,7 +1409,7 @@ mod tests {
         test.log.select(test.id(1, 0));
         test.log.toggle_fold(first);
         test.delete_exercise(0);
-        let Some(ExerciseRow::Removed(name)) =
+        let Some(ExerciseRow::Removed { name, .. }) =
             test.log.workout().unwrap().exercises.into_iter().next()
         else {
             panic!("the deleted exercise does not show");
@@ -1315,13 +1432,13 @@ mod tests {
         assert_eq!(test.current(), Some((1, 1)));
         let before = test.exercise(1);
 
-        test.log.delete_exercise(id);
+        test.log.delete_exercise(id, false);
         test.log.confirm();
         assert_eq!(test.current(), None);
         let rows = test.log.workout().unwrap().exercises;
         let removed = rows
             .iter()
-            .position(|row| matches!(row, ExerciseRow::Removed(_)));
+            .position(|row| matches!(row, ExerciseRow::Removed { .. }));
         assert_eq!((removed, rows.len()), (Some(1), 3));
 
         // Open as it was, with the first set that is not logged as current.
@@ -1379,14 +1496,15 @@ mod tests {
             id,
             name: Some("Bench press".into()),
             logged: 2,
+            repeats: false,
         };
-        test.log.delete_exercise(id);
+        test.log.delete_exercise(id, false);
         assert_eq!(test.log.question(), Some(&question));
         test.log.cancel();
         assert_eq!(test.log.question(), None);
         assert_eq!(test.count(), 2);
 
-        test.log.delete_exercise(id);
+        test.log.delete_exercise(id, false);
         test.log.confirm();
         assert_eq!(test.log.question(), None);
         assert_eq!(test.count(), 1);
@@ -1413,7 +1531,7 @@ mod tests {
         assert_eq!(test.log.failure(), Some(Failure::AddSet(exercise)));
         test.log.delete_set(set);
         assert_eq!(test.log.failure(), Some(Failure::Set(set)));
-        test.log.delete_exercise(exercise);
+        test.log.delete_exercise(exercise, false);
         assert_eq!(test.log.failure(), Some(Failure::DeleteExercise(exercise)));
         assert_eq!(test.log.workout(), before);
 
@@ -1436,10 +1554,7 @@ mod tests {
     // Finishing and discarding
 
     #[test]
-    fn times_are_whole_seconds_since_1970() {
-        // Between 2020 and 2100.
-        assert!((1_577_836_800..4_102_444_800).contains(&now()));
-
+    fn a_finished_workout_has_the_times_it_started_and_finished() {
         let mut test = Test::start(vec![exact(1)]);
         test.log.saved.open.as_mut().unwrap().started_at = 1_700_000_000;
         test.done(0, 0);
@@ -1503,7 +1618,7 @@ mod tests {
         let before = now();
         test.log.confirm();
         assert_eq!(test.log.workout(), None);
-        assert_eq!(test.log.finished(), Some("Push day"));
+        assert_eq!(finished(&test), Some("Finished Push day"));
         assert!(test.is_stored());
 
         let saved = test.storage.saved.borrow();
@@ -1534,7 +1649,7 @@ mod tests {
 
         // Finished workouts are kept, and the message goes with the next start.
         test.log.start(&plan(vec![exact(1)]), |_| None);
-        assert_eq!(test.log.finished(), None);
+        assert_eq!(finished(&test), None);
         test.done(0, 0);
         test.log.finish();
         assert_eq!(test.storage.saved.borrow().finished.len(), 2);
@@ -1552,7 +1667,7 @@ mod tests {
         assert_eq!(test.log.question(), None);
         assert_eq!(test.log.failure(), Some(Failure::Finish));
         assert_eq!(test.log.workout(), before);
-        assert_eq!(test.log.finished(), None);
+        assert_eq!(finished(&test), None);
 
         test.storage.fails.set(false);
         test.log.finish();
@@ -1595,7 +1710,156 @@ mod tests {
         test.log.discard();
         test.log.confirm();
         assert_eq!(*test.storage.saved.borrow(), LoggedWorkouts::default());
-        assert_eq!(test.log.finished(), None);
+        assert_eq!(finished(&test), None);
+    }
+
+    // In a mesocycle
+
+    #[test]
+    fn a_set_of_a_mesocycle_needs_a_rir() {
+        let mut test = Test::start_in_mesocycle(vec![range(2), exact(1)]);
+        let set = test.set(0, 0);
+        assert!(set.needs_rir && !set.can_log && !set.shows_rir_error);
+        test.log.select(test.id(1, 0));
+        // Missing reps and a wrong weight come first, without that message.
+        assert_eq!(test.done(0, 0), Some(Field::Reps));
+        assert!(!test.set(0, 0).shows_rir_error);
+        test.type_text(0, 0, Field::Reps, "9");
+        test.type_text(0, 0, Field::Weight, ",");
+        assert_eq!(test.done(0, 0), Some(Field::Weight));
+        assert!(!test.set(0, 0).shows_rir_error);
+        test.type_text(0, 0, Field::Weight, "");
+        assert_eq!(test.done(0, 0), None);
+        assert_eq!(test.saved_set(0, 0), None);
+        assert_eq!(test.current(), Some((0, 0)));
+        assert_eq!(test.log.rir_choices(), None);
+        assert!(test.set(0, 0).shows_rir_error && !test.set(0, 1).shows_rir_error);
+        // It goes when something else is missing at the next Done.
+        test.type_text(0, 0, Field::Reps, "");
+        assert_eq!(test.done(0, 0), Some(Field::Reps));
+        assert!(!test.set(0, 0).shows_rir_error);
+        test.type_text(0, 0, Field::Reps, "9");
+        // The weight stays optional.
+        test.log.set_rir(test.id(0, 0), Some(0));
+        assert!(test.set(0, 0).can_log && !test.set(0, 0).shows_rir_error);
+        test.done(0, 0);
+        assert_eq!(test.saved_set(0, 0), logged(9, None, Some(0)));
+
+        // The planned one is filled in.
+        test.done(1, 0);
+        assert_eq!(test.saved_set(1, 0).unwrap().rir, Some(2));
+        // Also for an added set, unless there is none above it.
+        test.log.delete_set(test.id(1, 0));
+        test.add_set(1);
+        test.type_text(1, 0, Field::Reps, "9");
+        assert!(!test.set(1, 0).can_log);
+    }
+
+    #[test]
+    fn a_set_in_the_deload_needs_a_rir_too() {
+        let mut test = Test::start_in_mesocycle(vec![range(1)]);
+        let open = test.log.saved.open.as_mut().unwrap();
+        open.mesocycle.as_mut().unwrap().period = Period::Deload;
+        test.type_text(0, 0, Field::Reps, "9");
+        test.done(0, 0);
+        assert_eq!(test.saved_set(0, 0), None);
+        assert!(test.set(0, 0).shows_rir_error);
+    }
+
+    #[test]
+    fn a_missing_rir_is_forgotten_when_deleting() {
+        let mut test = Test::start_in_mesocycle(vec![range(2)]);
+        test.type_text(0, 0, Field::Reps, "9");
+        let deletions: [fn(&mut Test); 2] = [
+            |test| test.log.delete_set(test.id(0, 0)),
+            |test| test.delete_exercise(0),
+        ];
+        for delete in deletions {
+            test.done(0, 0);
+            assert!(test.set(0, 0).shows_rir_error);
+            delete(&mut test);
+            test.log.undo_delete();
+            assert!(!test.set(0, 0).shows_rir_error);
+            // What was typed is back.
+            assert_eq!(test.set(0, 0).reps, "9");
+        }
+    }
+
+    #[test]
+    fn deleting_an_exercise_asks_whether_to_delete_it_next_time_too() {
+        let mut test = Test::start_in_mesocycle(vec![exact(1), exact(1), exact(1)]);
+        let deleted = |test: &Test| test.saved_open().mesocycle.unwrap().deleted;
+        let removed = |test: &Test| {
+            let rows = test.log.workout().unwrap().exercises.into_iter();
+            let mut removed = rows.filter_map(|row| match row {
+                ExerciseRow::Removed { for_the_rest, .. } => Some(for_the_rest),
+                ExerciseRow::Exercise(_) => None,
+            });
+            removed.next()
+        };
+        test.done(0, 0);
+        let id = test.exercise(0).id;
+        let name = Some("Bench press".into());
+        let next_time = Question::DeleteNextTime { id, name };
+
+        // Back closes either question without deleting.
+        test.log.delete_exercise(id, true);
+        test.log.cancel();
+        test.log.delete_exercise(id, true);
+        test.log.confirm();
+        assert_eq!(test.log.question(), Some(&next_time));
+        test.log.cancel();
+        assert_eq!((test.log.question(), test.count()), (None, 3));
+        // So does the safe answer to the first one.
+        test.log.delete_exercise(id, true);
+        test.log.decline();
+        assert_eq!((test.log.question(), test.count()), (None, 3));
+
+        test.log.delete_exercise(id, true);
+        test.log.confirm();
+        test.log.decline();
+        assert_eq!((test.log.question(), test.count()), (None, 2));
+        assert_eq!((deleted(&test), removed(&test)), (vec![], Some(false)));
+        test.log.undo_delete();
+
+        test.log.delete_exercise(id, true);
+        test.log.confirm();
+        test.log.confirm();
+        assert_eq!(test.count(), 2);
+        assert_eq!((deleted(&test), removed(&test)), (vec![id], Some(true)));
+        test.log.undo_delete();
+        assert_eq!((deleted(&test), test.count()), (vec![], 3));
+
+        // Without logged sets, only the second question.
+        let second = test.exercise(1).id;
+        test.log.delete_exercise(second, true);
+        assert!(matches!(
+            test.log.question(),
+            Some(Question::DeleteNextTime { .. })
+        ));
+        test.storage.fails.set(true);
+        test.log.confirm();
+        assert_eq!(test.log.failure(), Some(Failure::DeleteExercise(second)));
+        assert_eq!((deleted(&test), test.count()), (vec![], 3));
+        // Neither if it doesn't come again.
+        test.storage.fails.set(false);
+        test.log.delete_exercise(second, false);
+        assert_eq!((test.log.question(), test.count()), (None, 2));
+        assert!(deleted(&test).is_empty());
+    }
+
+    #[test]
+    fn undo_only_takes_back_the_exercise_deleted_last() {
+        let mut test = Test::start_in_mesocycle(vec![exact(1), exact(1), exact(1)]);
+        let ids = [test.exercise(1).id, test.exercise(2).id];
+        for id in ids {
+            test.log.delete_exercise(id, true);
+            test.log.confirm();
+        }
+        let deleted = |test: &Test| test.saved_open().mesocycle.unwrap().deleted;
+        assert_eq!(deleted(&test), ids);
+        test.log.undo_delete();
+        assert_eq!(deleted(&test), [ids[0]]);
     }
 
     // Coming back after the app was closed

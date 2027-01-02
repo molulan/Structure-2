@@ -19,13 +19,15 @@ use crate::{
         list::{Direction, Reordering},
         ui::{
             ErrorMessage, FullScreenPage, MenuItem, QuestionDialog, RemovedRow, RowMenu, TextField,
-            close_keyboard, scroll_to_top,
+            close_keyboard, keep_in_place, scroll_to_top,
         },
     },
 };
 
 /// The key of the row with the buttons to add a day.
 const ADD: &str = "add";
+/// Its id.
+const ADD_DAY: &str = "add-day";
 
 /// What covers the overview.
 #[derive(Clone, Copy, PartialEq)]
@@ -145,7 +147,7 @@ pub fn DraftPage(on_close: EventHandler) -> Element {
                     }
                 }
                 if !reordering.read().is_on() {
-                    li { key: "{ADD}", id: "add-day", class: "halves",
+                    li { key: "{ADD}", id: ADD_DAY, class: "halves",
                         for (text, add) in [
                             ("Workout", Draft::add_workout as fn(&mut Draft)),
                             ("Rest day", Draft::add_rest_day),
@@ -156,7 +158,12 @@ pub fn DraftPage(on_close: EventHandler) -> Element {
                                 class: "add-row",
                                 "aria-label": "Add {text}",
                                 disabled: !draft.can_add_day(),
-                                onclick: move |_| add_day(planner, add),
+                                onclick: move |_| {
+                                    keep_in_place(ADD_DAY, move || {
+                                        planner.write().change(add);
+                                        true
+                                    })
+                                },
                                 svg { view_box: "0 0 12 12", "aria-hidden": "true",
                                     path { d: "M1 6h10M6 1v10" }
                                 }
@@ -389,28 +396,6 @@ fn AskToDelete(id: Uuid, on_close: EventHandler) -> Element {
             },
         }
     }
-}
-
-/// Keeps the buttons to add a day in place by scrolling, so that they can be
-/// tapped again.
-fn add_day(mut planner: Signal<Planner>, add: fn(&mut Draft)) {
-    spawn(async move {
-        let mut script = document::eval(
-            "const buttons = document.getElementById('add-day');
-            const top = buttons.getBoundingClientRect().top;
-            const added = new Promise(resolve => {
-                new MutationObserver((_, observer) => {
-                    observer.disconnect();
-                    resolve();
-                }).observe(buttons.parentElement, { childList: true });
-            });
-            dioxus.send(true);
-            await added;
-            buttons.closest('.scroll').scrollBy(0, buttons.getBoundingClientRect().top - top);",
-        );
-        let _ = script.recv::<bool>().await;
-        planner.write().change(add);
-    });
 }
 
 /// The warning at the bottom of the page while the draft can't be stored.

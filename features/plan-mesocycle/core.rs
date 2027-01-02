@@ -8,7 +8,7 @@ use std::io;
 use uuid::Uuid;
 
 pub use self::{
-    draft::{DayRow, Draft, Problem, Unfinished, WRONG_MICROCYCLES},
+    draft::{DayRow, Draft, MAX_MICROCYCLES, Problem, Unfinished, WRONG_MICROCYCLES},
     text::{count, day_names, exercise_name, length, set_count, workout_count},
 };
 use crate::{
@@ -108,6 +108,11 @@ impl Planner {
         let mut rows = rows(&self.library, self.removed.as_ref());
         rows.reverse();
         rows
+    }
+
+    /// The saved mesocycles.
+    pub fn newest_first(&self) -> impl Iterator<Item = &Mesocycle> {
+        self.library.iter().rev()
     }
 
     /// A saved mesocycle.

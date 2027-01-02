@@ -1,0 +1,300 @@
+/* Text sizes use --pt, and parts such as buttons and cards come from
+   shared/style.css. */
+
+.train main > h2 {
+    font-size: calc(28 * var(--pt));
+    line-height: 1.2;
+}
+
+/* The negative margins keep it where its text would be. */
+.train .title {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 12px;
+    width: calc(100% + 16px);
+    margin: -8px;
+    padding: 8px 12px 8px 8px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.train .title svg {
+    width: 8px;
+    height: 14px;
+    stroke: var(--text-secondary);
+    stroke-width: 2.2;
+}
+
+.train .title .detail {
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.train main > .notes {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.train main > .notes:has(> *) {
+    margin-bottom: 13px;
+}
+
+.train main > ul > li {
+    margin-bottom: 12px;
+}
+
+.train main > ul,
+.train main > .card {
+    margin-bottom: 12px;
+}
+
+.train main > .apart {
+    margin-bottom: 25px;
+}
+
+/* The current microcycle or deload */
+
+.train .period {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 9px;
+    width: 100%;
+    padding: 15px 15px 17px;
+    border-radius: 13px;
+    text-align: left;
+}
+
+.train .period .name {
+    flex: 1 1 auto;
+    font-weight: 600;
+}
+
+.train .chevron {
+    width: 16px;
+    height: 16px;
+    margin-right: 1px;
+    stroke: var(--text-secondary);
+    stroke-width: 2.2;
+}
+
+.train .bar {
+    display: flex;
+    flex-basis: 100%;
+    align-items: center;
+    /* Smaller for many pieces, so they always fit. */
+    gap: clamp(1.5px, 62px / var(--count), 6px);
+    margin-top: 10px;
+}
+
+.train .bar > * {
+    box-sizing: border-box;
+    flex: 1;
+    min-width: 0;
+    height: 11px;
+    border: 1px solid var(--border);
+    border-radius: 5.5px;
+    background: var(--disabled);
+}
+
+.train .bar > .done {
+    border-color: var(--success);
+    background: var(--success);
+}
+
+.train .bar > .next {
+    border-color: var(--amber-line);
+    background: var(--go);
+}
+
+.train .bar > .skipped {
+    height: 3px;
+    border: 0;
+    background: var(--border);
+}
+
+.train .period:focus-visible,
+.train .listed:focus-visible {
+    outline-offset: -2px;
+}
+
+/* Its workouts and rest days */
+
+.train .days > li {
+    margin: 0 15px;
+    border-top: 1px solid var(--divider);
+}
+
+.train .days > .rest {
+    padding: 11px 0 10px;
+    color: var(--text-secondary);
+}
+
+.train .listed {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 61px;
+    padding: 8px 0;
+    text-align: left;
+}
+
+.train button.listed {
+    padding-right: 6px;
+}
+
+.train .listed .text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.train .listed .name {
+    font-weight: 600;
+}
+
+/* Only its name and "Skipped" are left above the exercises. */
+.train .listed[aria-expanded="true"] {
+    align-items: flex-start;
+    min-height: 44px;
+    padding-bottom: 0;
+}
+
+.train .listed[aria-expanded="true"] .chevron {
+    margin-top: 3px;
+}
+
+.train .exercises {
+    margin-top: -14px;
+    padding-bottom: 15px;
+}
+
+.train .listed:has(.detail) + .exercises {
+    margin-top: 2px;
+}
+
+.train .exercises h4 {
+    margin: 6px 0 0;
+    font-size: inherit;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+.train .sets {
+    display: block;
+}
+
+.train .exercises .button {
+    margin-top: 15px;
+}
+
+/* The next or the open workout */
+
+.train .workout {
+    padding: 12px 0 15px;
+}
+
+.train .apart .workout {
+    padding-inline: 15px;
+}
+
+/* "Skip" wraps when large text leaves too little room. The negative margin keeps
+   the line as high as its text. */
+.train .state {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 12px;
+}
+
+.train .state .link {
+    margin: -11px -8px;
+    padding: 0 8px;
+}
+
+.train .workout h3,
+.train .complete h3 {
+    margin: 3px 0;
+    font-size: calc(20 * var(--pt));
+}
+
+.train .workout .button,
+.train .complete .button {
+    margin-top: 13px;
+}
+
+/* Messages below what was tapped */
+
+.train .error-message {
+    padding-top: 6px;
+}
+
+.not-started > .message {
+    margin-top: 8px;
+}
+
+/* The mesocycle is complete */
+
+.train .complete {
+    padding: 17px 15px 15px;
+}
+
+.train .complete .bar {
+    margin: 0 0 15px;
+}
+
+.train .add-row {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.train .complete > .add-row {
+    margin-top: 15px;
+    padding: 0;
+    border-top: 1px solid var(--divider);
+    border-radius: 0;
+}
+
+.train .complete:has(.add-row) {
+    padding-bottom: 0;
+}
+
+.train .add-row + [role="status"]:has(> *) {
+    padding-bottom: 12px;
+}
+
+/* The page of the mesocycle */
+
+.train .active .card {
+    margin: 12px 0;
+}
+
+.train .active .end {
+    margin-top: 20px;
+}
+
+.train .active .row.later {
+    min-height: 48px;
+    color: var(--text-secondary);
+}
+
+.train .active .later .name {
+    font-weight: 400;
+}
+
+.train .active .check {
+    width: 24px;
+    height: 24px;
+}
+
+.train .active li .error-message {
+    padding-inline: 15px;
+}

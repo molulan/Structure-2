@@ -43,9 +43,7 @@ User does a saved workout and logs weight, reps and reps in reserve
     logging set 1 with 95 kg, sets 2 and 3 have 95 and set 4 has 80.
   - After logging a set without a weight, the next sets with the same
     planned weight are empty too.
-- The weight of an added set is that of the set directly above it, logged
-  or not, also when that changes. It is empty if there is no set above it,
-  or if the weight there has an error.
+- Added sets follow the same rules as planned ones.
 - A weight the user typed is never replaced this way. Emptying the weight
   counts as typing: it stays empty.
 
@@ -53,7 +51,7 @@ User does a saved workout and logs weight, reps and reps in reserve
 - A set is only logged when the user confirms it, with the values it has
   then, including any that were typed but not logged.
 - With an exact target, confirming logs the target if no reps are typed.
-- With a range, with AMRAP and for added sets, reps must be typed. Until
+- With a range, with AMRAP and without a target, reps must be typed. Until
   then the set can't be logged.
 - After emptying the reps, the target counts again.
 - Weight and RIR are optional.
@@ -79,8 +77,12 @@ User does a saved workout and logs weight, reps and reps in reserve
   was never logged.
 
 ### Adding and deleting sets
-- A set can be added at the end of an exercise. It has no targets, and its
-  reps and RIR are empty.
+- A set can be added at the end of an exercise. It gets the same targets as
+  the set directly above it, planned or added, and keeps them. Without a set
+  above it, it has no targets, and everything is empty.
+  - Example: three sets are planned as 8 × 100 kg @ RIR 2, and set 3 is
+    logged as 7 × 95 kg @ RIR 1. An added set 4 has the target 8, 95 kg and
+    RIR 2.
 - Any set can be deleted, logged or not, until the workout is finished.
   An exercise can also be deleted, with all its sets.
 - Deleting can be undone. That restores everything, including logged
@@ -129,11 +131,12 @@ User does a saved workout and logs weight, reps and reps in reserve
   grams, as in Create workouts.
 - Each logged set has its weight, reps and RIR, and refers to the
   exercise entry and the planned set it belongs to. An added set has no
-  planned set. Which set was logged last is stored too.
+  planned set, but the targets it got are stored. Which set was logged last
+  is stored too.
 - If the file can't be read, it is set aside under a name starting with
   `logged-workouts.unreadable`, as in Create workouts, and never replaced.
   New workouts are kept. The user isn't told, also not when a workout was
-  open.
+  open, unless a mesocycle is active: see Log a mesocycle.
 
 ### Code
 - `core.rs`: `WorkoutLog`, with the open and finished workouts, what is
@@ -147,10 +150,9 @@ User does a saved workout and logs weight, reps and reps in reserve
   - `core/test_utils.rs`: what the tests of these files share.
 - `storage.rs`: stores everything in a `JsonFile` from `shared/`.
   `src/main.rs` picks it, so that is the place to swap it.
-- `ui.rs`, `ui/` and `style.css`: the Dioxus screens, which are Train and the
-  pages over it. The page of the open workout stays rendered while Train shows,
-  so it is where it was left. `shared/back.rs` makes Back on Android close what
-  is open.
+- `ui.rs`, `ui/` and `style.css`: the Dioxus pages over Train, which is in Log a
+  mesocycle. The page of the open workout stays rendered while Train shows, so it
+  is where it was left. `shared/back.rs` makes Back on Android close what is open.
 - `LoggedWorkouts` itself is in `shared/data_model.rs`, for Progression
   and Statistics.
 - Creating a workout is `CreateWorkoutPage` of Create workouts. The list also
@@ -158,9 +160,9 @@ User does a saved workout and logs weight, reps and reps in reserve
 
 Not included: swapping, adding or reordering exercises during a
 workout, supersets as a special type of set, seeing or changing finished
-workouts, telling that logged workouts couldn't be read, showing previous
-results, rest timer, notes, warm-up sets, logging for an earlier date,
-pounds.
+workouts, telling that logged workouts couldn't be read when no mesocycle is
+active, showing previous results, rest timer, notes, warm-up sets, logging
+for an earlier date, pounds.
 Adjusting targets belongs to Progression, choosing the workout for the day
 to Log a mesocycle.
 
@@ -168,7 +170,8 @@ to Log a mesocycle.
 `design/mockup.svg`. A set that goes to plan takes one tap.
 
 ### Choosing a workout
-- Without an open workout, Train shows "Start a single workout", which opens a
+- What else Train shows is in the design of Log a mesocycle.
+- Without an open workout, Train has "Start a single workout", which opens a
   page with that title. "‹ Train", or Back on Android, goes back to Train.
 - The page always opens at the top, also when coming back from Create workouts.
 - The page lists all saved workouts, newest first. Each shows its name and its
@@ -200,17 +203,17 @@ to Log a mesocycle.
   exercises.
 - "‹ Train", and Back on Android, go to Train without asking. Train then has a
   card with "Workout in progress", the workout's name, "4 of 11 sets done" and
-  "Continue", in the place of "Start a single workout". The sets are counted as
-  they are there now, all exercises together. One is "0 of 1 set done", and
-  none "No sets".
+  "Continue", and no "Start a single workout". The sets are counted as they
+  are there now, all exercises together. One is "0 of 1 set done", and none
+  "No sets".
 - "Continue" opens the workout where it was left.
 - When the app starts while a workout is open, it shows the workout, not Train.
   Coming back to the app while it still runs shows what the user left.
 - Values are always in the order reps, weight, RIR. One rep is "1 rep".
 - Each set shows its values and has its own Done, which shows whether the
   set is logged. An empty weight or RIR shows as "–", and so do the reps
-  of an added set. Other empty reps show the target muted: "10", "8–12" or
-  "AMRAP".
+  of a set without a target. Other empty reps show the target muted: "10",
+  "8–12" or "AMRAP".
 - In the current set, every value the app filled in is muted too: weight
   and RIR as planned, and a weight taken over from a set above. A value is
   no longer muted once it is typed or picked, also if it stays the same.
@@ -303,8 +306,8 @@ to Log a mesocycle.
 - Otherwise it asks "Finish workout?" and "3 sets aren’t logged and will
   be left out." (or "1 set isn’t logged and will be left out.") with "Back
   to workout" and "Finish workout".
-- Then Train shows from the top, with "Finished <name>" above "Start a single
-  workout" until a workout is started or the app closes.
+- Then Train shows from the top, with "Finished <name>" until a workout
+  is started or the app closes. Log a mesocycle says what else ends it.
 
 ### Discarding
 - With logged sets it asks "Discard this workout? The 2 sets you logged
@@ -355,6 +358,10 @@ to Log a mesocycle.
   mislead Progression, which later sets exact targets itself.
 - RIR is filled in but reps are not: RIR is the goal to aim for and easy to
   hit, while reps vary from day to day.
+- A weight is taken over between sets with the same planned weight, even if
+  their reps or RIR differ. In a mesocycle the targets are what was logged
+  last time, so reps and RIR often differ from set to set, and the weight
+  would have to be changed on each one.
 - What the app filled in is muted, also weight and RIR, so it is clear
   which values the user entered.
 - Sets are deleted, not marked skipped: nothing uses that a set was
@@ -367,7 +374,8 @@ to Log a mesocycle.
 - Each set is stored when it is logged, not at the end, so a dead phone
   or closed app loses no logged sets.
 - A logged set can go back to not logged, because Done is easily tapped on
-  the wrong set, and deleting and adding it again would lose its targets.
+  the wrong set. Deleting it and adding another would put that one at the
+  end, with the targets of the set above it.
 - Several exercises can be open at once, so supersets can be logged
   without a special type of set.
 - The keyboard opens by itself only within the same exercise, where the
@@ -378,8 +386,9 @@ to Log a mesocycle.
   end up in the finished workout.
 - Deleting is behind a swipe, not a visible button, because it is rarely
   needed and would take space from logging.
-- The user isn't told when the logged workouts can't be read, because
-  nothing here shows which ones are missing. That message belongs on the
-  page with finished workouts. Reconsider with #13.
+- The user is only told that the logged workouts can't be read while a
+  mesocycle is active, because nothing else shows which ones are missing.
+  Otherwise that message belongs on the page with finished workouts.
+  Reconsider with #13.
 - Previous results aren't shown: they take space from today's goal, and
   Progression will build them into the targets.

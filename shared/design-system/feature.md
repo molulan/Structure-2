@@ -27,7 +27,9 @@ short, such as for the fields of a set in Log a workout.
   such as placeholders and targets.
 - Red: errors, deleting and discarding. Green: saved and done.
 - In a question, the safe answer is filled black. The other answer is only
-  text: red if it deletes or discards, otherwise black.
+  text: red if it deletes or discards, otherwise black. Back is the same as the
+  safe answer, except in "Delete it next time too?" in Log a mesocycle, where
+  both answers delete and Back cancels.
 
 ### Rows in a card and menus
 - The parts of what the user is putting together, such as the exercises of a
@@ -59,8 +61,9 @@ short, such as for the fields of a set in Log a workout.
   top.
 - Back on Android goes from Plan to Train, and leaves the app from Train, unless
   something is open that it closes first.
-- Train and Plan have no title at the top. Screen readers still get their name
-  as the heading, and read which tab is current.
+- Train and Plan have no title of their own: what is at the top of Train is about
+  the mesocycle. Screen readers still get "Train" and "Plan" as the heading, and
+  read which tab is current.
 
 ### Fields, focus and pressing
 - A field in use has an amber line. With an error it stays red, also in use.

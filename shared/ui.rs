@@ -14,7 +14,12 @@ pub fn SharedStyle() -> Element {
 }
 
 #[component]
-pub fn SuccessMessage(text: String) -> Element {
+pub fn SuccessMessage(
+    text: String,
+    /// On a line of its own.
+    #[props(default)]
+    more: Option<String>,
+) -> Element {
     rsx! {
         p { class: "message",
             span { class: "icon", "aria-hidden": "true",
@@ -22,7 +27,24 @@ pub fn SuccessMessage(text: String) -> Element {
                     path { d: "M1 8l5 5 9-10" }
                 }
             }
-            span { {text} }
+            span {
+                {text}
+                if let Some(more) = more {
+                    br {}
+                    {more}
+                }
+            }
+        }
+    }
+}
+
+/// The green mark for what is done.
+#[component]
+pub fn Check() -> Element {
+    rsx! {
+        svg { class: "check", view_box: "0 0 28 28", "aria-hidden": "true",
+            circle { cx: "14", cy: "14", r: "14" }
+            path { d: "M9 14.5l3.5 3.5 7-8" }
         }
     }
 }
@@ -54,10 +76,21 @@ pub fn ErrorMessage(
 
 /// Takes the place of what was removed. `name` is what that was.
 #[component]
-pub fn RemovedRow(name: String, on_undo: EventHandler) -> Element {
+pub fn RemovedRow(
+    name: String,
+    /// On a line of its own.
+    #[props(default)]
+    detail: Option<&'static str>,
+    on_undo: EventHandler,
+) -> Element {
     rsx! {
         div { class: "removed",
-            span { role: "status", "Removed {name}" }
+            span { role: "status",
+                "Removed {name}"
+                if let Some(detail) = detail {
+                    span { class: "detail", {detail} }
+                }
+            }
             button {
                 r#type: "button",
                 class: "link",
@@ -148,30 +181,37 @@ pub fn FullScreenPage(
 }
 
 /// Covers the screen to ask before something that can't be undone. The first
-/// button is the safe answer, and the same as Back.
+/// button is the safe answer, and the same as Back unless there is `on_back`.
 #[component]
 pub fn QuestionDialog(
     title: String,
     detail: String,
-    cancel: &'static str,
-    confirm: &'static str,
+    cancel: String,
+    confirm: String,
     /// Whether confirming deletes or discards something.
     is_destructive: bool,
     on_cancel: EventHandler,
     on_confirm: EventHandler,
+    #[props(default)] on_back: Option<EventHandler>,
 ) -> Element {
-    use_back(|| true, move || on_cancel.call(()));
+    use_back(|| true, move || on_back.unwrap_or(on_cancel).call(()));
+    // Also when another question takes its place.
+    let shown = title.clone();
+    use_effect(use_reactive!(|(shown,)| {
+        let _ = shown;
+        focus_in_place("question");
+    }));
 
     rsx! {
         div { class: "backdrop",
             div {
+                id: "question",
                 class: "dialog",
                 role: "alertdialog",
                 tabindex: -1,
                 "aria-modal": "true",
                 "aria-labelledby": "question-title",
                 "aria-describedby": "question-detail",
-                onmounted: focus,
                 h2 { id: "question-title", {title} }
                 p { id: "question-detail", class: "detail", {detail} }
                 button {
@@ -268,18 +308,12 @@ pub fn ContinueCard(
     /// Above the name, such as "Not saved yet".
     state: &'static str,
     name: String,
-    /// Below the name.
-    #[props(default)]
-    detail: Option<String>,
     on_continue: EventHandler,
 ) -> Element {
     rsx! {
         div { class: "card continue",
             p { class: "detail", {state} }
             h2 { {name} }
-            if let Some(detail) = detail {
-                p { class: "detail", {detail} }
-            }
             button {
                 r#type: "button",
                 class: "button go",
@@ -290,13 +324,8 @@ pub fn ContinueCard(
     }
 }
 
-/// Moves screen readers to what just opened, and closes the keyboard.
-pub async fn focus(event: MountedEvent) {
-    let _ = event.set_focus(true).await;
-}
-
-/// The same, without scrolling to it.
-fn focus_in_place(id: &str) {
+/// Moves screen readers there and closes the keyboard, without scrolling.
+pub fn focus_in_place(id: &str) {
     document::eval(&format!(
         "document.getElementById({id:?})?.focus({{ preventScroll: true }});"
     ));
@@ -419,6 +448,31 @@ fn replace_text(id: &str, text: &str) {
 /// readers stay there.
 pub fn close_keyboard() {
     document::eval("if (document.activeElement?.matches('input')) document.activeElement.blur();");
+}
+
+/// Keeps this row in place while `change` adds one to its list, by scrolling, so
+/// that it can be tapped again. `change` returns whether it added one.
+pub fn keep_in_place(id: &'static str, change: impl FnOnce() -> bool + 'static) {
+    spawn(async move {
+        let mut script = document::eval(&format!(
+            "const row = document.getElementById({id:?});
+            const top = row.getBoundingClientRect().top;
+            const added = new Promise(resolve => {{
+                new MutationObserver((_, observer) => {{
+                    observer.disconnect();
+                    resolve();
+                }}).observe(row.parentElement, {{ childList: true }});
+            }});
+            dioxus.send(true);
+            if (!await dioxus.recv()) return;
+            await added;
+            if (row.isConnected) {{
+                row.closest('.scroll').scrollBy(0, row.getBoundingClientRect().top - top);
+            }}"
+        ));
+        let _ = script.recv::<bool>().await;
+        let _ = script.send(change());
+    });
 }
 
 /// Scrolls the current tab.

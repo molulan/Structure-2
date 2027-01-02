@@ -28,9 +28,9 @@ The app has two tabs, Train and Plan, and opens on Train, or on the open
 workout if there is one. That is only when it starts: coming back to the app
 while it still runs shows what the user left. Switching between the tabs loses
 nothing that is filled in.
-- Train is for what the user does now: the open workout, and "Start a single
-  workout". The next workout of the active mesocycle belongs here too, with
-  Log a mesocycle.
+- Train is for what the user does now: the open workout, the next workout of
+  the active mesocycle, and "Start a single workout". Without an active
+  mesocycle, one can be started here.
 - Plan has only mesocycles, the main feature of the app.
 - Single workouts, those outside a mesocycle, are behind "Start a single
   workout". They are created there too, when the one the user looks for

@@ -13,7 +13,7 @@ use crate::{
     },
 };
 
-const MAX_MICROCYCLES: u8 = 52;
+pub const MAX_MICROCYCLES: u8 = 52;
 const MAX_DAYS: usize = 31;
 
 pub const WRONG_MICROCYCLES: &str = "Enter 1 to 52 microcycles.";

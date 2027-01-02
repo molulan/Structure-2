@@ -59,8 +59,19 @@ pub fn TabBar(tab: Signal<Tab>, children: Element) -> Element {
 /// Stays rendered while another tab is current, so that it keeps its place and
 /// what is open.
 #[component]
-pub fn TabScreen(is_current: bool, children: Element) -> Element {
+pub fn TabScreen(tab: Tab, is_current: bool, children: Element) -> Element {
     rsx! {
-        div { class: "tab-screen", class: if is_current { "current" }, {children} }
+        div {
+            id: "tab-{tab.label()}",
+            class: "tab-screen",
+            class: if is_current { "current" },
+            {children}
+        }
     }
+}
+
+/// Also if the tab isn't current yet.
+pub fn scroll_tab_to_top(tab: Tab) {
+    let id = format!("tab-{}", tab.label());
+    document::eval(&format!("document.getElementById({id:?}).scrollTo(0, 0);"));
 }

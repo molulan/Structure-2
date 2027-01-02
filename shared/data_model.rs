@@ -152,6 +152,59 @@ impl Day {
     }
 }
 
+/// A mesocycle that the user does or did. Times are as in `StartedWorkout`.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StartedMesocycle {
+    /// Never changes, and differs each time the same mesocycle is started.
+    pub id: Uuid,
+    /// The `Mesocycle.id`.
+    pub mesocycle_id: Uuid,
+    pub name: String,
+    pub started_at: u64,
+    /// `None` while it is active.
+    pub ended_at: Option<u64>,
+    /// How many there are without the deload, with those the user added.
+    pub microcycles: u8,
+    pub deload: bool,
+    /// The microcycle after which the deload began. Only stored once more are
+    /// added. Until then it is after the last one.
+    pub deload_after: Option<u8>,
+    /// The microcycle when it was started. Never changes.
+    pub days: Vec<StartedDay>,
+    pub skipped: Vec<SkippedWorkout>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum StartedDay {
+    Workout(PlannedWorkout),
+    /// Holds an id, to tell rest days apart.
+    Rest(Uuid),
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct PlannedWorkout {
+    /// The `Workout.id`.
+    pub id: Uuid,
+    /// Never empty, also if the user didn't name it.
+    pub name: String,
+    pub exercises: Vec<PlannedExercise>,
+}
+
+/// A time that a started mesocycle goes through its workouts.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum Period {
+    /// Holds its number, from 1.
+    Microcycle(u8),
+    Deload,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SkippedWorkout {
+    pub period: Period,
+    /// The `Workout.id`.
+    pub workout_id: Uuid,
+}
+
 /// Everything the user logged.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct LoggedWorkouts {
@@ -177,12 +230,37 @@ pub struct StartedWorkout {
     /// The `StartedSet.id`, also when that set is deleted or not logged
     /// anymore.
     pub last_logged: Option<Uuid>,
+    /// `None` for a single workout.
+    pub mesocycle: Option<MesocycleWorkout>,
 }
 
 impl StartedWorkout {
     pub fn planned(&self, exercise: &StartedExercise) -> Option<&PlannedExercise> {
         self.plan.iter().find(|p| p.id == exercise.planned_id)
     }
+
+    pub fn target<'a>(
+        &'a self,
+        exercise: &StartedExercise,
+        set: &'a StartedSet,
+    ) -> Option<&'a SetGroup> {
+        match set.planned_set {
+            Some(planned_set) => self.planned(exercise)?.target(planned_set),
+            None => set.added_target.as_ref(),
+        }
+    }
+}
+
+/// What a workout of a started mesocycle belongs to. That is decided when the
+/// workout starts.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct MesocycleWorkout {
+    /// The `StartedMesocycle.id`.
+    pub id: Uuid,
+    pub period: Period,
+    /// The `PlannedExercise.id` of those the user deleted for the rest of the
+    /// mesocycle.
+    pub deleted: Vec<Uuid>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -228,6 +306,9 @@ pub struct StartedSet {
     /// Its place among all planned sets of the exercise, counted from 0.
     /// `None` if the user added the set.
     pub planned_set: Option<u16>,
+    /// What an added set got from the one above it. `None` for a planned set,
+    /// if there was none above it, and if the app didn't store this yet.
+    pub added_target: Option<SetGroup>,
     /// `None` while it is not logged.
     pub logged: Option<LoggedSet>,
 }

@@ -23,8 +23,13 @@ pub struct WorkoutView {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum ExerciseRow {
     Exercise(ExerciseView),
-    /// The exercise deleted last, in its place. Has no name if it is unknown.
-    Removed(Option<String>),
+    /// The exercise deleted last, in its place.
+    Removed {
+        /// `None` if the exercise could not be found.
+        name: Option<String>,
+        /// Whether it is gone for the rest of the mesocycle.
+        for_the_rest: bool,
+    },
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -63,7 +68,7 @@ pub struct SetView {
     pub is_logged: bool,
     /// Whether confirming would log the set with these values.
     pub can_log: bool,
-    /// `None` for an added set.
+    /// `None` for a set that was added without one above it.
     pub target: Option<RepTarget>,
     /// Empty if not typed, also when the target would be logged.
     pub reps: String,
@@ -74,6 +79,9 @@ pub struct SetView {
     pub weight_is_filled_in: bool,
     pub rir_is_filled_in: bool,
     pub shows_weight_error: bool,
+    /// Whether it can't be logged without reps in reserve.
+    pub needs_rir: bool,
+    pub shows_rir_error: bool,
 }
 
 pub fn view(workout: &StartedWorkout, session: &Session) -> WorkoutView {
@@ -84,9 +92,17 @@ pub fn view(workout: &StartedWorkout, session: &Session) -> WorkoutView {
         .iter()
         .map(|e| ExerciseRow::Exercise(exercise_view(workout, e, session)))
         .collect();
-    if let Some(Removed::Exercise { index, exercise }) = &session.removed {
-        let name = workout.planned(exercise).and_then(|p| p.name.clone());
-        rows.insert(*index, ExerciseRow::Removed(name));
+    if let Some(Removed::Exercise {
+        index,
+        exercise,
+        for_the_rest,
+    }) = &session.removed
+    {
+        let removed = ExerciseRow::Removed {
+            name: workout.planned(exercise).and_then(|p| p.name.clone()),
+            for_the_rest: *for_the_rest,
+        };
+        rows.insert(*index, removed);
     }
     WorkoutView {
         name: workout.name.clone(),
@@ -108,7 +124,7 @@ fn exercise_view(
     let mut sets: Vec<_> = exercise
         .sets
         .iter()
-        .zip(values(exercise, plan, &session.typed))
+        .zip(values(workout, exercise, &session.typed))
         .enumerate()
         .map(|(index, (set, values))| {
             let is_current = session.current == Some(set.id);
@@ -157,6 +173,8 @@ fn set_view(id: Uuid, number: usize, is_current: bool, values: Values) -> SetVie
         weight_is_filled_in: values.weight_is_filled_in,
         rir_is_filled_in: values.rir_is_filled_in,
         shows_weight_error: values.shows_weight_error,
+        needs_rir: values.needs_rir,
+        shows_rir_error: values.shows_rir_error,
     }
 }
 

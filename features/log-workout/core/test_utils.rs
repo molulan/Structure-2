@@ -6,7 +6,7 @@ use std::{
 };
 
 use super::*;
-use crate::shared::data_model::{LoggedSet, RepTarget, SetGroup, WorkoutExercise};
+use crate::shared::data_model::{LoggedSet, Period, RepTarget, SetGroup, WorkoutExercise};
 
 pub const RANGE: RepTarget = RepTarget::Range {
     lowest: 8,
@@ -87,6 +87,18 @@ impl Test {
         Self { log, storage }
     }
 
+    /// The same, but the workout belongs to a mesocycle.
+    pub fn start_in_mesocycle(exercises: Vec<Vec<SetGroup>>) -> Self {
+        let mut test = Self::start(exercises);
+        let open = test.log.saved.open.as_mut().unwrap();
+        open.mesocycle = Some(MesocycleWorkout {
+            id: Uuid::new_v4(),
+            period: Period::Microcycle(1),
+            deleted: Vec::new(),
+        });
+        test
+    }
+
     /// As after the app was closed.
     pub fn reopen(&mut self) {
         self.log = WorkoutLog::load(self.storage.clone());
@@ -96,7 +108,7 @@ impl Test {
         let views = self.log.workout().unwrap().exercises.into_iter();
         let mut views = views.filter_map(|row| match row {
             ExerciseRow::Exercise(view) => Some(view),
-            ExerciseRow::Removed(_) => None,
+            ExerciseRow::Removed { .. } => None,
         });
         views.nth(exercise).unwrap()
     }
@@ -161,7 +173,7 @@ impl Test {
     }
 
     pub fn delete_exercise(&mut self, exercise: usize) {
-        self.log.delete_exercise(self.exercise(exercise).id);
+        self.log.delete_exercise(self.exercise(exercise).id, false);
     }
 
     pub fn saved_open(&self) -> StartedWorkout {

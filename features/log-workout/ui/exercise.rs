@@ -2,10 +2,10 @@
 
 use dioxus::prelude::*;
 
-use super::{DeletedRow, FailureMessage, NOT_SAVED, REMOVED, Screen, Swipe, set::SetItem};
+use super::{DeletedRow, FailureMessage, NOT_SAVED, REMOVED, Screen, Swipe, set::SetItem, set_id};
 use crate::{
     log_workout::core::{ExerciseView, Failure, SetRow, exercise_name},
-    shared::ui::close_keyboard,
+    shared::ui::{Check, close_keyboard},
 };
 
 #[component]
@@ -13,6 +13,7 @@ pub fn ExerciseCard(exercise: ExerciseView) -> Element {
     let Screen {
         mut log,
         mut swiped,
+        repeats,
         ..
     } = use_context();
     let id = exercise.id;
@@ -25,7 +26,8 @@ pub fn ExerciseCard(exercise: ExerciseView) -> Element {
             name: name.clone(),
             on_delete: move |_| {
                 swiped.set(None);
-                log.write().delete_exercise(id);
+                let repeats = repeats.call(());
+                log.write().delete_exercise(id, repeats);
             },
             h2 {
                 button {
@@ -68,8 +70,8 @@ pub fn ExerciseCard(exercise: ExerciseView) -> Element {
                 for row in exercise.sets {
                     match row {
                         SetRow::Set(set) => rsx! {
-                            li { key: "{set.id}",
-                                SetItem { set }
+                            li { key: "{set.id}", id: set_id(set.id),
+                                SetItem { set: set.clone() }
                             }
                         },
                         SetRow::Removed(number) => rsx! {
@@ -93,17 +95,6 @@ pub fn ExerciseCard(exercise: ExerciseView) -> Element {
                 "Add set"
             }
             FailureMessage { shows: failure == Some(Failure::AddSet(id)), text: NOT_SAVED }
-        }
-    }
-}
-
-/// The green mark for what is done.
-#[component]
-pub fn Check() -> Element {
-    rsx! {
-        svg { class: "check", view_box: "0 0 28 28", "aria-hidden": "true",
-            circle { cx: "14", cy: "14", r: "14" }
-            path { d: "M9 14.5l3.5 3.5 7-8" }
         }
     }
 }

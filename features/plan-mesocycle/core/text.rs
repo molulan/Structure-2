@@ -4,7 +4,7 @@ use uuid::Uuid;
 
 use crate::{
     create_exercises::core::Exercises,
-    shared::data_model::{Day, Mesocycle, Workout, WorkoutExercise},
+    shared::data_model::{Day, Workout, WorkoutExercise},
 };
 
 /// For example "1 workout" or "6 workouts".
@@ -17,13 +17,9 @@ pub fn workout_count(days: &[Day]) -> usize {
 }
 
 /// For example "6 microcycles and a deload".
-pub fn length(mesocycle: &Mesocycle) -> String {
-    let microcycles = count(mesocycle.microcycles.into(), "microcycle");
-    let deload = if mesocycle.deload {
-        " and a deload"
-    } else {
-        ""
-    };
+pub fn length(microcycles: u8, deload: bool) -> String {
+    let microcycles = count(microcycles.into(), "microcycle");
+    let deload = if deload { " and a deload" } else { "" };
     microcycles + deload
 }
 
