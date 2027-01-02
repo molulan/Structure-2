@@ -7,7 +7,7 @@
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">1. First open</text>
 <rect width="390" height="844" rx="44" fill="#F5F5F3"/><g clip-path="url(#phone)"><g transform="translate(0 0)">
 <path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Start a single workout</text>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Off-plan workout</text>
 <text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">New workout</text>
 <g transform="translate(0 20)">
 <text x="16" y="148" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Name</text>
@@ -85,7 +85,7 @@
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">3. Exercises added</text>
 <rect width="390" height="844" rx="44" fill="#F5F5F3"/><g clip-path="url(#phone)"><g transform="translate(0 0)">
 <path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Start a single workout</text>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Off-plan workout</text>
 <text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">New workout</text>
 <g transform="translate(0 20)">
 <text x="16" y="148" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Name</text>
@@ -297,7 +297,7 @@
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">7. Ready to save</text>
 <rect width="390" height="844" rx="44" fill="#F5F5F3"/><g clip-path="url(#phone)"><g transform="translate(0 0)">
 <path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Start a single workout</text>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Off-plan workout</text>
 <text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">New workout</text>
 <g transform="translate(0 20)">
 <text x="16" y="148" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Name</text>
@@ -341,7 +341,7 @@
 <rect width="390" height="844" rx="44" fill="#F5F5F3"/><g clip-path="url(#phone)">
 <path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Train</text>
-<text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Start a single workout</text>
+<text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">Off-plan workout</text>
 <path d="M17 146l5 5 9-10" fill="none" stroke="#166534" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="40" y="151" font-size="15" fill="#166534" font-weight="600" text-anchor="start">Saved Push day</text>
 <text x="16" y="184" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">3 workouts</text>
@@ -481,7 +481,7 @@
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">11. Reorder exercises</text>
 <rect width="390" height="844" rx="44" fill="#F5F5F3"/><g clip-path="url(#phone)"><g transform="translate(0 0)">
 <path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Start a single workout</text>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Off-plan workout</text>
 <text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">New workout</text>
 <g transform="translate(0 20)">
 <text x="16" y="148" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Name</text>
@@ -519,7 +519,7 @@
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">12. Exercise removed</text>
 <rect width="390" height="844" rx="44" fill="#F5F5F3"/><g clip-path="url(#phone)"><g transform="translate(0 0)">
 <path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Start a single workout</text>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Off-plan workout</text>
 <text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">New workout</text>
 <g transform="translate(0 20)">
 <text x="16" y="148" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Name</text>
@@ -560,7 +560,7 @@
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">13. No exercises created yet</text>
 <rect width="390" height="844" rx="44" fill="#F5F5F3"/><g clip-path="url(#phone)"><g transform="translate(0 0)">
 <path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Start a single workout</text>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Off-plan workout</text>
 <text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">New workout</text>
 <g transform="translate(0 20)">
 <text x="16" y="148" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Name</text>
@@ -653,7 +653,7 @@
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">15. Couldn’t save</text>
 <rect width="390" height="844" rx="44" fill="#F5F5F3"/><g clip-path="url(#phone)"><g transform="translate(0 -72)">
 <path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Start a single workout</text>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Off-plan workout</text>
 <text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">New workout</text>
 <g transform="translate(0 20)">
 <text x="16" y="148" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Name</text>
@@ -699,7 +699,7 @@
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">16. Discarding</text>
 <rect width="390" height="844" rx="44" fill="#F5F5F3"/><g clip-path="url(#phone)"><g transform="translate(0 0)">
 <path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Start a single workout</text>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Off-plan workout</text>
 <text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">New workout</text>
 <g transform="translate(0 20)">
 <text x="16" y="148" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Name</text>
@@ -931,7 +931,7 @@
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">22. Exercises not loaded, none created since</text>
 <rect width="390" height="844" rx="44" fill="#F5F5F3"/><g clip-path="url(#phone)"><g transform="translate(0 0)">
 <path d="M24 71l-7 7 7 7" fill="none" stroke="#1A1A18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Start a single workout</text>
+<text x="34" y="84" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Off-plan workout</text>
 <text x="16" y="122" font-size="28" fill="#1A1A18" font-weight="700" text-anchor="start">New workout</text>
 <g transform="translate(0 20)">
 <text x="16" y="148" font-size="15" fill="#1A1A18" font-weight="600" text-anchor="start">Name</text>
@@ -1114,7 +1114,7 @@
 <text x="195" y="-24" font-size="18" fill="#333333" font-weight="600" text-anchor="middle">7. Ready to save</text>
 <rect width="390" height="844" rx="44" fill="#121211"/><g clip-path="url(#phone)"><g transform="translate(0 0)">
 <path d="M24 71l-7 7 7 7" fill="none" stroke="#F2F2EF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="34" y="84" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Start a single workout</text>
+<text x="34" y="84" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Off-plan workout</text>
 <text x="16" y="122" font-size="28" fill="#F2F2EF" font-weight="700" text-anchor="start">New workout</text>
 <g transform="translate(0 20)">
 <text x="16" y="148" font-size="15" fill="#F2F2EF" font-weight="600" text-anchor="start">Name</text>
@@ -1158,7 +1158,7 @@
 <rect width="390" height="844" rx="44" fill="#121211"/><g clip-path="url(#phone)">
 <path d="M24 71l-7 7 7 7" fill="none" stroke="#F2F2EF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="34" y="84" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="start">Train</text>
-<text x="16" y="122" font-size="28" fill="#F2F2EF" font-weight="700" text-anchor="start">Start a single workout</text>
+<text x="16" y="122" font-size="28" fill="#F2F2EF" font-weight="700" text-anchor="start">Off-plan workout</text>
 <path d="M17 146l5 5 9-10" fill="none" stroke="#86EFAC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="40" y="151" font-size="15" fill="#86EFAC" font-weight="600" text-anchor="start">Saved Push day</text>
 <text x="16" y="184" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">3 workouts</text>
