@@ -1,6 +1,6 @@
 ---
 name: check-docs
-description: Check that AGENTS.md, the skills and the process files stay short, current and free of repetition. Use before a pull request that changes any of them, or when the user asks to check or clean up the docs.
+description: Check that AGENTS.md, the skills and the process files stay short, current and free of repetition. Used by open-pr when a branch changes them, and when the user asks to check or clean up the docs.
 ---
 
 # Check the docs

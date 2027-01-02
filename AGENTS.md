@@ -18,9 +18,8 @@ If you are in the main folder, create one before changing files.
   the commit that added it. Lines that are already on `main` may change.
   `scripts/check-additive` shows what to look at.
 
-## Changing these docs
-Before a pull request that changes `AGENTS.md` or `.pi/`, run the
-`check-docs` skill.
+## Pull requests
+Open every pull request with the `open-pr` skill. Only the user merges.
 
 ## Feature flow
 All work on features starts with the `feature-manager` skill. It starts
