@@ -24,6 +24,12 @@ an agent for each step, in its own session. An agent and its session are
 named after the skill it follows. If your earlier conversation was
 summarized, read your skill again.
 
+### Scope
+A task covers what the user asked for and what that needs to work. Fix or
+change something else only if the feature can't work without it, or if the
+feature changes that part anyway. Report anything else as a possible issue,
+apart from the task.
+
 ### Who owns what
 | Agent | Owns | Subject |
 |---|---|---|
