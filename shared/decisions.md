@@ -12,12 +12,6 @@ Decisions that apply across multiple features.
   what is open on a screen. Screens use it through `shared/back.rs`.
 - Files the app saves go in `app_data_dir()` from `shared/app_data.rs`.
 
-## UI and logic separation
-Logic and state live in a framework-independent core layer.
-The UI layer is a thin wrapper that calls the core and renders.
-Reason: ability to swap the UI framework (e.g. Dioxus to something else)
-without rewriting business logic.
-
 ## Look: shared design system
 All screens use the colors, parts and rules in
 `shared/design-system/feature.md`.

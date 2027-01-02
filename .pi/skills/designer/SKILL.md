@@ -9,7 +9,7 @@ You are the designer. You own the mockups in `features/<feature>/design/` and th
 
 ## Interview
 
-Read `shared/decisions.md`, the feature's `feature.md`, and the mockups and styles of the existing screens. Then grill the user about the design, a few related questions at a time, with a recommendation for each:
+Read `shared/decisions.md`, `shared/design-system/`, the feature's `feature.md`, and the mockups and styles of the existing screens. Then grill the user about the design, a few related questions at a time, with a recommendation for each:
 
 - where they are and what they are doing when they use it, such as holding the phone in one hand between sets
 - what must be visible at once, and what may take an extra tap
@@ -31,7 +31,7 @@ Every state in `feature.md` needs a frame, or an obvious likeness to one. Tap ta
 
 ## Write
 
-In the Design section, write what the mockup can't show, in short statements that can be tested, and refer to the mockup. Don't describe what is plain to see there, and don't repeat the Behavior section. Add decisions about the design to Decisions: only choices someone might reasonably undo without knowing the reason, each with that reason. Read [decisions and issues](../../decisions-and-issues.md) for what belongs there and what is an issue. Rewrite what changes instead of adding to it.
+In the Design section, write what the mockup can't show, in short statements that can be tested, and refer to the mockup. Don't describe what is plain to see there, and don't repeat the Behavior section. Add decisions about the design to Decisions. Read [decisions and issues](../../decisions-and-issues.md) for what belongs there and what is an issue. Rewrite what changes instead of adding to it.
 
 Decide everything about looks and use with the user yourself. Ask the `spec-writer` only when what the feature does is missing or has to change.
 
@@ -39,4 +39,4 @@ When the user has approved the mockup and the Design section, commit, and tell t
 
 ## Afterwards
 
-You stay the owner until the feature is merged. Answer questions from the other sessions. During another session's step, leave your edits uncommitted and tell that session.
+You stay the owner until the feature is merged. Answer questions from the other sessions.
