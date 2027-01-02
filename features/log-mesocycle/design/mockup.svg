@@ -17,7 +17,7 @@
 <text x="32" y="325" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Full body</text>
 <text x="32" y="347" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">4 microcycles and a deload · 3 workouts</text>
 <path d="M348 325l6 6-6 6" fill="none" stroke="#5C5C57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="195.0" y="408" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start a single workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
+<text x="195.0" y="408" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Off-plan workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
 <rect x="0" y="757" width="390" height="1" rx="0" fill="#DEDEDA"/>
 <rect x="49.5" y="756" width="96" height="3" rx="1.5" fill="#C86F00"/>
 <text x="97.5" y="797" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="middle">Train</text>
@@ -76,7 +76,7 @@
 <text x="32" y="318" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lateral raise</text>
 <rect x="32" y="337" width="326" height="52" rx="10" fill="#FBA94C"/>
 <text x="195.0" y="369" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start workout</text>
-<text x="195.0" y="449" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start a single workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
+<text x="195.0" y="449" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Off-plan workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
 <rect x="0" y="757" width="390" height="1" rx="0" fill="#DEDEDA"/>
 <rect x="49.5" y="756" width="96" height="3" rx="1.5" fill="#C86F00"/>
 <text x="97.5" y="797" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="middle">Train</text>
@@ -185,7 +185,7 @@
 <text x="32" y="298" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lat pulldown, Seated row, Biceps curl</text>
 <rect x="32" y="317" width="326" height="52" rx="10" fill="#FBA94C"/>
 <text x="195.0" y="349" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start workout</text>
-<text x="195.0" y="429" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start a single workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
+<text x="195.0" y="429" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Off-plan workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
 <rect x="0" y="757" width="390" height="1" rx="0" fill="#DEDEDA"/>
 <rect x="49.5" y="756" width="96" height="3" rx="1.5" fill="#C86F00"/>
 <text x="97.5" y="797" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="middle">Train</text>
@@ -227,7 +227,7 @@
 <path d="M338 601.0l6 6 6-6" fill="none" stroke="#5C5C57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M32 635H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="32" y="663" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Rest day</text>
-<text x="195.0" y="723" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start a single workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
+<text x="195.0" y="723" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Off-plan workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
 <rect x="0" y="757" width="390" height="1" rx="0" fill="#DEDEDA"/>
 <rect x="49.5" y="756" width="96" height="3" rx="1.5" fill="#C86F00"/>
 <text x="97.5" y="797" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="middle">Train</text>
@@ -276,7 +276,7 @@
 <path d="M338 801.0l6 6 6-6" fill="none" stroke="#5C5C57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M32 835H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="32" y="863" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Rest day</text>
-<text x="195.0" y="923" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start a single workout</text></g><rect width="390" height="56" fill="#F5F5F3"/><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
+<text x="195.0" y="923" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Off-plan workout</text></g><rect width="390" height="56" fill="#F5F5F3"/><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
 <rect x="0" y="757" width="390" height="1" rx="0" fill="#DEDEDA"/>
 <rect x="49.5" y="756" width="96" height="3" rx="1.5" fill="#C86F00"/>
 <text x="97.5" y="797" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="middle">Train</text>
@@ -300,7 +300,7 @@
 <text x="32" y="298" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Squat, Leg curl, Calf raise</text>
 <rect x="32" y="317" width="326" height="52" rx="10" fill="#FBA94C"/>
 <text x="195.0" y="349" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start workout</text>
-<text x="195.0" y="429" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start a single workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
+<text x="195.0" y="429" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Off-plan workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
 <rect x="0" y="757" width="390" height="1" rx="0" fill="#DEDEDA"/>
 <rect x="49.5" y="756" width="96" height="3" rx="1.5" fill="#C86F00"/>
 <text x="97.5" y="797" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="middle">Train</text>
@@ -342,7 +342,7 @@
 <path d="M338 601.0l6 6 6-6" fill="none" stroke="#5C5C57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M32 635H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="32" y="663" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Rest day</text>
-<text x="195.0" y="723" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start a single workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
+<text x="195.0" y="723" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Off-plan workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
 <rect x="0" y="757" width="390" height="1" rx="0" fill="#DEDEDA"/>
 <rect x="49.5" y="756" width="96" height="3" rx="1.5" fill="#C86F00"/>
 <text x="97.5" y="797" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="middle">Train</text>
@@ -394,7 +394,7 @@
 <path d="M338 867.0l6 6 6-6" fill="none" stroke="#5C5C57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M32 901H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="32" y="929" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Rest day</text>
-<text x="195.0" y="989" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start a single workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
+<text x="195.0" y="989" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Off-plan workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
 <rect x="0" y="757" width="390" height="1" rx="0" fill="#DEDEDA"/>
 <rect x="49.5" y="756" width="96" height="3" rx="1.5" fill="#C86F00"/>
 <text x="97.5" y="797" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="middle">Train</text>
@@ -484,7 +484,7 @@
 <text x="32" y="330" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Squat, Leg curl, Calf raise</text>
 <rect x="32" y="349" width="326" height="52" rx="10" fill="#FBA94C"/>
 <text x="195.0" y="381" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start workout</text>
-<text x="195.0" y="461" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start a single workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
+<text x="195.0" y="461" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Off-plan workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
 <rect x="0" y="757" width="390" height="1" rx="0" fill="#DEDEDA"/>
 <rect x="49.5" y="756" width="96" height="3" rx="1.5" fill="#C86F00"/>
 <text x="97.5" y="797" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="middle">Train</text>
@@ -512,7 +512,7 @@
 <text x="32" y="370" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lateral raise</text>
 <rect x="32" y="389" width="326" height="52" rx="10" fill="#FBA94C"/>
 <text x="195.0" y="421" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start workout</text>
-<text x="195.0" y="501" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start a single workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
+<text x="195.0" y="501" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Off-plan workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
 <rect x="0" y="757" width="390" height="1" rx="0" fill="#DEDEDA"/>
 <rect x="49.5" y="756" width="96" height="3" rx="1.5" fill="#C86F00"/>
 <text x="97.5" y="797" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="middle">Train</text>
@@ -536,7 +536,7 @@
 <text x="32" y="298" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Close-grip press, Barbell curl</text>
 <rect x="32" y="317" width="326" height="52" rx="10" fill="#FBA94C"/>
 <text x="195.0" y="349" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start workout</text>
-<text x="195.0" y="429" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start a single workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
+<text x="195.0" y="429" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Off-plan workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
 <rect x="0" y="757" width="390" height="1" rx="0" fill="#DEDEDA"/>
 <rect x="49.5" y="756" width="96" height="3" rx="1.5" fill="#C86F00"/>
 <text x="97.5" y="797" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="middle">Train</text>
@@ -994,7 +994,7 @@
 <text x="32" y="357" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Full body</text>
 <text x="32" y="379" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">4 microcycles and a deload · 3 workouts</text>
 <path d="M348 357l6 6-6 6" fill="none" stroke="#5C5C57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="195.0" y="440" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start a single workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
+<text x="195.0" y="440" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Off-plan workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
 <rect x="0" y="757" width="390" height="1" rx="0" fill="#DEDEDA"/>
 <rect x="49.5" y="756" width="96" height="3" rx="1.5" fill="#C86F00"/>
 <text x="97.5" y="797" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="middle">Train</text>
@@ -1019,7 +1019,7 @@
 <text x="32" y="318" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lateral raise</text>
 <rect x="32" y="337" width="326" height="52" rx="10" fill="#FBA94C"/>
 <text x="195.0" y="369" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start workout</text>
-<text x="195.0" y="449" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start a single workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
+<text x="195.0" y="449" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Off-plan workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
 <rect x="0" y="757" width="390" height="1" rx="0" fill="#DEDEDA"/>
 <rect x="49.5" y="756" width="96" height="3" rx="1.5" fill="#C86F00"/>
 <text x="97.5" y="797" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="middle">Train</text>
@@ -1061,7 +1061,7 @@
 <path d="M338 601.0l6 6 6-6" fill="none" stroke="#5C5C57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M32 635H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="32" y="663" font-size="17" fill="#5C5C57" font-weight="400" text-anchor="start">Rest day</text>
-<text x="195.0" y="723" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start a single workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
+<text x="195.0" y="723" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Off-plan workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
 <rect x="0" y="757" width="390" height="1" rx="0" fill="#DEDEDA"/>
 <rect x="49.5" y="756" width="96" height="3" rx="1.5" fill="#C86F00"/>
 <text x="97.5" y="797" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="middle">Train</text>
@@ -1085,7 +1085,7 @@
 <path d="M32 318H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M32 344h12M38 338v12" fill="none" stroke="#5C5C57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="54" y="350" font-size="17" fill="#5C5C57" font-weight="500" text-anchor="start">Add microcycle</text>
-<text x="195.0" y="414" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start a single workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
+<text x="195.0" y="414" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Off-plan workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
 <rect x="0" y="757" width="390" height="1" rx="0" fill="#DEDEDA"/>
 <rect x="49.5" y="756" width="96" height="3" rx="1.5" fill="#C86F00"/>
 <text x="97.5" y="797" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="middle">Train</text>
@@ -1110,7 +1110,7 @@
 <path d="M32 318H358" fill="none" stroke="#DEDEDA" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M32 344h12M38 338v12" fill="none" stroke="#5C5C57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="54" y="350" font-size="17" fill="#5C5C57" font-weight="500" text-anchor="start">Add microcycle</text>
-<text x="195.0" y="414" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start a single workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
+<text x="195.0" y="414" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Off-plan workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
 <rect x="0" y="757" width="390" height="1" rx="0" fill="#DEDEDA"/>
 <rect x="49.5" y="756" width="96" height="3" rx="1.5" fill="#C86F00"/>
 <text x="97.5" y="797" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="middle">Train</text>
@@ -1121,7 +1121,7 @@
 <text x="16" y="125" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Plan one first, then start it here.</text>
 <rect x="16" y="144" width="358" height="52" rx="10" fill="#FBA94C"/>
 <text x="195.0" y="176" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Plan a mesocycle</text>
-<text x="195.0" y="240" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start a single workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
+<text x="195.0" y="240" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Off-plan workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
 <rect x="0" y="757" width="390" height="1" rx="0" fill="#DEDEDA"/>
 <rect x="49.5" y="756" width="96" height="3" rx="1.5" fill="#C86F00"/>
 <text x="97.5" y="797" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="middle">Train</text>
@@ -1185,7 +1185,7 @@
 <text x="32" y="328" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lat pulldown, Seated row, Biceps curl</text>
 <rect x="32" y="347" width="326" height="52" rx="10" fill="#FBA94C"/>
 <text x="195.0" y="379" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start workout</text>
-<text x="195.0" y="459" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start a single workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
+<text x="195.0" y="459" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Off-plan workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
 <rect x="0" y="757" width="390" height="1" rx="0" fill="#DEDEDA"/>
 <rect x="49.5" y="756" width="96" height="3" rx="1.5" fill="#C86F00"/>
 <text x="97.5" y="797" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="middle">Train</text>
@@ -1212,7 +1212,7 @@
 <circle cx="40" cy="387" r="7" fill="none" stroke="#B91C1C" stroke-width="2"/>
 <path d="M40 383.5v4M40 390.5v.1" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="56" y="392" font-size="15" fill="#B91C1C" font-weight="600" text-anchor="start">Couldn’t start this workout. Try again.</text>
-<text x="195.0" y="457" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start a single workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
+<text x="195.0" y="457" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Off-plan workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
 <rect x="0" y="757" width="390" height="1" rx="0" fill="#DEDEDA"/>
 <rect x="49.5" y="756" width="96" height="3" rx="1.5" fill="#C86F00"/>
 <text x="97.5" y="797" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="middle">Train</text>
@@ -1235,7 +1235,7 @@
 <text x="32" y="357" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="start">Full body</text>
 <text x="32" y="379" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">4 microcycles and a deload · 3 workouts</text>
 <path d="M348 357l6 6-6 6" fill="none" stroke="#5C5C57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="195.0" y="440" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start a single workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
+<text x="195.0" y="440" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Off-plan workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
 <rect x="0" y="757" width="390" height="1" rx="0" fill="#DEDEDA"/>
 <rect x="49.5" y="756" width="96" height="3" rx="1.5" fill="#C86F00"/>
 <text x="97.5" y="797" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="middle">Train</text>
@@ -1248,7 +1248,7 @@
 <text x="40" y="157" font-size="15" fill="#B91C1C" font-weight="600" text-anchor="start">Couldn’t load your saved mesocycles.</text>
 <rect x="16" y="174" width="358" height="52" rx="10" fill="#FBA94C"/>
 <text x="195.0" y="206" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Plan a mesocycle</text>
-<text x="195.0" y="270" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start a single workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
+<text x="195.0" y="270" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Off-plan workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
 <rect x="0" y="757" width="390" height="1" rx="0" fill="#DEDEDA"/>
 <rect x="49.5" y="756" width="96" height="3" rx="1.5" fill="#C86F00"/>
 <text x="97.5" y="797" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="middle">Train</text>
@@ -1276,7 +1276,7 @@
 <text x="32" y="350" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lateral raise</text>
 <rect x="32" y="369" width="326" height="52" rx="10" fill="#FBA94C"/>
 <text x="195.0" y="401" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start workout</text>
-<text x="195.0" y="481" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start a single workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
+<text x="195.0" y="481" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Off-plan workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
 <rect x="0" y="757" width="390" height="1" rx="0" fill="#DEDEDA"/>
 <rect x="49.5" y="756" width="96" height="3" rx="1.5" fill="#C86F00"/>
 <text x="97.5" y="797" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="middle">Train</text>
@@ -1327,7 +1327,7 @@
 <text x="32" y="298" font-size="15" fill="#5C5C57" font-weight="400" text-anchor="start">Lat pulldown, Seated row, Biceps curl</text>
 <rect x="32" y="317" width="326" height="52" rx="10" fill="#FBA94C"/>
 <text x="195.0" y="349" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start workout</text>
-<text x="195.0" y="429" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start a single workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
+<text x="195.0" y="429" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Off-plan workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#F5F5F3"/>
 <rect x="0" y="757" width="390" height="1" rx="0" fill="#DEDEDA"/>
 <rect x="49.5" y="756" width="96" height="3" rx="1.5" fill="#C86F00"/>
 <text x="97.5" y="797" font-size="17" fill="#1A1A18" font-weight="700" text-anchor="middle">Train</text>
@@ -1380,7 +1380,7 @@
 <text x="32" y="298" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Lat pulldown, Seated row, Biceps curl</text>
 <rect x="32" y="317" width="326" height="52" rx="10" fill="#FBA94C"/>
 <text x="195.0" y="349" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start workout</text>
-<text x="195.0" y="429" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="middle">Start a single workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#121211"/>
+<text x="195.0" y="429" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="middle">Off-plan workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#121211"/>
 <rect x="0" y="757" width="390" height="1" rx="0" fill="#343431"/>
 <rect x="49.5" y="756" width="96" height="3" rx="1.5" fill="#FBA94C"/>
 <text x="97.5" y="797" font-size="17" fill="#F2F2EF" font-weight="700" text-anchor="middle">Train</text>
@@ -1422,7 +1422,7 @@
 <path d="M338 601.0l6 6 6-6" fill="none" stroke="#A8A8A2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M32 635H358" fill="none" stroke="#343431" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="32" y="663" font-size="17" fill="#A8A8A2" font-weight="400" text-anchor="start">Rest day</text>
-<text x="195.0" y="723" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="middle">Start a single workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#121211"/>
+<text x="195.0" y="723" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="middle">Off-plan workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#121211"/>
 <rect x="0" y="757" width="390" height="1" rx="0" fill="#343431"/>
 <rect x="49.5" y="756" width="96" height="3" rx="1.5" fill="#FBA94C"/>
 <text x="97.5" y="797" font-size="17" fill="#F2F2EF" font-weight="700" text-anchor="middle">Train</text>
@@ -1447,7 +1447,7 @@
 <text x="32" y="318" font-size="15" fill="#A8A8A2" font-weight="400" text-anchor="start">Lateral raise</text>
 <rect x="32" y="337" width="326" height="52" rx="10" fill="#FBA94C"/>
 <text x="195.0" y="369" font-size="17" fill="#1A1A18" font-weight="600" text-anchor="middle">Start workout</text>
-<text x="195.0" y="449" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="middle">Start a single workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#121211"/>
+<text x="195.0" y="449" font-size="17" fill="#F2F2EF" font-weight="600" text-anchor="middle">Off-plan workout</text></g><rect x="0" y="757" width="390" height="87" rx="0" fill="#121211"/>
 <rect x="0" y="757" width="390" height="1" rx="0" fill="#343431"/>
 <rect x="49.5" y="756" width="96" height="3" rx="1.5" fill="#FBA94C"/>
 <text x="97.5" y="797" font-size="17" fill="#F2F2EF" font-weight="700" text-anchor="middle">Train</text>

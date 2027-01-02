@@ -143,7 +143,7 @@ in `shared/design-system/feature.md`.
 ### Form
 - One scrolling page, "New workout", with name, exercises, then Save. It opens
   from the page to start a single workout, which is in Log a workout.
-- "‹ Start a single workout", and Back on Android, go back there without asking
+- "‹ Off-plan workout", and Back on Android, go back there without asking
   and keep everything. Once there is a name or an exercise, that page shows the
   workout as "Not saved yet", with "Continue".
 - The page always opens at the top, also with "Continue".

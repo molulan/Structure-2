@@ -258,7 +258,7 @@ here works as in Log a workout and Plan a mesocycle.
   the mesocycle or "No active mesocycle". That includes one that was started in
   a microcycle that is over. The next workout then has no button, but can still
   be skipped.
-- Other workouts can be unfolded, but have no "Start workout". "Start a single
+- Other workouts can be unfolded, but have no "Start workout". "Off-plan
   workout" isn't there.
 
 ### After a workout

@@ -171,7 +171,7 @@ to Log a mesocycle.
 
 ### Choosing a workout
 - What else Train shows is in the design of Log a mesocycle.
-- Without an open workout, Train has "Start a single workout", which opens a
+- Without an open workout, Train has "Off-plan workout", which opens a
   page with that title. "‹ Train", or Back on Android, goes back to Train.
 - The page always opens at the top, also when coming back from Create workouts.
 - The page lists all saved workouts, newest first. Each shows its name and its
@@ -203,7 +203,7 @@ to Log a mesocycle.
   exercises.
 - "‹ Train", and Back on Android, go to Train without asking. Train then has a
   card with "Workout in progress", the workout's name, "4 of 11 sets done" and
-  "Continue", and no "Start a single workout". The sets are counted as they
+  "Continue", and no "Off-plan workout". The sets are counted as they
   are there now, all exercises together. One is "0 of 1 set done", and none
   "No sets".
 - "Continue" opens the workout where it was left.
@@ -344,7 +344,7 @@ to Log a mesocycle.
   the value, and the "–" above already shows that.
 
 ## Decisions
-- "Start a single workout" opens a page instead of showing the workouts on
+- "Off-plan workout" opens a page instead of showing the workouts on
   Train, because the next workout of a mesocycle comes first there. Single
   workouts would compete with it.
 - The open workout has no tabs, so nothing distracts from training.
