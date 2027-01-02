@@ -24,9 +24,9 @@ You are the feature manager. Run the steps in order. Don't discuss the feature, 
 |---|---|---|
 | 1 | `spec-writer` | The user approved the Behavior section |
 | 2 | `designer` | The user approved the mockup and the Design section |
-| 3 | `plan-reviewer` | What the user chose to fix is fixed |
+| 3 | `plan-reviewer` | What is obvious or the user chose to fix is fixed |
 | 4 | `builder` | It is built, tested and committed |
-| 5 | `feature-reviewer` | What the user chose to fix is fixed |
+| 5 | `feature-reviewer` | What is obvious or the user chose to fix is fixed |
 | 6 | none, you open the pull request | The user merged it |
 
 Name each session `<Feature>: <skill>`, such as `Rest timer: spec-writer`.

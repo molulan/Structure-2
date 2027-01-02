@@ -61,6 +61,8 @@ apart from the task.
   a new one.
 - What the user chose in a review is approved; the reviewer passes on
   their words. Ask again only about choices they didn't make.
+- An obvious review finding needs no approval: its fix changes nothing the
+  user approved. If you find that it does, tell the reviewer.
 
 ### Committing
 The sessions of a feature share one worktree. Only the one whose step is
